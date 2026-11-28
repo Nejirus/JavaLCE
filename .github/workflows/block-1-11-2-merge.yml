@@ -1,0 +1,16 @@
+name: Block 1.11.2 Branch Merge
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  prevent-cross-version-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject 1.11.2 source branch
+        if: github.head_ref == '1.11.2'
+        run: |
+          echo "Blocked: JavaLCE 1.11.2 must remain separate from 1.17.1 (main)."
+          exit 1
+
