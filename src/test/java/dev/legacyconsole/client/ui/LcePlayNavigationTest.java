@@ -4,12 +4,11 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 public class LcePlayNavigationTest {
-  @Test public void tutorialFollowsCreateEvenWithoutSavesAndEmptyJoinCannotTakeFocus() {
+  @Test public void emptySavesStillHaveCreateAndEmptyJoinCannotTakeFocus() {
     LcePlayNavigation nav=new LcePlayNavigation(5,1);nav.update(0,0);
-    assertEquals(2,nav.count[0]);assertEquals(0,nav.column);
+    assertEquals(1,nav.count[0]);assertEquals(0,nav.column);
     assertEquals(100,nav.id());assertFalse(nav.switchColumn());
-    assertTrue(nav.move(1));assertEquals(LcePlayNavigation.PLAY_TUTORIAL,nav.selected[0]);
-    assertFalse(nav.move(1));assertTrue(nav.move(-1));assertFalse(nav.move(-1));
+    assertFalse(nav.move(1));assertFalse(nav.move(-1));
   }
 
   @Test public void sourcePageNavigationAndColumnsKeepIndependentSelections() {
@@ -21,7 +20,7 @@ public class LcePlayNavigationTest {
     nav.switchColumn();assertEquals(9,nav.selected[0]);assertEquals(5,nav.first[0]);
     nav.page(-1);assertEquals(5,nav.selected[0]);
     nav.page(-1);assertEquals(0,nav.selected[0]);assertEquals(0,nav.first[0]);
-    assertFalse(nav.move(-1));nav.move(100);assertEquals(13,nav.selected[0]);
+    assertFalse(nav.move(-1));nav.move(100);assertEquals(12,nav.selected[0]);
   }
 
   @Test public void disappearingGamesClampFocusAndVisibleRows() {

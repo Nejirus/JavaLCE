@@ -1,76 +1,21 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.input.*;
 import java.io.IOException;
-
-
+import net.minecraft.client.gui.*;
+import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 
 /** UIScene_DeathMenu / DeathMenu720 over native respawn and hardcore handling. */
 public final class ConsoleDeathScreen extends GuiGameOver implements ControllerScreen {
   private int fadeTicks;
   private boolean focused;
 
-  public ConsoleDeathScreen(Component cause) {
+  public ConsoleDeathScreen(ITextComponent cause) {
     super(cause);
   }
 
@@ -79,19 +24,19 @@ public final class ConsoleDeathScreen extends GuiGameOver implements ControllerS
     super.initGui();
     focused = false;
     fadeTicks = Math.max(fadeTicks, mc.player.deathTime);
-    boolean hardcore = mc.level.getLevelData().isHardcore();
+    boolean hardcore = mc.world.getWorldInfo().isHardcoreModeEnabled();
     buttonList.clear();
     buttonList.add(
         new ConsoleButton(
             0,
             width / 2 - 100,
-            Math.round(LceViewport.y(width,height,400)),
+            Math.round(height * 400f / 720f),
             200,
             20,
-            I18n.get(hardcore ? "deathScreen.spectate" : "deathScreen.respawn")));
+            I18n.format(hardcore ? "deathScreen.spectate" : "deathScreen.respawn")));
     buttonList.add(
         new ConsoleButton(
-            1, width / 2 - 100, Math.round(LceViewport.y(width,height,450)), 200, 20, "Exit Game"));
+            1, width / 2 - 100, Math.round(height * 450f / 720f), 200, 20, "Exit Game"));
     for (GuiButton b : buttonList) b.enabled = false;
     MenuFocus.enter(this, buttonList);
   }
@@ -112,17 +57,17 @@ public final class ConsoleDeathScreen extends GuiGameOver implements ControllerS
     if (!button.enabled) return;
     if (button.id == 0) super.actionPerformed(button);
     else if (button.id == 1)
-      mc.setScreen(
+      mc.displayGuiScreen(
           new ConsoleConfirmScreen(
               this,
               "Exit Game",
-              mc.hasSingleplayerServer()
+              mc.isSingleplayer()
                   ? "Save and exit to the main menu?"
                   : "Disconnect from this server?",
               () -> {
-                if (mc.level != null) mc.level.disconnect();
-                mc.clearLevel();
-                mc.setScreen(new GuiMainMenu());
+                if (mc.world != null) mc.world.sendQuittingDisconnectingPacket();
+                mc.loadWorld((WorldClient) null);
+                mc.displayGuiScreen(new GuiMainMenu());
               }));
   }
 
@@ -133,7 +78,7 @@ public final class ConsoleDeathScreen extends GuiGameOver implements ControllerS
     drawRect(0, 0, width, height, alpha << 24 | 0x200000);
     GlStateManager.pushMatrix();
     GlStateManager.scale(2, 2, 1);
-    int titleY = Math.round(LceViewport.y(width,height,206)) / 2;
+    int titleY = Math.round(height * 206f / 720f) / 2;
     // DeathMenu720 uses FJ_Label_OutlineTitle.
     for (int dy = -1; dy <= 1; dy++)
       for (int dx = -1; dx <= 1; dx++)

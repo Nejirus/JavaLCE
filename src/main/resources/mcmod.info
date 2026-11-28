@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "legacyconsole",
+    "name": "Legacy Console",
+    "description": "LCE-inspired crafting, container and world menus, PS4 glyphs, DualSense controls and permanent Survival world restrictions for Minecraft 1.11.2.",
+    "version": "${version}",
+    "mcversion": "1.11.2",
+    "authorList": ["Legacy Console contributors"],
+    "credits": "Original LCE interface artwork and PS4 glyphs; Legacy4J 1.20.1 UI assets and sounds by Wilyicaro and contributors. Jamepad / SDL2 controller support.",
+    "dependencies": []
+  }
+]

@@ -1,84 +1,35 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.input.*;
 import io.netty.buffer.Unpooled;
 import java.io.IOException;
 import java.util.*;
-
-
+import net.minecraft.client.gui.*;
+import net.minecraft.client.gui.inventory.*;
+import net.minecraft.client.model.ModelBook;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.inventory.*;
+import net.minecraft.item.ItemStack;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.client.CPacketCustomPayload;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.TextFormatting;
 
 /** LCE anvil and enchanting book behavior with Legacy4J enchantment controls. */
 public final class ConsoleUtilityScreen extends ConsoleContainerScreen implements ControllerScreen {
   private final int kind; // 0 anvil, 1 enchanting
   private String rename = "", lastInput = "";
-  private final EnchantmentScreen enchanting;
-  private final FormattedText[] enchantNames = new FormattedText[3];
-  private BookModel BOOK;
+  private final GuiEnchantment enchanting;
+  private final String[] enchantNames = new String[3];
+  private static final ModelBook BOOK = new ModelBook();
 
-  public ConsoleUtilityScreen(AbstractContainerScreen<?> original) {
-    super(original.getMenu());
-    kind = original instanceof AnvilScreen ? 0 : 1;
-    enchanting = kind == 1 ? (EnchantmentScreen) original : null;
+  public ConsoleUtilityScreen(GuiContainer original) {
+    super(original.inventorySlots);
+    kind = original instanceof GuiRepair ? 0 : 1;
+    enchanting = kind == 1 ? (GuiEnchantment) original : null;
   }
 
   @Override
@@ -86,17 +37,16 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
     xSize = kind == 0 ? 208 : 215;
     ySize = Math.min(kind == 1 ? 217 : 215, height - 20);
     super.initGui();
-    if(kind==1){enchanting.init(mc,width,height);BOOK=new BookModel(mc.getEntityModels().bakeLayer(net.minecraft.client.model.geom.ModelLayers.BOOK));}
     guiTop = Math.max(2, (height - ySize) / 2 - 5);
-    mc.player.containerMenu = inventorySlots;
+    mc.player.openContainer = inventorySlots;
     int first = kind == 0 ? 3 : 2;
     int inventoryY = kind == 0 ? 117 : 115;
     int hotbarY = kind == 0 ? 186 : 185;
-    for (int i = first; i < inventorySlots.slots.size(); i++) {
+    for (int i = first; i < inventorySlots.inventorySlots.size(); i++) {
       Slot s = inventorySlots.getSlot(i);
-      int n = s.getContainerSlot();
-      s.x = (kind == 0 ? 11 : 14) + n % 9 * 21;
-      s.y = n < 9 ? hotbarY : inventoryY + (n - 9) / 9 * 21;
+      int n = s.getSlotIndex();
+      s.xPos = (kind == 0 ? 11 : 14) + n % 9 * 21;
+      s.yPos = n < 9 ? hotbarY : inventoryY + (n - 9) / 9 * 21;
     }
     if (kind == 0) {
       place(0, 21, 62);
@@ -113,8 +63,8 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
 
   private void place(int i, int x, int y) {
     Slot s = inventorySlots.getSlot(i);
-    s.x = x;
-    s.y = y;
+    s.xPos = x;
+    s.yPos = y;
   }
 
   @Override
@@ -122,11 +72,11 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
     super.updateScreen();
     if (enchanting != null) enchanting.tickBook();
     if (kind == 0) {
-      ItemStack s = inventorySlots.getSlot(0).getItem();
+      ItemStack s = inventorySlots.getSlot(0).getStack();
       String signature = s.serializeNBT().toString();
       if (!signature.equals(lastInput)) {
         lastInput = signature;
-        rename = s.isEmpty() ? "" : s.getHoverName().getString();
+        rename = s.isEmpty() ? "" : s.getDisplayName();
       }
       if (!buttonList.isEmpty()) buttonList.get(0).displayString = s.isEmpty() ? "Name" : rename;
       if (!buttonList.isEmpty()) buttonList.get(0).enabled = !s.isEmpty();
@@ -137,24 +87,26 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
   protected void actionPerformed(GuiButton b) {
     if (kind == 0
         && b.id == 10
-        && inventorySlots.getSlot(0).hasItem()
-        && mc.player.containerMenu.getCarried().isEmpty())
-      mc.setScreen(
+        && inventorySlots.getSlot(0).getHasStack()
+        && mc.player.inventory.getItemStack().isEmpty())
+      mc.displayGuiScreen(
           new ConsoleKeyboard(
               this,
               "Repair & Name",
               rename,
               value -> {
                 rename = value.substring(0, Math.min(31, value.length()));
-                ItemStack input = inventorySlots.getSlot(0).getItem();
+                ItemStack input = inventorySlots.getSlot(0).getStack();
                 String name =
-                    !input.hasCustomHoverName() && rename.equals(input.getHoverName().getString()) ? "" : rename;
-                ((AnvilMenu) inventorySlots).setItemName(name);
-                mc.player.connection.send(new ServerboundRenameItemPacket(name));
+                    !input.hasDisplayName() && rename.equals(input.getDisplayName()) ? "" : rename;
+                ((ContainerRepair) inventorySlots).updateItemName(name);
+                mc.player.connection.sendPacket(
+                    new CPacketCustomPayload(
+                        "MC|ItemName", new PacketBuffer(Unpooled.buffer()).writeString(name)));
               }));
     if (kind == 1 && b.id >= 0 && b.id < 3) {
-      EnchantmentMenu c = (EnchantmentMenu) inventorySlots;
-      if (c.clickMenuButton(mc.player,b.id)) mc.gameMode.handleInventoryButtonClick(c.containerId,b.id);
+      ContainerEnchantment c = (ContainerEnchantment) inventorySlots;
+      if (c.enchantItem(mc.player, b.id)) mc.playerController.sendEnchantPacket(c.windowId, b.id);
     }
   }
 
@@ -162,7 +114,7 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
   protected void mouseClicked(int x, int y, int button) throws IOException {
     for (GuiButton b : buttonList)
       if (button == 0 && b.mousePressed(mc, x, y)) {
-        b.playPressSound(mc.getSoundManager());
+        b.playPressSound(mc.getSoundHandler());
         actionPerformed(b);
         return;
       }
@@ -175,14 +127,14 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
 
   @Override
   protected int[] inventoryHighlightBounds(Slot slot) {
-    if (slot.container == mc.player.getInventory() || kind == 1)
-      return new int[] {slot.x - (kind == 1 ? 1 : 2), slot.y - (kind == 1 ? 1 : 2), 21, 21};
+    if (slot.inventory == mc.player.inventory || kind == 1)
+      return new int[] {slot.xPos - (kind == 1 ? 1 : 2), slot.yPos - (kind == 1 ? 1 : 2), 21, 21};
     return null;
   }
 
   @Override
   protected float[] inventoryHighlightFace(Slot slot) {
-    if (kind == 1) return new float[] {slot.x, slot.y, 18.9f, 18.9f};
+    if (kind == 1) return new float[] {slot.xPos, slot.yPos, 18.9f, 18.9f};
     return super.inventoryHighlightFace(slot);
   }
 
@@ -201,12 +153,12 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
   protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
     ConsoleTheme.lcePanel(guiLeft, guiTop, xSize, ySize);
     int first = kind == 0 ? 3 : 2;
-    for (int i = first; i < inventorySlots.slots.size(); i++) {
+    for (int i = first; i < inventorySlots.inventorySlots.size(); i++) {
       Slot s = inventorySlots.getSlot(i);
       ConsoleTheme.spriteAt(
           "gui/sprites/container/icon_holder",
-          guiLeft + s.x - (kind == 1 ? 1.05f : 2),
-          guiTop + s.y - (kind == 1 ? 1.05f : 2),
+          guiLeft + s.xPos - (kind == 1 ? 1.05f : 2),
+          guiTop + s.yPos - (kind == 1 ? 1.05f : 2),
           21,
           21);
     }
@@ -221,48 +173,54 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
       box(166, 55, 30);
       ConsoleTheme.sprite("lce/anvil_plus", guiLeft + 53, guiTop + 60, 10, 10);
       boolean invalid =
-          (inventorySlots.getSlot(0).hasItem() || inventorySlots.getSlot(1).hasItem())
-              && !inventorySlots.getSlot(2).hasItem();
+          (inventorySlots.getSlot(0).getHasStack() || inventorySlots.getSlot(1).getHasStack())
+              && !inventorySlots.getSlot(2).getHasStack();
       ConsoleTheme.sprite(
           invalid ? "lce/anvil_cross" : "lce/arrow_off",
           guiLeft + 121,
           guiTop + 58,
           invalid ? 24 : 36,
           24);
-      AnvilMenu c = (AnvilMenu) inventorySlots;
-      if (c.getCost() > 0) {
+      ContainerRepair c = (ContainerRepair) inventorySlots;
+      if (c.maximumCost > 0) {
         String cost =
-            c.getCost() >= 40 && !mc.player.getAbilities().instabuild
+            c.maximumCost >= 40 && !mc.player.capabilities.isCreativeMode
                 ? "Too Expensive!"
-                : "Enchantment Cost: " + c.getCost();
+                : "Enchantment Cost: " + c.maximumCost;
         ConsoleTheme.centered(
             cost,
             guiLeft + xSize / 2,
             guiTop + 88,
-            inventorySlots.getSlot(2).mayPickup(mc.player) ? 0xff80c020 : 0xffff5555);
+            inventorySlots.getSlot(2).canTakeStack(mc.player) ? 0xff80c020 : 0xffff5555);
       }
     } else if (kind == 1) {
       ConsoleTheme.text(
-          I18n.get("container.enchant"), guiLeft + 14, guiTop + 10, ConsoleTheme.DARK);
+          I18n.format("container.enchant"), guiLeft + 14, guiTop + 10, ConsoleTheme.DARK);
       for (int i = 0; i < 2; i++) {
         Slot slot = inventorySlots.getSlot(i);
         ConsoleTheme.spriteAt(
             "gui/sprites/container/icon_holder",
-            guiLeft + slot.x - 1.05f,
-            guiTop + slot.y - 1.05f,
+            guiLeft + slot.xPos - 1.05f,
+            guiTop + slot.yPos - 1.05f,
             21,
             21);
       }
-      if (!inventorySlots.getSlot(0).hasItem())
+      if (!inventorySlots.getSlot(0).getHasStack())
         ConsoleTheme.spriteAt(
             "gui/sprites/container/enchanting_slot", guiLeft + 20.45f, guiTop + 67.45f, 16, 16);
       ConsoleTheme.sprite(
           "gui/sprites/tiles/square_recessed_panel", guiLeft + 79, guiTop + 22, 123, 66);
-      EnchantmentNames words =
-          EnchantmentNames.getInstance();
-      EnchantmentMenu c = (EnchantmentMenu) inventorySlots;
-      words.initSeed(c.getEnchantmentSeed());
-      for(int i=0;i<3;i++)enchantNames[i]=c.costs[i]==0?FormattedText.EMPTY:words.getRandomName(mc.font,86-FontCompat.get().getStringWidth(String.valueOf(c.costs[i])));
+      net.minecraft.util.EnchantmentNameParts words =
+          net.minecraft.util.EnchantmentNameParts.getInstance();
+      ContainerEnchantment c = (ContainerEnchantment) inventorySlots;
+      words.reseedRandomGenerator(c.xpSeed);
+      for (int i = 0; i < 3; i++)
+        enchantNames[i] =
+            c.enchantLevels[i] == 0
+                ? ""
+                : words.generateNewRandomName(
+                    mc.standardGalacticFontRenderer,
+                    86 - mc.fontRendererObj.getStringWidth(String.valueOf(c.enchantLevels[i])));
       book(guiLeft + 13, guiTop + 24, 61, 39, partial);
     }
     drawInventoryHighlight(mx, my);
@@ -292,7 +250,8 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
     GlStateManager.rotate(135, 0, 1, 0);
     RenderHelper.enableStandardItemLighting();
     GlStateManager.rotate(-135, 0, 1, 0);
-    PortGraphics.bind(new ResourceLocation("textures/entity/enchanting_table_book.png"));
+    mc.getTextureManager()
+        .bindTexture(new ResourceLocation("textures/entity/enchanting_table_book.png"));
     GlStateManager.rotate(20, 1, 0, 0);
     float open = enchanting.oOpen + (enchanting.open - enchanting.oOpen) * partial;
     GlStateManager.translate((1 - open) * .2f, (1 - open) * .1f, (1 - open) * .25f);
@@ -300,9 +259,7 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
     GlStateManager.rotate(180, 1, 0, 0);
     float flip = enchanting.oFlip + (enchanting.flip - enchanting.oFlip) * partial;
     GlStateManager.enableCull();
-    BOOK.setupAnim(0,pageFlip(flip+.25f),pageFlip(flip+.75f),open);
-    var buffers=mc.renderBuffers().bufferSource();var vertices=buffers.getBuffer(RenderType.entitySolid(new ResourceLocation("textures/entity/enchanting_table_book.png")));
-    BOOK.renderToBuffer(new PoseStack(),vertices,0xF000F0,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,1,1,1,1);buffers.endBatch();
+    BOOK.render(null, 0, pageFlip(flip + .25f), pageFlip(flip + .75f), open, 0, .0625f);
     GlStateManager.disableCull();
     RenderHelper.disableStandardItemLighting();
     GlStateManager.disableRescaleNormal();
@@ -312,7 +269,7 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
   }
 
   private float pageFlip(float flip) {
-    return Mth.clamp((flip - (float) Math.floor(flip)) * 1.6f - .3f, 0, 1);
+    return MathHelper.clamp((flip - (float) Math.floor(flip)) * 1.6f - .3f, 0, 1);
   }
 
   @Override
@@ -322,40 +279,50 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
   public void drawScreen(int x, int y, float partial) {
     drawDefaultBackground();
     super.drawScreen(x, y, partial);
-    ConsoleTheme.footer(width, height, containerActionPrompts());
+    ConsoleTheme.footer(
+        width,
+        height,
+        "cross",
+        "Take / Select",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back");
     if (kind == 1)
       for (GuiButton b : buttonList)
         if (x >= b.xPosition
             && x < b.xPosition + b.width
             && y >= b.yPosition
             && y < b.yPosition + b.height) {
-          EnchantmentMenu c = (EnchantmentMenu) inventorySlots;
-          Enchantment enchant = net.minecraft.core.Registry.ENCHANTMENT.byId(c.enchantClue[b.id]);
-          if (enchant != null && c.costs[b.id] > 0 && c.levelClue[b.id] >= 0) {
+          ContainerEnchantment c = (ContainerEnchantment) inventorySlots;
+          Enchantment enchant = Enchantment.getEnchantmentByID(c.enchantClue[b.id]);
+          if (enchant != null && c.enchantLevels[b.id] > 0 && c.worldClue[b.id] >= 0) {
             List<String> lines = new ArrayList<>();
             lines.add(
-                ChatFormatting.WHITE
-                    + I18n.get(
-                        "container.enchant.clue", enchant.getFullname(c.levelClue[b.id]).getString()));
-            if (!mc.player.getAbilities().instabuild) {
+                TextFormatting.WHITE
+                    + I18n.format(
+                        "container.enchant.clue", enchant.getTranslatedName(c.worldClue[b.id])));
+            if (!mc.player.capabilities.isCreativeMode) {
               lines.add("");
-              if (mc.player.experienceLevel < c.costs[b.id])
+              if (mc.player.experienceLevel < c.enchantLevels[b.id])
                 lines.add(
-                    ChatFormatting.RED
-                        + I18n.get(
-                            "container.enchant.level.requirement", c.costs[b.id]));
+                    TextFormatting.RED
+                        + I18n.format(
+                            "container.enchant.level.requirement", c.enchantLevels[b.id]));
               else {
                 int amount = b.id + 1;
                 lines.add(
-                    (c.getGoldCount() >= amount ? ChatFormatting.GRAY : ChatFormatting.RED)
-                        + I18n.get(
+                    (c.getLapisAmount() >= amount ? TextFormatting.GRAY : TextFormatting.RED)
+                        + I18n.format(
                             amount == 1
                                 ? "container.enchant.lapis.one"
                                 : "container.enchant.lapis.many",
                             amount));
                 lines.add(
-                    ChatFormatting.GRAY
-                        + I18n.get(
+                    TextFormatting.GRAY
+                        + I18n.format(
                             amount == 1
                                 ? "container.enchant.level.one"
                                 : "container.enchant.level.many",
@@ -386,7 +353,6 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
     return false;
   }
 
-  private void runes(FormattedText text,int x,int y,int width,int color){if(text==null)return;for(var line:mc.font.split(text,width)){mc.font.draw(new PoseStack(),line,x,y,color);y+=9;}}
   private final class EnchantButton extends GuiButton {
     EnchantButton(int id, int x, int y) {
       super(id, x, y, 120, 21, "");
@@ -394,13 +360,13 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
 
     @Override
     public void drawButton(net.minecraft.client.Minecraft minecraft, int mx, int my) {
-      EnchantmentMenu c = (EnchantmentMenu) inventorySlots;
-      int cost = c.costs[id];
+      ContainerEnchantment c = (ContainerEnchantment) inventorySlots;
+      int cost = c.enchantLevels[id];
       enabled =
           cost > 0
               && c.enchantClue[id] >= 0
-              && (mc.player.getAbilities().instabuild
-                  || mc.player.experienceLevel >= cost && c.getGoldCount() >= id + 1);
+              && (mc.player.capabilities.isCreativeMode
+                  || mc.player.experienceLevel >= cost && c.getLapisAmount() >= id + 1);
       hovered = contains(mx, my);
       // Legacy4J's 80.5/23.5 origin and the original numbered offer symbols.
       GlStateManager.pushMatrix();
@@ -420,15 +386,15 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
           24);
       if (cost > 0) {
         int runesColor = enabled ? hovered ? 0xffff80 : 6839882 : (6839882 & 0xfefefe) >> 1;
-        runes(
+        mc.standardGalacticFontRenderer.drawSplitString(
             enchantNames[id],
             xPosition + 24,
             yPosition + 3,
-            86 - FontCompat.get().getStringWidth(String.valueOf(cost)),
+            86 - mc.fontRendererObj.getStringWidth(String.valueOf(cost)),
             runesColor);
-        FontCompat.get().drawStringWithShadow(
+        mc.fontRendererObj.drawStringWithShadow(
             String.valueOf(cost),
-            xPosition + width - FontCompat.get().getStringWidth(String.valueOf(cost)),
+            xPosition + width - mc.fontRendererObj.getStringWidth(String.valueOf(cost)),
             yPosition + 12,
             enabled ? 8453920 : 4226832);
       }
@@ -436,7 +402,7 @@ public final class ConsoleUtilityScreen extends ConsoleContainerScreen implement
     }
 
     @Override
-    public boolean mousePressed(Minecraft minecraft, int mx, int my) {
+    public boolean mousePressed(net.minecraft.client.Minecraft minecraft, int mx, int my) {
       return enabled && visible && contains(mx, my);
     }
 

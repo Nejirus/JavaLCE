@@ -1,9 +1,30 @@
 package dev.legacyconsole.client.ui;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.screens.ChatScreen;
-/** Keep native history, clickable links and suggestions inside the console text field. */
-public final class ConsoleChatScreen extends ChatScreen {
- public ConsoleChatScreen(String text){super(text);}
- @Override protected void init(){super.init();input.x=15;input.y=height-19;input.setWidth(width-30);input.setBordered(false);input.setTextColor(-1);}
- @Override public void render(PoseStack pose,int x,int y,float partial){ConsoleTheme.sprite("gui/sprites/widget/text_field_highlighted",8,height-25,width-16,21);super.render(pose,x,y,partial);}
+
+import net.minecraft.client.gui.GuiChat;
+import net.minecraft.util.text.ITextComponent;
+import org.lwjgl.input.Mouse;
+
+/** Original reference text-field artwork around native history, commands, links and completion. */
+public final class ConsoleChatScreen extends GuiChat {
+  public ConsoleChatScreen(String text) {
+    super(text);
+  }
+
+  @Override
+  public void initGui() {
+    super.initGui();
+    inputField.xPosition = 15;
+    inputField.yPosition = height - 19;
+    inputField.width = width - 30;
+    inputField.height = 14;
+  }
+
+  @Override
+  public void drawScreen(int mx, int my, float partial) {
+    ConsoleTheme.sprite(
+        "gui/sprites/widget/text_field_highlighted", 8, height - 25, width - 16, 21);
+    inputField.drawTextBox();
+    ITextComponent part = mc.ingameGUI.getChatGUI().getChatComponent(Mouse.getX(), Mouse.getY());
+    if (part != null && part.getStyle().getHoverEvent() != null) handleComponentHover(part, mx, my);
+  }
 }

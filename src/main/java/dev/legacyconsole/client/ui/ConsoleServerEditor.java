@@ -1,69 +1,10 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.input.*;
 import java.io.IOException;
-
-
+import net.minecraft.client.gui.*;
+import net.minecraft.client.multiplayer.*;
+import org.lwjgl.input.Keyboard;
 
 public final class ConsoleServerEditor extends ConsolePanelScreen implements ControllerScreen {
   private final ConsolePlayScreen play;
@@ -71,7 +12,7 @@ public final class ConsoleServerEditor extends ConsolePanelScreen implements Con
   private final int index;
   private GuiTextField name, address;
   private String savedName, savedAddress;
-  private ServerData.ServerPackStatus resources = ServerData.ServerPackStatus.PROMPT;
+  private ServerData.ServerResourceMode resources = ServerData.ServerResourceMode.PROMPT;
 
   public ConsoleServerEditor(ConsolePlayScreen play, ServerList servers, int index) {
     super(play, index == -2 ? "Direct Connection" : index < 0 ? "Add Server" : "Edit Server");
@@ -79,10 +20,10 @@ public final class ConsoleServerEditor extends ConsolePanelScreen implements Con
     this.servers = servers;
     this.index = index;
     panelH = 200;
-    ServerData old = index >= 0 ? servers.get(index) : null;
-    savedName = old == null ? "Minecraft Server" : old.name;
-    savedAddress = old == null ? "" : old.ip;
-    if (old != null) resources = old.getResourcePackStatus();
+    ServerData old = index >= 0 ? servers.getServerData(index) : null;
+    savedName = old == null ? "Minecraft Server" : old.serverName;
+    savedAddress = old == null ? "" : old.serverIP;
+    if (old != null) resources = old.getResourceMode();
   }
 
   @Override
@@ -107,7 +48,7 @@ public final class ConsoleServerEditor extends ConsolePanelScreen implements Con
             panelY + 123,
             panelW - 36,
             20,
-            "Server Textures: " + resources.getName().getString()));
+            "Server Textures: " + resources.getMotd().getUnformattedText()));
     buttonList.add(
         new ConsoleButton(
             1,
@@ -124,25 +65,25 @@ public final class ConsoleServerEditor extends ConsolePanelScreen implements Con
     if (b.id == 10 || b.id == 11) {
       enterText(b.id == 10);
     } else if (b.id == 0) {
-      ServerData.ServerPackStatus[] modes = ServerData.ServerPackStatus.values();
+      ServerData.ServerResourceMode[] modes = ServerData.ServerResourceMode.values();
       resources = modes[(resources.ordinal() + 1) % modes.length];
-      b.displayString = "Server Textures: " + resources.getName().getString();
+      b.displayString = "Server Textures: " + resources.getMotd().getUnformattedText();
     } else if (b.id == 1) {
       if (address.getText().trim().isEmpty()) return;
       ServerData data =
           index >= 0
-              ? servers.get(index)
+              ? servers.getServerData(index)
               : new ServerData(name.getText().trim(), address.getText().trim(), false);
-      data.name =
+      data.serverName =
           name.getText().trim().isEmpty() ? "Minecraft Server" : name.getText().trim();
-      data.ip = address.getText().trim();
-      data.setResourcePackStatus(resources);
+      data.serverIP = address.getText().trim();
+      data.setResourceMode(resources);
       if (index == -2) play.connect(data);
       else {
-        if (index < 0) servers.add(data);
-        else servers.replace(index, data);
-        servers.save();
-        mc.setScreen(play);
+        if (index < 0) servers.addServerData(data);
+        else servers.set(index, data);
+        servers.saveServerList();
+        mc.displayGuiScreen(play);
       }
     } else back();
   }
@@ -204,7 +145,7 @@ public final class ConsoleServerEditor extends ConsolePanelScreen implements Con
   private void enterText(boolean editName) {
     name.setFocused(editName);
     address.setFocused(!editName);
-    mc.setScreen(
+    mc.displayGuiScreen(
         new ConsoleKeyboard(
             this,
             editName ? "Server Name" : "Server Address",

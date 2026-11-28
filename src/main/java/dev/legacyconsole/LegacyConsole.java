@@ -1,61 +1,98 @@
 package dev.legacyconsole;
+
 import dev.legacyconsole.crafting.ConsoleContainer;
-import dev.legacyconsole.network.ConsoleNetwork;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.InteractionResult;
+import dev.legacyconsole.crafting.RecipeCatalog;
+import dev.legacyconsole.network.CraftRequest;
+import dev.legacyconsole.network.DynamicCraftRequest;
+import dev.legacyconsole.network.OpenCraftingRequest;
+import dev.legacyconsole.network.TradeRequest;
+import java.util.Map;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.EnumActionResult;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.extensions.IForgeContainerType;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fmllegacy.network.NetworkHooks;
-import net.minecraftforge.registries.*;
-import net.minecraftforge.fmllegacy.RegistryObject;
-import org.apache.logging.log4j.*;
-@Mod(LegacyConsole.ID)
+import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.network.NetworkCheckHandler;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
+import net.minecraftforge.fml.relauncher.Side;
+import org.apache.logging.log4j.Logger;
+
+@Mod(
+    modid = LegacyConsole.ID,
+    name = "Legacy Console",
+    version = LegacyConsole.VERSION,
+    acceptedMinecraftVersions = "[1.11.2]",
+    dependencies = "required-after:forge@[13.20.1.2588,)")
 public final class LegacyConsole {
- public static final String ID="legacyconsole",VERSION="1.0.11";
- public static final Logger log=LogManager.getLogger("LegacyConsole");
- public static final ConsoleNetwork NETWORK=new ConsoleNetwork();
- private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(ForgeRegistries.CONTAINERS,ID);
- public static final RegistryObject<MenuType<ConsoleContainer>> CRAFTING=MENUS.register("crafting",()->IForgeContainerType.create(ConsoleContainer::client));
- public LegacyConsole(){
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->dev.legacyconsole.network.JoinCompatibility.enabled()?net.minecraftforge.fmllegacy.network.FMLNetworkConstants.IGNORESERVERONLY:VERSION,(remote,isServer)->VERSION.equals(remote)||net.minecraftforge.fmllegacy.network.FMLNetworkConstants.IGNORESERVERONLY.equals(remote)));
-  dev.legacyconsole.worldgen.LegacyWorldgen.register();
-  MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.worldgen.LegacyWorldgen.Bounds());
-  MENUS.register(FMLJavaModLoadingContext.get().getModEventBus());NETWORK.register();
-  MinecraftForge.EVENT_BUS.register(this);
-  MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.WorldPolicy.Enforcer());
-  MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.HostOptions.Events());
-  MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.Ps4PlayerColors.Events());
-  MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.SignInteraction());
-  MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.tutorial.Ps4TutorialWorld.Events());
-  DistExecutor.safeRunWhenOn(Dist.CLIENT,()->dev.legacyconsole.client.ClientProxy::register);
- }
- public static void openCrafting(ServerPlayer player,boolean table,BlockPos pos){
-  openCrafting(player,table?ConsoleContainer.TABLE:ConsoleContainer.PERSONAL,pos);
- }
- public static void openCrafting(ServerPlayer player,int kind,BlockPos pos){
-  dev.legacyconsole.crafting.MapCrafting.syncOwned(player);
-  NetworkHooks.openGui(player,new SimpleMenuProvider((id,inventory,p)->new ConsoleContainer(id,inventory,kind,pos),new TextComponent("Crafting")),data->{data.writeByte(kind);data.writeBlockPos(pos);});
- }
- @SubscribeEvent public void recipesReloaded(net.minecraftforge.event.OnDatapackSyncEvent event){dev.legacyconsole.crafting.RecipeCatalog.invalidate();}
- @SubscribeEvent public void openTable(PlayerInteractEvent.RightClickBlock event){
-  if(event.getPlayer() instanceof ServerPlayer remote&&dev.legacyconsole.network.JoinCompatibility.enabled()&&!NETWORK.present(remote))return;
-  if(event.getPlayer().isShiftKeyDown()||event.getPlayer().isSpectator())return;
-  var state=event.getWorld().getBlockState(event.getPos());
-  int kind=state.is(Blocks.CRAFTING_TABLE)?ConsoleContainer.TABLE:state.is(Blocks.STONECUTTER)?ConsoleContainer.STONECUTTER:state.is(Blocks.LOOM)?ConsoleContainer.LOOM:-1;
-  if(kind>=0){
-   event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);
-   if(event.getPlayer() instanceof ServerPlayer p)openCrafting(p,kind,event.getPos());
+  public static final String ID = "legacyconsole";
+  public static final String VERSION = "1.9.6";
+
+  @Mod.Instance(ID)
+  public static LegacyConsole instance;
+
+  @SidedProxy(
+      clientSide = "dev.legacyconsole.client.ClientProxy",
+      serverSide = "dev.legacyconsole.CommonProxy")
+  public static CommonProxy proxy;
+
+  public static Logger log;
+  public static final SimpleNetworkWrapper NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(ID);
+
+  @NetworkCheckHandler
+  public boolean compatible(Map<String, String> remoteMods, Side side) {
+    return VERSION.equals(remoteMods.get(ID));
   }
- }
+
+  @Mod.EventHandler
+  public void preInit(FMLPreInitializationEvent event) {
+    log = event.getModLog();
+    NETWORK.registerMessage(
+        OpenCraftingRequest.Handler.class, OpenCraftingRequest.class, 0, Side.SERVER);
+    NETWORK.registerMessage(CraftRequest.Handler.class, CraftRequest.class, 1, Side.SERVER);
+    NETWORK.registerMessage(
+        DynamicCraftRequest.Handler.class, DynamicCraftRequest.class, 2, Side.SERVER);
+    NETWORK.registerMessage(TradeRequest.Handler.class, TradeRequest.class, 3, Side.SERVER);
+    proxy.preInit(event);
+  }
+
+  @Mod.EventHandler
+  public void init(FMLInitializationEvent event) {
+    NetworkRegistry.INSTANCE.registerGuiHandler(this, proxy);
+    MinecraftForge.EVENT_BUS.register(this);
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.WorldPolicy.Enforcer());
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.crafting.MapTracking());
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.SignInteraction());
+    proxy.init();
+  }
+
+  @Mod.EventHandler
+  public void postInit(FMLPostInitializationEvent event) {
+    RecipeCatalog.invalidate();
+  }
+
+  @SubscribeEvent
+  public void openTable(PlayerInteractEvent.RightClickBlock event) {
+    if (event.getWorld().isRemote
+        || event.getEntityPlayer().isSneaking()
+        || event.getEntityPlayer().isSpectator()) return;
+    if (event.getWorld().getBlockState(event.getPos()).getBlock() == Blocks.CRAFTING_TABLE) {
+      event.setCanceled(true);
+      event.setCancellationResult(EnumActionResult.SUCCESS);
+      event
+          .getEntityPlayer()
+          .openGui(
+              this,
+              ConsoleContainer.TABLE,
+              event.getWorld(),
+              event.getPos().getX(),
+              event.getPos().getY(),
+              event.getPos().getZ());
+    }
+  }
 }

@@ -1,64 +1,4 @@
 package dev.legacyconsole.client.input;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import com.studiohartman.jamepad.Configuration;
 import com.studiohartman.jamepad.ControllerManager;
@@ -67,19 +7,22 @@ import dev.legacyconsole.LegacyConsole;
 import dev.legacyconsole.client.ClientConfig;
 import java.util.HashSet;
 import java.util.Set;
-
-
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.KeyBinding;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.Display;
 
 public final class ControllerInput {
   public static final ControllerInput INSTANCE = new ControllerInput();
   public PadState state = PadState.EMPTY, previous = PadState.EMPTY;
-  public boolean sprint, shiftKeyDown;
+  public boolean sprint, sneak;
   public String status = "SDL2 waiting to start";
   private ControllerManager manager;
   private boolean attempted, neutralRequired, wasActive;
   private int active = -1;
   private long renderTime;
-  private final Set<KeyMapping> injected = new HashSet<>();
+  private final Set<KeyBinding> injected = new HashSet<>();
   private final UseActionBuffer useBuffer = new UseActionBuffer();
   private final MenuInputBuffer menuBuffer = new MenuInputBuffer();
   private final BoatUseControl vehicleUse = new BoatUseControl();
@@ -88,13 +31,6 @@ public final class ControllerInput {
   private boolean wasSleeping, wasRidingVehicle, useBlocked, menuInputBlocked;
 
   private ControllerInput() {}
-
-  /** Input belongs to the intro scene while its loading cover is active. */
-  public boolean startupConfirmHeld() {
-    previous=state;state=poll();
-    if(state.connected){ControllerCursor.navigation();ControllerCursor.ready();}
-    return Display.isActive()&&state.connected&&state.held(PadState.CROSS);
-  }
 
   /** Detect before the first main-menu draw; no action is dispatched during initialization. */
   public void prepareMenu() {
@@ -109,13 +45,9 @@ public final class ControllerInput {
   }
 
   public void tick() {
-    Minecraft mc = Minecraft.getInstance();
-    if(dev.legacyconsole.client.loading.ConsoleStartup.active()) {
-      releaseKeys();startupConfirmHeld();sprint=shiftKeyDown=false;return;
-    }
+    Minecraft mc = Minecraft.getMinecraft();
     previous = state;
     state = poll();
-    dev.legacyconsole.client.loading.ConsoleStartup.confirmBlocked();
     boolean focused = Display.isActive();
     if (state.connected && (!previous.connected || focused && !wasActive)) {
       ControllerCursor.ignoreFocusWarp();
@@ -124,8 +56,8 @@ public final class ControllerInput {
     wasActive = focused;
     ControllerCursor.ready();
     releaseKeys();
-    if (mc.level != lastWorld) {
-      lastWorld = mc.level;
+    if (mc.world != lastWorld) {
+      lastWorld = mc.world;
       useBuffer.clear();
       menuBuffer.clear();
       vehicleUse.clear();
@@ -133,35 +65,35 @@ public final class ControllerInput {
       wasSleeping = false;
       wasRidingVehicle = false;
     }
-    boolean sleeping = mc.player != null && mc.player.isSleeping();
+    boolean sleeping = mc.player != null && mc.player.isPlayerSleeping();
     if (wasSleeping && !sleeping) blockUseAfterWake();
     wasSleeping = sleeping;
     if (!sleeping)
       useBlocked =
-          useBuffer.tick(state.held(PadState.L2) || physical(mc.options.keyUse));
+          useBuffer.tick(state.held(PadState.L2) || physical(mc.gameSettings.keyBindUseItem));
     if (useBlocked) suppressUseKey();
     menuInputBlocked =
-        menuBuffer.tick(state.held(PadState.CROSS) || physical(mc.options.keyJump));
+        menuBuffer.tick(state.held(PadState.CROSS) || physical(mc.gameSettings.keyBindJump));
     if (menuInputBlocked) {
-      suppress(mc.options.keyAttack);
+      suppress(mc.gameSettings.keyBindAttack);
       suppressUseKey();
     }
-    if (menuInputBlocked || menuBuffer.blocksJump()) suppress(mc.options.keyJump);
+    if (menuInputBlocked || menuBuffer.blocksJump()) suppress(mc.gameSettings.keyBindJump);
     boolean ridingVehicle =
-        mc.player != null && ConsoleVehicle.isVehicle(mc.player.getVehicle());
-    if (ridingVehicle && !wasRidingVehicle && state.connected && mc.gui != null)
-      mc.gui.setOverlayMessage(TextComponent.EMPTY,false);
+        mc.player != null && ConsoleVehicle.isVehicle(mc.player.getRidingEntity());
+    if (ridingVehicle && !wasRidingVehicle && state.connected && mc.ingameGUI != null)
+      mc.ingameGUI.setOverlayMessage("", false);
     wasRidingVehicle = ridingVehicle;
     vehicleUse.tick(
         ridingVehicle,
-        state.held(PadState.L2) || physical(mc.options.keyUse),
-        mc.screen == null
-            && mc.mouseHandler.isMouseGrabbed()
+        state.held(PadState.L2) || physical(mc.gameSettings.keyBindUseItem),
+        mc.currentScreen == null
+            && mc.inGameHasFocus
             && Display.isActive()
             && !useBlocked
             && !menuInputBlocked);
     if (vehicleUse.blocksUse()) suppressUseKey();
-    if (vehicleUse.dismount()) hold(mc.options.keyShift, true);
+    if (vehicleUse.dismount()) hold(mc.gameSettings.keyBindSneak, true);
     int wheel =
         hotbar.tick(
             System.nanoTime(),
@@ -170,14 +102,14 @@ public final class ControllerInput {
             state.connected
                 && Display.isActive()
                 && mc.player != null
-                && mc.mouseHandler.isMouseGrabbed()
-                && mc.screen == null
+                && mc.inGameHasFocus
+                && mc.currentScreen == null
                 && !menuInputBlocked
                 && !pressed(PadState.OPTIONS)
                 && !pressed(PadState.SQUARE)
                 && !pressed(PadState.TRIANGLE));
     if (!state.connected || !focused) {
-      sprint = shiftKeyDown = false;
+      sprint = sneak = false;
       ControllerCursor.mouse();
       return;
     }
@@ -187,63 +119,50 @@ public final class ControllerInput {
       if (!ControllerCursor.active()) ControllerCursor.navigation();
     }
     ControllerCursor.update();
-    if (dev.legacyconsole.client.loading.ConsoleLoading.visible()) {
-      sprint=shiftKeyDown=false;
-      if(pressed(PadState.CIRCLE))dev.legacyconsole.client.loading.ConsoleLoading.cancelConnection();
-      return;
-    }
-    if(dev.legacyconsole.client.Ps4Hints.controller(state,previous)){releaseKeys();return;}
-    if (hostShortcut(mc)) return;
-    if (mc.screen != null) {
+    if (mc.currentScreen != null) {
       sprint = false;
       if (ControllerCursor.active()) ControllerMenus.tick(state, previous);
       return;
     }
-    if (mc.player == null || !mc.mouseHandler.isMouseGrabbed()) return;
+    if (mc.player == null || !mc.inGameHasFocus) return;
     if (menuInputBlocked) return;
     if (pressed(PadState.OPTIONS)) {
-      mc.setScreen(new dev.legacyconsole.client.ui.ConsolePauseMenu());
+      mc.displayInGameMenu();
       return;
     }
     if (pressed(PadState.SQUARE)) {
       dev.legacyconsole.client.ui.ConsoleScreens.craftingOrCreative();
       return;
     }
-    if (pressed(PadState.L3)) tap(mc.options.keyTogglePerspective);
-    boolean flying = mc.player.getAbilities().flying;
-    boolean ridingHorse=mc.player.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse;
-    if (flying || ridingVehicle || ridingHorse) shiftKeyDown = false;
-    else if (pressed(PadState.R3)) shiftKeyDown = !shiftKeyDown;
-    if (state.ly < .65f || mc.player.horizontalCollision) sprint = false;
+    if (pressed(PadState.L3)) tap(mc.gameSettings.keyBindTogglePerspective);
+    boolean flying = mc.player.capabilities.isFlying;
+    if (flying || ridingVehicle) sneak = false;
+    else if (pressed(PadState.R3)) sneak = !sneak;
+    if (state.ly < .65f || mc.player.isCollidedHorizontally) sprint = false;
     hold(
-        mc.options.keyJump,
+        mc.gameSettings.keyBindJump,
         !ridingVehicle && state.held(PadState.CROSS) && !menuBuffer.blocksJump());
     hold(
-        mc.options.keyShift,
-        vehicleUse.dismount() || (!ridingVehicle && (flying || ridingHorse ? state.held(PadState.R3) : shiftKeyDown)));
+        mc.gameSettings.keyBindSneak,
+        vehicleUse.dismount() || (!ridingVehicle && (flying ? state.held(PadState.R3) : sneak)));
 
-    hold(mc.options.keyAttack, state.held(PadState.R2));
+    hold(mc.gameSettings.keyBindAttack, state.held(PadState.R2));
     hold(
-        mc.options.keyUse,
+        mc.gameSettings.keyBindUseItem,
         state.held(PadState.L2) && !useBlocked && !vehicleUse.blocksUse());
-    if (pressed(PadState.R2)) tap(mc.options.keyAttack);
+    if (pressed(PadState.R2)) tap(mc.gameSettings.keyBindAttack);
     if (pressed(PadState.L2) && !useBlocked && !vehicleUse.blocksUse())
-      tap(mc.options.keyUse);
-    if (pressed(PadState.TRIANGLE)) tap(mc.options.keyInventory);
-    if (pressed(PadState.CIRCLE)) tap(mc.options.keyDrop);
-    if (pressed(PadState.DOWN)) tap(mc.options.keySwapOffhand);
-    if (pressed(PadState.UP) || pressed(PadState.TOUCHPAD))
-      tap(mc.options.keyTogglePerspective);
+      tap(mc.gameSettings.keyBindUseItem);
+    if (pressed(PadState.TRIANGLE)) tap(mc.gameSettings.keyBindInventory);
+    if (pressed(PadState.CIRCLE)) tap(mc.gameSettings.keyBindDrop);
+    if (pressed(PadState.DOWN)) tap(mc.gameSettings.keyBindSwapHands);
+    if (pressed(PadState.SHARE) || pressed(PadState.UP) || pressed(PadState.TOUCHPAD))
+      tap(mc.gameSettings.keyBindTogglePerspective);
     if (pressed(PadState.LEFT))
-      mc.player.getInventory().selected = (mc.player.getInventory().selected + 8) % 9;
+      mc.player.inventory.currentItem = (mc.player.inventory.currentItem + 8) % 9;
     if (pressed(PadState.RIGHT))
-      mc.player.getInventory().selected = (mc.player.getInventory().selected + 1) % 9;
-    if (wheel != 0) mc.player.getInventory().swapPaint(wheel);
-  }
-
-  private boolean hostShortcut(Minecraft mc) {
-    if(!pressed(PadState.SHARE)||(mc.screen!=null && !(mc.screen instanceof dev.legacyconsole.client.ui.ConsolePauseMenu)))return false;
-    dev.legacyconsole.client.ui.ConsoleHostOptions.requestOpen(mc.screen);return true;
+      mc.player.inventory.currentItem = (mc.player.inventory.currentItem + 1) % 9;
+    if (wheel != 0) mc.player.inventory.changeCurrentItem(wheel);
   }
 
   private PadState poll() {
@@ -319,21 +238,25 @@ public final class ControllerInput {
     long now = System.nanoTime();
     float delta = renderTime == 0 ? 0 : Math.min(.05f, (now - renderTime) / 1_000_000_000f);
     renderTime = now;
-    if(dev.legacyconsole.client.loading.ConsoleStartup.active())return;
-    Minecraft mc = Minecraft.getInstance();
-    if (mc.screen != null) {
+    Minecraft mc = Minecraft.getMinecraft();
+    if (mc.currentScreen != null) {
       ControllerMenus.movePointer(state, delta);
       return;
     }
     if (!state.connected
         || mc.player == null
-        || mc.screen != null
-        || !mc.mouseHandler.isMouseGrabbed()
+        || mc.currentScreen != null
+        || !mc.inGameHasFocus
         || menuInputBlocked
-        || mc.isPaused()) return;
+        || mc.isGamePaused()) return;
     float yaw = state.rx * Math.abs(state.rx) * ClientConfig.sensitivity * delta;
-    float pitch = InputMath.pitch(state.ry, ClientConfig.sensitivity, delta, ClientConfig.invertY);
-    mc.player.turn(yaw / .15f, pitch / .15f);
+    float pitch =
+        state.ry
+            * Math.abs(state.ry)
+            * ClientConfig.sensitivity
+            * delta
+            * (ClientConfig.invertY ? 1 : -1);
+    mc.player.turn(yaw / .15f, -pitch / .15f);
   }
 
   public boolean pressed(int button) {
@@ -347,11 +270,11 @@ public final class ControllerInput {
   }
 
   public void blockAfterMenu() {
-    Minecraft mc = Minecraft.getInstance();
-    menuBuffer.arm(state.held(PadState.CROSS) || physical(mc.options.keyJump));
+    Minecraft mc = Minecraft.getMinecraft();
+    menuBuffer.arm(state.held(PadState.CROSS) || physical(mc.gameSettings.keyBindJump));
     menuInputBlocked = true;
-    suppress(mc.options.keyJump);
-    suppress(mc.options.keyAttack);
+    suppress(mc.gameSettings.keyBindJump);
+    suppress(mc.gameSettings.keyBindAttack);
     suppressUseKey();
   }
 
@@ -378,66 +301,72 @@ public final class ControllerInput {
   }
 
   private void suppressUseKey() {
-    suppress(Minecraft.getInstance().options.keyUse);
+    suppress(Minecraft.getMinecraft().gameSettings.keyBindUseItem);
   }
 
-  private static void suppress(KeyMapping key) {
-    key.setDown(false);
-    while (key.consumeClick()) {}
+  private static void suppress(KeyBinding key) {
+    KeyBinding.setKeyBindState(key.getKeyCode(), false);
+    while (key.isPressed()) {}
   }
 
   /** Native mouse events occur after ClientTick.START, so guard their queued use too. */
   public boolean useMouseEvent(int button, boolean down) {
-    Minecraft mc = Minecraft.getInstance();
+    Minecraft mc = Minecraft.getMinecraft();
     if (button >= 0
         && down
         && menuInputBlocked
-        && mc.screen == null
-        && (legacyKey(mc.options.keyAttack) == button - 100
-            || legacyKey(mc.options.keyJump) == button - 100)) return true;
-    if (button < 0 || legacyKey(mc.options.keyUse) != button - 100) return false;
+        && mc.currentScreen == null
+        && (mc.gameSettings.keyBindAttack.getKeyCode() == button - 100
+            || mc.gameSettings.keyBindJump.getKeyCode() == button - 100)) return true;
+    if (button < 0 || mc.gameSettings.keyBindUseItem.getKeyCode() != button - 100) return false;
     if (!down && !state.held(PadState.L2)) {
       useBuffer.clear();
       useBlocked = false;
     }
-    return down && (useBlocked || menuInputBlocked) && mc.screen == null;
+    return down && (useBlocked || menuInputBlocked) && mc.currentScreen == null;
   }
 
   public void useKeyEvent(int key, boolean down) {
-    Minecraft mc = Minecraft.getInstance();
-    if (menuInputBlocked && mc.screen == null) {
-      if (key == legacyKey(mc.options.keyAttack))
-        suppress(mc.options.keyAttack);
-      if (key == legacyKey(mc.options.keyJump)) suppress(mc.options.keyJump);
+    Minecraft mc = Minecraft.getMinecraft();
+    if (menuInputBlocked && mc.currentScreen == null) {
+      if (key == mc.gameSettings.keyBindAttack.getKeyCode())
+        suppress(mc.gameSettings.keyBindAttack);
+      if (key == mc.gameSettings.keyBindJump.getKeyCode()) suppress(mc.gameSettings.keyBindJump);
     }
-    if (key != legacyKey(mc.options.keyUse)) return;
+    if (key != mc.gameSettings.keyBindUseItem.getKeyCode()) return;
     if (!down && !state.held(PadState.L2)) {
       useBuffer.clear();
       useBlocked = false;
     } else if ((useBlocked || menuInputBlocked || vehicleUse.blocksUse())
-        && mc.screen == null) suppressUseKey();
+        && mc.currentScreen == null) suppressUseKey();
   }
 
-  private void hold(KeyMapping key, boolean value) {
+  private void hold(KeyBinding key, boolean value) {
     if (value) {
-      key.setDown(true);
+      KeyBinding.setKeyBindState(key.getKeyCode(), true);
       injected.add(key);
     }
   }
 
   private void releaseKeys() {
-    for (KeyMapping key : injected) key.setDown(physical(key));
+    for (KeyBinding key : injected) KeyBinding.setKeyBindState(key.getKeyCode(), physical(key));
     injected.clear();
   }
 
-  private static boolean physical(KeyMapping key) {
-    var code=key.getKey();
-    if(code.getType()==com.mojang.blaze3d.platform.InputConstants.Type.MOUSE)return Mouse.isButtonDown(code.getValue());
-    return com.mojang.blaze3d.platform.InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(),code.getValue());
+  private static boolean physical(KeyBinding key) {
+    int code = key.getKeyCode();
+    if (code < 0)
+      return Mouse.isCreated()
+          && code + 100 >= 0
+          && code + 100 < Mouse.getButtonCount()
+          && Mouse.isButtonDown(code + 100);
+    return Keyboard.isCreated()
+        && code > 0
+        && code < Keyboard.KEYBOARD_SIZE
+        && Keyboard.isKeyDown(code);
   }
-  private static int legacyKey(KeyMapping key){return key.getKey().getType()==com.mojang.blaze3d.platform.InputConstants.Type.MOUSE?key.getKey().getValue()-100:Keyboard.fromGlfw(key.getKey().getValue());}
 
-  private static void tap(KeyMapping key) {
-    KeyMapping.click(key.getKey());
+  private static void tap(KeyBinding key) {
+    KeyBinding.onTick(key.getKeyCode());
   }
 }

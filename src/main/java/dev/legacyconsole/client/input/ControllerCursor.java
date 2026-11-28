@@ -1,71 +1,12 @@
 package dev.legacyconsole.client.input;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.LegacyConsole;
 import dev.legacyconsole.client.ui.ConsoleTheme;
 import java.nio.IntBuffer;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.BufferUtils;
-
-
+import org.lwjgl.input.Cursor;
+import org.lwjgl.input.Mouse;
 
 /** Own the native cursor only while the controller is the active input device. */
 public final class ControllerCursor {
@@ -110,8 +51,8 @@ public final class ControllerCursor {
     original = previous;
     hidden = startupHold = true;
     rememberWarp(Mouse.getX(), Mouse.getY());
-    rememberWarp(Minecraft.getInstance().getWindow().getWidth() / 2,
-        Minecraft.getInstance().getWindow().getHeight() / 2);
+    rememberWarp(Minecraft.getMinecraft().displayWidth / 2,
+        Minecraft.getMinecraft().displayHeight / 2);
   }
 
   /** Called only after polling, so a connected neutral controller never exposes the cursor. */
@@ -123,8 +64,8 @@ public final class ControllerCursor {
   public static void ignoreFocusWarp() {
     if (!Mouse.isCreated()) return;
     rememberWarp(Mouse.getX(), Mouse.getY());
-    rememberWarp(Minecraft.getInstance().getWindow().getWidth() / 2,
-        Minecraft.getInstance().getWindow().getHeight() / 2);
+    rememberWarp(Minecraft.getMinecraft().displayWidth / 2,
+        Minecraft.getMinecraft().displayHeight / 2);
   }
 
   /** Retire the container pointer before Minecraft changes focus or draws the next screen. */
@@ -140,11 +81,6 @@ public final class ControllerCursor {
   public static void warp(int x, int y) {
     rememberWarp(x, y);
     Mouse.setCursorPosition(x, y);
-  }
-
-  public static void warpGui(float x, float y) {
-    Mouse.setGuiPosition(x, y);
-    rememberWarp(Mouse.getX(), Mouse.getY());
   }
 
   private static void rememberWarp(int x, int y) {
@@ -174,8 +110,7 @@ public final class ControllerCursor {
   public static void update() {
     if (!Mouse.isCreated()) return;
     dev.legacyconsole.client.loading.ConsoleStartup.handoffCursor();
-    if(controller && Minecraft.getInstance().screen!=null)Mouse.setNativeCursor(blank==null?new Cursor(16,16,0,0,1,org.lwjgl.BufferUtils.createIntBuffer(256),null):blank);
-    boolean shouldHide = startupHold || controller || dev.legacyconsole.client.loading.ConsoleLoading.visible();
+    boolean shouldHide = startupHold || controller;
     try {
       if (shouldHide && !hidden) {
         if (blank == null) {
@@ -198,16 +133,15 @@ public final class ControllerCursor {
 
   public static void draw(int x, int y) {
     update();
-    if (!dev.legacyconsole.client.loading.ConsoleLoading.visible()
-        && controller
+    if (controller
         && pointer
-        && ControllerMenus.pointerReady(Minecraft.getInstance().screen)) {
-      GlStateManager.disableDepth();
-      GlStateManager.pushMatrix();
-      GlStateManager.translate(
+        && ControllerMenus.pointerReady(Minecraft.getMinecraft().currentScreen)) {
+      net.minecraft.client.renderer.GlStateManager.disableDepth();
+      net.minecraft.client.renderer.GlStateManager.pushMatrix();
+      net.minecraft.client.renderer.GlStateManager.translate(
           ControllerMenus.pointerX(), ControllerMenus.pointerY(), 0);
       ConsoleTheme.sprite("gui/sprites/container/pointer", -8, -8, 16, 16);
-      GlStateManager.popMatrix();
+      net.minecraft.client.renderer.GlStateManager.popMatrix();
     }
   }
 }

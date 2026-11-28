@@ -1,104 +1,42 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
-
-
-
+import net.minecraft.client.gui.inventory.*;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.Slot;
 
 /** Console panel/slot artwork for containers whose actions are standard inventory clicks. */
 public final class ConsoleStorageScreen extends ConsoleContainerScreen
     implements dev.legacyconsole.client.input.ControllerScreen {
   private final int[][] positions;
   private final String title;
-  private final MenuData storage;
+  private final IInventory storage;
   private final boolean furnace;
   private final int shiftY;
   private boolean compact;
 
-  public ConsoleStorageScreen(AbstractContainerScreen<?> original) {
-    super(original.getMenu());
+  public ConsoleStorageScreen(GuiContainer original) {
+    super(original.inventorySlots);
     xSize = original.getXSize() + 20;
     int height = original.getYSize();
     shiftY = height > 214 ? 0 : 4;
     ySize = height + shiftY * 2;
-    furnace = original instanceof AbstractFurnaceScreen<?>;
-    storage = furnace?new MenuData(inventorySlots):null;
-    title = original.getTitle().getString();
-    positions = new int[inventorySlots.slots.size()][2];
+    furnace = original instanceof GuiFurnace;
+    storage = inventorySlots.inventorySlots.isEmpty() ? null : inventorySlots.getSlot(0).inventory;
+    title = storage == null ? "Container" : storage.getDisplayName().getUnformattedText();
+    positions = new int[inventorySlots.inventorySlots.size()][2];
     for (int i = 0; i < positions.length; i++) {
       Slot s = inventorySlots.getSlot(i);
-      positions[i][0] = s.x;
-      positions[i][1] = s.y;
+      positions[i][0] = s.xPos;
+      positions[i][1] = s.yPos;
     }
   }
-
-  @Override protected boolean consoleUiScaling(){return true;}
 
   @Override
   public void initGui() {
     xSize = furnace ? 214 : 215;
     int storageSlots = 0;
-    for (Slot slot : inventorySlots.slots)
-      if (slot.container != mc.player.getInventory()) storageSlots++;
+    for (Slot slot : inventorySlots.inventorySlots)
+      if (slot.inventory != mc.player.inventory) storageSlots++;
     boolean dispenser = storageSlots == 9;
     int rows = dispenser || furnace ? 3 : (storageSlots + 8) / 9;
     int extra = (rows - 3) * 21;
@@ -110,22 +48,22 @@ public final class ConsoleStorageScreen extends ConsoleContainerScreen
     guiTop = Math.max(2, (height - ySize) / 2 - 6);
     for (int i = 0; i < positions.length; i++) {
       Slot slot = inventorySlots.getSlot(i);
-      if (slot.container == mc.player.getInventory()) {
-        int n = slot.getContainerSlot();
-        slot.x = compact ? 13 + (n % 9) * 18 : 15 + (n % 9) * 21;
-        slot.y =
+      if (slot.inventory == mc.player.inventory) {
+        int n = slot.getSlotIndex();
+        slot.xPos = compact ? 13 + (n % 9) * 18 : 15 + (n % 9) * 21;
+        slot.yPos =
             compact
                 ? positions[i][1]
                 : (n < 9
                     ? (furnace ? 180 : 177) + extra
                     : (furnace ? 111 : 107) + (n - 9) / 9 * 21 + extra);
       } else if (furnace) {
-        slot.x = i == 2 ? 161 : 77;
-        slot.y = i == 0 ? 25 : i == 1 ? 72 : 50;
+        slot.xPos = i == 2 ? 161 : 77;
+        slot.yPos = i == 0 ? 25 : i == 1 ? 72 : 50;
       } else {
-        slot.x =
+        slot.xPos =
             compact ? 13 + i % 9 * 18 : (dispenser ? 77 : 15) + (i % (dispenser ? 3 : 9)) * 21;
-        slot.y = compact ? positions[i][1] : 26 + i / (dispenser ? 3 : 9) * 21;
+        slot.yPos = compact ? positions[i][1] : 26 + i / (dispenser ? 3 : 9) * 21;
       }
     }
   }
@@ -135,15 +73,15 @@ public final class ConsoleStorageScreen extends ConsoleContainerScreen
 
   @Override
   public int[] controllerSlotBounds(Slot slot) {
-    int size = furnace && slot.index == 2 ? 32 : compact ? 18 : 21;
-    int pad = furnace && slot.index == 2 ? 8 : compact ? 1 : 2;
-    return new int[] {slot.x - pad, slot.y - pad, size, size};
+    int size = furnace && slot.slotNumber == 2 ? 32 : compact ? 18 : 21;
+    int pad = furnace && slot.slotNumber == 2 ? 8 : compact ? 1 : 2;
+    return new int[] {slot.xPos - pad, slot.yPos - pad, size, size};
   }
 
   @Override
   protected int[] inventoryHighlightBounds(Slot slot) {
     // The large furnace result holder deliberately retains its small native highlight.
-    return furnace && slot.index == 2 ? null : controllerSlotBounds(slot);
+    return furnace && slot.slotNumber == 2 ? null : controllerSlotBounds(slot);
   }
 
   @Override
@@ -151,10 +89,10 @@ public final class ConsoleStorageScreen extends ConsoleContainerScreen
     ConsoleTheme.lcePanel(guiLeft, guiTop, xSize, ySize);
     ConsoleTheme.text(title, guiLeft + 13, guiTop + 8, ConsoleTheme.DARK);
     int firstPlayer = Integer.MAX_VALUE;
-    for (Slot s : inventorySlots.slots) {
+    for (Slot s : inventorySlots.inventorySlots) {
       int[] bounds = controllerSlotBounds(s);
       ConsoleTheme.slot(guiLeft + bounds[0], guiTop + bounds[1], bounds[2], false);
-      if (s.container == mc.player.getInventory()) firstPlayer = Math.min(firstPlayer, s.y);
+      if (s.inventory == mc.player.inventory) firstPlayer = Math.min(firstPlayer, s.yPos);
     }
     if (firstPlayer != Integer.MAX_VALUE)
       ConsoleTheme.text(
@@ -200,7 +138,17 @@ public final class ConsoleStorageScreen extends ConsoleContainerScreen
   public void drawScreen(int mx, int my, float partial) {
     drawDefaultBackground();
     super.drawScreen(mx, my, partial);
-    ConsoleTheme.footer(width, height, containerActionPrompts());
+    ConsoleTheme.footer(
+        width,
+        height,
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back");
   }
 
   @Override

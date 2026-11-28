@@ -1521,7 +1521,7 @@
   ],
   "metrics": {
     "destination": "src/main/resources/assets/legacyconsole/glyphs.json",
-    "sha256": "0098a135df5e99e48deb98cd4b6737e8d0886f123792813710c5cab8065c5b8f"
+    "sha256": "50ab1eb5119b04d93643d3004b1b86314db3f54526b7da4e7cc659bd9e31e0a3"
   },
   "ports": [
     "Normal FJ_Tooltips timeline frames: original bitmap layers, source bounds and display-list transforms.",
@@ -1532,9 +1532,8 @@
   ],
   "adaptations": [
     "Java FontRenderer supplies the translated labels and their text widths; LCE font rasterization is not emulated.",
-    "PS3 retains its 720p skin. PS4 and Xbox One use their original HD skins. Xbox 360 uses original X360ControllerIcons PNGs and XUI geometry at both resolutions; the 1080p coordinates use the existing 3/2 scale conversion.",
+    "PS3 keeps its original 720p skin; PS4, Xbox One and Windows Xbox symbols use the 1080 skin at 1080p and above. 1440p and 4K scale that layout.",
     "Additional Java actions retain their existing bindings. Symbols absent from the normal tooltip timeline use the original exported Button symbols at their natural source scale.",
     "How to Play retains its Java instruction list, resized to accommodate natural symbol dimensions."
-  ],
-  "active_xbox360_reference": "LCE-XBOX360-2312.json"
+  ]
 }

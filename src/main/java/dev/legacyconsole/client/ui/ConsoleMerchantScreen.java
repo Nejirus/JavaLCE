@@ -5,198 +5,318 @@ import dev.legacyconsole.client.ConsoleAudio;
 import dev.legacyconsole.client.input.*;
 import dev.legacyconsole.crafting.NativeTrading;
 import dev.legacyconsole.network.TradeRequest;
-import dev.legacyconsole.port.*;
+import io.netty.buffer.Unpooled;
 import java.io.IOException;
-import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.MerchantScreen;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.world.entity.npc.VillagerData;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.trading.*;
+import net.minecraft.client.gui.*;
+import net.minecraft.entity.*;
+import net.minecraft.inventory.*;
+import net.minecraft.item.ItemStack;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.client.CPacketCustomPayload;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.village.*;
+import org.lwjgl.input.*;
 
-/** PS4 UIScene_TradingMenu (0xad19a0..0xad58b0) with TradingMenu1080.fui.
- * The Java server supplies offers, prices, XP and inventory-funded transactions.
- */
+/** LCE offer descriptions, unavailable-offer red boxes and inventory-funded trading. */
 public final class ConsoleMerchantScreen extends GuiMerchant implements ControllerScreen {
-  private final Merchant merchant;
-  private final MerchantMenu menu;
-  private final String merchantName;
-  private final Ps4TradeList trades=new Ps4TradeList();
-  private final CraftRepeater repeater=new CraftRepeater();
-  private Ps4UiArt art;
-  private int ticks,seenHash;
+  private static final int OFFER_CELLS = 8, OFFER_X = 41;
+  private final IMerchant merchant;
+  private int selected, offset, seenHash, ticks;
+  private int descriptionExtra;
+  private java.util.List<String> description = new java.util.ArrayList<>();
+  private final CraftRepeater repeater = new CraftRepeater();
 
-  public ConsoleMerchantScreen(MerchantScreen original) {
-    super(original);merchant=super.getMerchant();menu=(MerchantMenu)inventorySlots;
-    merchantName=original.getTitle().getString();
+  public ConsoleMerchantScreen(GuiMerchant original) {
+    // Keep GuiMerchant ancestry: vanilla delivers MC|TrList only to that screen
+    // type. The empty native presentation model suppresses Java's extra overlay;
+    // getMerchant() below routes every actual status packet to the real model.
+    super(
+        Minecraft.getMinecraft().player.inventory,
+        new NpcMerchant(Minecraft.getMinecraft().player, new TextComponentString("")),
+        Minecraft.getMinecraft().world);
+    merchant = original.getMerchant();
+    inventorySlots = original.inventorySlots;
   }
-  @Override public Merchant getMerchant(){return merchant;}
-  private MerchantOffers offers(){return menu.getOffers();}
-  private MerchantOffer selectedOffer(){int i=trades.serverIndex();return i<0||i>=offers().size()?null:offers().get(i);}
-  private Ps4UiArt.Rect offerCell(int column){return art.cell("TradingBar",column,0,Ps4TradeList.COLUMNS,1);}
-  private Ps4UiArt.Rect inventoryCell(int index) {
-    return index<9?art.cell("HotBar",index,0,9,1):art.cell("Inventory",(index-9)%9,(index-9)/9,9,3);
+
+  @Override
+  public IMerchant getMerchant() {
+    return merchant;
   }
-  @Override public void initGui() {
-    art=new Ps4UiArt("TradingMenu",width,height);var panel=art.panelBounds();
-    xSize=(int)Math.ceil(panel.w());ySize=(int)Math.ceil(panel.h());super.initGui();
-    guiLeft=(int)art.x;guiTop=(int)art.y;mc.player.containerMenu=inventorySlots;
-    // PS4's inventory is a read-only view. Java merchant input slots stay hidden.
-    for(Slot slot:inventorySlots.slots)slot.x=slot.y=-1000;
+
+  private MerchantRecipeList offers() {
+    return merchant.getRecipes(mc.player);
+  }
+
+  @Override
+  public void initGui() {
+    xSize = 298;
+    ySize = 180;
+    super.initGui();
+    buttonList.clear();
+    guiTop = Math.max(4, (height - ySize) / 2);
+    mc.player.openContainer = inventorySlots;
+    for (int i = 0; i < inventorySlots.inventorySlots.size(); i++) {
+      Slot s = inventorySlots.getSlot(i);
+      if (i < 3) {
+        s.xPos = s.yPos = -1000;
+        continue;
+      }
+      int n = i - 3;
+      s.xPos = 133 + n % 9 * 16;
+      s.yPos = n < 27 ? 88 + n / 9 * 16 : 144;
+    }
     rebuild();
   }
+
   private void rebuild() {
-    if(trades.update(offers().size()))repeater.cancel();
     buttonList.clear();
-    if(trades.left())buttonList.add(new Hit(1,scrollBounds("ScrollLeft")));
-    if(trades.right())buttonList.add(new Hit(2,scrollBounds("ScrollRight")));
-    for(int i=0;i<Ps4TradeList.COLUMNS;i++)buttonList.add(new Hit(100+i,offerCell(i)));
-    buttonList.add(new Hit(0,art.control("Result")));
-    // Java's SelectTrade packet also pulls costs into its hidden input slots.
-    // PS4 selection only changes focus; TradeRequest carries the authoritative index.
-    if(trades.serverIndex()>=0)menu.setSelectionHint(trades.serverIndex());
+    MerchantRecipeList list = offers();
+    int count = list == null ? 0 : list.size();
+    selected = Math.max(0, Math.min(selected, count - 1));
+    if (selected < offset) offset = selected;
+    if (selected >= offset + OFFER_CELLS) offset = selected - OFFER_CELLS + 1;
+    layoutDescription(list);
+    for (int i = 0; i < OFFER_CELLS && offset + i < count; i++) {
+      ConsoleItemButton b =
+          new ConsoleItemButton(
+              100 + offset + i,
+              guiLeft + OFFER_X + i * 27,
+              guiTop + 32,
+              27,
+              list.get(offset + i).getItemToSell(),
+              false);
+      b.selected = selected == offset + i;
+      b.warning = !NativeTrading.canTrade(mc.player, list.get(offset + i));
+      buttonList.add(b);
+    }
   }
+
   private void choose(int index) {
-    if(!trades.choose(index))return;
-    repeater.cancel();rebuild();ConsoleAudio.play("focus");
+    MerchantRecipeList list = offers();
+    if (list == null || list.isEmpty()) return;
+    selected = Math.floorMod(index, list.size());
+    repeater.cancel();
+    ((ContainerMerchant) inventorySlots).setCurrentRecipeIndex(selected);
+    PacketBuffer data = new PacketBuffer(Unpooled.buffer());
+    data.writeInt(selected);
+    mc.player.connection.sendPacket(new CPacketCustomPayload("MC|TrSel", data));
+    rebuild();
+    ConsoleAudio.play("focus");
   }
-  private boolean available(){var offer=selectedOffer();return offer!=null&&NativeTrading.canTrade(mc.player,offer)
-      &&menu.getCarried().isEmpty();}
+
   private void trade() {
-    if(!available()){repeater.cancel();ConsoleAudio.play("fail");return;}
-    LegacyConsole.NETWORK.sendToServer(new TradeRequest(menu.containerId,trades.serverIndex()));
-    repeater.press(trades.serverIndex(),ticks);ConsoleAudio.play("craft");
+    MerchantRecipeList list = offers();
+    if (list == null
+        || selected >= list.size()
+        || !NativeTrading.canTrade(mc.player, list.get(selected))
+        || !mc.player.inventory.getItemStack().isEmpty()) {
+      ConsoleAudio.play("fail");
+      return;
+    }
+    LegacyConsole.NETWORK.sendToServer(new TradeRequest(inventorySlots.windowId, selected));
+    repeater.press(selected, ticks);
+    ConsoleAudio.play("craft");
   }
-  @Override protected void actionPerformed(GuiButton button) {
-    if(button.id>=100) {
-      int index=trades.offset()+button.id-100;
-      if(index==trades.selected())trade();else choose(index);
-    } else if(button.id==1||button.id==2)choose(trades.selected()+(button.id==1?-1:1));
-    else trade();
+
+  @Override
+  protected void actionPerformed(GuiButton b) {
+    if (b.enabled && b.id >= 100) {
+      int index = b.id - 100;
+      if (selected == index) trade();
+      else choose(index);
+    }
   }
-  @Override protected void mouseClicked(int x,int y,int button) throws IOException {
-    if(button!=0)return;
-    for(GuiButton hit:buttonList)if(((Hit)hit).bounds.contains(x,y)){actionPerformed(hit);return;}
+
+  @Override
+  protected void mouseClicked(int x, int y, int button) throws IOException {
+    for (GuiButton b : buttonList)
+      if (x >= b.xPosition
+          && x < b.xPosition + b.width
+          && y >= b.yPosition
+          && y < b.yPosition + b.height) {
+        actionPerformed(b);
+        return;
+      }
   }
-  @Override public void updateScreen() {
+
+  @Override
+  public void updateScreen() {
     ticks++;
-    int hash=offers().createTag().hashCode();
-    if(hash!=seenHash){seenHash=hash;rebuild();}
-    boolean held=ControllerCursor.active()?ControllerInput.INSTANCE.state.held(PadState.CROSS):
-        Mouse.isButtonDown(0)||Keyboard.isKeyDown(Keyboard.KEY_RETURN);
-    if(!available())repeater.cancel();
-    else if(repeater.repeat(held,trades.serverIndex(),ticks))
-      LegacyConsole.NETWORK.sendToServer(new TradeRequest(menu.containerId,trades.serverIndex()));
-  }
-  @Override protected void drawSlot(Slot slot) {}
-  private void slot(ItemStack stack,Ps4UiArt.Rect r,boolean warning,boolean exhausted) {
-    art.image(exhausted?"IconHolderLocked_1x1border":warning?"IconHolderRed_1x1border":"IconHolder_1x1border",r);
-    art.item(stack,r);
-  }
-  private Ps4UiArt.Rect scrollBounds(String control) {
-    float[] m=art.matrix(control);var sprite=Ps4UiArt.DATA.sprites.get("scrollLeft");
-    return art.rect(m[4]-9*m[0],m[5]-16*m[3],sprite.size[0]*m[0],sprite.size[1]*m[3]);
-  }
-  private int level(){return Math.max(0,Math.min(4,menu.getTraderLevel()-1));}
-  private String levelText(){return Ps4UiArt.text("f77d295e").replace("%s",Integer.toString(level()+1));}
-  private float currentProgress() {
-    if(level()==4)return 1;
-    int low=VillagerData.getMinXpPerLevel(level()+1),high=VillagerData.getMaxXpPerLevel(level()+1);
-    return Math.max(0,Math.min(1,(float)(menu.getTraderXp()-low)/(high-low)));
-  }
-  @Override protected void drawGuiContainerBackgroundLayer(float partial,int mx,int my) {
-    art.backgrounds();
-    art.centeredLabel(menu.showProgressBar()?levelText()+" - "+merchantName:merchantName,"VillagerText");
-    art.insetLabel(Ps4UiArt.text("14630b9e"),"InventoryLabel","FJ_SquareRecessedPanel");
-    if(menu.showProgressBar()) {
-      float[] m=art.matrix("TradingLevelLabel");
-      art.centeredLabel(levelText(),"TradingLevelLabel");
-      art.textAt(Ps4UiArt.text(Ps4TradeList.levelKey(level())),m[4],m[5]+30,369*m[0],ConsoleTheme.DARK,true);
-      var offer=selectedOffer();
-      int range=level()==4?1:VillagerData.getMaxXpPerLevel(level()+1)-VillagerData.getMinXpPerLevel(level()+1);
-      art.experience(currentProgress(),offer==null?0:Ps4TradeList.preview(level(),currentProgress(),offer.getXp(),range));
+    MerchantRecipeList list = offers();
+    int hash = list == null ? 0 : list.getRecipiesAsTags().hashCode();
+    if (hash != seenHash) {
+      seenHash = hash;
+      rebuild();
     }
-    for(int i=0;i<Ps4TradeList.COLUMNS;i++) {
-      int id=trades.serverIndex(trades.offset()+i);MerchantOffer offer=id<0||id>=offers().size()?null:offers().get(id);
-      slot(offer==null?ItemStack.EMPTY:offer.getResult(),offerCell(i),
-          offer!=null&&!NativeTrading.canTrade(mc.player,offer),offer!=null&&offer.isOutOfStock());
+    for (GuiButton button : buttonList)
+      if (list != null && button.id >= 100 && button.id - 100 < list.size())
+        ((ConsoleItemButton) button).warning =
+            !NativeTrading.canTrade(mc.player, list.get(button.id - 100));
+    boolean held =
+        ControllerCursor.active()
+            ? ControllerInput.INSTANCE.state.held(PadState.CROSS)
+            : Mouse.isButtonDown(0) || Keyboard.isKeyDown(Keyboard.KEY_RETURN);
+    if (list == null
+        || selected >= list.size()
+        || !NativeTrading.canTrade(mc.player, list.get(selected))) repeater.cancel();
+    else if (repeater.repeat(held, selected, ticks))
+      LegacyConsole.NETWORK.sendToServer(new TradeRequest(inventorySlots.windowId, selected));
+  }
+
+  @Override
+  protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
+    ConsoleTheme.lcePanel(guiLeft, guiTop, xSize, ySize);
+    MerchantRecipeList list = offers();
+    MerchantRecipe selectedOffer = list == null || list.isEmpty() ? null : list.get(selected);
+    ConsoleTheme.centered(
+        ConsoleTheme.fit(
+            merchant.getDisplayName().getUnformattedText()
+                + (selectedOffer == null
+                    ? ""
+                    : " Offers " + selectedOffer.getItemToSell().getDisplayName()),
+            xSize - 20),
+        guiLeft + xSize / 2,
+        guiTop + 12,
+        ConsoleTheme.DARK);
+    ConsoleTheme.recess(guiLeft + 15, guiTop + 72 + descriptionExtra, 108, 93);
+    ConsoleTheme.recess(guiLeft + 126, guiTop + 72 + descriptionExtra, 156, 93);
+    ConsoleTheme.centered(
+        "Required Items", guiLeft + 69, guiTop + 77 + descriptionExtra, ConsoleTheme.DARK);
+    ConsoleTheme.centered(
+        "Inventory", guiLeft + 204, guiTop + 77 + descriptionExtra, ConsoleTheme.DARK);
+    for (int i = 3; i < inventorySlots.inventorySlots.size(); i++) {
+      Slot s = inventorySlots.getSlot(i);
+      ConsoleTheme.slot(guiLeft + s.xPos, guiTop + s.yPos, 16, false);
     }
-    // FJ_TradingMenu::setSelectedSlot (0x832f90): center the native highlight on its cell.
-    var r=offerCell(trades.column());var highlight=Ps4UiArt.DATA.sprites.get("Craft_Highlight_L_Small");
-    float extra=(highlight.size[0]*art.scale-r.w())/2;
-    art.image("Craft_Highlight_L_Small",r.inset(-extra));
-    for(int i=0;i<36;i++)slot(mc.player.getInventory().getItem(i),inventoryCell(i),false,false);
-    MerchantOffer offer=selectedOffer();
-    boolean[] missing=offer==null?new boolean[2]:NativeTrading.costWarnings(mc.player,offer);
-    // 0x833370 centers a single-payment merchant's first holder on Result and
-    // hides Request2. Keep two holders for villagers or Java offers with a second cost.
-    boolean second=menu.showProgressBar()||offers().stream().anyMatch(o->!o.getCostB().isEmpty());
-    var first=art.control("Request1");
-    if(!second)first=new Ps4UiArt.Rect(first.x(),art.control("Result").y(),first.w(),first.h());
-    slot(offer==null?ItemStack.EMPTY:offer.getCostA(),first,missing[0],false);
-    if(second)slot(offer==null?ItemStack.EMPTY:offer.getCostB(),art.control("Request2"),missing[1],false);
-    slot(offer==null?ItemStack.EMPTY:offer.getResult(),art.control("Result"),missing[0]||missing[1],false);
-    art.object("RightArrow1");
-    if(offer!=null&&offer.isOutOfStock())art.object("RedCross");
-    if(trades.left())art.image("scrollLeft",scrollBounds("ScrollLeft"));
-    if(trades.right())art.image("scrollRight",scrollBounds("ScrollRight"));
+    if (list != null && !list.isEmpty()) {
+      MerchantRecipe offer = list.get(selected);
+      boolean[] warning = NativeTrading.costWarnings(mc.player, offer);
+      required(offer.getItemToBuy(), 102 + descriptionExtra, warning[0]);
+      required(offer.getSecondItemToBuy(), 133 + descriptionExtra, warning[1]);
+      int shown = descriptionExtra / 10 + 1;
+      int first = description.size() <= shown ? 0 : (ticks / 35) % (description.size() - shown + 1);
+      for (int i = 0; i < shown && first + i < description.size(); i++)
+        ConsoleTheme.text(
+            description.get(first + i), guiLeft + OFFER_X, guiTop + 61 + i * 10, ConsoleTheme.DARK);
+      if (offer.isRecipeDisabled())
+        ConsoleTheme.sprite(
+            "lce/anvil_cross", guiLeft + 97, guiTop + 95 + descriptionExtra, 15, 15);
+    } else
+      ConsoleTheme.centered(
+          "Waiting for trade offers...", guiLeft + xSize / 2, guiTop + 62, ConsoleTheme.DARK);
+    if (offset > 0)
+      ConsoleTheme.sprite("gui/sprites/widget/scroll_left", guiLeft + 28, guiTop + 41, 8, 12);
+    if (list != null && offset + OFFER_CELLS < list.size())
+      ConsoleTheme.sprite("gui/sprites/widget/scroll_right", guiLeft + 261, guiTop + 41, 8, 12);
   }
-  @Override protected void drawGuiContainerForegroundLayer(int x,int y) {}
-  @Override protected boolean isPointInRegion(int x,int y,int w,int h,int mx,int my){return false;}
-  @Override protected void handleMouseClick(Slot slot,int id,int button,ClickType type) {}
-  @Override public void drawScreen(int mx,int my,float partial) {
-    drawDefaultBackground();super.drawScreen(mx,my,partial);
-    if(available())ConsoleTheme.footer(width,height,"cross",Ps4UiArt.text("80cf40eb"),"circle","Back");
-    else ConsoleTheme.footer(width,height,"circle","Back");
-    // Java item rendering writes depth; PS4's flat HTML overlay must remain above it.
-    GlStateManager.pushMatrix();GlStateManager.translate(0,0,400);
-    description();GlStateManager.popMatrix();
-    for(int i=0;i<36;i++)if(inventoryCell(i).contains(mx,my)&&!mc.player.getInventory().getItem(i).isEmpty())
-      renderToolTip(mc.player.getInventory().getItem(i),mx,my);
+
+  private void layoutDescription(MerchantRecipeList list) {
+    description.clear();
+    if (list != null && !list.isEmpty()) {
+      ItemStack item = list.get(selected).getItemToSell();
+      for (String line : TradeDescription.details(item, mc.player))
+        description.addAll(fontRendererObj.listFormattedStringToWidth(line, xSize - 2 * OFFER_X));
+      if (description.isEmpty())
+        description.add(ConsoleTheme.fit(item.getDisplayName(), xSize - 2 * OFFER_X));
+    }
+    int lines =
+        Math.min(Math.max(1, description.size()), Math.max(1, (height - 28 - 180) / 10 + 1));
+    descriptionExtra = (lines - 1) * 10;
+    ySize = 180 + descriptionExtra;
+    guiTop = Math.max(4, (height - ySize) / 2);
+    for (int i = 3; i < inventorySlots.inventorySlots.size(); i++) {
+      Slot slot = inventorySlots.getSlot(i);
+      int n = i - 3;
+      slot.xPos = 133 + n % 9 * 16;
+      slot.yPos = (n < 27 ? 88 + n / 9 * 16 : 144) + descriptionExtra;
+    }
   }
-  private void description() {
-    var offer=selectedOffer();if(offer==null)return;
-    var details=TradeDescription.details(offer.getResult(),mc.player);
-    if(details.isEmpty())return;
-    // 0x832d50 anchors OfferDescription beside the selector, vertically centered.
-    var label=Ps4UiArt.DATA.small_label;int wrap=(int)((label.bounds[1]-label.bounds[0])/2);
-    var lines=new java.util.ArrayList<TradeDescription.Line>();
-    for(var line:details)for(String text:fontRendererObj.listFormattedStringToWidth(line.text(),wrap))
-      lines.add(new TradeDescription.Line(text,line.color()));
-    float glyph=Ps4ItemInformation.glyphHeight(mc.font,
-        new TextComponent(lines.get(0).text()).getVisualOrderText(),2);
-    var layout=Ps4PointerPanelLayout.layout(label.bounds[1]-label.bounds[0],lines.size()*20,glyph,true);
-    var cell=offerCell(trades.column());float w=Math.max(24,layout.width()),h=Math.max(24,layout.height());
-    float sx=(cell.x()-art.x)/art.scale,sy=(cell.y()-art.y)/art.scale;
-    float x=trades.column()<5?sx+cell.w()/art.scale/2:sx+cell.w()/art.scale/2-w;
-    float y=sy+cell.h()/art.scale/2-h/2;
-    float[] last=Ps4UiArt.DATA.panels.get("FJ_PointerTextPanel").pieces.get(8).rect;
-    art.panel("FJ_PointerTextPanel",x,y,w/(last[0]+last[2]),h/(last[1]+last[3]));
-    for(int i=0;i<lines.size();i++)art.text(lines.get(i).text(),art.rect(x+layout.textX(),y+layout.textY()+i*20,
-        label.bounds[1]-label.bounds[0],20),lines.get(i).color(),false,2);
+
+  private void required(ItemStack item, int y, boolean warning) {
+    if (item.isEmpty()) return;
+    ConsoleTheme.sprite(
+        warning ? "gui/sprites/container/red_icon_holder" : "lce/crafting_slot",
+        guiLeft + 20,
+        guiTop + y,
+        27,
+        27);
+    ConsoleTheme.item(item, guiLeft + 25, guiTop + y + 5);
+    ConsoleTheme.text(
+        ConsoleTheme.fit(item.getDisplayName(), 69),
+        guiLeft + 51,
+        guiTop + y + 9,
+        ConsoleTheme.DARK);
   }
-  @Override protected void keyTyped(char c,int key) throws IOException {
-    if(key==Keyboard.KEY_LEFT)choose(trades.selected()-1);
-    else if(key==Keyboard.KEY_RIGHT)choose(trades.selected()+1);
-    else if(key==Keyboard.KEY_RETURN)trade();else super.keyTyped(c,key);
+
+  @Override
+  protected void drawGuiContainerForegroundLayer(int x, int y) {}
+
+  @Override
+  protected boolean isPointInRegion(
+      int rectX, int rectY, int rectWidth, int rectHeight, int pointX, int pointY) {
+    // LCE funds offers directly from the inventory; this pane only displays it.
+    return false;
   }
-  @Override public void handleMouseInput(){int d=Mouse.getEventDWheel();if(d!=0)choose(trades.selected()+(d>0?-1:1));}
-  @Override public boolean controllerPointer(){return false;}
-  @Override public boolean controllerDirection(int direction) {
-    if(direction==PadState.LEFT||direction==PadState.RIGHT)choose(trades.selected()+(direction==PadState.LEFT?-1:1));
+
+  @Override
+  protected void handleMouseClick(Slot slot, int id, int button, ClickType type) {
+    // Inventory cells in the trading presentation are read-only.
+  }
+
+  @Override
+  public void drawScreen(int x, int y, float partial) {
+    drawDefaultBackground();
+    super.drawScreen(x, y, partial);
+    ConsoleTheme.footer(width, height, "cross", "Trade", "circle", "Back");
+    for (GuiButton b : buttonList)
+      if (b.enabled
+          && x >= b.xPosition
+          && x < b.xPosition + b.width
+          && y >= b.yPosition
+          && y < b.yPosition + b.height) renderToolTip(((ConsoleItemButton) b).stack, x, y);
+  }
+
+  @Override
+  protected void keyTyped(char c, int key) throws IOException {
+    if (key == Keyboard.KEY_LEFT) choose(selected - 1);
+    else if (key == Keyboard.KEY_RIGHT) choose(selected + 1);
+    else if (key == Keyboard.KEY_RETURN) trade();
+    else super.keyTyped(c, key);
+  }
+
+  @Override
+  public boolean controllerPointer() {
+    return false;
+  }
+
+  @Override
+  public boolean controllerDirection(int d) {
+    if (d == PadState.LEFT || d == PadState.RIGHT) choose(selected + (d == PadState.LEFT ? -1 : 1));
     return true;
   }
-  @Override public boolean controllerButton(int button) {
-    if(button==PadState.CROSS){trade();return true;}
-    return button==PadState.L1||button==PadState.R1||button==PadState.L2||button==PadState.R2||
-        button==PadState.L3||button==PadState.TRIANGLE||button==PadState.SQUARE;
+
+  @Override
+  public boolean controllerButton(int b) {
+    if (b == PadState.L1 || b == PadState.R1) {
+      choose(selected + (b == PadState.L1 ? -1 : 1));
+      return true;
+    }
+    if (b == PadState.L2 || b == PadState.R2) {
+      choose(selected + (b == PadState.L2 ? -OFFER_CELLS : OFFER_CELLS));
+      return true;
+    }
+    if (b == PadState.L3 || b == PadState.TRIANGLE || b == PadState.SQUARE) return true;
+    if (b == PadState.CROSS) {
+      trade();
+      return true;
+    }
+    return false;
   }
-  @Override public void onGuiClosed(){repeater.cancel();super.onGuiClosed();}
-  private static final class Hit extends GuiButton {
-    final Ps4UiArt.Rect bounds;
-    Hit(int id,Ps4UiArt.Rect r){super(id,(int)r.x(),(int)r.y(),(int)Math.ceil(r.w()),(int)Math.ceil(r.h()),"");bounds=r;}
-    @Override public void drawButton(Minecraft game,int x,int y){}
+
+  @Override
+  public void onGuiClosed() {
+    repeater.cancel();
+    super.onGuiClosed();
   }
 }

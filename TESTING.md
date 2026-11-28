@@ -1,968 +1,1388 @@
-# 2.3.8 crafting information, glyph and inventory checks
+# Legacy Console 1.9.6 validation
 
-The full automated suite passes **372 tests**. After the final food/armor icon
-rendering adapter, **19 focused tests** also pass. They check the original
-PS4 counter transitions, unique-ingredient quantities/shortages, overlapping
-alternatives, PS4 item-description bindings, all seven glyph-family spacing
-resources and token handling. The full suite uses a 1 GiB test heap; an initial
-512 MiB run exhausted its heap on the existing large tree-oracle fixture.
+188 automated tests pass. New data checks cover reversed layer storage, metadata,
+reordering, height-overflow rejection without partial changes, biome/feature
+roundtrips and isolated drafts. World-policy tests cover native Hardcore locks,
+persisted Survival difficulty/fire rules and version 1 migration without changing
+original provenance. The optional 1.3.6 add-on retains 20 tests, extended to 1.9.6.
 
-The production jars run on Minecraft **1.17.1**, **Forge 37.1.1**, **Java
-17.0.21** and the supplied **OptiFine H1**. The integrated fixture cycles Square
-through all three information panels, crafts while Ingredients is visible,
-and verifies exactly one pickaxe, three planks and two sticks in the server
-transaction. Inventory hover retains normal tooltip information without the
-PS4 description. Synthetic R2 input opens the actual upper-right information
-popup with optional Hints Off.
+The release adds two unchanged original keyboard outline bitmaps, for 636 source
+assets. Every previous asset and shaderpack 1.1.3 remain unchanged. Native tests
+use the production Forge/OptiFine G5 client, software OpenGL and a development
+SDL fixture; physical controller hardware is not exercised.
 
-**80 frame captures** cover the three crafting states at eight physical sizes
-(48), inventory R2 information at the same sizes (16), and all explicit glyph
-settings at 720p/1440p (16). Every capture asserts framebuffer dimensions and
-OptiFine shader state, with shaders OFF and LCE Look 2.0.0. Glyph checks use a
-controller name that differs from the chosen setting, then verify Automatic
-recognition of PS3, PS4, Xbox 360 and Xbox One names. The glyph stress fixture
-uses two unchanged original inventory-guide paragraphs.
+Native 1440p checks pass for controller Shift/Symbols/Space/Delete and real name
+entry; source key face/outline pixels; centered world-option tabs, one Superflat
+toggle, normal-height terrain control and 15-unit game-option rows; tab focus;
+layer add/edit/delete/reorder, metadata and height; preset/code application;
+biome/properties; and actual generation of four red-wool layers above dirt/bedrock.
 
-The sizes are 1280×720, 1920×1080, 2560×1440, 3840×2160, 1024×768,
-1600×1000, 1512×982 and 3024×1964. Selected crafting, inventory and controller
-frames are visually reviewed. These are Linux framebuffer and synthetic input
-checks; physical Retina/controller hardware and authenticated remote
-multiplayer are not verified. World generation and the tutorial save are
-unchanged. [Source evidence](docs/PS4-CRAFTING-INFO-238.md) and
-[exact artifacts/captures](docs/NATIVE-238-INFORMATION-RESULTS.json) distinguish
-native PS4 logic from Java text/recipe/rendering adapters.
+Hardcore is created, saved and reloaded at Hard with Survival, cheats off and
+locked launch/host controls. A player command cannot enable Creative. Native
+death allows only spectating, which survives saving/reloading without restoring
+Survival. A separate Survival world captures Easy before world load and retains
+Easy and locked host controls after reload. The final picker keeps all grid
+frames on its last page; its last valid row can reach the height control. The
+720p checks cover these layouts and canceling an unfinished layer edit. The
+final production client joins dedicated Forge with add-on 1.3.6, then both client
+and server shut down normally. The final selector navigation change leaves the
+1440p-tested world policy and generator/editor model classes unchanged.
 
-# 2.3.7 PS4 tutorial and button verification
+## Previous 1.9.5 validation
 
-The final full automated suite passes **365 tests**, with zero failures, errors or skips.
+# Legacy Console 1.9.5 validation
 
-The production mod and compatibility jars run on Minecraft **1.17.1**, **Forge
-37.1.1**, **Java 17.0.21**, and the exact supplied **OptiFine H1**. A real mouse
-click on Play Tutorial launches a fresh original-map copy without an extra
-backup dialog. Server checks verify spawn, initial health/food/steak, Classic
-864-block bounds, Nether scale 3, all 12 original hunt chest coordinates,
-source slots and disc tags. Duplicate discs are rejected, completion counters
-round-trip through NBT, and the starting-area restriction returns an escaping
-player. A real client confirmation packet advances the original welcome task.
+181 mod tests and 20 optional 1.3.5 add-on tests pass. The supported-version
+fixture now includes 1.9.5, preserving mixed unmodded clients, matching console
+clients, mismatched rejection and unchanged client-side server validation.
+The release adds six original bitmaps, for 634 source assets in total. Every
+pre-existing artwork file remains unchanged. Shaderpack 1.1.3 is unchanged.
 
-**32 captures** cover the Play menu (16) and tutorial popup (16): 720p, 1080p,
-1440p, 4K, 1024×768, 1600×1000, 1512×982 and 3024×1964, each with shaders OFF
-and LCE Look 2.0.0. The menu matrix precedes the final launch-dialog adapter;
-its placement code is unchanged. Tutorial captures use the final jars.
-Selected 1440p and 4:3 images were visually reviewed. These are framebuffer
-checks, not physical Apple Retina or controller-hardware tests.
+The new importer verifies lossless SD/HD bitmap pixels and records label colors
+and full button timelines from the original pinned SWFs. Native validation uses
+production Forge/OptiFine G5, software OpenGL and an SDL fixture; physical
+controller hardware is not exercised. Pixel comparisons disable display Gamma
+so source image RGB can be compared directly. Source RGB is the reference;
+Gamma changes the final displayed colors when enabled.
 
-An offline audit checks **3,384 complete chunks**, original block-entity/entity
-records, and zero remaining unconverted item stacks. The canonical container
-extractor reproduces the original decoded GRF JSON exactly. The source graph
-has 43 registrations and 45 flattened tasks, with 17 common menu/activity states.
+Native checks pass at 1280×720 and 2560×1440. Neutral controller startup retains
+focus and hides the cursor. Main, Help & Options, settings, native OptiFine
+wrappers, server editor and in-game pause screens use the source renderer.
+Checked border/face bands match the original nearest-sampled SD/HD textures;
+software-GL texel-boundary differences stay below 1.2%, with source RGB retained.
+Normal/selected/disabled label pixels are white/yellow/204-gray. Standard menu
+buttons remain 225×20. A final-JAR client joins dedicated Forge with the updated
+1.3.5 add-on, then both client and server shut down normally. The two gamma
+implementation classes are byte-identical to 1.9.4; no shaderpack rebuild is needed.
 
-The task/input, original region and modern item conversions, source description
-priority, newer-block fallback, menu ordering, disc tags and persistence have
-automated regression coverage. See [source/adapter notes](docs/PS4-TUTORIAL-237.md)
-and [exact artifacts and captures](docs/NATIVE-237-TUTORIAL-RESULTS.json).
+## Previous 1.9.4 validation
 
-This run does not establish a full player playthrough of every tutorial branch
-or complete PS4 gameplay equality. Java ignores some console-only entity
-attribute IDs and supplies its own entity behavior. The complete conditional
-hint system and every source screenshot token are not claimed as implemented.
-Offline skin/cape lookups fail in this test account; the game remains playable.
-Ordinary world generation, prior menu fixes and LCE Look are unchanged.
+# Legacy Console 1.9.4 validation
 
-# 2.3.6 PS4 trading and crafting-tab verification
+181 automated tests pass; the optional 1.3.4 add-on has 20 passing tests.
+Input regression checks advance the countdown by presented frames, keep it
+independent of game ticks, preserve held-confirm protection and reset on world
+change. Gamma tests compare all 101 slider values with the inspected renderer
+operations. The optional G5 hook retains original macros and other methods;
+without OptiFine it remains inert without an OpenGL context.
 
-The full automated suite passes **357 tests**. The eight trading/tooltip
-regressions also pass after the final tooltip-depth and cost-warning changes.
-The original PS4 binary supplies **360 navigation transitions** and **100 XP
-preview results**; Java matches their results exactly. Asset checks cover the
-original scene transforms, both vertical-tab frames and shipped PNG hashes.
+Native production checks cover white field text in create/world/server forms,
+controller keyboard entry and persistence of actual server names/addresses.
+Menu transitions are traced frame by frame: movement resumes after the source
+countdown, while held Resume cannot jump. Fresh confirm after release works; the same
+unchanged held-confirm latch protects sign Done as covered in earlier checks.
+Gamma 0/50/100 changes actual title/menu/HUD pixels using the source transfer;
+the selected pack's live option drives it. Shaders OFF restores ordinary menu
+colors. The new pack compiles in standalone and companion-mod paths; world,
+held-map, lightmap and fog checks retain the previous release's behavior.
+Native checks use OptiFine G5, software OpenGL and the development SDL fixture;
+physical controller hardware is not exercised. Both production JARs start and
+stop normally on dedicated Forge. All 628 original source assets are unchanged.
 
-The final production jars are tested on **Minecraft 1.17.1 / Forge 37.1.1**,
-**Java 17.0.21**, and the supplied **OptiFine H1**. Real client input reaches
-the integrated server for a two-cost mouse trade and an enchanted-book
-controller trade. Counts, result NBT, stock and villager XP are checked.
-Unavailable stock, missing costs, invalid indices, mismatched NBT and foreign
-merchant context are rejected. A full inventory still permits a funded trade:
-output drops beside the player. Partial insertion fills the existing stack
-and drops precisely the remainder, with no item loss or duplication.
+## Previous 1.9.3 validation
 
-**144 production-client captures** cover ordinary crafting, banner, firework
-and dye tabs plus five merchant states: ordinary, sold out, scrolled enchanted
-result, wandering trader and empty offers. Each runs at 720p, 1080p, 1440p,
-4K, 1024×768, 1600×1000, 1512×982 and 3024×1964, with shaders OFF and
-**LCE Look 2.0.0**. The driver asserts actual framebuffer sizes and loaded
-shader state. Selected images are visually reviewed for tab placement,
-description readability, panel fitting, stock marks and single-payment layout.
+# Legacy Console 1.9.3 validation
 
-See [source and adapter notes](docs/PS4-TRADING-236.md) and the
-[exact artifact hashes/capture manifest](docs/NATIVE-236-UI-RESULTS.json).
-Java supplies merchant offers and current levels; future locked PS4 offers
-and per-offer tiers are not fabricated. Physical Retina/controller hardware
-and authenticated remote multiplayer are not part of this Linux framebuffer
-and controller-input fixture coverage. World generation is unchanged.
+176 automated tests pass; the optional 1.3.3 add-on has 19 passing tests.
+The frame regression now checks equal original 12-pixel top/bottom insets at
+720p, 1080p, 1440p and 4K, including small manual GUI canvases. The original
+full source frame geometry is retained separately in provenance. Existing
+source geometry, fade, navigation, checkbox and gameplay tests remain intact.
 
-# 2.3.5 UI correction verification
+Native production-JAR checks at 1280×720 and 2560×1440 compare row pixels
+against the actual SD/HD ListButton_Norm texture, confirming no extra dimming.
+Panel pixels retain the original active/inactive fade over the gray backing.
+The rendered top/bottom frame spacing is checked, with no empty storage-meter
+footer. Column changes, Create/Load/Join Options callbacks and cursor hiding
+pass. The final client also joins a local Forge server with the new add-on;
+both production JARs shut down normally. All 628 source assets, including the
+blue-highlight pixels, remain unchanged. LCE Look 1.1.2 is unchanged.
 
-**27 focused tests pass** with no failures, errors or skips. They cover the
-restored 2.3.3 recipe families/order, 1.17 grouping adaptations, original PS4
-assets/layout bounds and the unchanged native menu arithmetic. The original
-book renderer was also executed at four viewport ratios, retaining a combined
-57-unit X/Y model scale. See [book evidence](docs/PS4-UI-FIXES-235.md).
+Native checks use uploaded OptiFine G5, software OpenGL and the development
+SDL fixture; physical controller hardware is not exercised. The previous
+native evidence below covers unchanged settings and gameplay behavior.
 
-The final production jars pass integrated client/server actions for crafting,
-stonecutting, enchanting and beacon on **Forge 37.1.1**, **Java 17.0.21**, and
-the supplied **OptiFine H1** jar. The beacon accepts and consumes a netherite
-ingot and applies the selected Speed/Regeneration powers. Server transaction
-checks also retain ordinary crafting, stonecutting batches, reusable banner
-templates and wrong-context rejection.
+## Previous 1.9.2 validation
 
-**64 captures** cover these four menus at 720p, 1080p, 1440p, 4K, 1024×768,
-1600×1000, 1512×982 and 3024×1964, with shaders OFF and LCE Look 2.0.0.
-The test driver asserts actual framebuffer dimensions and shader state.
-Selected captures were visually checked for the missing extra panel, restored
-columns, beacon label padding, the five payment icons and book placement.
-Physical Retina/controller hardware was not tested. The full world-generation
-suite was not rerun for this UI-only patch; prior release results follow below.
+# Legacy Console 1.9.2 validation
 
-Exact tested jar hashes and the capture manifest are recorded in
-[the runtime record](docs/NATIVE-235-UI-RESULTS.json).
+176 automated tests pass; the optional 1.3.2 add-on has 18 passing tests.
+The new source-layer regression checks the unnamed depth-one FJ_Panel9Grid,
+its SD/HD matrix-derived bounds, containment of both recessed children and
+visibility at native and small manual GUI scales. Existing navigation,
+checkbox, gameplay, input and source-layout tests remain in the suite.
 
-# 2.3.4 PS4 workstation verification
+Native production-JAR checks at 1280×720 and 2560×1440 render both columns
+and switch focus in each direction. Pixel samples verify the original gray
+backing, opaque active recess and half-alpha inactive recess over that backing;
+the gap and margins never expose the panorama. Screenshots are inspected for
+the original raised corners/bevels, titles, rows and footer placement. Create,
+load and Join Options navigation remain functional. All 628 source assets,
+including the existing blue-highlight bytes, remain unchanged. Only scene-data
+extraction and Play Game composition change; no new images are introduced.
 
-The automated suite passes **348 tests**, with no failures, errors or skips.
-The final asset dependency/hash/layout checks were rerun after resolving the
-original nested cartography plus-sign display list. Native fixtures compare
-401 brewing ticks and arrow fills, eight beacon button states, 2,232 menu
-section transitions, and 84 enchantment names against original PS4 routines.
-All 182 exported bitmap hashes and the four scenes' display bounds are checked.
+Both production main/add-on JARs start and stop normally on dedicated Forge
+13.20.1.2588. The exact-version whitelist retains older releases. The prior
+1.9.1 real-server joins and mixed-height checkbox evidence below cover those
+unchanged behaviors. Native checks use OptiFine G5, software OpenGL and a
+development SDL fixture; physical controller hardware is not exercised.
+LCE Look 1.1.2 is unchanged.
 
-The production jars pass client-to-server actions for all seven requested menus
-on Minecraft **1.17.1**, **Forge 37.1.1**, **Java 17.0.21**, and the exact supplied
-**OptiFine 1.17.1 HD U H1** jar. Checks cover ordinary crafting, stonecutting,
-loom template reuse and dye consumption, cartography naming, enchanting and
-lapis consumption, pickup/placement at the edge of a scaled brewing holder,
-and beacon effect selection/confirmation. Additional server checks exercise
-1.17 beehive and waxed-copper recipes, stonecutting batches, reusable templates,
-and rejection of recipes sent from the wrong workstation context.
+## Previous 1.9.1 validation
 
-**112 game-frame captures** cover all seven menus at 1280×720, 1920×1080,
-2560×1440, 3840×2160, 1024×768, 1600×1000, 1512×982, and 3024×1964,
-each with shaders OFF and the supplied LCE Look 2.0.0. The driver asserts actual
-framebuffer dimensions and OptiFine shader state. Selected 1440p, 4:3, 16:10
-and MacBook-like frames were visually reviewed. These are framebuffer tests;
-physical Apple Retina and controller hardware were not tested.
+# Legacy Console 1.9.1 validation
 
-The integrated-server fixture uses disposable flat worlds. It tests the Java
-and Forge adapters described in [PS4-WORKSTATIONS.md](docs/PS4-WORKSTATIONS.md),
-not complete PS4 gameplay equality. The original book animation/font palette,
-all native auxiliary recipe ordering, and authenticated remote multiplayer
-remain outside the verified scope. World generation is unchanged from 2.3.3;
-its prior validation is retained below.
+175 automated tests pass on Java 8 / Minecraft 1.11.2 / Forge 13.20.1.2588.
+New checks compare SD/HD Play Game placements, list rows and panel fade endpoints
+with the original SWFs at 720p, 1080p, 1440p and 4K. Small manual GUI canvases
+keep both panels inside the screen. Pure navigation tests cover Create first,
+empty Join, bounded edges, independent selections and source page scrolling.
+Mixed-height layout tests cover both original checkbox pitches, focused-row
+visibility and non-overlapping hit areas/footer throughout long settings lists.
+The optional 1.3.1 add-on has 17 passing transformer tests.
 
-Earlier test candidates exposed an unsigned-FUI-color loader error and an
-unresolved nested display-list asset; both are fixed in the final build.
-The private test driver's teleport and double-click timing were corrected
-before the final run. Offline skin/cape requests and sound-pool warnings from
-the test driver's rapid recipe navigation are environment/automation artifacts.
-The final client completes the transaction and display matrix without a crash.
-Exact hashes and frame records are in
-[the runtime record](docs/NATIVE-234-UI-RESULTS.json).
+Native production-JAR checks run at 2560×1440 with uploaded OptiFine G5,
+software OpenGL and the development SDL controller fixture. Create, saved-world
+setup and world options open from the left list. Five-row scrolling, list bounds,
+column memory and controller cursor hiding pass. Triangle opens Join Options;
+controller-accessible keyboard entry saves a real name/address in servers.dat.
+The right-hand entry opens server options and joins the loopback-only production
+Forge server running main 1.9.1 and add-on 1.3.1. The client has no add-on;
+FML negotiation and normal disconnect back to the Join list succeed.
 
-# 2.3.3 playable release verification
+Options checkboxes have 12-pixel height and a 15-pixel pitch; User Interface
+checkboxes use 18. Skin parts and OptiFine Animations also use the 15-pixel
+pitch. Native checkbox callbacks toggle and restore their underlying settings.
+All mixed-height rows remain reachable, with no footer overlap. Regular buttons
+retain 225×20 geometry. Existing blue highlight artwork and all 622 previously
+verified source images/recordings/text resources are unchanged. Six original
+SD/HD list/arrow images bring the verified total to 628. All cited source,
+scene-data and decoded-pixel hashes are checked. LCE Look 1.1.2 is unchanged.
 
-The full suite passes **342 tests**, with zero failures, errors or skips.
-The production main and compatibility JARs run on Minecraft **1.17.1**,
-**Forge 37.1.1**, **Java 17.0.21** and the exact supplied **OptiFine H1**.
-Three population integration tests were rerun after the final profile-data
-cleanup. JARs, source JAR and private runtime driver build successfully.
+Final native 1280×720 checks use the original SD scene and skin: both panels,
+Create first, saved-server navigation, list paging and source checkbox pitches
+remain aligned. The neutral detected controller starts focused with the native
+cursor hidden. Both final production JARs start and stop normally on dedicated
+Forge. Native fixtures verify software input behavior, not physical controller
+hardware, and software OpenGL does not replace a hardware rendering check.
 
-Fresh Small (seed 0), Medium (-987654321), Large (82958734), Classic
-(123456789), Default and Flat worlds pass the native integrated-server checks.
-Legacy checks cover safe initial player placement, saved-spawn procedure,
-all four collision borders, survival ores, modern deepslate/copper, generated
-trees and actual log harvesting. Classic runs with structures enabled and
-checks a generated village plan. Default and Flat retain their map behavior;
-Nether/End retain their native bounds and generation.
+The earlier 1.9.0 native evidence below covers unchanged input buffering,
+contextual prompts, inventory splitting, HUD sizes and world/pack setup.
 
-Map checks cover 150 creation cases, first/later blank maps, fractional negative
-positions, source-centered enlargement, source preservation, locking and finite
-edge discovery. Classic is saved, closed and reopened: generator options,
-a placed copper block and saved map survive the reload.
+## Previous 1.9.0 validation
 
-Sixteen rendered gameplay frames pass framebuffer and shader-state assertions:
-1280×720, 1920×1080, 2560×1440, 3840×2160, 1024×768, 1600×1000, 1512×982 and
-3024×1964, each with shaders OFF and LCE Look 2.0.0. Selected frames were visually
-reviewed at 1440p, 4:3 and MacBook-like geometry. Physical Retina hardware was
-not available. These map/HUD captures do not prove PS4 terrain equality.
+# Legacy Console 1.9.0 validation
 
-The final run has no rejected far-chunk placement logs. Earlier test clients
-failed to open GLFW because the sandbox hid the desktop Xauthority file;
-the final run used authorized desktop access. An earlier integration candidate
-exposed rejected far-chunk writes; the final adapter clips to Java's generation
-region before writing. Offline skin/cape connection failures and software-renderer
-lag are test-environment observations.
+168 automated tests pass on Java 8 / Minecraft 1.11.2 / Forge 13.20.1.2588.
+New tests compare all three HUD roots/scales and world-control positions with
+the extracted original SWF measurements, cover chest Open/workstation Use and
+special block labels, and keep checkbox presentation opt-in for actual binary
+options. The existing input-buffer, crafting, map, sound and transformer tests
+remain in the suite. The optional 1.3.0 add-on has 16 passing transformer tests.
 
-Exact tested JAR/input hashes, world results and frame hashes are recorded in
-[the runtime record](docs/NATIVE-233-PLAYABLE-RESULTS.json). Original-code
-fixtures cover the translated kernels; the new target palette check accepts
-471,579 native writes and 113 distinct states. Full PS4 Overworld seed parity,
-original physics/lighting/loot, full structure results and all-seed final spawn
-remain unverified. See [release scope](docs/PLAYABLE-233.md).
+Native 2560x1440 production-JAR checks use the uploaded OptiFine G5, software
+OpenGL and the development SDL controller fixture. Nine temporary installed
+Java packs exercise horizontal scrolling and their real pack.png icons:
+left/right only previews, controller confirm applies that exact entry through
+Minecraft's repository, and Default restores the native default resources.
+The sidebar displays the correct pack immediately on first entry. No test
+packs or controller fixture classes are included in the distributable JAR.
 
-The hosted-site preview relay timed out. JavaScript source-archive assembly,
-checksum/error handling, file sizes, ZIP integrity and links are checked locally;
-production download hashes are checked after deployment.
+Create/load and More Options render original LCE panels, fields and tabs.
+Native mode selection, difficulty limits, seed keyboard editing, Superflat,
+Bonus Chest and Fire Spreads callbacks pass. A new world actually starts with
+seed 12345, the native flat generator, Survival, cheats off and doFireTick false;
+the saved level.dat and origin data confirm those settings. Reopening it keeps
+game mode and Host Privileges locked, including mouse attempts on disabled rows.
 
-The following sections record earlier releases as history.
+Gameplay checks show Open/Mine for chests, Use/Mine for crafting tables,
+furnaces, anvils, enchanting tables and brewing stands, Mine for stone, and no
+Mine for Survival bedrock. Held fishing rods show Use, snowballs Throw,
+potions Drink, and an actively drawn bow Release. A real server-owned sign
+edit sends exactly one sign update: holding Cross on Done leaves the player
+grounded with jump input false, while a fresh press after release jumps.
 
-# 2.3.2 verification
+Actual inventory transactions split 32 stone into 16/16, then place one while
+retaining 15 on the cursor. Square never opens crafting. Inventory/chest to
+pause transitions keep pointer mode off and the native cursor hidden. All three
+HUD sizes are selected through the actual settings slider and rendered with
+aligned items/status bars/crosshairs; normal is restored afterward. Gameplay
+glyph padding is unchanged. OptiFine's binary VBO callback toggles and restores
+its native setting; shader Old Lighting/Old Hand Light remain multi-choice
+controls. Binary shader-pack controls additionally require two native values.
 
-Target for this update: Minecraft **1.17.1**, **Forge 37.1.1**, JDK **17**,
-the exact supplied **OptiFine 1.17.1 HD U H1** JAR, and the supplied
-**LCE Look 2.0.0** shaderpack. The existing Forge 37.0.103 / Java 16 port
-baseline remains; the project builds on JDK 17 / Gradle 7.3.3 and emits
-Java 16 class files.
+The final build also runs at 1280x720 with OptiFine G5 and the unchanged LCE
+Look 1.1.2 enabled. SD widgets, installed-pack scrolling, the first-entry sidebar
+and HUD rendering pass. A neutral detected controller starts with the first
+title button focused and the native cursor hidden; HUD size survives restart.
+The actual shader-option checkboxes toggle LCE Lightmap and Radial Fog through
+OptiFine's callbacks and restore the source defaults afterward. Default/On/Off
+and profile controls retain their native multiple-choice presentation.
 
-## Maps, finite bounds, and spawn
+Both production JARs start and stop normally on dedicated Forge. The old 579
+assets remain unchanged; 43 original widget images bring the verified total to
+622. Scene/string data and every cited source hash are also checked. The shader
+ZIP remains LCE Look 1.1.2, byte-for-byte unchanged. Native controller fixtures
+verify software behavior, not physical PlayStation/Xbox hardware or speakers.
 
-`build joinAddonJar sourcesJar` passes **259 tests**, with zero failures,
-errors, or skips. This includes nine new checks against original-instruction
-fixtures for PS4 map centers, initial scale choice, finite chunk boundaries,
-saved spawn selection, and following RNG output, plus native map/border
-integration checks. The main and compatibility JARs are reobfuscated.
+## Previous 1.8.4 validation
 
-Both portable reference scripts were rerun against the pinned, SHA-256-checked
-PS4 executable. Their output reproduces the supplied fixtures byte for byte:
-160 map centers (including negative fractional coordinates and half ties),
-two initial-map branches, 160 finite chunk-boundary cases, and 24 controlled
-spawn-selection/walk cases. These are isolated instruction executions with
-controlled biome and ground inputs, not complete-world captures from a PS4.
+# Legacy Console 1.8.4 validation
 
-The finite border remains at the already correct origin-centered coordinates
-for all seeds. Only Legacy Overworld map data and spawn are changed. The supplied
-map-image inset, coordinate placement, paper, and texture code are byte-identical
-to the 2.3.1 source. A separately documented Java one-handed-pose adapter prevents
-clipping below 16:9 without changing the paper layout.
+161 automated tests pass on Java 8 / Minecraft 1.11.2 / Forge 13.20.1.2588.
+Three transition regressions cover immediate pointer retirement without waiting
+for a controller tick, repeated transitions into pause, and preserving mouse
+input mode. The pointer draw also requires the initialized, current container.
 
-The final production main and compatibility JARs pass native integrated-server
-checks in Classic (seed 123456789), Small (0), Medium (-987654321), Large
-(82958734), Default (123456789), and Flat (123456789) worlds. Across those six
-worlds, 150 scale/coordinate creation cases pass. Further checks cover first and
-later maps, fractional negative positions, source-centered enlargement, source
-preservation, locking, four border collisions, positive discovered terrain inside
-all four finite edges, and untouched pixels outside them. Nether and End keep
-their native border sizes. Saved-spawn integration and player landing radius pass
-for every Legacy size. These spawn coordinates are Java-port results, not PS4
-complete-world captures.
+A development-only observer records the real screen transition, first-frame
+pointer state, pointer sprite draws and native cursor ownership. Controller
+state is supplied through the existing SDL fixture; no physical controller was
+available. The rendering environment uses software OpenGL and null audio.
+Three inventory → gameplay → pause and three chest → gameplay → pause cycles
+pass in the production 1.8.4 JAR with OptiFine G5 at 2560×1440. The 1.8.3
+baseline records nine pause openings with stale pointer mode immediately after
+the native screen change. The fixed build records zero stale transitions and
+zero pointer sprite draws over pause, across 52 observed pause draws. Native
+cursor ownership remains hidden under controller input. A real mouse move
+restores the desktop cursor, and controller navigation hides it again. Startup
+is hidden with the neutral controller; the world saves and exits normally.
 
-Sixteen actual gameplay frames were captured and visually reviewed: 1280×720,
-1920×1080, 2560×1440, 3840×2160, 1024×768, 1600×1000, 1512×982, and 3024×1964,
-each with H1 shaders OFF and LCE Look enabled. The one-handed map is complete
-at 4:3 and retains its inset and coordinate border. The last two dimensions
-exercise MacBook-like geometry; they do not test physical Retina pixel scaling.
-All captures wait until native loading/overlays have completed.
+The software renderer batches multiple ticks between some frames: the baseline
+reproduces stale first-frame state rather than an actually presented flashing
+frame. The fix clears that state before any draw can occur. This is not a
+physical Windows/controller hardware test.
 
-Early native checks caught a missing parameter in the viewport-hook descriptor;
-it was fixed before the final run. Early captures also exposed that a fixed-delay
-QA capture could record a loading overlay, so final capture waits for completed
-loading and an actual rendered gameplay frame. The private driver, game files,
-OptiFine, saved worlds, PS4 executable, and captures are excluded from downloads.
+The final main 1.8.4 and optional add-on 1.2.4 also start and stop normally on a
+dedicated Forge server. Fifteen add-on transformer tests retain missing-client
+acceptance and matching console versions. All 579 source assets are unchanged;
+only ControllerCursor and ControllerMenus bytecode differs from 1.8.3 after
+the version constant is normalized. Earlier music, shader and UI validation
+below is retained for their unchanged code.
 
-Native runtime results are recorded in `docs/NATIVE-232-RESULTS.json`. See
-[implementation evidence and limits](docs/PS4-MAPS-BOUNDS-SPAWN.md) for the exact
-translation scope. Complete PS4 final-terrain and all-seed spawn equality is
-not established. Physical Mac Retina hardware, hardware GPUs, and a running
-PS4 console were not available for this verification.
+## Previous 1.8.3 validation
 
-The following sections record prior release checks and are retained as history.
+# Legacy Console 1.8.3 validation
 
-## 2.3.1 dye materials and banner selector regression
+158 automated tests pass on Java 8 / Minecraft 1.11.2 / Forge 13.20.1.2588.
+New coverage verifies that only the current owned music instance skips pause,
+including another sound with the same ID/category, native stopped-sound behavior,
+and disabled/uninitialized console music. The ASM tests verify both development
+and production SRG pause hooks against the actual SoundManager structure, with
+its native pause/resume/channel bookkeeping retained. Compatibility 1.2.3 has
+14 passing transformer tests. The startup reload policy also preserves queued
+streams while retaining ordinary reloads after intro, without music, and when
+console music is disabled; both MCP/SRG sound-handler hooks verify.
 
-The complete automated suite passes **250 tests**. Updated PS4 crafting tests
-require exactly 16 distinct modern dye items in both color orders. Former dye
-materials are rejected for banner plans, wool/bed recoloring and native firework
-star/fade recipes. Modern dyes retain existing item names and explosion data.
+Startup checks cover Forge's shared splash with OptiFine G5 and the main-thread
+fallback without OptiFine. Actual native playback begins while the rating card
+is displayed. The same stream UUID/source and instance continue through Mojang,
+4J, the main menu and the transition checks. The fallback allows sound-engine
+initialization during its intro and renders any remaining timed frames at
+finish; both paths retain the opaque 4J hold and hidden cursor. Sound definitions
+still refresh during startup, but the active engine survives. Ordinary later
+reloads retain the native engine reset.
 
-The selector fix changes render order: draw the row first, then the focused
-selector and its item models. Original artwork, slot pitch and transforms are
-unchanged. Native QA checks 72 actual border samples per runtime: the first,
-middle and last columns at 720p, 1080p, 1440p, 4K, 16:10 and 4:3. A before/after
-frame comparison confirms the adjacent square no longer paints over the frame.
+The original 1.8.2 production JAR reproduces the reported sequence: actual
+OpenAL state changes from PLAYING to PAUSED on pause, remains PAUSED at title,
+and returns to PLAYING on world reentry. Its playback clock stays stationary
+in pause/title. Identical MusicRecord identity alone did not catch this issue
+in the earlier transition checks.
 
-Native requests also bypass the selectors to verify 28 obsolete-material dye
-requests are rejected without consuming items. The four ordinary recipes that
-turn those materials into separate dye items still succeed. Updated full banner,
-firework and dye transactions pass with modern dye ingredients.
+Native 1440p OptiFine G5 checks of the final production JAR inspect the stream's
+UUID, native OpenAL source, PLAYING/PAUSED state and advancing playback clock.
+The same stream advances through menu → world → pause → title → world. A native
+looping world effect pauses independently; leaving the world stops it and clears
+its queued resume entries. Relative music volume updates while paused. A forced
+end through the native sound handler exercises completion and the existing
+playlist delay/next-track path while the world remains paused. The test world
+saves and the client exits normally. The production main/add-on JARs also start
+and stop normally on a dedicated Forge server.
 
-The 2.3.0 results below describe that release; its old dye aliases are removed
-in 2.3.1. Updated native checks use modern black, blue and white dye items.
+All 579 source assets, every sound recording, and shaderpack LCE Look 1.1.1 are
+byte-identical to 1.8.2. Prior scaling, startup, UI and network evidence below is
+retained; those unaffected features were not all rerun. SDL input is simulated,
+OpenGL is software-rendered and OpenAL uses null output. Physical audio hardware
+and controllers were unavailable.
 
-## 2.3.0 PS4 banner, fireworks and dye crafting
+## Previous 1.8.2 validation
 
-The complete automated suite passes **248 tests**, including 17 new PS4 crafting
-checks. These cover source pattern groups/rows, personal/table restrictions,
-exact multi-layer allocation and shortages, existing banner NBT, six-layer limits,
-invalid patterns/colors/dye material requests, material variants, native firework
-shape/fade/flight data, color mixing, wool/bed recoloring, original palette order,
-menu transforms and imported artwork channels.
+# Legacy Console 1.8.2 validation
 
-Native QA uses the production JAR on Forge 37.1.1 / Java 17 / OptiFine H1 with
-LCE Look 2.0.0, and Forge 37.0.103 / Java 16 without OptiFine. It checks:
+152 automated tests pass on Java 8 / Minecraft 1.11.2 / Forge 13.20.1.2588.
+The new regressions verify the real PS4 recording ends at zero, all samples
+before its final 32 frames remain identical, and the final local discontinuity
+falls from 112 PCM units to at most 6. Whole, streamed and mixed reads produce
+identical output; no ramp is applied at intermediate chunk boundaries. Existing
+coverage verifies the raw source hash, duration, native rate, equal left/right
+channels and unchanged output for the other five effects and ordinary OGGs.
+The optional compatibility add-on has 13 passing tests.
 
-- Creating and copying banners; selecting a banner before editing; staging and
-  undoing across groups; a six-layer cap; exact ink/material consumption; returning
-  to the base group after creating; and full-inventory rollback with no lost items.
-- A staged red/red/blue star, preserving the first color when the selector changes;
-  one shape, unique glowstone/diamond effects, reverse-order removal, exact
-  explosion NBT, fade preservation, three-gunpowder maximum and three-rocket output.
-- Recoloring named wool, beds and shulker boxes through the lapis alias, preserving
-  item NBT; same-color rejection; and dyeing leather chestplates and horse armor.
-- No stale crafting sound on side-tab switches and no controller cursor in these menus.
-- Real rendered frames at 1280×720, 1920×1080, 2560×1440, 3840×2160,
-  1600×1000 and 1024×768, plus a successful personal 2×2 material-pattern craft.
+A native 1440p OptiFine G5 client uses the production reobfuscated JAR, simulated
+SDL input and OpenAL null output. Checks inspect the actual sound-library PCM
+buffer and native OpenAL size/rate/channel metadata, confirming the expected
+centered stop-ramped output reaches OpenAL. Initial main/pause/crafting focus
+remains silent; moving to a different choice dispatches one focus cue. The
+isolated test world saves and exits normally. The final main/add-on JARs also
+start and stop together on a dedicated Forge server.
 
-The portable extraction script reproduces every hash in all 39 crafting resource
-files. Release checks verify archive CRCs, Java 16 bytecode and the absence of QA,
-Minecraft, OptiFine and PS4 executable/media files in the downloads. These are
-source-derived and native Java checks on Linux software OpenGL, not measurements
-from a running PS4 console or physical controller hardware. See
-[PS4 crafting provenance](docs/PS4-CRAFTING.md) for platform adaptations.
+All 579 source assets, including every sound recording, remain byte-identical
+to 1.8.1. LCE-AUDIO.json adds the pinned Orbis Miles header reference and explains
+the playback-only adaptation. Shaderpack LCE Look 1.1.1 is unchanged. Prior
+startup, resolution, gameplay and network evidence below is retained; those
+unaffected features were not all rerun for this audio change. Physical speakers
+and controllers were unavailable; software buffer checks do not establish
+perceived audio quality on the user's hardware.
+
+## Previous 1.8.1 validation
+
+# Legacy Console 1.8.1 validation
+
+150 automated tests pass on Java 8 / Minecraft 1.11.2 / Forge 13.20.1.2588.
+The focus cue PCM is pinned to the decoded active PS4 bank recording's SHA-256,
+11,822-frame count, 44.1 kHz sample rate and native pitch bounds. Existing
+centered playback tests still cover all six cues. New regressions cover silent
+initial highlight/submenu entry, stable button IDs across redraw/rebuild,
+controller-to-pointer changes, the held 4J logo and preservation of the fallback
+intro-completion sentinel. The optional compatibility add-on has 12 tests.
+
+Native checks use production classes with a development-only SDL input fixture,
+actual keyboard/mouse events, software OpenGL and OpenAL null output. A test-only
+loading delay holds the splash long enough to inspect its post-intro state;
+this delay and all agent classes are excluded from the mod JAR. Both Forge's
+shared-context splash with OptiFine G5 and its main-thread fallback without
+OptiFine retain the original 4J image, full opacity and hidden loading cursor.
+The normal finish/GL/cursor handoff then reaches the main menu. No progress
+panorama or final-logo fade-out is shown.
+
+The runtime checks count actual SoundHandler dispatches: initial main/pause,
+personal/table crafting and submenu selection are silent; the separate opening
+press cue still plays once for pause/crafting. Each controller/keyboard button
+change produces one focus cue, wrapping included. Stationary redraws do not add
+cues. A physical pointer entering another button produces one cue. The active
+PS4 focus WAV loads into two native OpenAL channels with identical PCM samples.
+GUI textures, blue/yellow highlights, logo assets and layout remain unchanged.
+
+The main 1.8.1 and compatibility 1.2.1 production JARs start and stop together
+on a dedicated Forge server. Network packets and crafting handlers are unchanged.
+This fixes audio selection/dispatch and startup presentation; earlier scaling,
+creative, minecart, music and shader validation below is retained evidence.
+Physical sound hardware and controllers were not available.
+
+## Previous 1.8.0 validation
+
+# Legacy Console 1.8.0 validation
+
+143 automated tests pass on Java 8, Minecraft 1.11.2 and Forge 13.20.1.2588.
+New coverage includes all six LCE PCM waves, exact input/output samples and
+centering, source cue levels/pitch ranges, the 22-track shared pool, bounded
+heard-track retries and resets, source frame delays, the 60 Hz audio clock
+at 20/60/240 Hz callers, paper-doll state timers, splash date selection,
+five firework presets, exclusion of the later ominous banner, and the
+world-load sound hook. A Forge event regression confirms that note-block
+sounds in the RECORDS category do not take ownership of background music;
+actual jukebox records do. The optional compatibility add-on has 11 tests.
+
+Native checks use production reobfuscated classes with a development-only
+raw SDL-state agent, actual keyboard/mouse input, software OpenGL and OpenAL's
+null output device. The agent is excluded from production JAR classes.
+At 1440p with the supplied OptiFine HD U G5, checks cover single pause/crafting
+opening cues, successful crafting, 933 valid creative models including all
+five firework presets and no ominous banner, cart boarding while holding Ride,
+native stick movement, blocking R3/jump dismount, fresh L2 exit, and preserving
+the same music instance across world load and exit. Crouch/flight paper-doll
+renders and hiding the model in menus were checked.
+
+Final resolution checks cover 1280x720 and 3840x2160 with G5, and 1920x1080
+without OptiFine. All use the 640x360 logical canvas, neutral-controller startup
+focus with the cursor hidden, original source splash text, animated player,
+personal crafting and normally saved world exit. The no-OptiFine client exposes
+12 ordinary Graphics settings with no shader controls. All six sound buffers
+report two native OpenAL channels with identical left/right PCM samples.
+
+The source's random 0..3599 audio-frame delay is retained. PS3/Orbis invoke it
+from their presentation loop; the port uses a 60 Hz clock rather than treating
+the old comment as a 20 Hz world timer. A native two-second sample advanced
+120 source frames; random completion
+delays stayed in the source range. Minecraft's installed track assets are
+referenced. The original 579-source-asset provenance set now comprises 327
+unchanged copies, 248 lossless bitmap exports, three decoded XMA waves and
+one extracted loading-tip file. Re-running the LCE sound importer reproduced
+the six waves, event definitions and audio provenance byte-for-byte. No
+Legacy4J sound recording hashes remain among active packaged resources.
+
+The main 1.8.0 and add-on 1.2.0 production JARs start and stop normally on a
+dedicated server. Packet formats and server craft validation remain unchanged;
+previous mixed-client network tests below are retained evidence. The shaderpack
+remains byte-identical to LCE Look 1.1.1. Existing glyph/font/UI artwork, tab
+geometry and blue/yellow menu highlights remain unchanged.
+
+These are a Java adaptation of the cited C++ behaviors. Native 1.11 cart
+physics are retained, and high resolutions scale the 1080p source layout.
+Playback sample/layout checks do not establish physical speaker, controller,
+monitor or GPU-driver behavior. Physical hardware was not available.
+
+## Previous 1.7.3 validation
+
+# Legacy Console 1.7.3 validation
+
+124 automated tests pass on Java 8 / Forge 13.20.1.2588 / Minecraft 1.11.2.
+Six added regression tests cover all native mipmap levels in both directions,
+the optional G5 mipmap-type domain, 5% continuous brightness changes, exact G5
+AA/AF value sets, and endpoint/zero-direction behavior. The compatibility
+add-on has ten passing transformer tests, including the new 1.7.3 fixture.
+
+The original 1.7.2 production JAR reproduces the reported problem: a right
+press at Mipmap Type: Linear or Mipmap Levels: 1 leaves both values unchanged.
+Its normalized 5% movement snaps back to the original discrete value.
+
+The final production 1.7.3 JAR is checked in an isolated 1440p G5 client with
+a development-only raw SDL-state agent and actual keyboard/mouse events. Native
+checks cover every mipmap type/level in both directions, mouse track positions,
+all native AA/AF steps, reopening settings with the chosen values, shader
+compatibility messages, and the shader Gamma slider's change callback. A
+separate client without OptiFine checks the ordinary Graphics mipmap control
+and that optional OptiFine menus remain absent. Client instances exit normally.
+The production add-on and main JAR are also checked at dedicated server startup.
+
+The shaderpack and all 579 imported source assets remain byte-identical to
+1.7.2. This release changes slider input/callbacks and version metadata. The
+previous 720p/1080p/1440p/4K glyph-layout checks below are retained evidence;
+they were not repeated for this settings change. Controller states are simulated
+and rendering uses software OpenGL, not physical controller/GPU hardware.
+
+## Previous 1.7.2 validation
+
+# Legacy Console 1.7.2 validation
+
+118 tests pass on Java 8, ForgeGradle 2.2, Minecraft 1.11.2 and Forge
+13.20.1.2588. Eight added tests cover the original runtime bitmap metrics,
+alpha-only upload, exact cell bearings and advances, actual visible-ink
+centering for capitals and descenders across all glyph families/scales,
+label-to-symbol gaps, source atlas/metrics agreement, fallback glyphs, the
+three-state crafting panel cycle and prompts, and original description strings.
+
+The new Mojangles7 PNG is copied byte-for-byte from the pinned LCE source.
+All 578 previously imported assets remain unchanged. LCE-PROMPT-TEXT.json
+records the new atlas, generated metric/description hashes and C++ references.
+
+Native checks use the production reobfuscated JAR with the supplied OptiFine
+1.11.2 HD U G5 and the development-only SDL-state agent, excluded from the
+release. Each of PS4/DualSense, PS3, Xbox 360 and Xbox One is selected through
+actual automatic controller-family detection. At 1280×720, 1920×1080,
+2560×1440 and 3840×2160 the recorded rendered text ink centers match the
+original glyph frame centers; visible gaps include the original letter bearing
+and two-source-pixel TextField inset. Both personal and table crafting render
+correctly. Square cycles Inventory → Description → Ingredients without crafting
+or consuming items, Triangle does not filter, and a single Create consumes an
+ingredient. Both real How to Play screens render through a development-only
+screen-opening fixture. Client instances exit normally after returning to title.
+
+The 1.1.2 compatibility add-on is tested with the final main JAR at dedicated
+server startup and with nine transformer tests. Network and recipe validation
+handlers are unchanged. These checks use simulated pad states and software
+OpenGL; physical controllers and original console hardware were unavailable.
+Native screenshots and source-coordinate checks do not establish identical
+full Iggy text rendering. The existing shaderpack 1.1.1 is unchanged.
+
+## Previous 1.7.1 validation
+
+# Legacy Console 1.7.1 validation
+
+## Glyph layout checks
+
+110 tests pass on Java 8, ForgeGradle 2.2, Minecraft 1.11.2 and Forge
+13.20.1.2588. Eight added tests cover the actual SD/HD normal tooltip frames,
+separate source layers and negative bounds; source-coordinate placement at
+720p; shared baselines even when A is hidden; action order and label-dependent
+widths; two trailing spaces; every family/action's real PNG and proportions;
+and edge clearance at automatic factors 2/3/4/6.
+
+143 new original bitmaps and their source movie/RGBA hashes are recorded in
+LCE-GLYPHS.json. All 435 previous imported assets are unchanged. The 18 new
+HD Orbis tooltip/supplemental bitmaps match independent FFDec RGBA exports.
+The import tool preserves exact source transforms, including tiny authored
+fixed-point scale differences; it does not resize or redraw the artwork.
+
+Native checks use the production reobfuscated JAR with the supplied OptiFine
+1.11.2 HD U G5 and a development-only SDL-state agent. The agent is excluded
+from the released JAR. Tests verify both personal and table crafting, paired
+bumper glyphs/Change Group, footer coordinates/dimensions from the source,
+HUD, inventory, pause, world menus, Control options, and both How to Play pages.
+Keyboard/mouse events perform option-list paging. At 4K the development fixture
+opens the real How to Play screen directly for the visual checks; the production
+screen constructor and rendering still run unchanged. Controller
+state injection selects the connected family and validates glyph rendering.
+Each of PS4, PS3, Xbox 360 and Xbox One is selected through actual automatic
+controller-family detection. Native screenshots cover 1280×720, 1920×1080,
+2560×1440 and 3840×2160, with the same 640×360 automatic canvas. The neutral
+controller still starts with Play Game focused and the cursor hidden.
+
+Java renders labels and supplies their widths; these checks do not establish
+identical LCE font rasterization. Physical controllers and console hardware
+were not available. Existing shaderpack 1.1.1 is unchanged.
+
+## Previous 1.7.0 validation
+
+# Legacy Console 1.7.0 validation
 
 ## Automated checks
 
-`gradle build joinAddonJar` completes compilation, Mixin annotation processing, JAR
-reobfuscation, add-on reobfuscation and **231 tests**. Tests cover the retained
-layout/input/asset regressions, native-registry filtering of the supplied
-Legacy4J item data, and world-origin/difficulty/hardcore policy persistence
-and migration. They do not measure pixel equivalence with a running console.
-
-## 2.2.1 offhand maps and world options
-
-The new seed-policy regression covers a blank enabled Legacy seed, the checkbox
-being off, other world types, and explicit seeds including zero, negative values,
-text and whitespace. The complete suite passes with 231 tests and no failures,
-errors or skips. Both mod and add-on are reobfuscated successfully.
-
-Native Forge 37.1.1 / Java 17 / OptiFine H1 reproduced an offhand map sampling the
-item atlas when the main hand held a block or sword with LCE Look enabled. The
-final alpha-state flush guard renders the expected test map with a stone block,
-diamond sword, torch or shield, an empty main hand, maps in both hands, and a
-two-handed main-hand map. Shaders OFF also renders correctly. The faint blank-map
-checker remains confined to its inset image and the coordinate paper remains
-plain. LCE Look stays at 2.0.0; this fix is in the mod's OptiFine bridge.
-
-Native 1080p and 720p captures show World Type, World Size and Biome Scale stacked
-with matching widths, inside the existing frame. Controller left/right changes
-each slider and Cross/A is consumed without changing it. Find Balanced Seed uses
-the existing original checkbox/tick sprites. An injected controller Cross press
-toggles it without opening a search. Its preference and manual WUBZY/0 seeds
-survive leaving and reopening the options; explicit seeds disable the checkbox.
-Clearing a manual seed restores the previous checkbox preference.
-
-With a blank seed, Create New World opens the asynchronous search. Cancel returns
-to creation without launching. A subsequent completed search creates a Classic,
-Small-biome Legacy world with recorded seed 3321319428232652063, present in the
-saved generator codec. The chosen seed updates both the input and the backing
-creation model before the parent screen is reinitialized.
-
-A final Forge 37.0.103 / Java 16 run without OptiFine also renders the offhand
-map correctly beside a stone block and opens the stacked options with a working
-checkbox. The optional bridge resolves to a no-op when OptiFine is absent.
-
-These checks use Linux/Mesa software rendering and injected controller samples.
-They do not replace physical-controller, hardware-GPU or console comparisons.
-The native fixture, saved worlds and OptiFine/game binaries are excluded from
-all release archives. Source references are in MAP-WORLD-OPTIONS-221-REFERENCE.json.
-
-## 2.2.0 ocean boundary, biomes, structures and seed options
-
-The thirteen tests added since 2.1.0 cover Medium/Large biome-scale reference vectors,
-original balanced-seed categories/scores, finite structure candidates, original
-mineshaft graphs, original template hashes/loading, captured village processors,
-asymmetric desert/grass surface columns, jigsaw replacement states and shipwrecks.
-Exact native comparisons include 24 scale rectangles, six balanced predicates,
-36 candidate cases, 546 mineshaft pieces across three graphs and four shipwreck
-constructor choice cases. All 450 original Overworld templates load, and every
-one of their 41 distinct jigsaw replacement strings parses under 1.17.1. Explicit
-regressions cover old wall booleans and the original truncated savanna road name.
-
-Native Forge 37.1.1 / Java 17 / OptiFine H1 checks create a Classic world with
-seed 123456789 and a Large world with Medium biome scale and recorded seed
-3530508963576622004. Across the two worlds, all thirteen supported structure
-kinds produce custom Ps4StructureStart/piece records. Full village footprints and
-a full monument footprint generate. A 92-piece village reloads successfully;
-Medium biome scale and the optional client biome profile survive a save/reload.
-The outside Classic chunk retains exactly 13,824 stone blocks and 2,304 water
-blocks, with no bedrock. The client renders that ocean edge without a striped
-wall, while the server retains finite collision bounds. Controller sliders clamp
-and consume Cross/A, and the asynchronous balanced search returns a seed.
-
-Shipwreck regression tests use WUBZY (numeric seed 82944867), Large world size,
-Small biome scale. Nine previously hovering cliff-edge starts now have hull
-origins below sea level. Fresh native Forge-only / Java 16 generation checks
-include the reported vicinity and a cliff regression: the latter's hull origin
-moves from Y=68 to Y=49 while its original mast remains above the waterline.
-Ship RNG choices match the original PS4 ship-specific region seed.
-The final Forge-only / Java 16 client saves and reloads the WUBZY world,
-receives its Legacy profile again, then loads an existing non-Legacy flat world
-with the profile cleared. Sampling the
-actual rotated footprint is explicitly recorded as a target-runtime correction.
-
-A dedicated Forge 37.0.103 / Java 16 server starts with the matching add-on and
-persists seed 0, Small world size, Large biome scale and structures disabled.
-Its Overworld border is 1,024; Nether and End borders are 59,999,968. A modded H1
-client joins and receives the finite biome profile. A pure vanilla 1.17.1 client
-also joins and renders the terrain without any client mod. These are local,
-offline authentication tests. Vanilla clients keep their native border/tint
-rendering; hiding the wall and PS4 tint lookup require the client mod.
-
-Early native QA caught and corrected a biome-hook descriptor mismatch and an
-incompatible LevelRenderer Mixin route on Forge 37.1.1 / Java 17. The final
-wall-draw hook uses a narrow Forge ASM transformation and does not alter border
-physics or rendering alpha. Harness-only mistakes involving command-centred
-coordinates and a shortcut's seed-zero handling were also corrected. They do not
-change the normal Create World seed handling. No private QA fixture is shipped.
-
-Full final-block equality with PS4 is not claimed. Procedural block placement,
-loot, mobs and some decoration still use target-runtime adapters. Hardware GPU,
-physical controller, macOS and console-side visual comparisons were not run for
-this update. See the generation notes for the precise boundary of the port.
-
-## 2.1.0 finite Legacy Overworld
-
-Seventeen added tests cover the recovered PS4 world-generation components and
-native 1.17.1 integration. JSON vectors come from isolated calls to the original
-unencrypted PS4 routines at the pinned mcps4 revision. Exact comparisons cover
-RNG/permutations, point and octave noise, 25 biome/Voronoi rectangles, ten complete
-finite biome maps (2,601,472 cells), 6,800 density samples, 4,096 surface-noise
-samples, 24 default surface columns plus their next RNG output, and 20 single-
-stronghold positions across five seeds and all four world sizes. Integration
-checks cover generator/biome codecs, explicit seed zero, size bounds, column/
-height agreement, native Nether/End preservation and world-space lava lighting.
-See `docs/LEGACY-WORLDGEN.md` and `WORLDGEN-PS4-REFERENCE.json` for exact coverage
-and the Java adaptations; full PS4 seed-to-block equality is not claimed.
-
-Native Forge 37.1.1 / Java 17 / OptiFine H1 checks use the final production JAR.
-A Classic world with seed 123456789 loads with an 864-block Overworld border,
-native unbounded Nether/End generators, and the expected located stronghold.
-An edge chunk has the finite ocean falloff. The console Create World button
-creates a Small world with numeric seed zero; saving and reopening preserve its
-generator, size and seed. Recreate retains the Classic preset. Simulated controller
-left/right reaches all four size choices, clamps at both ends, and Cross/A does
-not accidentally advance the size.
-
-A reload initially failed an overly strict full-block hash assertion: ordinary
-water simulation added 27 water blocks while stone, bedrock, lava and terrain
-height stayed unchanged. The follow-up persistence check compares solid terrain
-separately from fluid updates. Early private launcher checks also exposed test
-harness ordering errors (loading before the intro completed, and directly loading
-a second world without disconnecting); these were corrected in the private driver.
-They did not require production changes.
-
-The final Forge 37.0.103 / Java 16 client without OptiFine also opens the saved
-Small world, saves and reloads with an identical solid-terrain hash and preserved
-seed/size/codecs, then opens an existing non-Legacy flat world successfully.
-
-A dedicated Forge 37.0.103 / Java 16 server boots with `level-type=legacy`, Small
-size and seed zero, with the 2.1.0 compatibility add-on. The server reports border
-1024 and the expected stronghold. A pure vanilla 1.17.1 client joins and renders
-the generated terrain with no client mod installed. Offline local testing does
-not cover account authentication or public-server deployment.
-
-All native checks use Linux/Mesa. Private launchers, analysis executables, QA
-fixtures, saved worlds and captures are excluded from the release. No PS4 binary,
-Minecraft JAR or OptiFine JAR is distributed in the mod or source archive.
-
-## 2.0.18 maps, multiplayer sleep, bucket prompts, intro and paper doll
-
-Eighteen added regressions cover the 1.11.2 unexplored-map alpha pattern, LCE
-paper-doll view constants/body cancellation, bucket source eligibility, older
-profile shield migration and persistent later opt-out, original sleep message
-wording/new-sleeper tracking, and scene-owned intro confirmations. Intro tests
-cover each logo, held input, loading readiness, complete-intro skipping, release
-ownership and the original timeline/fades.
-
-Native checks use the final production JAR on Forge 37.1.1 / Java 17 / OptiFine
-H1 with the published LCE Look 2.0.0 shader files. A private fixture delays the
-native resource-completion notification to inspect the original rating/Mojang
-fades and full-opacity 4J hold. After actual loading completes, Cross skips from
-the rating card to the main menu. Holding it there cannot activate Play; releasing
-and pressing again opens the Play screen. Final pre-swap captures record the
-actual presented frames, after queued startup/gamma drawing.
-
-Native bucket checks cover empty air, water/lava sources, flowing water, adult
-and baby cows, filled-bucket air and block placement, fish and axolotls. The
-prompts use the native reach/ray trace without performing a pickup or placement.
-Paper-doll probes at four world yaws record the aligned head/body and fixed
-pitch during drawing, followed by restoration of the player's world angles.
-Held-map captures inspect plain paper margins, a confined checker region and a
-known discovered region. The map-only blend pass retains the old faint alpha
-levels that the 1.17 text shader otherwise discards. OptiFine's emulated alpha
-state is saved and restored around the same pass. The bucket, four-yaw pose and
-held-map checks also pass on Forge 37.0.103 / Java 16 without OptiFine.
-
-Multiplayer sleep checks use a real native bed interaction and a second private
-ServerPlayer with an instrumented connection in an integrated world. The sleeper
-receives the original self message; the observer receives the original named
-message. Once everyone is sleeping, no Java counter/skipping announcement is
-added. This is an in-process multiplayer simulation, not a second network client.
-A dedicated Java 16 Forge server also boots with the mod and matching join add-on.
-Source-format sleep messages require the mod on the server; custom non-100%
-sleep rules retain native Java text and time progression remains native.
-
-All captures use Linux/Mesa and simulated controller input. These checks do not
-claim pixel identity with a running LCE console, hardware-GPU coverage or a
-physical-controller test. Private fixtures, captured frames and saved QA worlds
-are excluded from the release. `FEATURES-218-REFERENCE.json` records the pinned
-C++ sources, original paper asset, 1.11.2 checker formula and Java adaptations.
-
-## 2.0.17 sleep warnings and full-width chat backgrounds
-
-Six new regressions cover failed-sleep Component keys, unrelated action-bar and
-chat messages, the original HUD shape colour with opacity preserved, and both
-viewport edges across GUI widths, fractional positions and chat scales.
-
-A native 2.0.16 baseline reproduces the reported problems: a daytime bed warning
-exists only in the action bar, and chat backgrounds span X=12..340 in a 640-unit
-viewport. With 2.0.17, real server-validated bed interactions deliver the daytime
-and nearby-monster warnings into native chat history with their original
-translation keys. Both warning backgrounds span X=0..640 with the original
-HUD fill RGB 51 and default alpha 127.
-
-Granting a real Stone Age advancement produces the native announcement in chat
-with the same full-width background. Native checks cover chat scale 0.5/0.75/1,
-reduced chat width, 1280x720, 1440x900 (16:10), 1024x768 (4:3), and focused chat.
-Turning console HUD off retains Java's native bed-message path. Normal sleeping
-at night and waking through the console sleep screen still work.
-
-These checks use Forge 37.1.1 / Java 17 / OptiFine H1 with Linux/Mesa. Captures
-come from the final pre-swap framebuffer; private probes record the actual chat
-rectangle after its native pose transform. They do not compare against a running
-LCE console or physical hardware. Private fixtures and QA worlds are excluded
-from downloads. `HUD-MESSAGES-REFERENCE.json` records the original C++ path and
-active HUD720/1080 movie background shapes, colour, transforms and hashes.
-Both failed-sleep warnings and full-width backgrounds at reduced chat scale also
-pass on Forge 37.0.103 / Java 16 without OptiFine.
-
-## 2.0.16 multiplayer joining and server text
-
-Six new regressions verify styled/sibling server Components, null and empty
-status placeholders, the unchanged source timer timeline, its 30 fps loop,
-and uniform square size at 720p, 1080p, 1440p, 4K, 16:10 and 4:3.
-
-Native Forge 37.1.1 / Java 17 / OptiFine H1 checks use a real TCP status/login
-endpoint and the actual Join Game button. Version and Players render readable
-text; login renders the console loading view. Mouse, Escape and simulated
-controller Circle cancellation each invoke the native abort callback and close
-the socket. Connection refused and unknown-host failures return to the native
-disconnect screen with no loading cover. A native ConnectScreen fixture holds
-the pre-socket phase for visual inspection of the original timer animation.
-The same status, cancellation and failure checks also pass on Forge 37.0.103 /
-Java 16 without OptiFine.
-
-A successful join to a dedicated Forge 37.0.103 / Java 16 server with the
-production 2.0.16 mod and compatibility add-on reaches the world and retires the
-loading cover from both client profiles. A resized 1024x768 native connection
-view retains its timer, hidden cursor and working footer mouse cancellation.
-Login status remains native; phases without an aggregate
-percentage do not invent progress or delay fast connections. Pre-swap framebuffer
-captures inspect the join details, login view and timer. The existing native
-terrain, save/reload, shuffled-tip and startup presentation are retained.
-
-These checks use Linux/Mesa and a private simulated controller. They do not
-measure equivalence against a running LCE console or a physical controller.
-No private protocol fixture, QA mod or saved world is included in the release.
-
-## 2.0.15 cursor coordinates and standard aspect profile
-
-Thirteen regressions bring the suite to 170 tests. Coordinate checks cover 16:9,
-16:10, 4:3, Retina M1-size framebuffers (3024x1964 and 3456x2234), independently
-changing X/Y density, exact Y round trips, legacy bottom-origin compatibility,
-outside-window item dropping coordinates and zero-size transitions. Layout checks
-cover the 640x480 profile, uniform fallback bounds, original wide anchors, safe
-loading bounds, integer GUI factors, the source 0.6 SD cursor multiplier, settings
-row visibility and HUD safe bounds at small manual scales.
-
-A baseline 2.0.14 native run reproduces the rendering mismatch while the controller
-is active: under delayed native coordinates the virtual pointer is over slot 9,
-but rendering uses (0,0) and reports no hovered slot. The corrected run keeps the
-highlight, carried-item render position and actual clicked slot aligned under the
-same simulated delay and 2x Retina metrics.
-
-Native checks exercise pickup/place-all, splitting/place-one, quick move, a real
-Forge mouse-input handoff, inventory resizing while a slot is hovered, chest and
-furnace transfers, creative and single-preview crafting. Title, settings, world
-list and creation buttons remain within 640x480, 1024x768 and 1280x960 windows.
-Captures inspect the retained original artwork. The runtime profiles are Forge
-37.1.1 / Java 17 / OptiFine H1 and Forge 37.0.103 / Java 16 without OptiFine;
-the final standard-pointer step check measures 0.6 of the wide-profile movement.
-
-These are Linux/Mesa checks with window-point/framebuffer differences and delayed
-callbacks simulated. They do not replace testing on an M1 Pro MacBook, a physical
-controller or macOS. Private fixtures, simulated metrics and saved QA worlds are
-excluded from downloadable artifacts.
-
-## 2.0.14 startup randomization
-
-Three regressions bring the suite to 157 tests. A controlled source-style set of
-random signed sort values verifies the resulting tip order, including both
-integer extremes. Thirty-two deterministic startup seeds produce complete
-permutations and different orders. A counting random source verifies that
-scene changes, timers and wraparound reuse the startup order without drawing
-more random keys. The five scene/timer tests remain, with an explicit ordered
-random-key source where their assertions concern cursor and timing behavior.
-
-The native Forge 37.1.1 / Java 17 / OptiFine H1 probe records the actual startup
-permutation and verifies that short loads, the seven-second transition, world
-entry, OptiFine reloads and saving all consume that permutation in order. Native
-fixtures and captures remain private and are excluded from release artifacts.
-
-## 2.0.13 tip sequence
-
-Five scene-sequence regressions replace the old elapsed-time-only tip-index test,
-bringing the suite to 154 tests. They cover eight short loads consuming all eight
-tips before wrapping, exact seven-second rotation during a long load, continuing
-after the last displayed tip, idle time and timer isolation, adjacent scene starts,
-and empty/single-tip lists. The implementation follows the app-wide cursor in
-`CMinecraftApp::GetNextTip` and the scene-local timer in `UIScene_FullscreenProgress`.
-
-The new native regression uses Forge 37.1.1 / Java 17 / OptiFine H1.
-It exercises repeated short loading screens, a held loading screen
-through its timer boundary, actual world entry/exit and OptiFine reloads. The private
-pre-swap probe records the selected original tip index and text alongside the
-retained progress/cursor/last-frame checks. Native fixtures remain excluded from
-release artifacts.
-
-## 2.0.12 loading screens
-
-Five new regressions bring the suite to 150 tests. They verify the authored 720p
-progress/tip bounds, proportional 720p–4K layout and wide-screen centering, fixed
-texture scale while progress is clipped, native-value clamping, the seven-second
-tip timer, and original bitmap dimensions and SHA-256 hashes.
-
-Native checks use Forge 37.1.1 / Java 17 / OptiFine H1 with LCE Look 2.0.0,
-and Forge 37.0.103 / Java 16 without OptiFine. A private pre-swap probe records
-loading state, native progress, cursor visibility and background samples. The
-checks load a real saved world, exercise a native ProgressScreen at 37%, trigger
-OptiFine's actual Anisotropic Filtering reload, then use Pause → Exit Game →
-Confirm to save and leave. The Forge-only profile uses a native resource reload.
-Both profiles must return to their settings/title screens and retain the cover
-on the reload's final frame after the native overlay removes itself. Loading
-captures inspect the original bar, tip-panel borders and retained Java logo.
-No full solid-red Mojang background is present in sampled loading frames; the
-native cursor stays hidden. Native save phases expose no aggregate percentage,
-so they retain an empty bar rather than reporting simulated progress.
-
-These Linux/Mesa captures and the layout/asset tests do not measure pixel
-identity with a console or hardware-GPU behavior. Native QA fixtures and
-captures remain private and are excluded from the release.
-
-## 2.0.11 trading display and stock
-
-Seven new unit regressions bring the suite to 145 tests. They cover the eight-cell
-minimum, unaffordable offers remaining visible, exhausted leading offers compacting,
-original server-index retention, restock order and selector columns, all-exhausted state,
-scrolling beyond eight, the source header wording and original bitmap dimensions.
-
-Native checks open a real MerchantMenu, capture the actual heading and enchanted
-book details, verify the original warning bitmap in the rendered image, and inspect
-server inventory after trading. With raw offer 0 exhausted, the first visible offer
-still buys raw offer 1's bread. Restocks restore the original book/bread/torch order.
-All exhausted leaves eight empty cells with no trade target. Ten offers scroll horizontally;
-after filtering raw offers 0 and 4, the selected raw offer 9 still buys an ender pearl.
-The controller cursor remains disabled and inventory cells cannot take focus.
-
-Checks use Forge 37.1.1 / Java 17 / OptiFine H1 with LCE Look 2.0.0 and Forge
-37.0.103 / Java 16 without OptiFine. Captures use Linux/Mesa; these do not claim
-physical-controller calibration or console pixel equivalence. QA fixtures and saved
-worlds remain private and are excluded from downloadable artifacts.
-
-## 2.0.10 creative controls, banner/dye crafting and loom
-
-The suite now has 138 tests. New regressions cover creative single-item pickup,
-whole-stack limits (including 16-item stacks), merging before empty slots,
-full-hotbar replacement, preserved tags, colored-bed dyeing and malformed
-extra-ingredient rejection. The grouping regression now requires honey bottles
-and base banners to be hidden from ordinary crafting.
-
-Native Forge checks exercise actual menu actions and inspect server inventory:
-Cross adds one then merges a second item, Triangle adds a full stack, Square
-clears all nine slots, picking up a hotbar stack works, and outside clicks drop
-all or one carried item. Recipe grouping leaves 16 wool/plank bed creation
-recipes, with no ordinary banner or honey-bottle outputs. Creating a banner
-consumes six wool and a stick. Dye Item consumes a red bed and blue dye and
-creates one blue bed. The native sound-event probe hears the successful craft
-cue once and does not hear it again on crafting group changes.
-
-Loom checks cover empty-slot artwork, normal pattern selection/result pickup,
-one-dye consumption, a flower template and rejection at six applied patterns.
-Visual captures inspect the corrected pattern thumbnails and large preview.
-A white-pixel regression checks the full-bright preview with shaders enabled;
-the GUI draw uses its own texturing pass without mutating world materials.
-The runtime profiles are Forge 37.1.1 / Java 17 / OptiFine H1 and Forge
-37.0.103 / Java 16 without OptiFine, on Linux/Mesa. These checks do not constitute
-physical-controller or console pixel-equivalence testing. The private fixture
-and captures are excluded from release archives.
-
-## 2.0.9 LCE movement-axis deadzone
-
-Seven new regressions bring the suite to 131 tests. They cover the source
-10000/32767 boundary and first representable step, independent axis scaling,
-small lateral deflections while pushing forward, full travel and SDL signs,
-the narrower sprint cone, actual PadState construction, and neutral startup
-states clearing both dedicated movement axes. Menu/look axis tests remain.
-
-The source initialization in Orbis_Minecraft.cpp and the supplied 4J_Input.a
-implementation are checked together; the latter is inspected with symbol-aware
-disassembly. The normalization is per axis rather than radial. The game applies
-the unchanged 0.8 sprint threshold to that processed forward value.
-
-Native comparisons load the released 2.0.8 JAR and rebuilt 2.0.9 JAR using raw
-ControllerState samples passed through the actual PadState constructor,
-ConsoleMovement and LocalPlayer.aiStep. Small +/-0.2 lateral deflections during
-full forward travel have nonzero sideways movement in 2.0.8 and zero in 2.0.9.
-A 32-degree full-circle input remains sprinting in the old build but becomes
-walking with the source filter, retaining sideways input. A 30-degree input
-still sprints. Camera/menu samples remain nonzero at the same small deflection,
-and disabling Legacy Movement restores the old radial gameplay response.
-
-Checks use Forge 37.1.1 / Java 17 / OptiFine H1, plus Forge 37.0.103 / Java 16
-without OptiFine. These are injected raw sample tests on Linux/Mesa, not physical
-controller calibration. The fixture and the original input-library binary are
-not distributed in the release.
-
-## 2.0.8 movement, quantity warnings and pack priority
-
-The build passes 124 unit regressions. New cases cover the exact 0.8 sprint
-boundary, two/four string, split inventory stacks, blank grid cells, strict
-versus flexible ingredients, repeated gunpowder and exact special-crafting tags.
-Pack selection tests cover append priority, removing one pack, reselecting it
-above the others, reopening an ordered selection and clearing the user stack.
-
-Native Forge 37.1.1 / Java 17 / OptiFine H1 checks execute actual LocalPlayer.aiStep:
-sideways input remains 0.4 at forward 0.916515 while sprinting; sideways +/-0.8
-with forward 0.6 switches to walking; exactly 0.8 forward keeps sprinting; pure
-sideways input walks. Disabling Legacy Sprinting retains Java's continued sprint
-at the tested 0.6 forward impulse. The same direction and shortage smoke checks
-run with Forge 37.0.103 / Java 16 without OptiFine.
-
-The actual white_wool_from_string recipe, with two string in inventory, produces
-[red, red, clear, clear] in both personal and table previews. Captures verify the
-red squares under the string sprites. A server craft request is rejected with
-two string; adding two more clears all warnings and crafts one wool, consuming
-exactly four string. Native recipe inputs and server validation stay in use.
-
-Two private format-7 pack fixtures share one text resource; Alpha also supplies
-a unique resource. Selecting Alpha then Beta keeps both selected, loads Beta's
-override and still loads Alpha's unique resource. Reopening the settings list
-preserves the order. Removing Alpha keeps Beta; reselecting Alpha produces
-[Beta, Alpha] and loads Alpha's override. Default clears the user list while
-retaining vanilla and mod_resources. Selection marks and checkboxes are inspected
-in native captures. No fixture packs or QA harness code are shipped.
-
-## 2.0.7 initial native input focus
-
-The 2.0.6 production JAR reproduces the input failure with another X11 window
-holding focus before launch: the game is fullscreen and Minecraft reports its
-window active, but GLFW_FOCUSED is false and real Down/Enter events do not reach
-the menu. The prior startup tests explicitly focused the game before sending
-F11; they verified sizing but did not catch this missing initial handoff.
-
-The fix explicitly calls GLFW.glfwFocusWindow after the prepared startup window
-is shown. It runs only inside the existing one-shot reveal guard. Controller
-polling continues to use the actual GLFW focus state.
-
-Cold starts of the production 2.0.7 JAR use Forge 37.1.1 / Java 17 / OptiFine H1,
-and Forge 37.0.103 / Java 16 without OptiFine. Another native window holds input
-focus before each launch. The game remains hidden until the intro frame is
-ready, then becomes visible, fullscreen and natively focused. Actual Down/Enter
-keyboard events open Help & Options without a click, Alt-Tab or a game-focus
-helper. Deliberately switching focus away afterward leaves it with the other
-window, and keyboard input no longer changes the game menu. Regaining focus
-and toggling F11 preserves the 1280x720 launcher size and 2560x1440 fullscreen.
-The original 113 unit regressions pass. These native checks use Linux/Mesa;
-Windows foreground policy and physical controllers need hardware verification.
-The focus-control window, event observer and private harness are not shipped.
-
-## 2.0.6 startup window presentation
-
-A native GLFW observer reproduces the old 2.0.5 behavior: a visible 1280x720
-window at (0,0), followed by a visible 2560x1440 window, both before the intro
-has drawn its first frame. The constructor and first swap are observed directly;
-checking only the title screen's fullscreen flag would miss this transition.
-
-GLFW ignores the visibility hint when creating a fullscreen window. The fix
-creates a hidden windowed context at the preferred fullscreen dimensions,
-keeps the original launcher dimensions for windowed mode, and enters native
-fullscreen after the first rendered intro frame has been swapped. Both Forge's
-handoff and OptiFine H1's reflected handoff/native fallback are covered.
-
-Cold-start checks use the packaged production JAR with Forge 37.1.1 / Java 17 /
-OptiFine H1, and Forge 37.0.103 / Java 16 without OptiFine. The native window
-is hidden at creation, and its first visible observation is fullscreen with a
-completed intro frame. Rating, Mojang and 4J stages still appear, with rating
-music continuing on the same native channel into the title. F11 restores the
-1280x720 launcher dimensions, then returns to 2560x1440 fullscreen. A later
-resource reload stays visible without replaying the intro. These checks use
-Linux/Mesa; Windows driver-specific presentation still needs user confirmation.
-The private GLFW observer, launcher and captures are excluded from downloads.
-
-## 2.0.5 crafting-family regression
-
-Eight new regressions cover blackstone button placement, Nether fences/gates,
-blackstone-brick aliases, cut/smooth sandstone slabs, all native magenta dye
-recipe names, output-based dye matching, dedicated Fireworks ownership and
-honey bottle placement in Food. The imported Legacy4J JSON remains byte-for-byte
-identical to the pinned reference. The newer supplied Legacy4J list confirms
-blackstone buttons after stone, Nether fences/gates after the Overworld woods,
-and dye matching by output item. Honey is a later-version adaptation: the
-crafting reference omits it, while its creative reference puts it last in Food.
-
-The packaged production JAR runs with Forge 37.1.1 / Java 17 / OptiFine H1.
-The live recipe manager yields 697 regular displayed entries; comparison with
-the earlier 698-entry catalog confirms that only the duplicated ordinary rocket
-entry moved out of the regular columns. All 47 slab outputs, 44 stairs, 9 fences,
-8 gates, 21 walls and 10 buttons are in their reference families. No vanilla
-fallback columns remain. All five magenta recipes share Decoration's dye column;
-honey bottles occupy their own Food column after bread. Both table and personal
-crafting screens open with the corrected grouping.
-
-The Fireworks side tab still builds the native Flight 1 recipe and, with one
-paper and one gunpowder, crafts three rockets through the normal server request.
-Ingredients are consumed and the three rockets appear in inventory. The private
-fixture, recipe dumps and QA world remain outside the release. The shaderpack
-and interface artwork are unchanged in this update.
-
-## 2.0.4 XP pickup regression
-
-The 2.0.3 production JAR reproduces black coal-ore debris with an XP pickup.
-A native particle-pass observer records the pickup (CUSTOM) before TERRAIN_SHEET;
-the lightmap texture falls from 7 to 0 before terrain particles draw. Native
-Forge 37.1.1 iterates an identity-map key set rather than the original render
-order, so this depends on the active particle types and their iteration order.
-
-The fix uses the engine's own RENDER_ORDER for ordinary sheets, retains custom
-types and draws the entity-based CUSTOM pass last. Two regression tests also
-cover custom types with equal values remaining distinct. Native captures compare
-coal debris before and during an XP pickup, including the formerly bad order,
-with shaders OFF and with the released LCE Look 2.0.0 pack. The terrain pass
-keeps its nonzero lightmap during collection. The same scene passes with
-Forge alone, without OptiFine. The controlled pickup is kept
-alive by the private fixture for capture; its renderer is the native XP renderer.
-That fixture, render-state observer and test world are excluded from downloads.
-
-## Retained 2.0.3 Java 17 and OptiFine repair checks
-
-The uploaded user log identified Java 17 / Forge 37.1.1 / OptiFine H1. The
-unchanged 2.0.2 release reproduces the same `PermittedSubclasses requires ASM9`
-warning and skips its LoadingOverlay mixin under Java 17. That target is now
-removed. The replacement uses Minecraft.setOverlay and the main render loop;
-its draw is queued after the native framebuffer blit and uses Minecraft's
-GUI projection before the window swaps. The native loading lifecycle and
-error handling continue to run.
-
-Cold-start captures cover the original rating/Mojang/4J artwork, with no
-native red loading frames. Early OpenAL observations confirm music at the
-rating while sound definitions are still loading, and the same instance and
-channel at the title. A test explicitly starts Java menu music with LCE music
-disabled, then enables LCE music and checks that only its channel remains.
-The default Java music scheduler is bypassed while LCE owns playback.
-The independent music pump follows the native stopped-channel check; eight
-short OGG streams reach EOF and release their channels without refilling a
-finished stream.
-
-OptiFine H1's patched ParticleEngine is inspected directly: both its Forge
-sprite-update branches construct a TerrainParticle but omit enqueueing it.
-The compatibility fix adds that same particle after the successful sprite
-update, scoped to H1 and that reflected method. Native checks confirm 64 debris particles for a full stone-block break, one
-mining-hit particle and 150 separately spawned flame particles with Shaders
-OFF. Presented-frame captures show the debris. The active shader-pack label
-is checked both by its runtime green color and a screenshot. The unmodified H1 and Minecraft binaries are not redistributed.
-
-The earlier Forge 37.0.103 / Java 16 baseline remains supported. Current
-checks run on Forge 37.1.1 / Java 17 with H1, plus a Forge-only launch.
-
-## Retained 2.0.1 native repair checks
-
-The 2.0.1 startup timing has been superseded by the loading-phase checks above.
-The retained first-run control migration saves Auto-Jump Off and tutorial step NONE.
-
-Native menu checks cover brightness dragging, Mipmap Type changing in both
-directions, Quality/Video navigation, shader selection, Old Lighting changes,
-shader Gamma increments of 1%, mouse dragging, persistence on reopening and
-returning through nested shader menus. Auto-Jump can be enabled in Control,
-remains enabled on reopening and can be turned off again. Graphics and
-Control screenshots confirm the original panel backgrounds.
-
-New recipe regression checks use the actual 1.17.1 registry to place white
-wool/recolors in one Decoration column and all candles in a separate column,
-and exclude waxed copper outputs from the crafting list. The source listing
-bytes are retained; these are compatibility mappings for changed IDs/tags.
-Controller pitch tests cover up/down and the explicit inversion option.
-
-The live recipe manager confirms 16 wool recipes and 17 candle recipes in
-separate Decoration families, no waxed-copper output in any crafting tab,
-and four crafting side tabs. Cartography remains accessible. A native player
-turn confirms up/down signs and the inversion option. Explicitly enqueued
-Java tutorial/recipe toasts stay suppressed; chat and advancement screenshots
-confirm their dark text backgrounds and the retained notification panel.
-
-The music continuity check follows the same SoundInstance, native channel and
-OpenAL source from the title through actual world loading, Escape pause,
-resume and return to the title. The source stays AL_PLAYING at each point.
-Music buffer servicing runs on the native sound executor at 20 Hz independently
-of blocked/paused game ticks; playlist choice and source timing are unchanged.
-These audio checks use OpenAL's null output, rather than a physical speaker.
-
-## Port baseline native game checks
-
-The following workstation/map/compatibility checks were established for
-2.0.0 and retained for the unchanged server mechanics. The 2.0.1 changes to
-these paths are client-side grouping and menu integration; the add-on is
-rebuilt with matching version metadata and retains its existing protocol.
-
-The reobfuscated release mod was launched in a separate, real Forge 1.17.1
-installation with H1, using Java 16 and Mesa software OpenGL on Linux.
-The dedicated server also boots with the release mod and join add-on.
-
-The optional add-on was checked with a real vanilla 1.17.1 client and a Forge
-37.0.103 client whose mods folder was empty. Both join and open the normal
-Java crafting-table screen. A matching Legacy Console + H1 client also joins
-and crafts through the console interface: two log-to-planks transactions
-produce eight planks and leave two of the original four logs on the server.
-The add-on does not bypass another mod's channel or registry requirements.
-
-Native menu transactions checked:
-
-- Personal survival crafting: logs to planks, then repeated stick recipes.
-- Crafting table: nine copper ingots to a copper block.
-- Smithing: diamond sword and netherite ingot to a netherite sword.
-- Stonecutter: stone to chiseled stone bricks, taking the real result.
-- Loom: white banner, red dye and a selected pattern to a tagged banner.
-- Grindstone: enchanted sword to an unenchanted sword, taking the result.
-- Cartography: enlarging, naming and taking a map. Saved map data confirms
-  scale 0 remains unchanged, scale 1 uses its fixed-grid center (576,576),
-  and the test player's location (600,600) is inside the resulting map.
-- Brewing: real block/menu opens with water, nether wart and blaze powder;
-  the native brewing block entity retains its fuel requirement.
-
-The creative catalog was inspected for deepslate, copper, amethyst, fireworks,
-netherite and Elytra ordering. The title uses the installed 1.17.1 panorama.
-Resolution checks exercise native framebuffers at 1280x720 / scale 2,
-1920x1080 / scale 3, 2560x1440 / scale 4 and 3840x2160 / scale 6.
-
-Shader programs load in the Overworld, Nether and End. The retained display
-gamma bridge, held-map adaptation and original HUD resources are checked in
-the same native runtime. See the shaderpack's TESTING.md for its scope.
+102 tests pass on Java 8 / ForgeGradle 2.2 / Minecraft 1.11.2 / Forge
+13.20.1.2588. Added checks cover Auto factors 2/3/4/6, HUD720/HUD1080 normal
+scene geometry and safe zones, canonical controller positions and stick signs
+across five families, neutral-startup suppression that preserves connection
+identity, glyph-family detection, and LCE menu repeat timing (300/100 ms).
+ASM verification checks the ScaledResolution constructor hook as well as the
+existing loading, boat and shield hooks. Native SDL2 initialized and loaded
+the bundled updated GameControllerDB without a physical controller.
+
+## Source/artwork verification
+
+121 added assets are original-source PNG copies or lossless LCE SWF bitmap
+exports. All 314 previous imported files remain unchanged. Source checksums,
+raw RGBA export checksums, dimensions and symbol IDs are recorded in
+LCE-DISPLAY-CONTROLLERS.json. All 18 HD Orbis decoded bitmaps were also
+compared byte-for-byte in RGBA form with independent FFDec exports, including
+the indexed-colour/premultiplied-alpha images. Java resource destinations are
+lowercase while upstream paths retain their original case.
+
+## Native client checks
+
+An isolated client instance protects the previous installation, settings,
+OptiFine JAR and saves. Tests use the production reobfuscated JAR, bundled
+native SDL2 and software OpenGL. Controller states are simulated at the SDL
+backend boundary, so actual menu/input/render/network paths still execute.
+OptiFine is the supplied 1.11.2 HD U G5 build.
+
+- A fresh 4K startup recorded **323 native X cursor samples**, all invisible
+  through loading and the first main-menu draw. Real mouse movement restores
+  the pointer; reconnecting a neutral controller hides it again without a press.
+- A connected neutral pad activates navigation on startup without a button
+  press, with Play Game alone focused and the native X cursor fully invisible.
+- Manual PS4, PS3, Xbox 360 and Xbox One choices update prompts and How to Play.
+  Hot-plug tests detect DS3, DS4, DualSense, Xbox 360 and Xbox One names.
+- Native survival HUD, armour, health, food, XP, item stacks/counts, hotbar
+  selection, inventory, personal crafting, pause, scrolling Control settings
+  and How to Play are captured for resolution checks.
+- Native resolution checks: **1280×720, 1920×1080, 2560×1440 and 3840×2160**.
+  Auto yields a 640×360 canvas at all four sizes.
+- The one-time Auto migration is saved after Forge finishes loading; closing
+  and restarting retains Auto instead of restoring the old options value.
+  Button geometry is 225×20 GUI units, fixed normal tint is 67%, and removed
+  size/brightness keys do not remain in the config.
+
+At software-rendered 4K, short simulated controller pulses were sometimes missed
+between slow frames; queued keyboard events finished the Control/How to Play
+visual checks. This run does not measure physical controller latency.
+
+Physical Xbox/DS3/DS4/DualSense controllers, Windows/macOS drivers, Bluetooth
+and rumble were not hardware-tested. SDL2 is retained; this is not an SDL3
+migration. Original art/scene coordinates do not constitute a claim that every
+Java screen is pixel-identical to a running LCE console. Java-specific HUD
+fallbacks are described in README.md. Shaderpack 1.1.0 is unchanged.
+
+## Mixed-server regression
+
+Legacy Join Compatibility 1.1.0 was tested on a dedicated Legacy Console
+1.7.0 server with three concurrent clients: genuine vanilla, Forge-only and
+matching Legacy Console. Native clients crafted two planks into four sticks;
+the console client crafted 64 planks into 62 planks plus four sticks. Results
+were verified in saved server NBT. The console client had neither OptiFine nor
+the server add-on installed, also checking this build's non-OptiFine path.
+All clients and the server exited normally. The original packed-client
+installation and its preferences were not modified; tests used an isolated
+client directory. The display was restored to 2560×1440 afterward.
+
+## Previous 1.6.15 validation (retained)
+
+# Validation — version 1.6.15
+
+Minecraft Java 1.11.2, Forge 13.20.1.2588, Java 8. Linux x86-64,
+Temurin 8u512 and software OpenGL at **2560×1440**.
+
+## Automated checks
+
+`gradle test build -x getAssets` completes, including `reobfJar`.
+**94 JUnit tests pass: zero failures, errors or skipped tests.**
+
+- 10 native crafting transactions; 5 capacity/allocation cases.
+- 4 dynamic recipe cases: leather NBT, exact-NBT inputs, fireworks and banners.
+- 3 catalog/order cases, including the six invalid bark-log metadata variants.
+- 3 trade cases: payment/stock, rollback, and cumulative cost-warning indicators.
+- 1 selected-book description case checking Protection IV and Unbreaking III.
+- 3 persistent world-origin policy cases.
+- 6 movement/input, 4 held-crafting, 4 focus and 2 creative pagination cases.
+- 1 common/server bytecode contract protecting dedicated-server loading.
+- 14 map tests: finalized IDs/scales, copies, full inventory, ownership,
+  explorer/max-size rejection and repeated crafting. Grid checks cover 160
+  native/legacy source-corner transactions, 140 signed/exact-boundary positions
+  and 48 neighboring-tile upgrades. Repeated zoom preserves tracking across NBT
+  save/reload. Fifty edge-marker positions check offhand/server-tick arrows,
+  true outside dots and yaw, with disabled-tracking/dimension/other-icon guards.
+- 2 LCE coordinate cases covering negative fractions and large signed values.
+
+- 6 audio cases decode all seven original recordings, verify exact dual-mono
+  samples, stereo channel averages without overflow in either byte order,
+  streaming chunks, native music/world decoding and failed-resource handling.
+- 2 layout cases compare Help & Options dimensions/pitch/origin at 1440p 4×
+  and Auto across short/long lists, and reserve space for native confirmations.
+
+- 4 use-buffer cases cover a held wake press, early release and deliberate reuse,
+  restarting the delay at the sleep-to-awake transition, and clearing it on a
+  world change.
+
+- 3 menu-close buffer cases cover the ten-tick gameplay gate, holding confirm
+  beyond its expiry without jumping, release/fresh Jump, and world-change reset.
+
+The three obsolete free-fuel compatibility tests are removed with that handler.
+
+- 2 texture regression cases check original arrow samples (198/139/255)
+  against Java's unwanted gamma conversion, and preserve RGB/alpha overrides.
+
+- 4 boat input cases cover held Sail/Exit, fresh-press gating, world/menu resets
+  and analog native thrust coefficients.
+- 2 startup timeline cases check the 30-fps stage boundaries and nine-frame fades.
+- 4 ASM integration cases transform the actual pinned Forge/Minecraft classes,
+  run ASM BasicVerifier over every method, and verify preserved splash locks,
+  both context cleanup paths, Display.update, thread join, native F11, early
+  fullscreen assignment and the native boat fallback.
+
+- 4 hotbar repeat cases check the source's immediate press, 300/200 ms
+  boundaries, both direction wraps through native InventoryPlayer, simultaneous
+  left priority, release, direction changes, slow frames and menu/focus gates.
+- 1 additional ASM case checks the shield tick/release/manual-use hooks on the
+  actual pinned Minecraft bytecode, preserving native block interaction. All
+  transformed methods still pass ASM BasicVerifier.
+
+The development agent only supplies raw SDL states and reads observations.
+It does not implement or patch crafting, rendering, menus or server behavior.
+Its source is included for development; its classes are excluded from the JAR.
+
+## Production client checks in 1.6.15
+
+- Production reobfuscated JAR with OptiFine G5, at **2560×1440**, **4×** and
+  **Auto/6×**: Control shows Crouch to Shield as a normal 225×20 entry, with
+  the existing blue highlight and vertical scrolling. Off is the default;
+  L2 raises shields normally until the option is enabled.
+- Enabled: standing L2 does not raise a shield. R3 toggle-crouch and physical
+  keyboard Sneak raise it without Use being held. Client and integrated server
+  agree on active hand and actual blocking, for both mainhand and offhand.
+  Equipping shields in both hands selects offhand first.
+- A fresh attack releases automatic blocking and sends a native swing. Bow
+  use takes the main hand, fires a real arrow and consumes one arrow, then
+  automatic shielding can resume. Selecting a non-shield mainhand slot or
+  standing releases it. Pause releases automatic ownership; resume buffers
+  keep their priority.
+- Holding each bumper cycles all nine slots, wraps in both directions, and
+  stops on release. Actual native held-item-change packets record order and
+  dispatch times; server selection matches. Slow software-rendered frames can
+  delay dispatch. The pure timer tests enforce the exact 300/200 ms source
+  boundaries and prevent catch-up bursts.
+- A second launch without OptiFine verifies saved option persistence, matching
+  simultaneous bumper left priority, and a held menu bumper remaining gated
+  until release. Creative R3 flight descent and boat Sail/Exit work without
+  triggering shields or interfering with the existing exit-use guard.
+- Existing startup/fullscreen/cursor, interface artwork, map/world policy and
+  other gameplay classes are unchanged. All 314 imported reference files keep
+  their hashes. No new artwork is introduced. Six fixture preference files and
+  the separate OptiFine JAR are restored after normal exits.
+- The existing private download Worker is checked through GET/HEAD routes,
+  JAR/source file bytes and production hashes. Browser QA remains unavailable
+  because this managed session has no cua_repl tool.
+
+Inputs are raw SDL fixtures plus native keyboard/mouse events; these checks do
+not claim physical DualSense testing. New source references are pinned separately
+in CONTROLS-REFERENCE.json, preserving the older Legacy4J asset provenance.
+
+## Production client checks in 1.6.14
+
+- The existing 89 tests pass, including an extended ASM check for the cursor
+  begin hook in Minecraft's display creation method.
+- Actual cold starts at 2560×1440 cover the threaded loading path with OptiFine
+  and the disabled-thread main-thread path without OptiFine. The controller is
+  disconnected for startup, so hiding does not depend on controller activity.
+- Native XFixes cursor pixels are inspected while moving the real mouse during
+  each intro stage and loading. The cursor has zero visible pixels throughout.
+- At the main menu, the normal mouse cursor returns. Controller navigation
+  hides it through the existing controller cursor owner; real mouse movement
+  restores it again. Both runs exit normally.
+- All 314 imported reference files retain their hashes; no artwork or boat,
+  gameplay, inventory, menu or controller-cursor code changes. The test client's
+  six preference files and separate OptiFine binary are restored afterward.
+- Worker routes and published JAR/source hashes are checked. Managed browser QA
+  remains unavailable because this session has no cua_repl tool.
+
+## Production client checks in 1.6.13
+
+- The released reobfuscated JAR runs in the actual Minecraft client with the
+  supplied OptiFine G5. At **2560×1440**, both **4×** and **Auto/6×** show the
+  original PS4 L2 **Sail** prompt when targeting a boat and **Exit** while riding,
+  beside the unchanged Crafting/Inventory footer. Nothing clips at either scale.
+- Holding the boarding trigger for thirty ticks stays aboard. Partial forward
+  stick produces fractional movement input and less velocity than full stick;
+  both steering signs update native yaw/paddles, reverse works, and right-stick
+  look remains independent. R3 and Cross do not accidentally dismount.
+- A fresh L2 exits through native dismount networking. Holding Exit for fifty
+  more ticks sends **zero item-use/block-use packets** and leaves item stacks
+  unchanged. Releasing and deliberately pressing again permits item use.
+- Cold startup begins with `fullscreen:false` in options.txt and no fullscreen
+  launch flag. Read-only observations and screenshots show fullscreen=true,
+  2560×1440 from the first intro frame through ESRB, Mojang, 4J and progress.
+  All six intro captures (normal and fallback) match the original PNG pixels
+  exactly at 2× scaling. F11 switches to windowed and back after loading;
+  fullscreen is not forced on
+  every tick. The original nine-frame fades and stage boundaries pass tests.
+- The loading canvas uses source progress images and original tips, with the
+  real Forge progress stack. On a fast load, the completed bar appears briefly
+  after the full intro. Forge's original thread releases its GL context and
+  joins normally; the main menu and world render afterward.
+- A second cold launch removes OptiFine and sets `enabled=false` in Forge's
+  splash.properties. The main-thread fallback shows the complete intro and
+  LCE progress, preserves GL state, and reaches the main menu, settings and
+  rendered world. A boat HUD also renders; the client exits normally.
+- 314 imported reference files verify: **280 verbatim files**, **33 original
+  source exports**, and **one extracted-text file containing eight tips**.
+  All 306 previous imported files remain byte-identical. Existing brewing
+  arrow/fuel code, enchanting, creative tabs, world/map rules, menu sizing,
+  sounds, cursor and old movement classes remain unchanged.
+- Both checks exit normally. The test instance's six original preference files
+  (including splash.properties) are restored byte-for-byte, as is its separate
+  OptiFine binary. No development agent or Minecraft/OptiFine classes are bundled.
+- The existing owner-private download page is checked through Worker GET/HEAD
+  routes and published file hashes. Browser QA is unavailable in this managed
+  session because `cua_repl` is absent; no replacement browser is installed.
+
+The controls/presentation follow the supplied LCE reference. Native Java boat
+physics and two seats remain; this does not claim a port of its older boat
+physics. Enter/Space skips startup; early controller skipping is not implemented.
+The disabled-thread fallback animates the intro, then updates progress between
+real loading steps; a blocking loader operation cannot animate on that thread.
+
+## Production client checks in 1.6.12
+
+- The production JAR runs with separate OptiFine G5 at 2560×1440, 4× and
+  Auto/6×. Early, middle and late arrow screenshots are compared against the
+  original PNG's raw texels. Background samples remain RGB 198, matching the
+  panel; shaded arrow samples remain 139 and white arrow pixels remain 255.
+  The bright RGB 228 rectangle from 1.6.11 is absent.
+- F3+T reloads resources between scales; the corrected arrow still renders
+  from its original samples afterward. Two automated cases also verify that
+  colored resource-pack replacements retain their RGB and transparency.
+- Three real water bottles brew into Awkward Potions at each scale, spending
+  one powder and one charge, leaving nineteen charges and one powder. The
+  existing fuel requirement, slot positions, item/highlight behavior and
+  inventory actions remain unchanged.
+- All 306 reference asset files keep their recorded hashes. Other production
+  classes are compared with 1.6.11; the change adds the arrow loader and its
+  registration plus version metadata. Native checks exit at 4× and restore
+  five fixture preference files. Physical DualSense hardware is untested.
+  Download Worker routes and published binary hashes are checked; managed
+  browser QA is unavailable because `cua_repl` is absent.
+
+## Earlier production client checks in 1.6.11
+
+- The production JAR runs with separate OptiFine G5 at 2560×1440 in 4× and
+  Auto/6×. All five working slots, player rows and hotbar follow the pinned
+  Legacy4J source. The full panel clears the existing footer at both scales.
+  Seven highlight rectangles per scale fill their measured inner faces.
+- Actual screenshots are compared with opaque texels from the original
+  composite, coil, empty fuel icon and partial fuel bar. Progress uses the
+  original Legacy4J arrow and bubble files. Native fields show multiple
+  animation states while real brewing runs.
+- With water bottles, a valid ingredient and zero fuel, brewing stays stopped
+  and all recipe items remain unchanged. Quick-moving two blaze powder into
+  the visible fuel slot consumes one powder to supply twenty charges, starts
+  a brew, and leaves nineteen charges plus one powder in the slot. All three
+  bottles become Awkward Potions and the ingredient is consumed.
+- Powder quick-moves back out of the fuel slot. With exhausted charges and
+  sugar ready for the next valid recipe, brewing remains blocked. A preloaded
+  fuel value of seventeen stays seventeen while idle and fills the reference
+  bar to its expected 23/27 width; no automatic refill runs.
+- A clean build removes the deleted fuel handler and obsolete layout class
+  from the production JAR. All 304 previous reference assets retain their
+  bytes; two original Legacy4J progress images bring the total to 306 assets
+  (276 verbatim files and 30 historical source exports). Existing enchanting
+  glyph/book classes and unrelated interface classes remain byte-identical.
+- Native checks exit normally at 4×, then restore five fixture preference files.
+  Physical DualSense hardware remains untested. The private download page is
+  checked through Worker routes and published binary hashes; managed browser
+  QA is unavailable because `cua_repl` is absent.
+
+## Earlier production client checks in 1.6.10
+
+- Production JAR with separate OptiFine G5 at 2560×1440, 4× and Auto/6×.
+  Brewing uses the full and distinct compact LCE scenes, with original panel
+  placement and all four source working frames. Opaque runtime stand texels
+  are compared with actual screenshots. Six working/player slot highlights
+  at each scale fill their measured inner faces behind the artwork/items.
+- Quick-moving eight blaze powder deposits all eight in ingredient slot 3;
+  it does not put powder in the hidden fuel slot. Three real water bottles
+  brew to Awkward Potions without supplying fuel. The ingredient is consumed,
+  native progress decreases, and multiple C++ bubble states are observed.
+- Real sword enchanting exercises the Standard Galactic font renderer.
+  Original book-cover pixel bounds measure the larger model at both scales.
+  Empty/disabled/enabled offers, six numbered reference icons, book open/close,
+  one native enchant packet, two lapis/two levels spent and enchanted output
+  NBT are checked. The Legacy4J panel and input/lapis positions remain.
+- Player inventory's inner highlight and the protected furnace result's
+  native 16×16 overlay are rechecked. Prior creative tabs, menu theme and
+  unrelated production classes/assets are compared byte-for-byte.
+- All 292 prior imported files retain their bytes. Ten original runtime
+  brewing bitmaps and two background-symbol renders bring the verified total
+  to 304: 274 verbatim files and 30 original-source exports. Source SWF,
+  C++ and exported-image hashes are recorded in `BREWING-REFERENCE.json`.
+- Native checks exit normally at 4× and restore five fixture preference files.
+  Physical DualSense hardware remains untested; the development fixture sends
+  raw SDL states and X11 input through the actual client/integrated server.
+  The download Site is checked through Worker routes and published binary
+  hashes; managed browser QA is unavailable because `cua_repl` is absent.
+
+## Earlier production client checks in 1.6.9
+
+- The production JAR runs with the supplied OptiFine G5 at 2560×1440 in 4×
+  and Auto/6×. Help & Options has only Change Skin Parts, How to Play and
+  Settings, retaining 225×20 controls. Both help sheets render the original
+  PS4 face buttons and stick/shoulder symbols; all referenced images exist.
+  Main and in-game entry paths are exercised.
+- In Survival, opening Help from Pause and returning resets focus to Resume.
+  Holding Cross to resume keeps both player height and Jump input unchanged
+  past the ten-count buffer. Releasing and deliberately pressing Cross then
+  jumps normally. Holding Circle or Options to resume does not reopen Pause.
+  The pure buffer tests additionally check its world-change reset.
+- Before/after creative screenshots use the 1.6.8 and 1.6.9 production JARs at
+  both scales. Every sampled opaque tab-panel pixel matches, with equal
+  panel/tab positions. Catalog and quick-select diamond checks compare all
+  118 opaque source texels at the enlarged viewport scale and show the same
+  colors while hovered, proving the highlight remains behind the item.
+  Empty-cell difference bounds fill the exact original 48/54 inner-face
+  ratio. Picking near the enlarged holder edge reaches the native slot and
+  places the item in quick select. Category switching and page reset work.
+- Brewing checks all five working slots: three bottle holders, reagent and
+  Java fuel supply. Pixel differences fill their inner faces; the original
+  empty bottle silhouettes are tinted within that highlight. Three actual
+  water bottles brew to Awkward Potions, with ingredient consumed and fuel
+  charged. Native brewing fields decrease, showing multiple states of the
+  seven-step C++ bubble cycle while the arrow advances. The original composite
+  and every progress image retain their recorded hashes.
+- Enchanting uses the Legacy4J 215×217 layout, exact item/lapis origins and
+  21-pixel inventory pitch. The empty placeholder matches its original source
+  pixels at 16px centered within the inner face. Native sword quick-move opens
+  the book. Without lapis all offers are disabled and clicking sends no enchant
+  request. After adding lapis, enabled offers appear. Pixel samples compare
+  all three enabled and all three disabled numbered sprites with upstream
+  images. Selecting offer two sends one native enchant packet, consumes two
+  lapis and two levels, receives enchanted item NBT, and closes the native book.
+- Player-inventory inner highlights and the explicitly protected furnace
+  result's small 16×16 overlay are rechecked at both scales. Existing furnace
+  progress/artwork, inventory/equipment layouts, tab code/data, map/sign logic,
+  death/sleep screens, mono audio and optional OptiFine adapter retain their
+  production class or asset bytes outside the scoped changes.
+- All 77 JUnit tests pass with no failures, errors or skipped tests. All 286
+  previous imported files retain their bytes; six original Legacy4J numbered
+  offer images bring the verified total to 292: 274 verbatim files and 18
+  lossless PS4 bitmap exports. New LCE and Legacy4J code-source hashes are
+  recorded in the existing interface/asset manifests.
+- A single-method Forge access transformer exposes native drawSlot to console
+  subclasses. The production run verifies that the actual native render path
+  scales its items and overlays. Native click, drag and enchant implementations
+  are retained; no Minecraft, OptiFine or observer classes are bundled.
+- Native checks exit normally at 4×, then restore the disposable client's
+  original preferences. No physical DualSense or dedicated multiplayer server
+  is available; raw SDL states/X11 input exercise the actual client and its
+  integrated server. The private download page's Worker routes and binary
+  hashes are checked; managed browser QA is skipped because cua_repl is absent.
+
+## Earlier production client checks in 1.6.8
+
+- The production JAR runs at 2560×1440 with OptiFine G5, at 4× and Auto/6×.
+  A real newly placed sign accepts its initial text. L2 then reopens it while
+  holding blocks, the existing keyboard edits it, and native server text
+  matches after Done. Cancel keeps the prior text. After saving/reloading,
+  the server tile starts non-editable and the new interaction reopens it
+  successfully. Adventure mode cannot open or update the sign.
+- Real beds are used in Survival while holding a stack of building blocks. Both L2 and
+  physical right-button wake cases at each GUI scale retain the stack and
+  send no world-use packets while the wake control remains held inside the
+  buffer. Exactly one wake packet is sent. Releasing and pressing Use again
+  immediately dispatches a new native interaction. Raw SDL and X11 input
+  exercise the actual controller and physical input paths. The local sleeping
+  pose ends with the request, and the native server supplies the wake position.
+- In-game hint draw observations match the same 5% horizontal safe-zone anchor
+  and height-minus-14 baseline used by menu footers, at both scales. Existing
+  floating HUD position and original PS4 glyph images are unchanged.
+- Two moving panorama frames at each scale sample the actual first/last
+  physical pixel rows. The top retains its source sky blue and the bottom its
+  source grass colors; neither mixes with the opposite edge. Original image
+  bytes and horizontal scroll parameters remain unchanged.
+- All 74 JUnit tests pass, including the server API contract. All 286 imported
+  assets retain their hashes. Production code outside version, sign opening,
+  wake/use guarding, HUD hint layout and panorama edge sampling matches 1.6.7.
+  Existing sign editor, inventory/container highlights, furnace progress and
+  result selection, death screen, map logic, crafting/trading transactions,
+  optional OptiFine adapter, mono audio and permanent Survival policy remain.
+- Native checks exit at 4× and restore the test client's original preferences.
+  Physical DualSense hardware and a dedicated multiplayer server are not run
+  in this environment; the raw controller fixture and integrated server are.
+
+## Earlier production client checks in 1.6.7
+
+- Production code runs with OptiFine G5 at 2560×1440 in 4× and Auto/6×,
+  using Fast graphics/two chunks on the software renderer. Main and Help &
+  Options buttons match at 225×20 on a 25-pixel pitch. Native screenshots show
+  the original LCE panorama; its bitmap bytes and skin-movie scroll parameters
+  are verified against the pinned Git tree and scene manifest.
+- Twenty-six slot cases cover player inventory, regular/large chests, furnace
+  input/fuel/player slots and its large output, anvil, enchanting and brewing
+  inventory, and enchanting inputs at both scales. Empty-cell pixel bounds
+  match the holder's 18/20 inner-face ratio. Compact large chests use 18-pixel
+  holders at Auto. The furnace's 32-pixel output holder retains its exact
+  smaller 16-pixel native highlight. Its flame/arrow texture bytes remain.
+- All five empty equipment sprites are checked at both scales. Every opaque
+  source texel receives the expected original highlight blend, including the
+  interior fill. Player/chest diamond hover comparisons retain all 118 opaque
+  item texels, proving the highlight remains behind actual item rendering.
+- Real beds exercise the active LCE sleep screen at both scales: no buttons,
+  text field or chat strip, and only the original L2 Wake Up prompt. Holding
+  Use after entering bed sends no wake packet. A fresh L2 press or right-click
+  sends one STOP_SLEEPING packet; sunrise closes the unpaused screen normally
+  with no extra wake packet. Typed text/Cross/Square cannot open or submit chat.
+- Real deaths verify the source-positioned Respawn/Exit controls, outlined
+  You Died! title and original red fade. Circle/Options/Escape cannot dismiss
+  death. Canceling Exit retains zero health and sends no respawn. Respawn sends
+  the native request and restores the player; confirmed Exit unloads the world
+  and returns to Main. Java's hardcore action remains native and is not tested
+  in a separate hardcore world in this run.
+- All 70 JUnit tests pass. The 284 existing imported assets remain unchanged;
+  two original panorama PNGs bring the total to 286 (268 verbatim files plus
+  18 lossless PS4 exports). All scene sources match the pinned Git blob IDs.
+  Production classes outside the listed UI/version changes match 1.6.6,
+  protecting maps, transactions, optional OptiFine settings, mono audio,
+  controller movement, floating HUD, play rows and permanent Survival policy.
+- Validation exits normally at 4× and restores the test client's original
+  preferences. Physical DualSense hardware and other operating systems remain
+  untested here. Native observations only read state/supply raw SDL input;
+  the development agent does not replace UI rendering or gameplay behavior.
+
+## Earlier production client checks in 1.6.6
+
+- The final packed JAR runs with OptiFine G5 at 2560×1440 in 4× and Auto/6×.
+  Auto checks use Fast graphics and two chunks to reduce software-renderer
+  frame cost; UI scale and display resolution retain their tested values.
+  Title build/copyright draw bounds end six GUI pixels from the right edge;
+  both clear the unchanged bottom-left Select prompt.
+- Twenty-four menu cases compare Pause, its scrolled Exit viewport, Host Options,
+  Help & Options, native OptiFine Video/Details/Quality/Animations/Performance/
+  Other/Shaders and Pause after returning from a submenu. Controls remain
+  225×20 on a 25-pixel pitch, above the footer. Pause wraps using actual
+  controller, keyboard and wheel events; Exit is reachable at Auto, returning
+  from Help resets focus to Resume, and the native Save action completes.
+- All three Play tabs are checked at both scales. Adjacent rows overlap exactly
+  their original one-GUI-pixel opaque black outer edge, producing four physical
+  pixels at 4× and six at Auto. Pixel scans verify equal top/seam thickness.
+  Mouse input on a shared edge highlights only the following row; no gap is
+  introduced. The single creation row retains the same geometry and borders.
+- Player inventory is checked in Survival and Creative. Each opaque texel in
+  the native diamond texture is compared before/after hover: all 118 remain
+  identical, confirming the highlight renders below the item. An empty cell
+  isolates the highlight extent, matching the holder's 18/20 interior ratio
+  while retaining the bevel. Native pickup/place transactions still succeed;
+  actual SDL stick events enable the existing console pointer.
+- All 70 tests pass. Every existing asset byte is unchanged. Production classes
+  outside version metadata, Main/Pause/Host Options, Play rows and player
+  inventory match 1.6.5. In particular, the OptiFine adapter, audio codec, map
+  rendering/tracking/grid, crafting transactions, controller movement, floating
+  HUD and permanent Survival policy are byte-identical. The earlier no-OptiFine
+  checks below remain applicable to the unchanged optional adapter.
+- The native test client exits normally with GUI scale restored to 4×; its
+  original preferences are restored after validation. Physical DualSense
+  hardware and other operating systems are not tested in this environment.
+
+## Earlier production client checks in 1.6.5
+
+- The packed JAR runs at 2560×1440 with OptiFine G5. Twenty-four menu cases
+  cover Help & Options, settings root/categories, Keyboard Bindings, Language,
+  Skin Parts and OptiFine submenus across 4×/Auto. Every inspected control is
+  225×20 with 25-pixel pitch; lists keep complete buttons above the footer,
+  wrap in both directions and scroll rather than shrinking their controls.
+- Native shader compatibility and console reset confirmations retain the same
+  button dimensions. The sixth root action stays reachable at Auto. Four real
+  shader switches reload textures with the new sound codec and remain responsive.
+- Actual native PCM buffers and uploaded OpenAL buffers report two output
+  channels with identical left/right mono samples. Picking up and placing items
+  dispatches two original UI press sounds at yaw 0, 90, 180 and 270. All seven
+  recordings retain audible mono content; their source file bytes are unchanged.
+  No physical speaker recording is claimed. Gameplay/music decoding is tested
+  separately and retains native format and samples.
+- Personal and table crafting render at both 4× and Auto, including navigating
+  recipe variants. Native screenshots show the original row/selector cells
+  without nested holders. Unavailable icons use the source fade; recipe result
+  counts remain visible. Existing tab artwork and selected borders are retained.
+- Trading opens a real villager offer list at both scales. An enchanted book
+  shows Protection IV and Unbreaking III; the entire Inventory heading sits
+  inside its pane. D-pad, L3 and Triangle keep the inventory display-only with
+  no controller cursor. Menu hint draw calls confirm the 5% left safe-zone
+  anchor and unchanged bottom baseline throughout these menus.
+- A second launch uses the final code without OptiFine. Both 4× and Auto show
+  only twelve ordinary graphics settings, with no OptiFine entries, the same
+  button geometry and centered native UI audio. Both client runs exit normally;
+  original test-client preferences and the optional OptiFine JAR are restored.
+- All 70 tests pass. All 284 source assets remain unchanged. Production classes
+  outside UI/audio/version changes match 1.6.4, including map placement/tracking,
+  map border rendering, crafting/trading transactions, controller movement,
+  floating HUD and its separate in-game hints, and permanent Survival policy.
+
+## Earlier production client checks in 1.6.4
+
+- The production JAR runs at 2560×1440 with the uploaded OptiFine 1.11.2 HD U G5.
+  Native Video, Details, Quality, Animations, Performance, Other and Shaders
+  controls appear through LCE panels. Controller navigation wraps and skips
+  disabled rows. Original blue/yellow highlighting and all texture bytes remain.
+- Native graphics toggles and normalized sliders change actual values. Animation
+  All OFF/ON actions run; the native Other reset confirmation cancels correctly.
+  OptiFine's descriptions open from Square, including at compact GUI scales.
+- A development-only GLSL pack exercises native shader cycle controls in both
+  directions, controller and mouse slider changes, a nested option screen and
+  saved per-pack configuration. A second pack requiring G6 opens OptiFine's
+  original compatibility confirmation; Circle cancels its native callback.
+  Neither fixture is distributed with the mod or source project.
+- The final JAR cycles Graphics GUI Scale through 5×, 6×, Auto, Small, Normal,
+  Large and 4×. At 1440p Auto, six rows fit above the footer. Six successive
+  shader pack switches reload textures with console sounds enabled and remain
+  responsive after the graphics activation-sound ordering fix.
+- Thirteen actual table upgrades run with OptiFine installed: levels 1–4 at
+  (79.5,79.5), (-79.5,-79.5) and (-64.25,-64.25), plus the neighboring level-1
+  tile at (335.5,79.5). Centers match the fixed grid; server and client show
+  PLAYER arrows, including the outermost pixel. Source IDs retain their scale
+  and centers. Crossing the true boundary at (-64,-64) produces the native
+  outside dot; returning inside restores the arrow through normal map packets.
+- The game then runs without OptiFine. Graphics falls back to the twelve
+  existing vanilla controls and wraps at both ends. Reopening the saved world
+  retains the level-4 center (-1088,-1088), with correct server/client edge
+  arrows after native updates. The client exits normally; original test-client
+  preferences and the optional OptiFine installation are restored.
+- All 62 automated tests pass. Every pre-existing asset matches 1.6.3, as do
+  production classes outside the version displays, optional graphics adapter,
+  settings entry, graphics activation sound flag and map grid/tracking changes.
+  Map border rendering, inventory/container logic, controller movement, HUD,
+  crafting recipes, menu audio files and permanent Survival policy are retained.
+
+## Earlier production client checks in 1.6.3
+
+- The packed JAR runs at 2560×1440 in 4× and Auto/6×. Actual controller,
+  keyboard and wheel events wrap forward/back through Main, Help & Options,
+  settings categories and Pause. Final-JAR Main wrapping also passes at Auto.
+- All five option lists are exercised at both scales: Options (7 entries),
+  Audio (14), Control (8), Graphics (12) and User Interface (13). At 4× the
+  lists show up to ten rows; Auto shows six. Last-to-first and first-to-last
+  navigation bring the selected row into view and reset scroll position.
+  Every visible button remains inside the screen above the footer.
+- Root categories use the six source rows. Pause has the six source rows,
+  a light world shade and logo. Square opens existing Host Options; native
+  statistics and achievements open and return correctly. Save completes and
+  displays Game Saved. Its final placement clears the logo and first button
+  at both scales, including when returning from a settings submenu.
+- Reset confirmation cancellation keeps the previous profile; confirmation
+  applies the console defaults (observed pointer speed 210). Keyboard Left/Right
+  adjusts and restores a control slider while retaining focus. Test-client
+  preferences are backed up, and GUI scale is restored to 4× before exit.
+- Native screenshots verify the floating root menus, original LCE detail panel,
+  denser rows and scroll arrows outside the controls. Original button textures
+  and blue/yellow highlights are retained. No sprite files are changed.
+- All 58 automated tests pass. New focus regressions cover both-end wrapping,
+  disabled/hidden entries, missing focus and nearest-column selection. Every
+  asset and all production classes outside the menu/config/navigation changes
+  match 1.6.2. Map rendering/upgrades, movement, HUD, sounds, crafting, inventory,
+  trading and permanent Survival policy classes remain byte-identical.
+
+## Earlier production client checks in 1.6.2
+
+- The packed JAR runs at 2560×1440 in 4× and Auto/6×. A fully painted
+  native map checks the smaller, centered content square in the main hand
+  and offhand. Coordinates remain readable above the terrain.
+- Content bounds are 14..114 in both axes; original LCE paper bounds remain
+  -7..135. All four map-space margins therefore measure 21 pixels. Native
+  terrain and markers share one uniform scale, preserving the full map area.
+- An item frame keeps its native map layout and emits no coordinate caption.
+  All 56 JUnit tests pass. Every asset and all production classes except
+  the map renderer and two version displays match 1.6.1 byte for byte.
+  The map-upgrade fix and existing menus, input, sounds and HUD are retained.
+  GUI scale is restored to 4× after these checks.
+
+## Earlier production client checks in 1.6.1
+
+- The old signed rounding formula reproduces the reported edge dot in a valid
+  native crafting transaction: an inside PLAYER becomes PLAYER_OFF_MAP.
+  Retaining the original center fixes the regression; all 56 tests pass.
+- The packaged JAR runs at 2560×1440. Real empty maps are activated at
+  (79.5,79.5), (-79.5,-79.5), and (-250.5,350.5). At each position four
+  successive table zooms retain the source center and keep a PLAYER arrow
+  on both integrated server and client. All 32 paper are charged exactly once,
+  source data stays unchanged, and level 4 rejects further zoom.
+- A saved scale-1 fixture with the center shifted to (256,256) reproduces an
+  edge dot at (79.5,79.5). A further native zoom produces scale 2 with a PLAYER
+  arrow at the same position. Existing filled maps are not automatically moved.
+- A fully painted native map fixture makes the clear coordinate margin visible
+  at 1440p in 4× and Auto/6×, including the offhand. Original LCE paper is loaded
+  through the native map-background resource. Terrain and markers share the
+  inset transform; all 128×128 source pixels remain in the image.
+- Native copying retains the selected ID. An item frame keeps its full map
+  layout; frame render observations increase without coordinate-caption calls.
+  These fixtures supply data/input and observe native behavior only.
+- All 284 asset destinations match original bytes or exported PS4 pixels.
+  Every pre-existing asset and all production classes except the map crafting,
+  map renderer and two inlined version displays match 1.6.0 byte for byte.
+  Blue highlights, HUD, inventory, controller processing, signs and sounds are
+  retained. GUI scale is restored to 4× after these checks.
+
+## Earlier production client checks in 1.6.0
+
+- The packed Forge JAR runs at 2560×1440 in **4×** (640×360 logical) and
+  **Auto/6×** (427×240). Four-line sign edits use the existing console keyboard,
+  including real controller character selection, Space/Delete, physical typing,
+  the 15-character cap, cancellation of a line, and cancellation of the sign.
+- Instrumentation only observes actual `CPacketUpdateSign` dispatch. Opening or
+  accepting/cancelling the keyboard sends no sign update. Confirming/cancelling
+  the board sends exactly one; the integrated server's actual sign text matches
+  the expected four lines. Done is exercised as both a button and Options.
+- Native empty-map use creates the first map. Through the Maps editor, four
+  successive zooms consume 32 paper, allocate four new IDs and produce levels
+  1, 2, 3 and 4. The original MapData stays unchanged. Temporary scaling tags
+  are absent from inventory outputs, and native map packets deliver each new
+  scale to the client. Source-centered results stay at the expected legacy grid.
+- Level 4 rejects further zoom without inventory changes. Table and personal
+  copying each increase the map count by one while retaining the selected ID
+  and map data. The final multi-map layout checks select different owned IDs,
+  reject a maximum-sized choice and preserve a named map through a zoom.
+- A deliberately recreated old pending-upgrade stack is repaired on opening
+  console crafting. Its name and source-centered grid survive, its scale
+  advances once, and no paper is charged again.
+- Native renderer observations and screenshots cover main/offhand captions,
+  negative X positions and feet-level Y. With only an item-frame map visible,
+  the frame-render count increases while coordinate-caption calls remain stable.
+  The caption is painted on the held map; the existing floating HUD is retained.
+- Final UI checks cover multiple-map selector arrows/status spacing at both
+  GUI scales, mouse-based sign editing and exactly one reference press sound
+  per sign-row/Done click. The source board pixels are imported unchanged.
+- All **52 automated tests pass**. All 283 imported destinations verify against
+  source bytes/decoded pixels. The production JAR excludes instrumentation
+  classes. Bytecode guards retain the previous HUD, input, movement, inventory,
+  trading, furnace, settings, audio and permanent-world-policy implementations.
+  Recommended 4× scale is restored after native checks.
+
+## Earlier production client checks in 1.5.5
+
+- At 2560×1440, **4×** (640×360 logical) and **Auto/6×** (427×240) exercise
+  all personal/table crafting categories, creative categories, Play tabs and
+  Banner/Firework/Dyeing subtabs: **62 selected tab states** in total.
+- Actual selected upper/lower border pixels are compared to their original
+  LCE PNGs, projected through the reference source pitch and width. The lower
+  corner comparison excludes recipe selectors that legitimately paint over the
+  tab. Flat panel pixels below the join verify no white/shadow tail protrudes.
+  Play and extended crafting checks confirm the selected face completely covers
+  the frame's white stripe through its exact 7.5-pixel join.
+- **Ten side-tab layouts** probe the frame at all four crafting-type rows.
+  Inactive rows retain the original white frame pixels; the selected row opens
+  into the gray face. Main and extended panels use their own border thickness,
+  original up/middle/down sprites and fixed icon positions.
+- At both scales, trading directions, Triangle, L3, Square and the right stick
+  cannot highlight or select inventory slots. Native hovered-slot state remains
+  empty; all 27 empty inventory cells retain identical unhighlighted pixels.
+  The player's inventory and carried stack remain unchanged during those
+  navigation attempts. Four physical mouse clicks on inventory cells also do
+  nothing. Left/Right still select the correct offers.
+- Selected books retain **Protection IV / Unbreaking III** descriptions and
+  unaffordable offers retain red indicators. Two native bread trades receive
+  six bread and consume exactly two emeralds; a third attempt is blocked by
+  exhausted stock. The fixture supplies raw controller input and observes
+  native state/rendering. It does not implement trading or the tab renderer.
+- All **44 JUnit tests pass**, with no errors, failures or skips. The production
+  JAR excludes fixture classes. All 282 imported destinations retain their
+  recorded hashes, including the original blue button highlight.
+- Bytecode checks protect unchanged inventory spacing/snapping, controller
+  processing, furnace drawing, audio, catalog, settings, movement, recipe/network
+  code and permanent world policy. Original furnace draw calls are compared
+  directly too. Recommended 4× scale is restored after the native checks.
+
+## Earlier production client checks in 1.5.4
+
+- The production JAR runs at 2560×1440 in **4×** (640×360 logical) and
+  **Auto/6×** (427×240 logical). All three Play tabs, six personal crafting
+  categories, seven table categories and eight creative categories were
+  selected in turn. Actual opaque border runs stay at identical physical
+  pixel rows. Colored icon pixels and dark label pixels also retain their
+  exact positions across those 48 selected states.
+- Banner, Firework and Dyeing subtabs retain their top border through another
+  14 selected states at both scales: **62 tab states total**. Inactive tabs
+  still sit behind the body. Original source-image transparent margins and
+  highlight bands were compared before choosing the fixed registration.
+- The stationary header's top edge responds to mouse clicks. Another **44
+  clicks** probe the pixels immediately before and at every internal crafting
+  category boundary at both scales; each selects the corresponding category.
+  Crafting and Play remain pointer-disabled; the creative pointer is retained.
+- All **41 player-inventory holders** use 21×21 rectangles. The 27-cell grid,
+  nine-cell hotbar and armor column have touching edges and no inter-cell gaps.
+  The nine-cell rows have balanced 13-pixel margins. Native screen pixels at
+  holder seams contain the original bevel colors instead of a panel gutter.
+- Twelve controller centering cases cover inventory, hotbar, armor and offhand,
+  including pickup/placement targets at both scales. Exact half-pixel centers
+  are retained for the 21-pixel holders. Native actions pick up eight logs and
+  place them in another inventory cell; each action dispatches exactly one
+  existing reference press sound. GUI scale is restored to 4× afterward.
+- Every production class except the five changed UI classes and two inlined
+  version displays matches 1.5.3 byte-for-byte. Input/cursor processing,
+  furnace drawing, movement, audio, recipes/networking, trading, settings and
+  world-origin policy therefore retain their previous implementation.
+- All 282 imported destinations retain their recorded hashes: 264 files are
+  verbatim copies, and 18 PS4 glyphs retain their original exported bitmap
+  pixels. The inventory/tab changes do not alter textures or blue highlights.
+
+## Earlier production client checks in 1.5.3
+
+- Load/Create/Join were checked at 1440p in 4× and Auto/6× scale. Actual pixels
+  on the inner top/left/right bevel match the original recess image, including
+  the last pixels covered by the old rows. Drawing and click bounds agree;
+  rows touch without gaps, frame clicks do nothing, each row opens its proper
+  screen, and Back stays reachable.
+- Raw SDL movement was applied over inventory/hotbar/equipment/offhand cells
+  and furnace ingredient, fuel, result and inventory holders. The pointer stays
+  off-center while moving, then reaches the exact drawn center after release
+  and stays there in controller mode. Both GUI scales were exercised.
+- The large furnace result is tested from its border, outside the native
+  16-pixel item rectangle. Compact large-chest cells are also checked at Auto.
+  Integer and half-pixel centers use the original pointer bitmap.
+- Native inventory pickup/placement moves eight logs; the furnace output
+  pickup/placement moves three iron ingots. Each action dispatches one existing
+  reference press sound. Physical mouse positions and empty-space controller
+  positions remain free. Crafting/settings retain their disabled cursor.
+- Slow software-rendered frames exercise delayed native cursor events; they
+  do not switch the input back to the mouse after centering. Test fixtures only
+  supply raw SDL input and observe native state. They do not implement snapping,
+  render the pointer or alter inventory actions. 4× scale is restored afterward.
+
+## Earlier production client checks in 1.5.2
+
+- The production JAR runs in the actual Forge client at 2560×1440. Native
+  catalog observations confirm one End Crystal in Miscellaneous, one Hay Bale
+  and one Bone Block in Decorations, and Elytra only in equipment. The final
+  catalog has **929 unique entries**, **no repeated entries** and **zero missing
+  item models**. The earlier 969 total included 40 fallback duplicates.
+- At both 4× and Auto/6× scale, Load/Create/Join rows have zero vertical gaps,
+  a shared width, and no extra side/top padding inside the existing list bevel.
+  Visible row rectangles stay inside the pane. Back remains reachable by
+  controller. Raw click/focus rectangles match the rendered button rectangles.
+- World/creation/server icons are two GUI pixels smaller, share their x origin
+  and remain vertically centered. The text column and centered two-line group
+  are retained. Screenshots capture the final layouts at both GUI scales.
+- The unlit flame's actual screen pixels match the upright original unlit
+  source. Fully lit frames match the same vertically reversed lit source used
+  in 1.5.1, proving the lit orientation is retained. Both states were checked
+  at 4× and Auto/6×. A partial burn at 4× also matches the original layers and
+  the native 12-stage bottom-anchored clipping exactly.
+- The exact lit-layer draw call and original texture hashes match 1.5.1.
+  Cooking-arrow code is unchanged. The development fixture only reads native
+  furnace fields and menu/catalog observations; it does not supply rendering
+  or inventory behavior. Recommended 4× GUI scale was restored afterward.
+
+## Earlier production client checks in 1.5.1
+
+- Rebuilt and launched the production 1.5.1 JAR in the real Forge client.
+  Personal and table crafting were captured at both **4×** (640×360 logical)
+  and **Auto/6×** (427×240) on the **2560×1440** display. Table geometry is
+  retained; personal holders use the original personal panel's own row origin.
+- A live, burning native furnace supplied the actual fuel/cook fields. Across
+  24 captured frames and 18 comparisons, already-revealed arrow pixels never
+  moved as the arrow advanced through multiple widths. Both original flame
+  layers render upright, with bottom-anchored fuel clipping.
+- Load, Create and Join rows were captured with their title/subtitle grouped
+  at the vertical center. Icon positions and original convex/highlight images
+  are retained.
+- All five settings sections were navigated from the first option through
+  Back at both GUI scales. Every visible button rectangle was checked against
+  the active arrow rectangles: **1,020 comparisons with no overlap**. The same
+  spacing fix was then applied to Language, Keyboard Bindings and texture-pack
+  lists. Language/binding lists were scrolled beyond their initial rows at both
+  scales, adding **504 rectangle comparisons with no overlap**, and the
+  installed texture-pack list was opened. Their arrows retain
+  their original textures and have a separate area above Back.
+- Trading was opened with the physical pointer on the former two-cell seam.
+  Controller offer focus produced **zero** inventory highlights. Switching to
+  inventory and navigating by cell produced **exactly one** highlight, at both
+  scales. Selected Protection IV book text and red availability boxes remain.
+- Actual sound-handler dispatch was observed during native item actions:
+  controller pickup, placement and quick move; mouse half-stack pickup,
+  single-item placement and remaining-stack placement; and chest pickup,
+  deposit and quick move. Each action dispatched **one** existing reference
+  press sound while moving real native stacks. These are playback-dispatch
+  checks, not a listening assessment: the host uses null audio output.
+
+The development fixture only replaces raw controller input and records
+observations. Its extra sound instrumentation records the original playback
+argument without altering the sound, cancelling calls or supplying behavior.
+It is absent from the released mod JAR. Recommended 4× scale was restored.
+
+## Earlier production client checks in 1.5
+
+- Controller-only entry through the actual on-screen keyboard saved the name
+  PS4 and the complete address 127.0.0.1:25565. Native servers.dat retained both.
+- Every audio setting was reached through a single continuous vertical list.
+  Back remained reachable; page controls were absent. Language and keyboard
+  bindings also scrolled beyond the initial visible rows.
+- Title, settings and Play screens ignored right-stick pointer motion while
+  retaining controller focus. Crafting, special editors and trading also use
+  discrete focus rather than the controller cursor.
+- **969 creative catalog entries** were checked against actual registered item
+  models: **zero missing models**. The unsupported slab variant is absent, bark
+  aliases use supported log metadata, and elytra appears only in equipment.
+- Crafting/Play tabs, convex world/server rows, icon centering and centered
+  footer strips were captured in the actual client. Source cell proportions
+  remain square when the empty space compresses for the compact layout.
+- Native special selectors produced a firework star with shape, trail and
+  twinkle, then a Flight 3 rocket containing its explosion data. The dye
+  selectors produced actual dyed leather armour.
+
+- Trading displayed only two real offers from a two-offer merchant, without
+  placeholder cells. The affordable offer was normal; the unaffordable book
+  and its missing emerald payment were red. After stock was exhausted, that
+  offer turned red too, and further requests produced no extra output.
+- Selecting the book displayed **Protection IV** and **Unbreaking III** directly
+  above the lower panes with the controller cursor disabled. Adding the missing
+  payment cleared its red indicator. The real trade consumed payment and kept
+  both stored enchantments on the resulting inventory item.
+- Banner pattern creation and copying retained the native patterned NBT and
+  passed through the actual integrated-server transaction.
+- The final layouts were exercised at **4×** (640×360 logical pixels) and
+  **Auto/6×** (427×240), including normal crafting and all special type groups.
+  Recommended 4× scale was restored afterward.
+
+## Retained behavior and provenance
+
+The floating HUD/in-game prompts, sprint movement and world-policy bytecode
+match the tested 1.4 release. Existing PNG, Ogg and metadata files match too,
+including the exact blue highlight. No new artwork or replacement sounds
+were drawn or generated for this update. The original confirm sound is now
+also dispatched for inventory actions, following LCE container input handling.
+
+All **282 imported destination files** are verified: 264 source-byte copies
+and 18 lossless PS4 bitmap exports. Source paths/revisions and PNG/SWF/RGBA
+hashes are recorded in the three provenance manifests. The references remain
+LCE acff48c2c7e18406fd6000b56945746ca9a6eb69 and Legacy4J 1.20.1
+80ca31049dd5ea9f7169810f3cadd0aa38114a51.
+
+Earlier 1.4 runtime checks established native chest/furnace/brewing operation,
+anvil naming, level/lapis consumption, native merchant stock limits and the
+save-and-reload permanent Survival rule. Earlier 1.3 checks established R3
+flight descent/release, cursor sensitivity, HUD-safe rich chat hit positions,
+achievement placement and a native loopback server connection. These retained
+checks are distinguished from the new 1.5 observations above.
 
 ## Limits
 
-The private QA driver and test worlds are excluded from downloads. The tests
-use a software renderer, keyboard/mouse and a development input fixture;
-physical controllers, Windows drivers, hardware GPU performance, every
-resource pack, and every OptiFine setting combination are not verified.
-The mod is Forge-only; Fabric/Iris/OptiFabric execution is not validated.
-Native recipe checks cover the examples above, not every 1.17.1 recipe.
+Input is simulated SDL input; physical DualSense USB/Bluetooth feel and
+Windows/macOS startup remain unverified. The host has null audio output; the
+original sound files and recording identities were checked without speaker
+assessment. The source comparison documents Java adaptations and missing
+platform account, network, trophy, split-screen and haptics features.
 
-Imported source/artwork provenance remains in the reference manifests and
-THIRD-PARTY-NOTICES.md. The 1.11.2 baseline is kept separately.
+Old Java saves lack creation history; their first observed mode/cheat state
+initializes the permanent world rule. The stricter permanent prohibition is
+the user's requirement; actual LCE permits changes after an achievements warning.

@@ -1,54 +1,17 @@
 package dev.legacyconsole.crafting;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import dev.legacyconsole.port.*;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
-import java.util.*;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
-
-
-
+import java.util.*;
+import net.minecraft.item.*;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
+import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 public final class RecipeCatalog {
   public enum Category {
@@ -89,8 +52,8 @@ public final class RecipeCatalog {
     public boolean matches(ItemStack stack) {
       if (stack.isEmpty()) return false;
       for (ItemStack choice : alternatives)
-        if (ItemStack.isSame(choice, stack)
-            && (!exactNbt || ItemStack.tagMatches(choice, stack))) return true;
+        if (OreDictionary.itemMatches(choice, stack, false)
+            && (!exactNbt || ItemStack.areItemStackTagsEqual(choice, stack))) return true;
       return false;
     }
 
@@ -104,19 +67,19 @@ public final class RecipeCatalog {
 
   public static final class Entry {
     public final long key;
-    public final CraftingRecipe recipe;
+    public final IRecipe recipe;
     public final ItemStack output;
     public final int width, height;
     public final boolean shapeless;
     public final List<Ingredient> cells;
     public final Category category;
 
-    Entry(CraftingRecipe recipe, int width, int height, boolean shapeless, List<Ingredient> cells) {
-      this(recipe, recipe.getResultItem(), width, height, shapeless, cells);
+    Entry(IRecipe recipe, int width, int height, boolean shapeless, List<Ingredient> cells) {
+      this(recipe, recipe.getRecipeOutput(), width, height, shapeless, cells);
     }
 
     Entry(
-        CraftingRecipe recipe,
+        IRecipe recipe,
         ItemStack output,
         int width,
         int height,
@@ -173,59 +136,121 @@ public final class RecipeCatalog {
       }
       return IngredientAllocator.allocate(matches, counts);
     }
-
-    public boolean[] missingCells(List<ItemStack> inventory) {
-      return missingIngredients(cells,inventory);
-    }
   }
 
-  /** LCE's missing-grid bitmask marks the first matching squares red. */
-  static boolean[] missingIngredients(List<Ingredient> cells,List<ItemStack> inventory){
-    List<Integer> indices=new ArrayList<>();
-    for(int i=cells.size()-1;i>=0;i--)if(!cells.get(i).alternatives.isEmpty())indices.add(i);
-    boolean[][] matches=new boolean[indices.size()][inventory.size()];int[] counts=new int[inventory.size()];
-    for(int j=0;j<inventory.size();j++){
-      counts[j]=inventory.get(j).getCount();
-      for(int i=0;i<indices.size();i++)matches[i][j]=cells.get(indices.get(i)).matches(inventory.get(j));
-    }
-    int[] assigned=IngredientAllocator.partial(matches,counts);boolean[] missing=new boolean[cells.size()];
-    for(int i=0;i<assigned.length;i++)missing[indices.get(i)]=assigned[i]<0;
-    return missing;
-  }
+  private static Map<Long, Entry> catalog;
 
-  public static boolean[] missingGridItems(List<ItemStack> grid,List<ItemStack> inventory){
-    List<Ingredient> cells=new ArrayList<>();for(ItemStack item:grid)cells.add(new Ingredient(item,true));
-    return missingIngredients(cells,inventory);
-  }
-
-  private static final Map<RecipeManager,Map<Long,Entry>> CATALOG=new WeakHashMap<>();
   private RecipeCatalog() {}
-  public static synchronized void invalidate(){CATALOG.clear();}
-  public static Collection<Entry> entries(Level level){return level==null?Collections.emptyList():index(level).values();}
-  private static synchronized Map<Long,Entry> index(Level level){
-    RecipeManager manager=level.getRecipeManager();
-    return CATALOG.computeIfAbsent(manager,m->{Map<Long,Entry> result=new LinkedHashMap<>();for(CraftingRecipe recipe:m.getAllRecipesFor(RecipeType.CRAFTING)){Entry e=read(recipe);if(e!=null&&e.ingredientCount()>0)result.put(e.key,e);}return Collections.unmodifiableMap(result);});
+
+  public static synchronized void invalidate() {
+    catalog = null;
   }
-  public static Entry get(long key,Level level){return index(level).get(key);}
-  public static Entry get(long key,Level level,ConsoleContainer menu){return menu.kind==ConsoleContainer.STONECUTTER?StonecuttingRecipes.get(key,level):get(key,level);}
-  private static Entry read(CraftingRecipe recipe){
-    if(recipe.isSpecial()||recipe.getResultItem().isEmpty()||recipe instanceof MapExtendingRecipe)return null;
-    int width,height;boolean shapeless;
-    if(recipe instanceof ShapedRecipe shaped){width=shaped.getWidth();height=shaped.getHeight();shapeless=false;}
-    else if(recipe instanceof ShapelessRecipe){width=Math.min(3,recipe.getIngredients().size());height=(recipe.getIngredients().size()+2)/3;shapeless=true;}
-    else return null;
-    if(width<1||height<1||width>3||height>3)return null;
-    List<Ingredient> cells=new ArrayList<>();
-    for(net.minecraft.world.item.crafting.Ingredient ingredient:recipe.getIngredients())cells.add(new Ingredient(Arrays.asList(ingredient.getItems())));
-    return new Entry(recipe,width,height,shapeless,cells);
+
+  public static synchronized Collection<Entry> entries() {
+    if (catalog == null) {
+      Map<Long, Entry> result = new LinkedHashMap<>();
+      for (IRecipe recipe : CraftingManager.getInstance().getRecipeList()) {
+        Entry entry = read(recipe);
+        if (entry != null && entry.ingredientCount() > 0) result.put(entry.key, entry);
+      }
+      catalog = Collections.unmodifiableMap(result);
+    }
+    return catalog.values();
   }
-  private static String stackSignature(ItemStack stack){return stack.getItem().getRegistryName()+":"+stack.getDamageValue()+":"+stack.getTag();}
-  private static Category category(ItemStack stack){
-    Item item=stack.getItem();String name=item.getRegistryName().getPath();
-    if(item instanceof MinecartItem||item instanceof BoatItem||name.matches(".*(rail|redstone|piston|repeater|comparator|observer|hopper|dropper|dispenser|lever|button|pressure_plate|daylight_detector|tripwire|lightning_rod|target).*"))return Category.LOGIC;
-    if(item.isEdible()||name.equals("cake"))return Category.FOOD;
-    if(item instanceof ArmorItem||item instanceof SwordItem||item instanceof BowItem||item instanceof CrossbowItem||item instanceof ShieldItem||item instanceof ArrowItem)return Category.GEAR;
-    if(item instanceof DiggerItem||item instanceof HoeItem||item instanceof ShearsItem||item instanceof FishingRodItem||item instanceof FlintAndSteelItem||item instanceof BucketItem||name.matches("compass|clock|lead|spyglass"))return Category.TOOLS;
-    return item instanceof BlockItem?Category.BLOCKS:Category.OTHER;
+
+  public static Entry get(long key) {
+    entries();
+    return catalog.get(key);
+  }
+
+  private static Entry read(IRecipe recipe) {
+    // The native display output is a blank map; its real output depends on a
+    // selected filled map and WorldSavedData. The Maps editor handles this.
+    if (recipe instanceof net.minecraft.item.crafting.RecipesMapExtending) return null;
+    if (recipe.getRecipeOutput().isEmpty()) return null;
+    int width, height;
+    boolean shapeless = false;
+    List<?> raw;
+    if (recipe instanceof ShapedRecipes) {
+      ShapedRecipes shaped = (ShapedRecipes) recipe;
+      width = shaped.recipeWidth;
+      height = shaped.recipeHeight;
+      raw = Arrays.asList(shaped.recipeItems);
+    } else if (recipe instanceof ShapelessRecipes) {
+      raw = ((ShapelessRecipes) recipe).recipeItems;
+      width = Math.min(3, raw.size());
+      height = (raw.size() + 2) / 3;
+      shapeless = true;
+    } else if (recipe instanceof ShapedOreRecipe) {
+      ShapedOreRecipe shaped = (ShapedOreRecipe) recipe;
+      width = shaped.getWidth();
+      height = shaped.getHeight();
+      raw = Arrays.asList(shaped.getInput());
+    } else if (recipe instanceof ShapelessOreRecipe) {
+      raw = ((ShapelessOreRecipe) recipe).getInput();
+      width = Math.min(3, raw.size());
+      height = (raw.size() + 2) / 3;
+      shapeless = true;
+    } else return null;
+    if (width < 1 || height < 1 || width > 3 || height > 3 || raw.size() > 9) return null;
+    List<Ingredient> cells = new ArrayList<>();
+    for (Object object : raw) {
+      if (object != null && !(object instanceof ItemStack) && !(object instanceof Iterable))
+        return null;
+      Ingredient ingredient = new Ingredient(object);
+      if (object instanceof Iterable && ingredient.alternatives.isEmpty()) return null;
+      cells.add(ingredient);
+    }
+    return new Entry(recipe, width, height, shapeless, cells);
+  }
+
+  private static String stackSignature(ItemStack stack) {
+    return stack.getItem().getRegistryName()
+        + ":"
+        + stack.getMetadata()
+        + ":"
+        + stack.getTagCompound();
+  }
+
+  private static Category category(ItemStack stack) {
+    Item item = stack.getItem();
+    // Item.getCreativeTab() is stripped from a real 1.11.2 dedicated server.
+    // Use gameplay types and registry names so catalog creation is safe on both sides.
+    String name = item.getRegistryName().getResourcePath();
+    if (item instanceof ItemRedstone
+        || item instanceof ItemMinecart
+        || item instanceof ItemBoat
+        || name.contains("rail")
+        || name.contains("redstone")
+        || name.contains("piston")
+        || name.contains("repeater")
+        || name.contains("comparator")
+        || name.contains("observer")
+        || name.contains("hopper")
+        || name.contains("dropper")
+        || name.contains("dispenser")
+        || name.contains("lever")
+        || name.contains("button")
+        || name.contains("pressure_plate")
+        || name.contains("daylight_detector")
+        || name.contains("tripwire")
+        || name.equals("trapped_chest")) return Category.LOGIC;
+    if (item instanceof ItemFood || name.equals("cake")) return Category.FOOD;
+    if (item instanceof ItemArmor
+        || item instanceof ItemSword
+        || item instanceof ItemBow
+        || item instanceof ItemShield
+        || item instanceof ItemArrow) return Category.GEAR;
+    if (item instanceof ItemTool
+        || item instanceof ItemHoe
+        || item instanceof ItemShears
+        || item instanceof ItemFishingRod
+        || item instanceof ItemFlintAndSteel
+        || item instanceof ItemBucket
+        || name.equals("compass")
+        || name.equals("clock")
+        || name.equals("lead")) return Category.TOOLS;
+    if (item instanceof ItemBlock) return Category.BLOCKS;
+    return Category.OTHER;
   }
 }

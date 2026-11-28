@@ -1,121 +1,149 @@
 package dev.legacyconsole.client.ui;
 
 import dev.legacyconsole.crafting.RecipeCatalog;
-import com.google.gson.*;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.*;
 
-/** Restored 2.3.3 recipe families and ordering, as requested for the PS4 menu. */
+/** The seven console tabs and recipe families, adapted to the pre-flattening item IDs. */
 final class ConsoleRecipeGroups {
- static final String[] NAMES={"Structures","Tools & Weapons","Food","Armour","Mechanisms","Transport","Decoration"};
- static final String[] ICONS={"structures","tools","food","armour","mechanisms","transport","decoration"};
- static final class Group {final int id;final List<RecipeCatalog.Entry> recipes=new ArrayList<>();Group(int id){this.id=id;}}
- record Position(int group,int rank){}
- private static final int RANK_STEP=16;
- private static final Map<String,Position> ORDER=new LinkedHashMap<>(),FAMILIES=new LinkedHashMap<>();
- private static final Map<ResourceLocation,Position> DYES=new LinkedHashMap<>();
- private static final Map<ResourceLocation,Position> TAGS=new LinkedHashMap<>();
- private static boolean loaded;
- private static String normalize(String id){return id.contains(":")?id:"minecraft:"+id;}
- private static void group(JsonElement recipes,int id){
-  List<JsonElement> values=recipes.isJsonArray()?new ArrayList<>():List.of(recipes);
-  if(recipes.isJsonArray())recipes.getAsJsonArray().forEach(values::add);
-  int rank=0;
-  for(JsonElement e:values)if(e.isJsonPrimitive()){
-   String name=e.getAsString();Position pos=new Position(id,rank++*RANK_STEP);
-   if(name.startsWith("#"))TAGS.putIfAbsent(new ResourceLocation(name.substring(1)),pos);
-   else ORDER.putIfAbsent(normalize(name),pos);
+  static final String[] NAMES = {
+    "Structures", "Tools & Weapons", "Food", "Armour", "Mechanisms", "Transport", "Decoration"
+  };
+  static final String[] ICONS = {
+    "structures", "tools", "food", "armour", "mechanisms", "transport", "decoration"
+  };
+
+  static final class Group {
+    final int id;
+    final List<RecipeCatalog.Entry> recipes = new ArrayList<>();
+
+    Group(int id) {
+      this.id = id;
+    }
   }
- }
- static void load(Reader reader){
-  ORDER.clear();FAMILIES.clear();TAGS.clear();DYES.clear();int tab=0;
-  for(var entry:new JsonParser().parse(reader).getAsJsonObject().entrySet()){
-   JsonElement listing=entry.getValue().getAsJsonObject().get("listing");int family=0;
-   if(listing.isJsonObject())for(var g:listing.getAsJsonObject().entrySet()){
-    int id=tab*100+family++;FAMILIES.put(entry.getKey()+"/"+g.getKey(),new Position(id,0));group(g.getValue(),id);
-   }else for(JsonElement e:listing.getAsJsonArray()){
-    int id=tab*100+family++;
-    String name=e.isJsonObject()?e.getAsJsonObject().get("group").getAsString():e.getAsString();
-    FAMILIES.put(entry.getKey()+"/"+name,new Position(id,0));
-    group(e.isJsonObject()?e.getAsJsonObject().get("recipes"):e,id);
-   }
-   tab++;
+
+  static int family(RecipeCatalog.Entry e) {
+    Item item = e.output.getItem();
+    String n = item.getRegistryName().getResourcePath();
+    if (n.contains("rail")) return 500;
+    if (n.contains("minecart")) return 501;
+    if (item instanceof ItemBoat) return 502;
+    if (item instanceof ItemArmor) {
+      if (n.endsWith("helmet")) return 300;
+      if (n.endsWith("chestplate")) return 301;
+      if (n.endsWith("leggings")) return 302;
+      return 303;
+    }
+    if (n.contains("horse_armor")) return 304;
+    if (n.contains("pickaxe")) return 100;
+    if (n.endsWith("shovel")) return 101;
+    if (n.endsWith("_axe")) return 102;
+    if (n.endsWith("_hoe")) return 103;
+    if (n.equals("flint_and_steel") || n.equals("shears")) return 104;
+    if (n.contains("fishing_rod") || n.contains("carrot_on_a_stick")) return 105;
+    if (n.equals("bow") || n.contains("arrow")) return 106;
+    if (item instanceof ItemSword) return 107;
+    if (n.equals("shield")) return 108;
+    if (n.equals("bucket") || n.equals("bowl") || n.equals("glass_bottle")) return 109;
+    if (n.equals("torch") || n.equals("glowstone")) return 110;
+    if (n.equals("map") || n.equals("compass") || n.equals("clock")) return 111;
+    if (n.equals("golden_apple") || n.equals("golden_carrot") || n.equals("speckled_melon"))
+      return 200;
+    if (n.contains("stew") || n.contains("soup")) return 201;
+    if (n.equals("cookie")) return 202;
+    if (n.equals("melon_block")) return 203;
+    if (n.endsWith("seeds")) return 204;
+    if (n.equals("pumpkin_pie")) return 205;
+    if (n.equals("fermented_spider_eye")) return 206;
+    if (n.equals("blaze_powder")) return 207;
+    if (n.equals("magma_cream")) return 208;
+    if (n.equals("cake")) return 209;
+    if (n.equals("sugar")) return 210;
+    if (item instanceof ItemFood) return 211;
+    if (n.equals("redstone_lamp") || n.equals("noteblock")) return 400;
+    if (n.equals("beacon")) return 401;
+    if (n.equals("lever") || n.equals("tripwire_hook")) return 402;
+    if (n.equals("redstone_torch")) return 403;
+    if (n.equals("repeater") || n.equals("comparator")) return 404;
+    if (n.equals("daylight_detector")) return 405;
+    if (n.equals("end_crystal")) return 406;
+    if (n.equals("hopper") || n.equals("dropper") || n.equals("dispenser")) return 407;
+    if (n.contains("button")) return 408;
+    if (n.contains("pressure_plate")) return 409;
+    if (n.equals("observer")) return 410;
+    if (n.contains("piston")) return 411;
+    if (n.equals("planks") || n.equals("log") || n.equals("log2")) return 0;
+    if (n.equals("stick") || n.equals("ladder")) return 1;
+    if (n.equals("stone")
+        || n.equals("stonebrick")
+        || n.equals("quartz_block")
+        || n.equals("red_nether_brick")) return 2;
+    if (n.contains("sandstone")
+        || n.equals("prismarine")
+        || n.equals("brick_block")
+        || n.equals("clay")
+        || n.equals("snow")
+        || n.equals("snow_layer")
+        || n.equals("bone_block")
+        || n.equals("nether_brick")) return 3;
+    if (n.equals("crafting_table")
+        || n.equals("furnace")
+        || n.equals("enchanting_table")
+        || n.equals("anvil")
+        || n.equals("brewing_stand")) return 4;
+    if (n.contains("chest") || n.contains("shulker_box")) return 5;
+    if (n.equals("bed")) return 6;
+    if (n.contains("fence_gate")) return 8;
+    if (n.contains("fence") || n.equals("cobblestone_wall") || n.equals("iron_bars")) return 7;
+    if (n.contains("door")) return 9;
+    if (n.contains("stairs")) return 10;
+    if (n.contains("slab")) return 11;
+    if (n.contains("glass")) return 600;
+    if (n.endsWith("_block") || n.equals("hay_block") || n.equals("slime")) return 601;
+    if (n.contains("hardened_clay")) return 602;
+    if (n.equals("wool")) return 604;
+    if (n.equals("dye")) return 605;
+    if (n.equals("carpet")) return 606;
+    if (n.equals("banner")) return 607;
+    if (n.equals("painting")
+        || n.equals("item_frame")
+        || n.equals("flower_pot")
+        || n.equals("armor_stand")) return 609;
+    if (n.equals("sign") || n.equals("jukebox")) return 610;
+    if (n.contains("book") || n.equals("paper")) return 611;
+    if (n.equals("gold_ingot")
+        || n.equals("iron_ingot")
+        || n.endsWith("nugget")
+        || n.equals("diamond")
+        || n.equals("emerald")
+        || n.equals("coal")
+        || n.equals("redstone")) return 612;
+    return item.getCreativeTab() == CreativeTabs.REDSTONE ? 412 : 613;
   }
-  adapt1171();
-  loaded=true;
- }
- // Keep the imported reference intact; translate its missing/renamed 1.17.1
- // entries into the existing columns rather than an unrelated catch-all.
- private static void after(String anchor,String... recipes){
-  Position p=ORDER.get(normalize(anchor));if(p==null)return;
-  for(int i=0;i<recipes.length;i++)ORDER.putIfAbsent(normalize(recipes[i]),new Position(p.group,p.rank+i+1));
- }
- private static void alias(String reference,String recipe){
-  Position p=ORDER.get(normalize(reference));if(p!=null)ORDER.putIfAbsent(normalize(recipe),p);
- }
- private static void adapt1171(){
-  // The newer Legacy4J listing places blackstone after stone, and Nether
-  // fences/gates after the Overworld woods, before the stone barriers.
-  after("stone_button","polished_blackstone_button");
-  after("cherry_fence","crimson_fence","warped_fence");
-  after("cherry_fence_gate","crimson_fence_gate","warped_fence_gate");
-  for(String shape:List.of("slab","stairs","wall"))alias("blackstone_brick_"+shape,"polished_blackstone_brick_"+shape);
-  after("sandstone_slab","cut_sandstone_slab","smooth_sandstone_slab");
-  after("red_sandstone_slab","cut_red_sandstone_slab","smooth_red_sandstone_slab");
-  // Modern Legacy4J matches dyes by output item, not by recipe ID. Derive
-  // that same color order from the pinned listing, including its alium typo.
-  Position dye=FAMILIES.get("decoration/dye");
-  if(dye!=null)for(DyeColor color:DyeColor.values()){
-   String id=normalize(color.getName()+"_dye");
-   for(var e:ORDER.entrySet())if(e.getValue().group==dye.group&&(e.getKey().equals(id)||e.getKey().startsWith(id+"_from_"))){
-    DYES.put(new ResourceLocation(id),e.getValue());break;
-   }
+
+  static List<Group> build(Collection<RecipeCatalog.Entry> entries, int tab) {
+    SortedMap<Integer, Group> groups = new TreeMap<>();
+    for (RecipeCatalog.Entry e : entries) {
+      int id = family(e);
+      if (id / 100 != tab) continue;
+      groups.computeIfAbsent(id, Group::new).recipes.add(e);
+    }
+    for (Group group : groups.values())
+      group.recipes.sort(
+          Comparator.comparingInt(LceRecipeOrder::rank)
+              .thenComparingInt(e -> e.output.getMetadata())
+              .thenComparingLong(e -> e.key));
+    return new ArrayList<>(groups.values());
   }
- }
- private static void load(){if(loaded)return;
-  try(Reader reader=new InputStreamReader(Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("legacyconsole","crafting_legacy4j.json")).getInputStream(),StandardCharsets.UTF_8)){load(reader);}
-  catch(IOException e){throw new IllegalStateException("Cannot read Legacy4J recipe order",e);}
- }
- static boolean shown(ItemStack output){return shown(output,false);}
- private static boolean shown(ItemStack output,boolean stonecutting){
-  // Wax copper in the world; omit its recipe variants from console crafting.
-  // Stonecutting keeps recipes for copper that has already been waxed.
-  return !(output.getItem() instanceof BannerItem)&&!output.is(Items.FIREWORK_ROCKET)
-      &&!output.is(Items.HONEY_BOTTLE)
-      &&(stonecutting||!(output.getItem() instanceof BlockItem block
-          &&HoneycombItem.WAX_OFF_BY_BLOCK.get().containsKey(block.getBlock())));
- }
- static boolean shown(RecipeCatalog.Entry entry){
-  return shown(entry.output,dev.legacyconsole.crafting.StonecuttingRecipes.isStonecutting(entry))
-      &&(!(entry.output.getItem() instanceof BedItem)||entry.recipe instanceof net.minecraft.world.item.crafting.ShapedRecipe);
- }
- private static Position position(RecipeCatalog.Entry e){return position(e.recipe.getId(),e.output,e.category);}
- static Position position(ResourceLocation recipe,ItemStack output,RecipeCatalog.Category category){
-  load();Item item=output.getItem();String name=item.getRegistryName().getPath();
-  // Legacy4J's later dye_* recipe IDs differ from 1.17.1. Match the output
-  // family so string-to-white-wool and all recolors stay in the same column.
-  Position wool=FAMILIES.get("decoration/wool");
-  if(wool!=null&&name.endsWith("_wool"))return new Position(wool.group,DyeColor.byName(name.substring(0,name.length()-5),DyeColor.WHITE).getId());
-  Position candle=FAMILIES.get("decoration/candle");
-  if(candle!=null&&item instanceof BlockItem block&&block.getBlock() instanceof CandleBlock)
-   return new Position(candle.group,name.equals("candle")?0:1+DyeColor.byName(name.substring(0,name.length()-7),DyeColor.WHITE).getId());
-  Position dye=DYES.get(item.getRegistryName());if(dye!=null)return dye;
-  Position exact=ORDER.get(recipe.toString());if(exact!=null)return exact;
-  Position byItem=ORDER.get(item.getRegistryName().toString());if(byItem!=null)return byItem;
-  for(var tag:TAGS.entrySet())if(ItemTags.getAllTags().getTagOrEmpty(tag.getKey()).contains(item))return tag.getValue();
-  int tab=category==RecipeCatalog.Category.FOOD?2:item instanceof ArmorItem?3:category==RecipeCatalog.Category.TOOLS||category==RecipeCatalog.Category.GEAR?1:category==RecipeCatalog.Category.LOGIC?(name.contains("rail")||name.contains("minecart")||name.contains("boat")?5:4):item instanceof BlockItem?0:6;
-  return new Position(tab*100+90,0);
- }
- static int family(RecipeCatalog.Entry e){return position(e).group;}
- static List<Group> groups(Collection<RecipeCatalog.Entry> entries,int tab,boolean table){
-  SortedMap<Integer,Group> groups=new TreeMap<>();for(RecipeCatalog.Entry e:entries){if(!e.fits(table)||!shown(e))continue;int id=family(e);if(tab<0||id/100==tab)groups.computeIfAbsent(id,Group::new).recipes.add(e);}
-  for(Group g:groups.values())g.recipes.sort(Comparator.comparingInt((RecipeCatalog.Entry e)->position(e).rank).thenComparing(e->e.recipe.getId().toString()));
-  return new ArrayList<>(groups.values());
- }
+
+  private static int material(String n) {
+    return n.startsWith("wooden")
+        ? 0
+        : n.startsWith("stone_")
+            ? 1
+            : n.startsWith("iron_")
+                ? 2
+                : n.startsWith("golden_") ? 3 : n.startsWith("diamond_") ? 4 : 0;
+  }
 }

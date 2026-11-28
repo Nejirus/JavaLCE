@@ -1,89 +1,66 @@
 package dev.legacyconsole.client.ui;
 
-import dev.legacyconsole.world.WorldPolicy;
-import dev.legacyconsole.world.WorldOnlineGame;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.util.HttpUtil;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.world.*;
 
+/**
+ * Apply LCE's selected launch mode to the local player, including saves with a previous player
+ * mode.
+ */
 public final class ConsoleWorldLaunch {
   private static String folder;
   private static GameType mode;
-  private static Difficulty difficulty;
-  private static Boolean fire;
-  private static boolean online;
+  private static EnumDifficulty difficulty;
+  private static Boolean fireSpreads;
 
-  public static void prepare(String save, GameType type, Difficulty level) {
-    prepare(save, type, level, null, false);
-  }
+  private ConsoleWorldLaunch() {}
 
-  public static void prepare(String save, GameType type, Difficulty level, boolean fireSpreads) {
-    prepare(save, type, level, fireSpreads, false);
-  }
-
-  public static void prepare(String save, GameType type, Difficulty level,
-      Boolean fireSpreads, boolean onlineGame) {
+  public static void prepare(String save, GameType type, EnumDifficulty level) {
     folder = save;
     mode = type;
     difficulty = level;
-    fire = fireSpreads;
-    online = onlineGame;
+    fireSpreads=null;
+  }
+
+  public static void prepare(String save,GameType type,EnumDifficulty level,boolean fire) {
+    prepare(save,type,level);fireSpreads=fire;
   }
 
   public static void clear() {
     folder = null;
-    fire = null;
-    online = false;
+    fireSpreads=null;
   }
 
-  public static void tick(Minecraft mc) {
-    if (folder == null || mc.player == null || mc.level == null
-        || mc.getSingleplayerServer() == null) return;
-    var server = mc.getSingleplayerServer();
-    String actual = server.getWorldPath(LevelResource.ROOT).normalize().getFileName().toString();
-    if (!folder.equals(actual)) {
+  public static void tick(Minecraft game) {
+    if (folder == null || game.world == null || game.player == null) return;
+    IntegratedServer server = game.getIntegratedServer();
+    if (server == null) return;
+    if (!folder.equals(server.getFolderName())) {
       clear();
       return;
     }
-    var id = mc.player.getUUID();
-    var selected = mode;
-    var diff = difficulty;
-    var fireRule = fire;
-    boolean share = online;
+    dev.legacyconsole.world.WorldPolicy policy=dev.legacyconsole.world.WorldPolicy.get(server.getEntityWorld());
+    GameType targetMode = policy.locked()?GameType.SURVIVAL:mode;
+    EnumDifficulty targetDifficulty = policy.locked()?policy.difficulty():difficulty;
+    if(policy.locked())game.world.getWorldInfo().setDifficultyLocked(true);
+    Boolean targetFireSpreads=fireSpreads;
+    // IntegratedServer.tick mirrors this client WorldInfo just like GuiOptions.
+    // Set the mirror before queuing the server task so its next tick cannot
+    // overwrite the selected launch difficulty with the initial join value.
+    game.world.getWorldInfo().setDifficulty(targetDifficulty);
+    game.gameSettings.difficulty = targetDifficulty;
+    java.util.UUID owner = game.player.getUniqueID();
     clear();
-    server.execute(() -> {
-      // A newly created save now exists; retain its creation-menu choice as well.
-      WorldOnlineGame.write(server.getWorldPath(LevelResource.ROOT), share);
-      var policy = WorldPolicy.get(server.overworld());
-      var player = server.getPlayerList().getPlayer(id);
-      if (policy.locked()) {
-        policy.enforce(server);
-        if (!policy.difficultyLocked()) server.setDifficulty(diff, true);
-      } else {
-        if (player != null && !(server.isHardcore() && player.isSpectator()))
-          player.setGameMode(selected);
-        server.setDifficulty(diff, true);
-        if (fireRule != null)
-          server.getGameRules().getRule(GameRules.RULE_DOFIRETICK).set(fireRule, server);
-      }
-      if (!share || player == null) return;
-      var gameType = policy.locked() ? server.getWorldData().getGameType() : selected;
-      boolean commands = server.getWorldData().getAllowCommands();
-      // ShareToLanScreen publishes on the client thread after the launch settings apply.
-      mc.execute(() -> {
-        if (mc.getSingleplayerServer() != server || mc.player == null
-            || !id.equals(mc.player.getUUID()) || server.isPublished()) return;
-        int port = HttpUtil.getAvailablePort();
-        var message = server.publishServer(gameType, commands, port)
-            ? new TranslatableComponent("commands.publish.started", port)
-            : new TranslatableComponent("commands.publish.failed");
-        mc.gui.getChat().addMessage(message);
-        mc.updateTitle();
-      });
-    });
+    server.addScheduledTask(
+        () -> {
+          EntityPlayerMP player = server.getPlayerList().getPlayerByUUID(owner);
+          if (player != null) {
+            if(!(policy.hardcore() && player.isSpectator()))player.setGameType(targetMode);
+            if(targetFireSpreads!=null)player.world.getGameRules().setOrCreateGameRule("doFireTick",targetFireSpreads.toString());
+          }
+          server.setDifficultyForAllWorlds(targetDifficulty);
+        });
   }
 }

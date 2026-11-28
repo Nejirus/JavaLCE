@@ -5,17 +5,16 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 public class InputMathTest {
-  @Test public void sourceSprintThresholdIncludesPointEight(){
-    assertTrue(InputMath.sprintForwardEnough(.8f));
-    assertFalse(InputMath.sprintForwardEnough(.7999f));
-    assertFalse(InputMath.sprintForwardEnough(0));
-    assertFalse(InputMath.sprintForwardEnough(-1));
+  @Test
+  public void sprintBlocksKeyboardAndAnalogStrafing() {
+    assertEquals(0, InputMath.strafe(1, true, true), 0);
+    assertEquals(0, InputMath.strafe(-.67f, true, true), 0);
+    assertEquals(.7f, InputMath.strafe(.7f, false, true), 0);
   }
-  @Test public void turningTooFarSidewaysDropsBelowSprintThreshold(){
-    float[] shallow=InputMath.radial(.4f,(float)Math.sqrt(.84),.18f);
-    float[] wide=InputMath.radial(.8f,.6f,.18f);
-    assertTrue(shallow[0]>0);assertTrue(InputMath.sprintForwardEnough(shallow[1]));
-    assertTrue(wide[0]>0);assertFalse(InputMath.sprintForwardEnough(wide[1]));
+
+  @Test
+  public void movementOptionCanBeDisabled() {
+    assertEquals(-1, InputMath.strafe(-1, true, false), 0);
   }
 
   @Test

@@ -1,0 +1,277 @@
+package dev.legacyconsole.bootstrap;
+
+import net.minecraft.launchwrapper.IClassTransformer;
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+
+/** Narrow hooks: display creation, splash canvas, and analog boat input. */
+public final class ConsoleTransformer implements IClassTransformer, Opcodes {
+  private static final String STARTUP = "dev/legacyconsole/client/loading/ConsoleStartup";
+  private static final String SPLASH = "net/minecraftforge/fml/client/SplashProgress";
+
+  @Override
+  public byte[] transform(String name, String transformedName, byte[] bytes) {
+    if (bytes == null) return null;
+    boolean minecraft = transformedName.equals("net.minecraft.client.Minecraft");
+    boolean soundManager = transformedName.equals("net.minecraft.client.audio.SoundManager");
+    boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
+    boolean boat = transformedName.equals("net.minecraft.entity.item.EntityBoat");
+    boolean scale = transformedName.equals("net.minecraft.client.gui.ScaledResolution");
+    boolean shaderMacros = transformedName.equals("net.optifine.shaders.config.ShaderMacros");
+    boolean splash = transformedName.equals(SPLASH.replace('/', '.'));
+    boolean canvas = transformedName.startsWith(SPLASH.replace('/', '.') + "$");
+    boolean progress =
+        transformedName.equals("net.minecraftforge.fml.common.ProgressManager")
+            || transformedName.equals("net.minecraftforge.fml.common.ProgressManager$ProgressBar");
+    if (!minecraft
+        && !soundManager
+        && !soundHandler
+        && !boat
+        && !scale
+        && !shaderMacros
+        && !splash
+        && !canvas
+        && !progress) return bytes;
+    ClassNode node = new ClassNode();
+    new ClassReader(bytes).accept(node, 0);
+    boolean changed = false, frames = false;
+    for (MethodNode method : node.methods) {
+      if (shaderMacros && method.name.equals("getFixedMacroLines")
+          && method.desc.equals("()Ljava/lang/String;")) {
+        for(AbstractInsnNode insn:method.instructions.toArray())
+          if(insn.getOpcode()==ARETURN)method.instructions.insertBefore(insn,
+              new MethodInsnNode(INVOKESTATIC,"dev/legacyconsole/client/ConsoleDisplayGamma",
+                  "shaderHeader","(Ljava/lang/String;)Ljava/lang/String;",false));
+        changed=true;
+      }
+      if (soundHandler && matches(method, "onResourceManagerReload", "func_110549_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode invoke = (MethodInsnNode) insn;
+          if (invoke.owner.equals("net/minecraft/client/audio/SoundManager")
+              && (invoke.name.equals("reloadSoundSystem") || invoke.name.equals("func_148596_a"))
+              && invoke.desc.equals("()V")) {
+            invoke.setOpcode(INVOKESTATIC);
+            invoke.owner = "dev/legacyconsole/client/ConsoleAudio";
+            invoke.name = "reloadForStartup";
+            invoke.desc = "(Lnet/minecraft/client/audio/SoundManager;)V";
+            invoke.itf = false;
+            changed = true;
+          }
+        }
+      }
+      if (soundManager && matches(method, "pauseAllSounds", "func_148610_e")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode invoke = (MethodInsnNode) insn;
+          if (invoke.owner.equals("net/minecraft/client/audio/SoundManager")
+              && (invoke.name.equals("isSoundPlaying") || invoke.name.equals("func_148597_a"))
+              && invoke.desc.equals("(Lnet/minecraft/client/audio/ISound;)Z")) {
+            invoke.setOpcode(INVOKESTATIC);
+            invoke.owner = "dev/legacyconsole/client/ConsoleAudio";
+            invoke.name = "pauseWithWorld";
+            invoke.desc =
+                "(Lnet/minecraft/client/audio/SoundManager;Lnet/minecraft/client/audio/ISound;)Z";
+            invoke.itf = false;
+            changed = true;
+          }
+        }
+      }
+      if (scale
+          && method.name.equals("<init>")
+          && method.desc.equals("(Lnet/minecraft/client/Minecraft;)V")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (insn.getOpcode() != RETURN) continue;
+          InsnList resize = new InsnList();
+          resize.add(new VarInsnNode(ALOAD, 0));
+          resize.add(new VarInsnNode(ALOAD, 1));
+          resize.add(
+              new MethodInsnNode(
+                  INVOKESTATIC,
+                  "dev/legacyconsole/client/ui/ConsoleDisplayScale",
+                  "apply",
+                  "(Lnet/minecraft/client/gui/ScaledResolution;Lnet/minecraft/client/Minecraft;)V",
+                  false));
+          method.instructions.insertBefore(insn, resize);
+        }
+        changed = true;
+      }
+      if (minecraft && matches(method, "setInitialDisplayMode", "func_175605_an")) {
+        boolean srg = method.name.startsWith("func_");
+        InsnList force = new InsnList();
+        force.add(new VarInsnNode(ALOAD, 0));
+        force.add(new InsnNode(ICONST_1));
+        force.add(
+            new FieldInsnNode(PUTFIELD, node.name, srg ? "field_71431_Q" : "fullscreen", "Z"));
+        force.add(new VarInsnNode(ALOAD, 0));
+        force.add(
+            new FieldInsnNode(
+                GETFIELD,
+                node.name,
+                srg ? "field_71474_y" : "gameSettings",
+                "Lnet/minecraft/client/settings/GameSettings;"));
+        force.add(new InsnNode(ICONST_1));
+        force.add(
+            new FieldInsnNode(
+                PUTFIELD,
+                "net/minecraft/client/settings/GameSettings",
+                srg ? "field_74353_u" : "fullScreen",
+                "Z"));
+        method.instructions.insert(force);
+        changed = true;
+      }
+      if (minecraft && matches(method, "drawSplashScreen", "func_180510_a")) {
+        method.instructions.clear();
+        method.tryCatchBlocks.clear();
+        if (method.localVariables != null) method.localVariables.clear();
+        method.instructions.add(call("fallback"));
+        method.instructions.add(new InsnNode(RETURN));
+        changed = true;
+      }
+      if (minecraft && matches(method, "createDisplay", "func_175609_am")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == RETURN) method.instructions.insertBefore(insn, call("begin"));
+        changed = true;
+      }
+      if (minecraft && matches(method, "processKeyBinds", "func_184117_aA")) {
+        boolean inserted = false;
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode invoke = (MethodInsnNode) insn;
+          if (!inserted
+              && (invoke.name.equals("isHandActive") || invoke.name.equals("func_184587_cr"))) {
+            method.instructions.insertBefore(
+                insn,
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/client/input/ConsoleShield",
+                    "tick",
+                    "()V",
+                    false));
+            inserted = true;
+          }
+          if (invoke.name.equals("onStoppedUsingItem") || invoke.name.equals("func_78766_c")) {
+            invoke.setOpcode(INVOKESTATIC);
+            invoke.owner = "dev/legacyconsole/client/input/ConsoleShield";
+            invoke.name = "stopUsing";
+            invoke.desc =
+                "(Lnet/minecraft/client/multiplayer/PlayerControllerMP;"
+                    + "Lnet/minecraft/entity/player/EntityPlayer;)V";
+            invoke.itf = false;
+          }
+        }
+        changed = true;
+      }
+      if (minecraft && matches(method, "rightClickMouse", "func_147121_ag")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode invoke = (MethodInsnNode) insn;
+          if (invoke.name.equals("processRightClick") || invoke.name.equals("func_187101_a")) {
+            invoke.setOpcode(INVOKESTATIC);
+            invoke.owner = "dev/legacyconsole/client/input/ConsoleShield";
+            invoke.name = "manualUse";
+            invoke.desc =
+                "(Lnet/minecraft/client/multiplayer/PlayerControllerMP;"
+                    + "Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;"
+                    + "Lnet/minecraft/util/EnumHand;)Lnet/minecraft/util/EnumActionResult;";
+            invoke.itf = false;
+          }
+        }
+        changed = true;
+      }
+      if (minecraft && matches(method, "loadWorld", "func_71353_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode invoke = (MethodInsnNode) insn;
+          if (invoke.owner.equals("net/minecraft/client/audio/SoundHandler")
+              && (invoke.name.equals("stopSounds") || invoke.name.equals("func_147690_c"))) {
+            invoke.setOpcode(INVOKESTATIC);
+            invoke.owner = "dev/legacyconsole/client/ConsoleAudio";
+            invoke.name = "worldTransition";
+            invoke.desc = "(Lnet/minecraft/client/audio/SoundHandler;)V";
+            invoke.itf = false;
+            changed = true;
+          }
+        }
+      }
+      if (boat && matches(method, "controlBoat", "func_184443_x")) {
+        InsnList gate = new InsnList();
+        LabelNode vanilla = new LabelNode();
+        gate.add(new VarInsnNode(ALOAD, 0));
+        gate.add(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/client/input/ConsoleBoat",
+                "analog",
+                "(Ljava/lang/Object;)Z",
+                false));
+        gate.add(new JumpInsnNode(IFEQ, vanilla));
+        gate.add(new InsnNode(RETURN));
+        gate.add(vanilla);
+        gate.add(new FrameNode(F_SAME, 0, null, 0, null));
+        method.instructions.insert(gate);
+        changed = true;
+      }
+      if (canvas && method.name.equals("run") && method.desc.equals("()V")) {
+        AbstractInsnNode start = null, end = null;
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode invoke = (MethodInsnNode) insn;
+            if (start == null
+                && invoke.owner.equals("org/lwjgl/opengl/GL11")
+                && invoke.name.equals("glClear")) start = insn.getPrevious();
+            if (start != null
+                && invoke.owner.equals("java/util/concurrent/Semaphore")
+                && invoke.name.equals("acquireUninterruptibly")) {
+              end = insn.getPrevious();
+              break;
+            }
+          }
+        if (start != null && end != null) {
+          method.instructions.insertBefore(start, call("frame"));
+          while (start != end) {
+            AbstractInsnNode next = start.getNext();
+            method.instructions.remove(start);
+            start = next;
+          }
+          if (method.localVariables != null) method.localVariables.clear();
+          changed = frames = true;
+        }
+      }
+      if (splash && method.name.equals("finish")) {
+        method.instructions.insert(call("awaitIntro"));
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (insn.getOpcode() == RETURN) method.instructions.insertBefore(insn, call("finish"));
+        }
+        changed = true;
+      }
+      if (progress
+          && (method.name.equals("step")
+              || method.name.equals("push")
+              || method.name.equals("pop"))) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == RETURN || insn.getOpcode() == ARETURN)
+            method.instructions.insertBefore(insn, call("progressTick"));
+        changed = true;
+      }
+    }
+    if (!changed) return bytes;
+    ClassWriter writer =
+        new ClassWriter(frames ? ClassWriter.COMPUTE_FRAMES : ClassWriter.COMPUTE_MAXS) {
+          @Override
+          protected String getCommonSuperClass(String a, String b) {
+            return a.equals(b) ? a : "java/lang/Object";
+          }
+        };
+    node.accept(writer);
+    return writer.toByteArray();
+  }
+
+  private static boolean matches(MethodNode method, String mcp, String srg) {
+    return method.name.equals(mcp) || method.name.equals(srg);
+  }
+
+  private static MethodInsnNode call(String name) {
+    return new MethodInsnNode(INVOKESTATIC, STARTUP, name, "()V", false);
+  }
+}

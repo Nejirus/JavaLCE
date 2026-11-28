@@ -4,7 +4,7 @@ import static org.junit.Assert.*;
 import com.google.gson.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import dev.legacyconsole.port.GuiButton;
+import net.minecraft.client.gui.GuiButton;
 import org.junit.Test;
 
 public class ConsoleLaunchLayoutTest {

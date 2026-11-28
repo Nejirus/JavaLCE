@@ -1,70 +1,277 @@
 package dev.legacyconsole.client;
-import dev.legacyconsole.LegacyConsole;import dev.legacyconsole.client.ui.*;import dev.legacyconsole.client.input.*;
-import net.minecraft.client.*;import net.minecraft.client.gui.screens.*;import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.screens.worldselection.*;import net.minecraft.client.gui.screens.multiplayer.*;
 
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.client.gui.screens.MenuScreens;import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.network.chat.*;
-import net.minecraftforge.common.MinecraftForge;import net.minecraftforge.eventbus.api.*;import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.client.event.*;import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.fmlclient.registry.ClientRegistry;
-import dev.legacyconsole.port.*;
-import java.lang.reflect.*;
-public final class ClientProxy {
- private static final KeyMapping CRAFTING=new KeyMapping("key.legacyconsole.crafting",org.lwjgl.glfw.GLFW.GLFW_KEY_C,"key.categories.legacyconsole");
- private static final KeyMapping SETTINGS=new KeyMapping("key.legacyconsole.settings",org.lwjgl.glfw.GLFW.GLFW_KEY_F8,"key.categories.legacyconsole");
- private final ConsoleAudio audio=ConsoleAudio.shared();
- public ClientProxy(){MinecraftForge.EVENT_BUS.register(audio);}private final MenuHoverSound hover=new MenuHoverSound();
- public static void register(){ClientConfig.load(FMLPaths.CONFIGDIR.get().toFile());FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientProxy::setup);FMLJavaModLoadingContext.get().getModEventBus().addListener(LceMapRenderType::registerShaders);FMLJavaModLoadingContext.get().getModEventBus().addListener(Ps4WitchHood::register);}
- private static void setup(FMLClientSetupEvent event){event.enqueueWork(()->{ClientRegistry.registerKeyBinding(CRAFTING);ClientRegistry.registerKeyBinding(SETTINGS);MenuScreens.register((net.minecraft.world.inventory.MenuType)LegacyConsole.CRAFTING.get(), (MenuScreens.ScreenConstructor)(menu,inventory,title)->((dev.legacyconsole.crafting.ConsoleContainer)menu).kind==dev.legacyconsole.crafting.ConsoleContainer.LOOM?new ConsoleSpecialCrafting((dev.legacyconsole.crafting.ConsoleContainer)menu,5):new ConsoleCraftingScreen((dev.legacyconsole.crafting.ConsoleContainer)menu));MinecraftForge.EVENT_BUS.register(new ClientProxy());MinecraftForge.EVENT_BUS.register(new ConsoleHud());MinecraftForge.EVENT_BUS.register(new Ps4Hints.Events());});}
- @SubscribeEvent public void recipesReloaded(net.minecraftforge.client.event.RecipesUpdatedEvent event){dev.legacyconsole.crafting.RecipeCatalog.invalidate();}
- @SubscribeEvent public void tick(TickEvent.ClientTickEvent event){if(event.phase!=TickEvent.Phase.START)return;Minecraft mc=Minecraft.getInstance();
-  Mouse.frame();ControllerCursor.mouseEvent();
-  if(dev.legacyconsole.client.loading.ConsoleStartup.active()){ControllerInput.INSTANCE.tick();return;}
-  if(mc.options.tutorialStep!=net.minecraft.client.tutorial.TutorialSteps.NONE)mc.getTutorial().setStep(net.minecraft.client.tutorial.TutorialSteps.NONE);
-  ClientConfig.applyResolutionDefaults();audio.tick();ConsoleWorldLaunch.tick(mc);ControllerInput.INSTANCE.tick();ConsoleShield.releaseIfUnavailable();
-  if(mc.player!=null&&!(mc.player.input instanceof ConsoleMovement))mc.player.input=new ConsoleMovement(mc.player.input);
-  while(CRAFTING.consumeClick())if(mc.player!=null&&mc.screen==null&&!mc.player.isSpectator())ConsoleScreens.craftingOrCreative();
-  while(SETTINGS.consumeClick())if(!(mc.screen instanceof ConsoleSettingsScreen))mc.setScreen(new ConsoleSettingsScreen(mc.screen instanceof AbstractContainerScreen?null:mc.screen));
- }
- @SubscribeEvent(priority=EventPriority.LOWEST) public void frame(TickEvent.RenderTickEvent event){if(event.phase==TickEvent.Phase.START){dev.legacyconsole.client.loading.ConsoleStartup.confirmBlocked();dev.legacyconsole.client.loading.ConsoleLoading.beginFrame();ControllerInput.INSTANCE.camera();}else{ControllerInput.INSTANCE.framePresented();dev.legacyconsole.client.loading.ConsoleLoading.render();ConsoleDisplayGamma.present();}}
- private static <T> T field(Object owner,Class<T> type){for(Class<?> c=owner.getClass();c!=null;c=c.getSuperclass())for(Field f:c.getDeclaredFields())if(!Modifier.isStatic(f.getModifiers())&&type.isAssignableFrom(f.getType()))try{f.setAccessible(true);return type.cast(f.get(owner));}catch(IllegalAccessException e){throw new IllegalStateException(e);}return null;}
- private static Screen parent(Screen source){Screen parent=field(source,Screen.class);return parent==null?Minecraft.getInstance().screen:parent;}
- @SubscribeEvent public void screen(GuiOpenEvent event){Minecraft mc=Minecraft.getInstance();Screen screen=event.getGui();hover.reset();ControllerMenus.reset();ControllerCursor.screenChanged();
-  if(screen instanceof TitleScreen || screen instanceof ConsoleMainMenu)ConsoleWorldLaunch.clear();
-  if(screen==null&&mc.screen!=null)ControllerInput.INSTANCE.blockAfterMenu();else if(screen!=null)ControllerInput.INSTANCE.menuOpened();
-  if(screen==null||!ClientConfig.consoleMenus||screen instanceof LegacyScreen||screen instanceof GuiContainer)return;
-  Screen replacement=null;
-  if(OptifineMenus.handles(screen,mc.screen))replacement=OptifineMenus.wrap(screen,mc.screen);
-  else if(screen instanceof TitleScreen)replacement=new ConsoleMainMenu();
-  else if(screen instanceof PauseScreen)replacement=new ConsolePauseMenu();
-  else if(screen instanceof InBedChatScreen)replacement=new ConsoleSleepScreen();
-  else if(screen instanceof ChatScreen)replacement=new ConsoleChatScreen("");
-  else if(screen instanceof DeathScreen)replacement=new ConsoleDeathScreen(field(screen,Component.class));
-  else if(screen instanceof net.minecraft.client.gui.screens.OptionsScreen)replacement=new ConsoleSettingsScreen(parent(screen));
-  else if(screen instanceof SelectWorldScreen)replacement=new ConsolePlayScreen(parent(screen),0);
-  else if(screen instanceof JoinMultiplayerScreen)replacement=new ConsolePlayScreen(parent(screen),2);
-  else if(screen instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen)replacement=new ConsoleCreateWorld(parent(screen));
-  else if(screen instanceof HorseInventoryScreen horse)replacement=new Ps4HorseScreen(horse,field(horse,net.minecraft.world.entity.animal.horse.AbstractHorse.class));
-  else if(screen instanceof InventoryScreen||screen instanceof CreativeModeInventoryScreen)replacement=new ConsoleInventory(mc.player);
-  else if(screen instanceof MerchantScreen merchant)replacement=new ConsoleMerchantScreen(merchant);
-  else if(screen instanceof SignEditScreen)replacement=new ConsoleSignScreen(field(screen,SignBlockEntity.class));
-  else if(screen instanceof EnchantmentScreen)replacement=new Ps4EnchantingScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof AnvilScreen)replacement=new Ps4AnvilScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof AbstractFurnaceScreen<?>)replacement=new Ps4FurnaceScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof BeaconScreen)replacement=new Ps4BeaconScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof CartographyTableScreen)replacement=new Ps4CartographyScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof BrewingStandScreen)replacement=new ConsoleBrewingScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof ContainerScreen chest&&(chest.getMenu().getRowCount()==3||chest.getMenu().getRowCount()==6))replacement=new Ps4ChestScreen(chest);
-  else if(screen instanceof LoomScreen||screen instanceof CartographyTableScreen||screen instanceof StonecutterScreen||screen instanceof GrindstoneScreen||screen instanceof SmithingScreen)replacement=new ConsoleWorkstationScreen((AbstractContainerScreen<?>)screen);
-  else if(screen instanceof AbstractContainerScreen<?> container)replacement=new ConsoleStorageScreen(container);
-  if(replacement!=null)event.setGui(replacement);
- }
- @SubscribeEvent public void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggedOutEvent event){if(event.getPlayer()!=null)ConsoleWorldLaunch.clear();LegacyWorldView.clear();Ps4Hints.clear();ConsoleHostOptions.clear();ClientPlayerColors.clear();}
- @SubscribeEvent public void mouseClicked(GuiScreenEvent.MouseClickedEvent.Pre event){ControllerCursor.mouse();}
- @SubscribeEvent public void mouseScrolled(GuiScreenEvent.MouseScrollEvent.Pre event){ControllerCursor.mouse();}
- @SubscribeEvent public void loadingKey(GuiScreenEvent.KeyboardKeyPressedEvent.Pre event){int key=event.getKeyCode();if((key==org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER||key==org.lwjgl.glfw.GLFW.GLFW_KEY_SPACE)&&dev.legacyconsole.client.loading.ConsoleStartup.confirmBlocked())event.setCanceled(true);else if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE&&dev.legacyconsole.client.loading.ConsoleLoading.cancelConnection())event.setCanceled(true);}
- @SubscribeEvent public void drawn(GuiScreenEvent.DrawScreenEvent.Post event){ControllerCursor.draw(event.getMouseX(),event.getMouseY());int mx=ControllerMenus.renderMouseX(event.getGui(),event.getMouseX()),my=ControllerMenus.renderMouseY(event.getGui(),event.getMouseY());int id=MenuHoverSound.NONE;for(GuiButton b:LegacyWidgets.buttons(event.getGui()))if(b.enabled&&b.visible&&ConsoleTheme.buttonHover(b,mx,my)){id=b.id;break;}if(hover.observe(event.getGui(),id,Mouse.getEventDX()!=0||Mouse.getEventDY()!=0))ConsoleAudio.play("focus");}
+import dev.legacyconsole.CommonProxy;
+import dev.legacyconsole.client.input.ConsoleMovement;
+import dev.legacyconsole.client.input.ConsoleShield;
+import dev.legacyconsole.client.input.ControllerCursor;
+import dev.legacyconsole.client.input.ControllerInput;
+import dev.legacyconsole.client.ui.*;
+import dev.legacyconsole.crafting.ConsoleContainer;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.gui.inventory.*;
+import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import org.lwjgl.input.Keyboard;
+
+public final class ClientProxy extends CommonProxy {
+  private final KeyBinding crafting =
+      new KeyBinding("key.legacyconsole.crafting", Keyboard.KEY_C, "key.categories.legacyconsole");
+  private final KeyBinding settings =
+      new KeyBinding("key.legacyconsole.settings", Keyboard.KEY_F8, "key.categories.legacyconsole");
+  private final ConsoleAudio audio = new ConsoleAudio();
+  private final MenuHoverSound hoverSound = new MenuHoverSound();
+  private boolean hoverInput;
+
+  @Override
+  public void preInit(FMLPreInitializationEvent event) {
+    ClientConfig.load(event.getModConfigurationDirectory());
+    ClientRegistry.registerKeyBinding(crafting);
+    ClientRegistry.registerKeyBinding(settings);
+  }
+
+  @Override
+  public void init() {
+    MinecraftForge.EVENT_BUS.register(this);
+    MinecraftForge.EVENT_BUS.register(audio);
+    ConsoleAudio.installCodec();
+    MinecraftForge.EVENT_BUS.register(new ConsoleHud());
+  }
+
+  @Override
+  public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+    if (id != ConsoleContainer.PERSONAL && id != ConsoleContainer.TABLE) return null;
+    return new ConsoleCraftingScreen(
+        new ConsoleContainer(player, id == ConsoleContainer.TABLE, new BlockPos(x, y, z)));
+  }
+
+  @SubscribeEvent
+  public void tick(TickEvent.ClientTickEvent event) {
+    if (event.phase != TickEvent.Phase.START) return;
+    Minecraft mc = Minecraft.getMinecraft();
+    if (ClientConfig.applyResolutionDefaults() && mc.currentScreen != null) {
+      ScaledResolution resolution = new ScaledResolution(mc);
+      mc.currentScreen.setWorldAndResolution(
+          mc, resolution.getScaledWidth(), resolution.getScaledHeight());
+    }
+    if (mc.entityRenderer != null
+        && !(mc.entityRenderer.getMapItemRenderer() instanceof ConsoleMapRenderer))
+      ReflectionHelper.setPrivateValue(
+          net.minecraft.client.renderer.EntityRenderer.class,
+          mc.entityRenderer,
+          new ConsoleMapRenderer(mc, mc.entityRenderer.getMapItemRenderer()),
+          "theMapItemRenderer",
+          "field_147709_v");
+    if (mc.ingameGUI != null && !(mc.ingameGUI.getChatGUI() instanceof ConsoleChat))
+      ReflectionHelper.setPrivateValue(
+          GuiIngame.class,
+          mc.ingameGUI,
+          new ConsoleChat(mc, mc.ingameGUI.getChatGUI()),
+          "persistantChatGUI",
+          "field_73840_e");
+    if (mc.guiAchievement != null && !(mc.guiAchievement instanceof ConsoleAchievement))
+      mc.guiAchievement = new ConsoleAchievement(mc);
+    audio.tick();
+    ConsoleWorldLaunch.tick(mc);
+    ControllerInput.INSTANCE.tick();
+    ConsoleShield.releaseIfUnavailable();
+    if (mc.player != null && !(mc.player.movementInput instanceof ConsoleMovement))
+      mc.player.movementInput = new ConsoleMovement(mc.player.movementInput);
+    while (crafting.isPressed())
+      if (mc.player != null && mc.currentScreen == null && !mc.player.isSpectator())
+        ConsoleScreens.craftingOrCreative();
+    while (settings.isPressed())
+      if (!(mc.currentScreen instanceof ConsoleSettingsScreen))
+        mc.displayGuiScreen(
+            new ConsoleSettingsScreen(
+                mc.currentScreen instanceof GuiContainer ? null : mc.currentScreen));
+  }
+
+  @SubscribeEvent(priority=net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+  public void render(TickEvent.RenderTickEvent event) {
+    if (event.phase == TickEvent.Phase.START) ControllerInput.INSTANCE.camera();
+    else {
+      ControllerInput.INSTANCE.framePresented();
+      ConsoleDisplayGamma.present();
+    }
+  }
+
+  @SubscribeEvent
+  public void replaceScreen(GuiOpenEvent event) {
+    ClientConfig.applyResolutionDefaults();
+    hoverSound.reset();
+    hoverInput = false;
+    dev.legacyconsole.client.input.ControllerMenus.reset();
+    GuiScreen screen = event.getGui();
+    // LCE UIController gates gameplay after every closed scene, including sign confirmation.
+    if (screen == null && Minecraft.getMinecraft().currentScreen != null)
+      ControllerInput.INSTANCE.blockAfterMenu();
+    else if (screen != null) ControllerInput.INSTANCE.menuOpened();
+    if (screen == null || !ClientConfig.consoleMenus) return;
+    if (OptifineMenus.handles(screen, Minecraft.getMinecraft().currentScreen)) {
+      event.setGui(OptifineMenus.wrap(screen, Minecraft.getMinecraft().currentScreen));
+    } else if (screen.getClass() == GuiMainMenu.class) {
+      event.setGui(new ConsoleMainMenu());
+    } else if (screen.getClass() == GuiChat.class)
+      event.setGui(
+          new ConsoleChatScreen(
+              ReflectionHelper.getPrivateValue(
+                  GuiChat.class, (GuiChat) screen, "defaultInputFieldText", "field_146409_v")));
+    else if (screen.getClass() == GuiSleepMP.class) event.setGui(new ConsoleSleepScreen());
+    else if (screen.getClass() == GuiGameOver.class)
+      event.setGui(
+          new ConsoleDeathScreen(
+              ReflectionHelper.getPrivateValue(
+                  GuiGameOver.class, (GuiGameOver) screen, "causeOfDeath", "field_184871_f")));
+    else if (screen.getClass() == GuiIngameMenu.class) event.setGui(new ConsolePauseMenu());
+    else if (screen.getClass() == GuiShareToLan.class) event.setGui(new ConsoleHostOptions(null));
+    else if (screen.getClass() == GuiWorldSelection.class)
+      event.setGui(
+          new ConsolePlayScreen(
+              ReflectionHelper.getPrivateValue(
+                  GuiWorldSelection.class,
+                  (GuiWorldSelection) screen,
+                  "prevScreen",
+                  "field_184864_a"),
+              0));
+    else if (screen.getClass() == GuiMultiplayer.class)
+      event.setGui(
+          new ConsolePlayScreen(
+              ReflectionHelper.getPrivateValue(
+                  GuiMultiplayer.class, (GuiMultiplayer) screen, "parentScreen", "field_146798_g"),
+              2));
+    else if (screen.getClass() == GuiOptions.class)
+      event.setGui(
+          new ConsoleSettingsScreen(
+              ReflectionHelper.getPrivateValue(
+                  GuiOptions.class, (GuiOptions) screen, "lastScreen", "field_146441_g")));
+    else if (screen.getClass() == GuiCreateFlatWorld.class)
+      event.setGui(
+          new ConsoleFlatWorld(worldParent(screen), ((GuiCreateFlatWorld) screen).getPreset()));
+    else if (screen.getClass() == GuiCustomizeWorldScreen.class)
+      event.setGui(
+          new ConsoleCustomizedWorld(
+              worldParent(screen), ((GuiCustomizeWorldScreen) screen).saveValues()));
+    else if (screen.getClass() == GuiCreateWorld.class)
+      event.setGui(
+          new ConsoleCreateWorld(
+              ReflectionHelper.getPrivateValue(
+                  GuiCreateWorld.class,
+                  (GuiCreateWorld) screen,
+                  "parentScreen",
+                  "field_146332_f")));
+    else if (screen.getClass() == GuiContainerCreative.class)
+      event.setGui(new ConsoleCreativeScreen(Minecraft.getMinecraft().player));
+    else if (screen.getClass() == GuiRepair.class || screen.getClass() == GuiEnchantment.class)
+      event.setGui(new ConsoleUtilityScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiBrewingStand.class)
+      event.setGui(new ConsoleBrewingScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiMerchant.class)
+      event.setGui(new ConsoleMerchantScreen((GuiMerchant) screen));
+    else if (screen.getClass() == GuiChest.class
+        || screen.getClass() == GuiShulkerBox.class
+        || screen.getClass() == GuiDispenser.class
+        || screen.getClass() == GuiHopper.class
+        || screen.getClass() == GuiFurnace.class)
+      event.setGui(new ConsoleStorageScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiInventory.class)
+      event.setGui(new ConsoleInventory(Minecraft.getMinecraft().player));
+    else if (screen.getClass() == GuiEditSign.class)
+      event.setGui(
+          new ConsoleSignScreen(
+              ReflectionHelper.getPrivateValue(
+                  GuiEditSign.class, (GuiEditSign) screen, "tileSign", "field_146848_f")));
+    // LCE Minecraft.cpp opens pause, inventory and crafting with eSFX_Press.
+    // GuiOpenEvent runs on actual navigation, unlike initGui which also runs on resize.
+    GuiScreen next = event.getGui();
+    if (Minecraft.getMinecraft().currentScreen == null
+        && (next instanceof ConsolePauseMenu
+            || next instanceof ConsoleInventory
+            || next instanceof ConsoleCreativeScreen
+            || next instanceof ConsoleCraftingScreen)) ConsoleAudio.play("open");
+  }
+
+  private GuiCreateWorld worldParent(GuiScreen screen) {
+    for (java.lang.reflect.Field field : screen.getClass().getDeclaredFields())
+      if (GuiCreateWorld.class.isAssignableFrom(field.getType()))
+        try {
+          field.setAccessible(true);
+          return (GuiCreateWorld) field.get(screen);
+        } catch (IllegalAccessException e) {
+          throw new IllegalStateException(e);
+        }
+    throw new IllegalStateException("Missing world creation parent");
+  }
+
+  @SubscribeEvent
+  public void guiMouse(GuiScreenEvent.MouseInputEvent.Pre event) {
+    ControllerCursor.mouseEvent();
+    if (!ControllerCursor.active()
+        && (org.lwjgl.input.Mouse.getEventDX() != 0 || org.lwjgl.input.Mouse.getEventDY() != 0))
+      hoverInput = true;
+  }
+
+  @SubscribeEvent
+  public void physicalKey(net.minecraftforge.fml.common.gameevent.InputEvent.KeyInputEvent event) {
+    if (Keyboard.getEventKeyState()) ControllerCursor.mouse();
+    ControllerInput.INSTANCE.useKeyEvent(Keyboard.getEventKey(), Keyboard.getEventKeyState());
+  }
+
+  @SubscribeEvent
+  public void useMouse(net.minecraftforge.client.event.MouseEvent event) {
+    if (ControllerInput.INSTANCE.useMouseEvent(event.getButton(), event.isButtonstate()))
+      event.setCanceled(true);
+  }
+
+  @SubscribeEvent
+  public void guiKeyboard(GuiScreenEvent.KeyboardInputEvent.Pre event) {
+    if (Keyboard.getEventKeyState()) ControllerCursor.mouse();
+    if (Keyboard.getEventKeyState()
+        && Keyboard.getEventKey() == settings.getKeyCode()
+        && !(event.getGui() instanceof ConsoleSettingsScreen)) {
+      event.setCanceled(true);
+      Minecraft.getMinecraft()
+          .displayGuiScreen(
+              new ConsoleSettingsScreen(
+                  event.getGui() instanceof GuiContainer ? null : event.getGui()));
+    }
+  }
+
+  @SubscribeEvent
+  public void guiHover(GuiScreenEvent.DrawScreenEvent.Post event) {
+    GuiButton found = null;
+    List<GuiButton> buttons =
+        ReflectionHelper.getPrivateValue(
+            GuiScreen.class, event.getGui(), "buttonList", "field_146292_n");
+    for (GuiButton button : buttons)
+      if (button.enabled
+          && button.visible
+          && event.getMouseX() >= button.xPosition
+          && event.getMouseX() < button.xPosition + button.width
+          && event.getMouseY() >= button.yPosition
+          && event.getMouseY() < button.yPosition + button.height) {
+        found = button;
+        break;
+      }
+    boolean pointerInput = !ControllerCursor.active() || ControllerCursor.pointerMode();
+    int selection =
+        pointerInput
+            ? found == null ? MenuHoverSound.NONE : found.id
+            : MenuFocus.id(event.getGui());
+    if (hoverSound.observe(event.getGui(), selection, pointerInput && hoverInput))
+      ConsoleAudio.play("focus");
+    hoverInput = false;
+    ControllerCursor.draw(event.getMouseX(), event.getMouseY());
+  }
 }

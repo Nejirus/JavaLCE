@@ -1,64 +1,4 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import com.google.gson.*;
 import java.awt.image.BufferedImage;
@@ -66,8 +6,12 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import javax.imageio.ImageIO;
-
-
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 /** Legacy4J's original sprites, including their nine-slice metadata, on the 1.11 renderer. */
 public final class ConsoleTheme extends Gui {
@@ -99,7 +43,7 @@ public final class ConsoleTheme extends Gui {
 
     Sprite(String path) {
       location = new ResourceLocation("legacyconsole", "textures/" + path + ".png");
-      Minecraft mc = Minecraft.getInstance();
+      Minecraft mc = Minecraft.getMinecraft();
       try (InputStream in = mc.getResourceManager().getResource(location).getInputStream()) {
         BufferedImage image = ImageIO.read(in);
         width = image.getWidth();
@@ -159,7 +103,7 @@ public final class ConsoleTheme extends Gui {
     GlStateManager.enableTexture2D();
     GlStateManager.color(1, 1, 1, 1);
     GlStateManager.enableBlend();
-    PortGraphics.bind(sprite.location);
+    Minecraft.getMinecraft().getTextureManager().bindTexture(sprite.location);
     quad(
         x + w * u0,
         y + h * v0,
@@ -187,7 +131,7 @@ public final class ConsoleTheme extends Gui {
     GlStateManager.enableTexture2D();
     GlStateManager.color(1, 1, 1, alpha);
     GlStateManager.enableBlend();
-    PortGraphics.bind(sprite.location);
+    Minecraft.getMinecraft().getTextureManager().bindTexture(sprite.location);
     quad(x, y, w, h, sprite.width * u0, sprite.height * v0,
         sprite.width * (u1 - u0), sprite.height * (v1 - v0), sprite.width, sprite.height);
   }
@@ -221,18 +165,13 @@ public final class ConsoleTheme extends Gui {
     Sprite sprite = SPRITES.computeIfAbsent(path, Sprite::new);
     GlStateManager.color(1, 1, 1, 1);
     GlStateManager.enableBlend();
-    PortGraphics.bind(sprite.location);
+    Minecraft.getMinecraft().getTextureManager().bindTexture(sprite.location);
     quad(x, y, w, h, sx, sy, sw, sh, sprite.width, sprite.height);
   }
 
   /** Reveal the fixed-size image without changing its texture-to-screen scale. */
   public static void clippedSprite(
       String path, int x, int y, int w, int h, float horizontal, float vertical, boolean flipY) {
-    clippedSprite(path,x,y,w,h,horizontal,vertical,flipY,true);
-  }
-
-  public static void clippedSprite(
-      String path, int x, int y, int w, int h, float horizontal, float vertical, boolean flipY, boolean bottom) {
     Sprite sprite = SPRITES.computeIfAbsent(path, Sprite::new);
     horizontal = Math.max(0, Math.min(1, horizontal));
     vertical = Math.max(0, Math.min(1, vertical));
@@ -240,14 +179,14 @@ public final class ConsoleTheme extends Gui {
     GlStateManager.enableTexture2D();
     GlStateManager.color(1, 1, 1, 1);
     GlStateManager.enableBlend();
-    PortGraphics.bind(sprite.location);
+    Minecraft.getMinecraft().getTextureManager().bindTexture(sprite.location);
     quad(
         x,
-        y + (bottom ? h * (1 - vertical) : 0),
+        y + h * (1 - vertical),
         w * horizontal,
         h * vertical,
         0,
-        sprite.height * (flipY ? (bottom ? vertical : 1) : (bottom ? 1 - vertical : 0)),
+        sprite.height * (flipY ? vertical : 1 - vertical),
         sprite.width * horizontal,
         sprite.height * vertical * (flipY ? -1 : 1),
         sprite.width,
@@ -272,7 +211,7 @@ public final class ConsoleTheme extends Gui {
     GlStateManager.enableTexture2D();
     GlStateManager.enableBlend();
     GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-    PortGraphics.bind(s.location);
+    Minecraft.getMinecraft().getTextureManager().bindTexture(s.location);
     if (s.left + s.right + s.top + s.bottom == 0) {
       quad(x, y, w, h, 0, 0, s.width, s.height, s.width, s.height);
       return;
@@ -309,7 +248,7 @@ public final class ConsoleTheme extends Gui {
             s.height);
   }
 
-  static void quad(
+  private static void quad(
       float x,
       float y,
       float w,
@@ -321,24 +260,58 @@ public final class ConsoleTheme extends Gui {
       float tw,
       float th) {
     if (w <= 0 || h <= 0) return;
-    Tesselator tess = Tesselator.getInstance();
-    BufferBuilder buf = tess.getBuilder();
-    buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-    buf.vertex(x, y + h, 0).uv(u / tw, (v + vh) / th).endVertex();
-    buf.vertex(x + w, y + h, 0).uv((u + uw) / tw, (v + vh) / th).endVertex();
-    buf.vertex(x + w, y, 0).uv((u + uw) / tw, v / th).endVertex();
-    buf.vertex(x, y, 0).uv(u / tw, v / th).endVertex();
-    tess.end();
+    Tessellator tess = Tessellator.getInstance();
+    VertexBuffer buf = tess.getBuffer();
+    buf.begin(7, DefaultVertexFormats.POSITION_TEX);
+    buf.pos(x, y + h, 0).tex(u / tw, (v + vh) / th).endVertex();
+    buf.pos(x + w, y + h, 0).tex((u + uw) / tw, (v + vh) / th).endVertex();
+    buf.pos(x + w, y, 0).tex((u + uw) / tw, v / th).endVertex();
+    buf.pos(x, y, 0).tex(u / tw, v / th).endVertex();
+    tess.draw();
   }
 
-  public static void background(int width,int height){
-    Ps4Panorama.render(width,height);
+  private static final long PANORAMA_START = Minecraft.getSystemTime();
+
+  public static void background(int width, int height) {
+    Minecraft mc = Minecraft.getMinecraft();
+    // UIComponent_Panorama::tick: Nether/menus use day; Overworld after 14000 uses night.
+    boolean night =
+        mc.world != null
+            && mc.world.provider.getDimension() == 0
+            && Math.floorMod(mc.world.getWorldTime(), 24000L) > 14000L;
+    Sprite s =
+        SPRITES.computeIfAbsent(night ? "lce/panorama_night" : "lce/panorama_day", Sprite::new);
+    GlStateManager.disableLighting();
+    GlStateManager.disableDepth();
+    GlStateManager.color(1, 1, 1, 1);
+    GlStateManager.enableTexture2D();
+    Minecraft.getMinecraft().getTextureManager().bindTexture(s.location);
+    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10242, 10497);
+    // Repeat the panorama horizontally, but do not blend the opposite vertical edge.
+    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10243, 33071);
+    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10241, 9729);
+    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10240, 9729);
+    // skin.swf: 4100-frame cycle, 30 fps, each 820x144 bitmap scaled 5x,
+    // moving left one 720p pixel per frame (six source pixels per second).
+    float scroll = (float) (((Minecraft.getSystemTime() - PANORAMA_START) * .006) % s.width);
+    quad(
+        0,
+        0,
+        width,
+        height,
+        scroll,
+        0,
+        width * s.height / (float) height,
+        s.height,
+        s.width,
+        s.height);
+    drawRect(0, 0, width, height, 0x3f000000);
   }
 
   public static void progress(
       String path, int x, int y, int w, int h, float progress, boolean vertical) {
     Sprite s = SPRITES.computeIfAbsent(path, Sprite::new);
-    PortGraphics.bind(s.location);
+    Minecraft.getMinecraft().getTextureManager().bindTexture(s.location);
     GlStateManager.disableLighting();
     GlStateManager.enableTexture2D();
     GlStateManager.enableBlend();
@@ -380,12 +353,12 @@ public final class ConsoleTheme extends Gui {
 
   public static void item(ItemStack stack, int x, int y) {
     if (stack.isEmpty()) return;
-    Minecraft mc = Minecraft.getInstance();
+    Minecraft mc = Minecraft.getMinecraft();
     GlStateManager.color(1, 1, 1, 1);
     GlStateManager.enableDepth();
     RenderHelper.enableGUIStandardItemLighting();
-    mc.getItemRenderer().renderAndDecorateItem(stack, x, y);
-    mc.getItemRenderer().renderGuiItemDecorations(Minecraft.getInstance().font, stack, x, y);
+    mc.getRenderItem().renderItemAndEffectIntoGUI(stack, x, y);
+    mc.getRenderItem().renderItemOverlays(mc.fontRendererObj, stack, x, y);
     RenderHelper.disableStandardItemLighting();
     GlStateManager.disableLighting();
     GlStateManager.disableDepth();
@@ -424,23 +397,21 @@ public final class ConsoleTheme extends Gui {
   }
 
   public static void text(String value, int x, int y, int color) {
-    FontCompat.get().drawString(value, x, y, color);
+    Minecraft.getMinecraft().fontRendererObj.drawString(value, x, y, color);
   }
 
   public static void centered(String value, int x, int y, int color) {
-    text(value, x - FontCompat.get().getStringWidth(value) / 2, y, color);
+    text(value, x - Minecraft.getMinecraft().fontRendererObj.getStringWidth(value) / 2, y, color);
   }
 
-  public static String fit(net.minecraft.network.chat.Component value, int width) { return fit(value.getString(), width); }
-
   public static String fit(String value, int width) {
-    return FontCompat.get().trimStringToWidth(value, Math.max(0, width));
+    return Minecraft.getMinecraft().fontRendererObj.trimStringToWidth(value, Math.max(0, width));
   }
 
   public static LceGlyphLayout.Family glyphFamily() {
     return LceGlyphLayout.family(
         dev.legacyconsole.client.input.ControllerGlyphs.current().folder,
-        Minecraft.getInstance().getWindow().getHeight());
+        Minecraft.getMinecraft().displayHeight);
   }
 
   /** Draw the authored display list at its native console scale, preserving its padding. */
@@ -448,7 +419,7 @@ public final class ConsoleTheme extends Gui {
     glyph(glyphFamily(), name, x, y);
   }
 
-  public static void glyph(LceGlyphLayout.Family family, String name, float x, float y) {
+  private static void glyph(LceGlyphLayout.Family family, String name, float x, float y) {
     GlStateManager.disableDepth();
     for (LceGlyphLayout.Layer layer : family.glyph(name).layers)
       drawSprite(layer.path, x + layer.x / family.units, y + layer.y / family.units,
@@ -469,11 +440,11 @@ public final class ConsoleTheme extends Gui {
   /** Runtime CFontData alpha masks retain their cell bearings and exact advances. */
   public static void promptLabel(String text, float x, float y, int colour, boolean shadow) {
     LcePromptFont font = LcePromptFont.INSTANCE;
-    TextureManager textures = Minecraft.getInstance().getTextureManager();
+    net.minecraft.client.renderer.texture.TextureManager textures = Minecraft.getMinecraft().getTextureManager();
     ResourceLocation atlas = new ResourceLocation("legacyconsole", "textures/" + font.atlas + ".png");
     if (!(textures.getTexture(atlas) instanceof LceFontTexture))
-      textures.register(atlas, new LceFontTexture(atlas));
-    PortGraphics.bind(atlas);
+      textures.loadTexture(atlas, new LceFontTexture(atlas));
+    textures.bindTexture(atlas);
     GlStateManager.disableLighting();
     GlStateManager.disableDepth();
     GlStateManager.enableTexture2D();
@@ -502,7 +473,7 @@ public final class ConsoleTheme extends Gui {
     int[] buttonBounds();
   }
 
-  public static int[] buttonBounds(GuiButton b) {
+  public static int[] buttonBounds(net.minecraft.client.gui.GuiButton b) {
     if (b instanceof ButtonBounds) return ((ButtonBounds) b).buttonBounds();
     float scale = dev.legacyconsole.client.ClientConfig.buttonScale;
     int minHeight=b instanceof ConsoleButton && ((ConsoleButton)b).allowCheckbox
@@ -512,7 +483,7 @@ public final class ConsoleTheme extends Gui {
     return new int[] {b.xPosition + (b.width - w) / 2, b.yPosition + (b.height - h) / 2, w, h};
   }
 
-  public static boolean buttonHover(GuiButton b, int mx, int my) {
+  public static boolean buttonHover(net.minecraft.client.gui.GuiButton b, int mx, int my) {
     float[] exact=LceWidgets.exact(b);
     if (exact!=null) return b.visible && mx>=exact[0] && my>=exact[1]
         && mx<exact[0]+exact[2] && my<exact[1]+exact[3];
@@ -520,12 +491,12 @@ public final class ConsoleTheme extends Gui {
     return b.visible && mx >= r[0] && my >= r[1] && mx < r[0] + r[2] && my < r[1] + r[3];
   }
 
-  public static void nativeButton(GuiButton b, int mx, int my) {
+  public static void nativeButton(net.minecraft.client.gui.GuiButton b, int mx, int my) {
     if (!b.visible) return;
     LceWidgets.button(b,LceWidgets.bounds(b),MenuFocus.focused(b,buttonHover(b,mx,my)));
   }
 
-  public static void buttonPressed(GuiButton button) {
+  public static void buttonPressed(net.minecraft.client.gui.GuiButton button) {
     if(button instanceof ConsoleButton && button.enabled) LceMenuButton.press(button);
   }
 

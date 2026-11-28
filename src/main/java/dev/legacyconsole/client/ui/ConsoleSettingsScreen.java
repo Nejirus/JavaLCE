@@ -1,64 +1,4 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.ClientConfig;
 import dev.legacyconsole.client.ConsoleAudio;
@@ -66,9 +6,11 @@ import dev.legacyconsole.client.input.*;
 import java.io.IOException;
 import java.util.*;
 import java.util.function.*;
-
-
-
+import net.minecraft.client.gui.*;
+import net.minecraft.client.settings.GameSettings;
+import net.minecraft.util.SoundCategory;
+import net.minecraftforge.fml.client.GuiModList;
+import org.lwjgl.input.Mouse;
 
 /** Console vertical option lists; settings still use the game's native persistence. */
 public final class ConsoleSettingsScreen extends ConsolePanelScreen implements ControllerScreen {
@@ -87,7 +29,6 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
     DoubleConsumer change;
     boolean action;
     boolean binary;
-    boolean ps4Slider;
 
     Setting(Supplier<String> label, IntConsumer step) {
       this.label = label;
@@ -95,11 +36,11 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
     }
   }
 
-  public ConsoleSettingsScreen(Screen parent) {
+  public ConsoleSettingsScreen(GuiScreen parent) {
     this(parent, -1);
   }
 
-  public ConsoleSettingsScreen(Screen parent, int section) {
+  public ConsoleSettingsScreen(GuiScreen parent, int section) {
     super(parent, section < 0 ? "Settings" : SECTIONS[section]);
     this.section = section;
     panelW = 276;
@@ -143,16 +84,39 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
     entries.add(s);
   }
 
-  private void nativeOption(Option option) {
-    if(option==Option.GUI_SCALE){entries.add(new Setting(()->"GUI Scale: "+(mc.options.guiScale==0?"Console Auto ("+new ScaledResolution(mc).getScaleFactor()+"x)":mc.options.guiScale+"x"),d->{int max=Math.max(1,Math.min(mc.getWindow().getWidth()/320,mc.getWindow().getHeight()/240));mc.options.guiScale=Math.floorMod(mc.options.guiScale+d,max+1);mc.resizeDisplay();}));return;}
-    var nativeWidget=option.createButton(mc.options,0,0,ConsoleOptionLayout.WIDTH);
-    Setting setting=new Setting(()->option.createButton(mc.options,0,0,ConsoleOptionLayout.WIDTH).getMessage().getString(),d->{
-      if(option instanceof ProgressOption slider){slider.set(mc.options,slider.toValue(OptionWidgets.nextValue(slider,d)));}
-      else OptionWidgets.step(option.createButton(mc.options,0,0,ConsoleOptionLayout.WIDTH),d);
-    });
-    if(nativeWidget instanceof CycleButton<?> cycle)setting.binary=cycle.getValue() instanceof Boolean;
-    if(option instanceof ProgressOption slider){setting.value=()->slider.toPct(slider.get(mc.options));setting.change=v->slider.set(mc.options,slider.toValue(v));}
-    entries.add(setting);
+  private void nativeOption(GameSettings.Options option) {
+    if (option == GameSettings.Options.GUI_SCALE) {
+      entries.add(
+          new Setting(
+              () ->
+                  "GUI Scale: "
+                      + (mc.gameSettings.guiScale == 0
+                          ? "Console Auto (" + new ScaledResolution(mc).getScaleFactor() + "x)"
+                          : mc.gameSettings.guiScale + "x"),
+              d -> {
+                int max = Math.max(1, Math.min(mc.displayWidth / 320, mc.displayHeight / 240));
+                mc.gameSettings.guiScale = Math.floorMod(mc.gameSettings.guiScale + d, max + 1);
+              }));
+      return;
+    }
+    Setting s =
+        new Setting(
+            () -> option.getEnumBoolean()
+                ? net.minecraft.client.resources.I18n.format(option.getEnumString())+": "+on(mc.gameSettings.getOptionOrdinalValue(option))
+                : mc.gameSettings.getKeyBinding(option),
+            d -> {
+              if (option.getEnumFloat()) {
+                float f = mc.gameSettings.getOptionFloatValue(option);
+                mc.gameSettings.setOptionFloatValue(option, NativeOptionStep.next(option, f, d));
+              } else mc.gameSettings.setOptionValue(option, d);
+            });
+    s.binary=option.getEnumBoolean();
+    if (option.getEnumFloat()) {
+      s.value = () -> option.normalizeValue(mc.gameSettings.getOptionFloatValue(option));
+      s.change =
+          v -> mc.gameSettings.setOptionFloatValue(option, option.denormalizeValue((float) v));
+    }
+    entries.add(s);
   }
 
   private void populate() {
@@ -163,7 +127,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
         action(
             SECTIONS[i],
             () ->
-                mc.setScreen(
+                mc.displayGuiScreen(
                     category == GRAPHICS && OptifineMenus.available()
                         ? OptifineMenus.video(this)
                         : new ConsoleSettingsScreen(this, category)));
@@ -171,7 +135,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
       action(
           "Reset to Defaults",
           () ->
-              mc.setScreen(
+              mc.displayGuiScreen(
                   new ConsoleConfirmScreen(
                       this,
                       "Reset to Defaults",
@@ -179,42 +143,42 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
                           + " defaults?",
                       () -> {
                         ClientConfig.resetDefaults();
-                        mc.setScreen(this);
+                        mc.displayGuiScreen(this);
                       })));
       return;
     }
     if (section == 0) {
-      nativeOption(Option.VIEW_BOBBING);
+      nativeOption(GameSettings.Options.VIEW_BOBBING);
+      nativeOption(GameSettings.Options.AUTO_JUMP);
       toggle(
-          "Legacy Movement",
-          () -> ClientConfig.noSprintStrafe,
+          "Sprint Strafing",
+          () -> !ClientConfig.noSprintStrafe,
           () -> ClientConfig.noSprintStrafe = !ClientConfig.noSprintStrafe);
-      nativeOption(Option.MAIN_HAND);
-      action("Keyboard Bindings", () -> mc.setScreen(new ConsoleKeyBindings(this)));
-      action("Language", () -> mc.setScreen(new ConsoleLanguageScreen(this)));
-      action("Texture Packs", () -> mc.setScreen(new ConsolePackScreen(this)));
-      action("Mods", () -> mc.setScreen(new net.minecraftforge.fmlclient.gui.screen.ModListScreen(this)));
+      nativeOption(GameSettings.Options.MAIN_HAND);
+      action("Keyboard Bindings", () -> mc.displayGuiScreen(new ConsoleKeyBindings(this)));
+      action("Language", () -> mc.displayGuiScreen(new ConsoleLanguageScreen(this)));
+      action("Mods", () -> mc.displayGuiScreen(new GuiModList(this)));
     }
     if (section == 1) {
-      SoundSource[] categories = {
-        SoundSource.MUSIC,
-        SoundSource.MASTER,
-        SoundSource.RECORDS,
-        SoundSource.WEATHER,
-        SoundSource.BLOCKS,
-        SoundSource.HOSTILE,
-        SoundSource.NEUTRAL,
-        SoundSource.PLAYERS,
-        SoundSource.AMBIENT,
-        SoundSource.VOICE
+      SoundCategory[] categories = {
+        SoundCategory.MUSIC,
+        SoundCategory.MASTER,
+        SoundCategory.RECORDS,
+        SoundCategory.WEATHER,
+        SoundCategory.BLOCKS,
+        SoundCategory.HOSTILE,
+        SoundCategory.NEUTRAL,
+        SoundCategory.PLAYERS,
+        SoundCategory.AMBIENT,
+        SoundCategory.VOICE
       };
-      for (SoundSource c : categories)
+      for (SoundCategory c : categories)
         scalar(
-            c == SoundSource.MASTER
+            c == SoundCategory.MASTER
                 ? "Sound"
-                : I18n.get("soundCategory." + c.getName()),
-            () -> mc.options.getSoundSourceVolume(c),
-            v -> mc.options.setSoundCategoryVolume(c, (float) v),
+                : net.minecraft.client.resources.I18n.format("soundCategory." + c.getName()),
+            () -> mc.gameSettings.getSoundLevel(c),
+            v -> mc.gameSettings.setSoundLevel(c, (float) v),
             0,
             1,
             v -> Math.round(v * 100) + "%");
@@ -244,28 +208,24 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
           0,
           1,
           v -> Math.round(v * 100) + "%");
-      nativeOption(Option.SHOW_SUBTITLES);
+      nativeOption(GameSettings.Options.SHOW_SUBTITLES);
     }
     if (section == GRAPHICS) {
-      nativeOption(Option.RENDER_CLOUDS);
-      nativeOption(Option.GRAPHICS);
-      nativeOption(Option.RENDER_DISTANCE);
-      nativeOption(Option.GAMMA);
-      nativeOption(Option.FOV);
-      nativeOption(Option.AMBIENT_OCCLUSION);
-      nativeOption(Option.FRAMERATE_LIMIT);
-      nativeOption(Option.ENABLE_VSYNC);
-      nativeOption(Option.PARTICLES);
-      nativeOption(Option.ENTITY_SHADOWS);
-      nativeOption(Option.USE_FULLSCREEN);
-      nativeOption(Option.MIPMAP_LEVELS);
+      nativeOption(GameSettings.Options.RENDER_CLOUDS);
+      nativeOption(GameSettings.Options.GRAPHICS);
+      nativeOption(GameSettings.Options.RENDER_DISTANCE);
+      nativeOption(GameSettings.Options.GAMMA);
+      nativeOption(GameSettings.Options.FOV);
+      nativeOption(GameSettings.Options.AMBIENT_OCCLUSION);
+      nativeOption(GameSettings.Options.FRAMERATE_LIMIT);
+      nativeOption(GameSettings.Options.ENABLE_VSYNC);
+      nativeOption(GameSettings.Options.PARTICLES);
+      nativeOption(GameSettings.Options.ENTITY_SHADOWS);
+      nativeOption(GameSettings.Options.USE_FULLSCREEN);
+      nativeOption(GameSettings.Options.MIPMAP_LEVELS);
     }
     if (section == USER_INTERFACE) {
-      nativeOption(Option.GUI_SCALE);
-      Setting consoleSize=new Setting(()->"Console UI Size: "+(ClientConfig.consoleUiSize+1),d->ClientConfig.consoleUiSize=Math.max(0,Math.min(2,ClientConfig.consoleUiSize+d)));
-      consoleSize.value=()->ClientConfig.consoleUiSize/2.0;
-      consoleSize.change=v->ClientConfig.consoleUiSize=(int)Math.round(v*2);
-      consoleSize.ps4Slider=true;entries.add(consoleSize);
+      nativeOption(GameSettings.Options.GUI_SCALE);
       Setting hud = new Setting(() -> "HUD Size: " + (ClientConfig.hudSize + 1),
           d -> ClientConfig.hudSize = Math.max(0, Math.min(2, ClientConfig.hudSize + d)));
       hud.value = () -> ClientConfig.hudSize / 2.0;
@@ -294,17 +254,15 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
           "Display Coordinates",
           () -> ClientConfig.coordinates,
           () -> ClientConfig.coordinates = !ClientConfig.coordinates);
-      toggle("Hints",()->ClientConfig.hints,()->ClientConfig.hints=!ClientConfig.hints);
 
-      nativeOption(Option.ATTACK_INDICATOR);
-      nativeOption(Option.CHAT_VISIBILITY);
-      nativeOption(Option.CHAT_OPACITY);
-      nativeOption(Option.CHAT_SCALE);
-      nativeOption(Option.CHAT_COLOR);
-      nativeOption(Option.FORCE_UNICODE_FONT);
+      nativeOption(GameSettings.Options.ATTACK_INDICATOR);
+      nativeOption(GameSettings.Options.CHAT_VISIBILITY);
+      nativeOption(GameSettings.Options.CHAT_OPACITY);
+      nativeOption(GameSettings.Options.CHAT_SCALE);
+      nativeOption(GameSettings.Options.CHAT_COLOR);
+      nativeOption(GameSettings.Options.FORCE_UNICODE_FONT);
     }
     if (section == CONTROL) {
-      nativeOption(Option.AUTO_JUMP);
       toggle(
           "Crouch to Shield",
           () -> ClientConfig.crouchShield,
@@ -332,7 +290,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
           () -> ClientConfig.invertY,
           () -> ClientConfig.invertY = !ClientConfig.invertY);
       scalar(
-          "Look / Menu Deadzone",
+          "Stick Deadzone",
           () -> ClientConfig.deadzone,
           v -> ClientConfig.deadzone = (float) v,
           .05,
@@ -361,7 +319,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
                   "Controller Glyphs: "
                       + dev.legacyconsole.client.input.ControllerGlyphs.optionLabel(),
               d -> ClientConfig.glyphStyle = Math.floorMod(ClientConfig.glyphStyle + d, 5)));
-      action("How to Play", () -> mc.setScreen(new ConsoleHelpScreen(this)));
+      action("How to Play", () -> mc.displayGuiScreen(new ConsoleHelpScreen(this)));
     }
   }
 
@@ -388,7 +346,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
               ? new ConsoleButton(
                   i, panelX + 8, y, panelW - 16, ConsoleOptionLayout.HEIGHT, setting.label.get())
               : new ConsoleSlider(
-                  i, panelX + 8, y, panelW - 16, setting.value, setting.change, setting.label,setting.ps4Slider);
+                  i, panelX + 8, y, panelW - 16, setting.value, setting.change, setting.label);
       button.height = layout.rowHeight(i);
       if(button instanceof ConsoleButton)((ConsoleButton)button).allowCheckbox=setting.binary;
       buttonList.add(button);
@@ -412,12 +370,12 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
 
   private void adjust(int index, int delta) {
     if (index < 0 || index >= entries.size()) return;
-    int scale = mc.options.guiScale;
+    int scale = mc.gameSettings.guiScale;
     entries.get(index).step.accept(delta);
     ClientConfig.save();
-    mc.options.save();
-    if (mc.screen != this) return;
-    if (scale != mc.options.guiScale) {
+    mc.gameSettings.saveOptions();
+    if (mc.currentScreen != this) return;
+    if (scale != mc.gameSettings.guiScale) {
       ScaledResolution resolution = new ScaledResolution(mc);
       setWorldAndResolution(mc, resolution.getScaledWidth(), resolution.getScaledHeight());
     } else rebuild();
@@ -434,13 +392,13 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
   protected void mouseReleased(int x, int y, int button) {
     super.mouseReleased(x, y, button);
     ClientConfig.save();
-    mc.options.save();
+    mc.gameSettings.saveOptions();
   }
 
   @Override
   public void onGuiClosed() {
     ClientConfig.save();
-    mc.options.save();
+    mc.gameSettings.saveOptions();
   }
 
   @Override
@@ -452,16 +410,16 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
 
   @Override
   protected void keyTyped(char c, int key) throws IOException {
-    if (key == Keyboard.KEY_UP) move(-1);
-    else if (key == Keyboard.KEY_DOWN) move(1);
-    else if (key == Keyboard.KEY_LEFT
-        || key == Keyboard.KEY_RIGHT) {
+    if (key == org.lwjgl.input.Keyboard.KEY_UP) move(-1);
+    else if (key == org.lwjgl.input.Keyboard.KEY_DOWN) move(1);
+    else if (key == org.lwjgl.input.Keyboard.KEY_LEFT
+        || key == org.lwjgl.input.Keyboard.KEY_RIGHT) {
       ControllerCursor.navigation();
       if (!entries.get(selected).action)
-        adjust(selected, key == Keyboard.KEY_LEFT ? -1 : 1);
-    } else if (key == Keyboard.KEY_PRIOR) scroll(-1);
-    else if (key == Keyboard.KEY_NEXT) scroll(1);
-    else if (key == Keyboard.KEY_RETURN) {
+        adjust(selected, key == org.lwjgl.input.Keyboard.KEY_LEFT ? -1 : 1);
+    } else if (key == org.lwjgl.input.Keyboard.KEY_PRIOR) scroll(-1);
+    else if (key == org.lwjgl.input.Keyboard.KEY_NEXT) scroll(1);
+    else if (key == org.lwjgl.input.Keyboard.KEY_RETURN) {
       ConsoleTheme.buttonPressed(MenuFocus.button(this));
       ControllerCursor.navigation();
       ConsoleAudio.play("confirm");

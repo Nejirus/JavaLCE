@@ -1,52 +1,269 @@
 package dev.legacyconsole.client;
-import com.google.gson.*;import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;
-import net.minecraft.client.Minecraft;import net.minecraft.core.BlockPos;import net.minecraft.world.entity.*;import net.minecraft.world.entity.player.Player;import net.minecraft.world.entity.animal.*;import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.item.*;import net.minecraft.world.level.*;import net.minecraft.world.level.block.*;import net.minecraft.world.phys.*;import net.minecraft.tags.FluidTags;
+
+import com.google.gson.Gson;
 import dev.legacyconsole.client.input.ConsoleVehicle;
-/** Read-only translation of LCE GetActionTooltips, extended with the new native workstations. */
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import net.minecraft.block.*;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.*;
+import net.minecraft.entity.monster.EntityZombieVillager;
+import net.minecraft.entity.passive.*;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.*;
+import net.minecraft.item.*;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.*;
+import net.minecraft.world.World;
+
+/** Minecraft.cpp's tooltip decision tree. All probes are read-only; no use/craft call is made. */
 public final class LceActionPrompts {
- private static final Map<String,String> LABELS;
- static{try(Reader reader=new InputStreamReader(LceActionPrompts.class.getResourceAsStream("/assets/legacyconsole/action_prompts.json"),StandardCharsets.UTF_8)){LABELS=new Gson().fromJson(reader,new com.google.gson.reflect.TypeToken<Map<String,String>>(){}.getType());}catch(IOException e){throw new ExceptionInInitializerError(e);}}
- public static String source(String key){return LABELS.get(key);}public static String label(String name){String result=source("IDS_TOOLTIPS_"+name);if(result==null)throw new IllegalArgumentException("Missing LCE tooltip "+name);return result;}
- private static void add(List<String> out,String button,String name){out.add(button);out.add(label(name));}
- public static String[] actions(Minecraft mc){Player p=mc.player;if(p==null||mc.level==null)return new String[0];List<String> out=new ArrayList<>();if(p.isEyeInFluid(FluidTags.WATER))add(out,"cross","SWIMUP");out.add("square");out.add(mc.gameMode.hasInfiniteItems()?label("CREATIVE"):"Crafting");out.add("triangle");out.add("Inventory");String use=null,attack=null;
-  if(!p.isSpectator()){
-   use=heldUse(p,p.getMainHandItem());if(use==null)use=heldUse(p,p.getOffhandItem());
-   if(mc.hitResult instanceof BlockHitResult hit){BlockPos pos=hit.getBlockPos();var state=mc.level.getBlockState(pos);Block block=state.getBlock();if(!state.isAir()&&state.getFluidState().isEmpty()&&state.getDestroySpeed(mc.level,pos)>=0&&(p.getAbilities().mayBuild||p.getMainHandItem().hasAdventureModeBreakTagForBlock(mc.level.getTagManager(),new net.minecraft.world.level.block.state.pattern.BlockInWorld(mc.level,pos,false)))&&!(p.getAbilities().instabuild&&p.getMainHandItem().getItem() instanceof SwordItem))attack=label("MINE");
-    if(p.getMainHandItem().getItem() instanceof BlockItem||p.getOffhandItem().getItem() instanceof BlockItem)use=label("PLACE");
-    String special=blockUse(block,p.getAbilities().instabuild,p.getFoodData().needsFood(),block instanceof JukeboxBlock&&state.getValue(JukeboxBlock.HAS_RECORD));if(special!=null)use=special;
-    if(shovelUse(state,hit.getDirection(),p.getMainHandItem())||shovelUse(state,hit.getDirection(),p.getOffhandItem()))use=label("USE");
-    if(block instanceof NoteBlock&&!p.getAbilities().instabuild)attack=label("PLAY");if(block instanceof CakeBlock&&!p.getAbilities().instabuild&&p.getFoodData().needsFood())attack=label("EAT");
-   }else if(mc.hitResult instanceof EntityHitResult hit){Entity target=hit.getEntity();if(target.isAttackable())attack=label(ConsoleVehicle.isVehicle(target)?"MINE":"HIT");String special=entityUse(p,target,p.getMainHandItem());if(special==null)special=entityUse(p,target,p.getOffhandItem());if(special!=null)use=special;}
-   if(ConsoleVehicle.isVehicle(p.getVehicle()))use=label("EXIT");
-  }else if(mc.hitResult instanceof BlockHitResult hit){Block block=mc.level.getBlockState(hit.getBlockPos()).getBlock();if(block instanceof ChestBlock||block instanceof EnderChestBlock||block instanceof ShulkerBoxBlock||block instanceof BarrelBlock)use=label("OPEN");}
-  if(p.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse horse){
-   // PS4's CONTROLLER_ACTION_DISMOUNT / INVENTORY / JUMP bindings are R3 / Triangle / Cross.
-   out.add("right_stick_button");out.add("Dismount");
-   if(horse.canJump()){out.add("cross");out.add("Jump");}
+  private static final Map<String, String> LABELS;
+  static {
+    try (InputStreamReader reader = new InputStreamReader(
+        LceActionPrompts.class.getResourceAsStream("/assets/legacyconsole/action_prompts.json"),
+        StandardCharsets.UTF_8)) {
+      LABELS = new Gson().fromJson(reader,
+          new com.google.gson.reflect.TypeToken<Map<String, String>>() {}.getType());
+    } catch (Exception error) {
+      throw new ExceptionInInitializerError(error);
+    }
   }
-  if(use!=null){out.add("left_trigger");out.add(use);}if(attack!=null){out.add("right_trigger");out.add(attack);}return out.toArray(new String[0]);
- }
- public static String blockUse(Block block,boolean creative,boolean hungry,boolean record){
-  if(block instanceof ChestBlock||block instanceof EnderChestBlock||block instanceof ShulkerBoxBlock||block instanceof BarrelBlock)return label("OPEN");
-  if(block instanceof DoorBlock||block instanceof TrapDoorBlock||block instanceof FenceGateBlock)return label("OPEN");
-  if(block instanceof BedBlock)return label("SLEEP");if(block instanceof CakeBlock)return !creative&&hungry?label("EAT"):null;
-  if(block instanceof JukeboxBlock)return record?label("EJECT"):null;if(block instanceof NoteBlock)return label("CHANGEPITCH");
-  if(block instanceof CraftingTableBlock||block instanceof AbstractFurnaceBlock||block instanceof EnchantmentTableBlock||block instanceof AnvilBlock||block instanceof BrewingStandBlock||block instanceof BeaconBlock||block instanceof HopperBlock||block instanceof DispenserBlock||block instanceof LoomBlock||block instanceof CartographyTableBlock||block instanceof StonecutterBlock||block instanceof GrindstoneBlock||block instanceof SmithingTableBlock||block instanceof LecternBlock||block instanceof LeverBlock||block instanceof ButtonBlock||block instanceof RepeaterBlock||block instanceof ComparatorBlock||block instanceof SignBlock)return label("USE");return null;
- }
- /** Shovel use-on can extinguish a lit campfire except through its bottom face. */
- public static boolean shovelUse(net.minecraft.world.level.block.state.BlockState state,net.minecraft.core.Direction face,ItemStack held){
-  return face!=net.minecraft.core.Direction.DOWN&&held.getItem() instanceof ShovelItem&&state.getBlock() instanceof CampfireBlock&&state.getValue(CampfireBlock.LIT);
- }
- /** Read-only predicates used by 1.17.1 FlintAndSteelItem.useOn and TntBlock.use.
-  * Never invoke useOn to probe availability: it changes blocks and damages tools. */
- private static boolean flintAndSteelUse(Player player,ItemStack held){
-  var mc=Minecraft.getInstance();if(mc.level==null||!(mc.hitResult instanceof BlockHitResult hit)||hit.getType()!=HitResult.Type.BLOCK)return false;
-  var pos=hit.getBlockPos();var state=mc.level.getBlockState(pos);
-  if(state.getBlock() instanceof TntBlock&&!player.isSecondaryUseActive())return true;
-  if(!player.getAbilities().mayBuild&&!held.hasAdventureModePlaceTagForBlock(mc.level.getTagManager(),new net.minecraft.world.level.block.state.pattern.BlockInWorld(mc.level,pos,false)))return false;
-  return CampfireBlock.canLight(state)||CandleBlock.canLight(state)||CandleCakeBlock.canLight(state)||BaseFireBlock.canBePlacedAt(mc.level,pos.relative(hit.getDirection()),player.getDirection());
- }
- private static String heldUse(Player p,ItemStack s){if(s.isEmpty())return null;Item item=s.getItem();if(item instanceof BowItem||item instanceof CrossbowItem)return label(p.isUsingItem()?"RELEASE_BOW":"DRAW_BOW");if(item instanceof ShieldItem)return ClientConfig.crouchShield?null:label("BLOCK");if(item instanceof FishingRodItem)return label("USE");if(s.getUseAnimation()==UseAnim.DRINK)return label("DRINK");if(item.isEdible())return p.canEat(s.getItem().getFoodProperties().canAlwaysEat())?label("EAT"):null;if(item instanceof SnowballItem||item instanceof EggItem||item instanceof EnderpearlItem||item instanceof ThrowablePotionItem||item instanceof ExperienceBottleItem)return label("THROW");if(item instanceof BlockItem)return label("PLACE");if(item instanceof BucketItem)return LceBucketPrompts.use(Minecraft.getInstance(),p,s);if(item instanceof WrittenBookItem||item instanceof WritableBookItem)return label("READ");if(item instanceof FlintAndSteelItem)return flintAndSteelUse(p,s)?label("USE"):null;if(item instanceof FireworkRocketItem)return label("USE");return null;}
- private static String entityUse(Player player,Entity target,ItemStack held){if(target instanceof net.minecraft.world.entity.monster.Creeper&&held.getItem() instanceof FlintAndSteelItem)return label("USE");if(ConsoleVehicle.isVehicle(target))return ConsoleVehicle.use(target,player.getVehicle(),held);if(target instanceof AbstractVillager)return label("TRADE");if(target instanceof Cow cow&&held.is(Items.BUCKET)&&!cow.isBaby())return label("COLLECT");if(target instanceof Sheep sheep&&held.getItem() instanceof ShearsItem&&!sheep.isSheared()&&!sheep.isBaby())return label("SHEAR");if(target instanceof Animal animal&&animal.isFood(held))return label(animal.isBaby()?"GROW":"FEED");if(target instanceof TamableAnimal tame&&tame.isOwnedBy(player))return label(tame.isInSittingPose()?"FOLLOWME":"SIT");if(target instanceof net.minecraft.world.entity.animal.horse.AbstractHorse horse&&horse.isTamed())return label("RIDE");if(target instanceof net.minecraft.world.entity.decoration.ItemFrame)return held.isEmpty()?null:label("USE");return null;}
+
+  private LceActionPrompts() {}
+
+  public static String label(String name) {
+    String text = source("IDS_TOOLTIPS_" + name);
+    if (text == null) throw new IllegalArgumentException("Missing LCE tooltip: " + name);
+    return text;
+  }
+
+  public static String source(String id) {return LABELS.get(id);}
+
+  public static String[] actions(Minecraft mc) {
+    EntityPlayer player = mc.player;
+    if (player == null || mc.world == null) return new String[0];
+    List<String> result = new ArrayList<>();
+    if (player.isInsideOfMaterial(Material.WATER)) add(result, "cross", "SWIMUP");
+    result.add("square");
+    result.add(mc.playerController.isInCreativeMode() ? label("CREATIVE") : "Crafting");
+    result.add("triangle");
+    result.add("Inventory");
+    String use = null, attack = null;
+    if (!player.isSpectator()) {
+      // As in LCE, an item-use fallback is calculated before target-specific overrides.
+      use = heldUse(player, player.getHeldItemMainhand(), mc);
+      if (use == null) use = heldUse(player, player.getHeldItemOffhand(), mc);
+      RayTraceResult hit = mc.objectMouseOver;
+      if (hit != null && hit.typeOfHit == RayTraceResult.Type.BLOCK) {
+        BlockPos pos = hit.getBlockPos();
+        IBlockState state = mc.world.getBlockState(pos);
+        Block block = state.getBlock();
+        boolean mine = state.getMaterial() != Material.AIR && !state.getMaterial().isLiquid()
+            && (player.capabilities.isCreativeMode || state.getBlockHardness(mc.world, pos) >= 0)
+            && (player.capabilities.allowEdit || player.getHeldItemMainhand().canDestroy(block))
+            && !(player.capabilities.isCreativeMode && player.getHeldItemMainhand().getItem() instanceof ItemSword);
+        if (mine) attack = label("MINE");
+        ItemStack held = player.getHeldItemMainhand();
+        if (held.isEmpty()) held = player.getHeldItemOffhand();
+        String placement = placement(player, held, mc.world, pos, hit.sideHit);
+        if (placement != null) use = placement;
+        String special = blockUse(block, player.capabilities.isCreativeMode,
+            player.getFoodStats().needFood(), block == Blocks.JUKEBOX && state.getValue(BlockJukebox.HAS_RECORD));
+        if (special != null) use = special;
+        if (block == Blocks.NOTEBLOCK && !player.capabilities.isCreativeMode) attack = label("PLAY");
+        if (block == Blocks.CAKE && !player.capabilities.isCreativeMode && player.getFoodStats().needFood())
+          attack = label("EAT");
+        if (block == Blocks.BED && (mc.world.isDaytime() || !mc.world.provider.canRespawnHere()))
+          use = placement != null ? placement : heldUse(player, held, mc);
+        if (block instanceof BlockCauldron && held.getItem() == Items.GLASS_BOTTLE
+            && state.getValue(BlockCauldron.LEVEL) > 0) use = label("COLLECT");
+        if (block == Blocks.JUKEBOX && !state.getValue(BlockJukebox.HAS_RECORD)
+            && held.getItem() instanceof ItemRecord) use = label("PLAY");
+        if (block instanceof BlockFlowerPot && held.getItem() instanceof ItemBlock) {
+          Block flower = ((ItemBlock) held.getItem()).getBlock();
+          if (flower instanceof BlockBush || flower == Blocks.CACTUS) use = label("PLANT");
+        }
+      } else if (hit != null && hit.typeOfHit == RayTraceResult.Type.ENTITY && hit.entityHit != null) {
+        Entity target = hit.entityHit;
+        if (target.canBeAttackedWithItem()) {
+          if (!(target instanceof EntityPlayer) || player.canAttackPlayer((EntityPlayer) target))
+            attack = label(ConsoleVehicle.isVehicle(target) ? "MINE" : "HIT");
+        }
+        String special = entityUse(player, target, player.getHeldItemMainhand());
+        if (special == null) special = entityUse(player, target, player.getHeldItemOffhand());
+        if (special != null) use = special;
+      }
+      if (ConsoleVehicle.isVehicle(player.getRidingEntity())) use = label("EXIT");
+    } else if (mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == RayTraceResult.Type.BLOCK) {
+      Block block = mc.world.getBlockState(mc.objectMouseOver.getBlockPos()).getBlock();
+      if (block instanceof BlockChest || block instanceof BlockEnderChest || block instanceof BlockShulkerBox)
+        use = label("OPEN");
+    }
+    if (use != null) { result.add("left_trigger"); result.add(use); }
+    if (attack != null) { result.add("right_trigger"); result.add(attack); }
+    return result.toArray(new String[0]);
+  }
+
+  private static void add(List<String> result, String glyph, String text) {
+    result.add(glyph); result.add(label(text));
+  }
+
+  /** The original block switch, including the distinct chest Open and workbench Use labels. */
+  public static String blockUse(Block block, boolean creative, boolean hungry, boolean occupied) {
+    if (block instanceof BlockChest || block instanceof BlockEnderChest || block instanceof BlockShulkerBox)
+      return label("OPEN");
+    if (block instanceof BlockWorkbench || block instanceof BlockAnvil
+        || block instanceof BlockEnchantmentTable || block instanceof BlockBrewingStand
+        || block instanceof BlockFurnace || block instanceof BlockDispenser
+        || block instanceof BlockHopper || block instanceof BlockBeacon || block instanceof BlockSign
+        || block instanceof BlockLever || block instanceof BlockButton
+        || block instanceof BlockFenceGate || block instanceof BlockRedstoneDiode
+        || block instanceof BlockDaylightDetector
+        || block instanceof BlockDoor && block.getDefaultState().getMaterial() == Material.WOOD
+        || block instanceof BlockTrapDoor && block.getDefaultState().getMaterial() == Material.WOOD)
+      return label("USE");
+    if (block == Blocks.BED) return label("SLEEP");
+    if (block == Blocks.NOTEBLOCK) return label("CHANGEPITCH");
+    if (block == Blocks.CAKE && !creative && hungry) return label("EAT");
+    if (block == Blocks.JUKEBOX && occupied) return label("EJECT");
+    return null;
+  }
+
+  private static String heldUse(EntityPlayer player, ItemStack stack, Minecraft mc) {
+    if (stack.isEmpty() || player.getCooldownTracker().hasCooldown(stack.getItem())) return null;
+    Item item = stack.getItem();
+    if (item == Items.FISHING_ROD) return label("USE"); // Both casting and retrieval use this source label.
+    if (item instanceof ItemFood && (player.canEat(false) || item == Items.GOLDEN_APPLE)) return label("EAT");
+    if (item == Items.MILK_BUCKET || item == Items.POTIONITEM) return label("DRINK");
+    if (item == Items.SNOWBALL || item == Items.EGG || item == Items.EXPERIENCE_BOTTLE
+        || item == Items.ENDER_PEARL || item == Items.ENDER_EYE
+        || item == Items.SPLASH_POTION || item == Items.LINGERING_POTION) return label("THROW");
+    if (item == Items.BOW && (player.capabilities.isCreativeMode || hasArrows(player)))
+      return label(player.isHandActive() && player.getActiveItemStack() == stack ? "RELEASE_BOW" : "DRAW_BOW");
+    if (item instanceof ItemShield && !ClientConfig.crouchShield) return label("BLOCK");
+    if (item == Items.BUCKET || item == Items.GLASS_BOTTLE || item instanceof ItemBoat || item instanceof ItemLilyPad) {
+      RayTraceResult liquid = liquidTarget(player, mc);
+      if (liquid == null) return null;
+      IBlockState state = mc.world.getBlockState(liquid.getBlockPos());
+      if (item == Items.GLASS_BOTTLE && state.getMaterial() == Material.WATER) return label("COLLECT");
+      if (item == Items.BUCKET && state.getBlock() instanceof BlockLiquid
+          && state.getValue(BlockLiquid.LEVEL) == 0) return label("COLLECT");
+      if ((item instanceof ItemBoat || item instanceof ItemLilyPad) && state.getMaterial() == Material.WATER)
+        return label("PLACE");
+    }
+    return null;
+  }
+
+  private static boolean hasArrows(EntityPlayer player) {
+    if (arrow(player.getHeldItemOffhand())) return true;
+    for (ItemStack stack : player.inventory.mainInventory) if (arrow(stack)) return true;
+    return false;
+  }
+
+  private static boolean arrow(ItemStack stack) {
+    return !stack.isEmpty() && stack.getItem() instanceof ItemArrow;
+  }
+
+  private static RayTraceResult liquidTarget(EntityPlayer player, Minecraft mc) {
+    Vec3d start = player.getPositionEyes(1);
+    return mc.world.rayTraceBlocks(start,
+        start.add(player.getLook(1).scale(mc.playerController.getBlockReachDistance())), true, false, false);
+  }
+
+  private static String placement(EntityPlayer player, ItemStack stack, World world,
+      BlockPos pos, EnumFacing face) {
+    if (stack.isEmpty() || face == null) return null;
+    Item item = stack.getItem();
+    Block block = world.getBlockState(pos).getBlock();
+    if (!player.capabilities.allowEdit && !stack.canPlaceOn(block)) return null;
+    if (item instanceof ItemHoe && face != EnumFacing.DOWN
+        && world.isAirBlock(pos.up()) && (block == Blocks.GRASS || block == Blocks.DIRT || block == Blocks.GRASS_PATH))
+      return label("TILL");
+    if (item == Items.DYE && stack.getMetadata() == 15
+        && (block instanceof IGrowable)) {
+      if (((IGrowable) block).canGrow(world, pos, world.getBlockState(pos), world.isRemote)) return label("GROW");
+    }
+    if (item == Items.FLINT_AND_STEEL || item == Items.FIRE_CHARGE) {
+      if (block == Blocks.TNT || world.isAirBlock(pos.offset(face))) return label("IGNITE");
+    }
+    if (item == Items.WATER_BUCKET || item == Items.LAVA_BUCKET) return label("EMPTY");
+    if ((item instanceof ItemSeeds || item instanceof ItemSeedFood) && face == EnumFacing.UP && world.isAirBlock(pos.up())
+        && (block == Blocks.FARMLAND || item == Items.NETHER_WART && block == Blocks.SOUL_SAND)) return label("PLANT");
+    if(item==Items.ENDER_EYE && block==Blocks.END_PORTAL_FRAME
+        && !world.getBlockState(pos).getValue(BlockEndPortalFrame.EYE))return label("PLACE");
+    if(item==Items.END_CRYSTAL && (block==Blocks.OBSIDIAN || block==Blocks.BEDROCK)
+        && world.isAirBlock(pos.up()) && world.isAirBlock(pos.up(2)))return label("PLACE");
+    if (item instanceof ItemBlock) {
+      ItemBlock placed = (ItemBlock) item;
+      if (placed.canPlaceBlockOnSide(world, pos, face, player, stack)) {
+        Block plant = placed.getBlock();
+        return label(plant instanceof BlockBush || plant instanceof BlockCactus || plant instanceof BlockReed ? "PLANT" : "PLACE");
+      }
+    }
+    if ((item instanceof ItemHangingEntity) && face.getAxis().isHorizontal()) return label("HANG");
+    if (item instanceof ItemSign || item instanceof ItemDoor || item instanceof ItemBed || item instanceof ItemRedstone
+        || item == Items.REEDS || item == Items.FLOWER_POT || item == Items.BANNER || item == Items.FIREWORKS)
+      return label("PLACE");
+    return null;
+  }
+
+  private static String entityUse(EntityPlayer player, Entity target, ItemStack stack) {
+    Item item = stack.getItem();
+    if (ConsoleVehicle.isVehicle(target))
+      return ConsoleVehicle.use(target, player.getRidingEntity(), stack);
+    if (target instanceof EntityVillager && !((EntityVillager) target).isChild()) return label("TRADE");
+    if (target instanceof EntityItemFrame) {
+      if (!((EntityItemFrame) target).getDisplayedItem().isEmpty()) return label("ROTATE");
+      return stack.isEmpty() ? null : label("PLACE");
+    }
+    if (target instanceof EntityZombieVillager && ((EntityZombieVillager) target).isPotionActive(MobEffects.WEAKNESS)
+        && item == Items.GOLDEN_APPLE && stack.getMetadata() == 0) return label("CURE");
+    if (target instanceof EntityCow && item == Items.BUCKET) return label("MILK");
+    if (target instanceof EntityMooshroom) {
+      if (item == Items.BOWL && !((EntityMooshroom) target).isChild()) return label("MILK");
+      if (item == Items.SHEARS && !((EntityMooshroom) target).isChild()) return label("SHEAR");
+    }
+    if (target instanceof EntitySheep) {
+      EntitySheep sheep = (EntitySheep) target;
+      if (item == Items.SHEARS && !sheep.getSheared() && !sheep.isChild()) return label("SHEAR");
+      if (item == Items.DYE && !sheep.getSheared()
+          && sheep.getFleeceColor().getDyeDamage() != stack.getMetadata()) return label("DYE");
+    }
+    if (target instanceof EntityWolf) {
+      EntityWolf wolf = (EntityWolf) target;
+      if (item == Items.BONE && !wolf.isTamed() && !wolf.isAngry()) return label("TAME");
+      if (wolf.isTamed()) {
+        if (item instanceof ItemFood && ((ItemFood) item).isWolfsFavoriteMeat()
+            && wolf.getHealth() < wolf.getMaxHealth()) return label("HEAL");
+        if (item == Items.DYE && wolf.getCollarColor().getDyeDamage() != stack.getMetadata()) return label("DYECOLLAR");
+        if (adultBreeding(wolf, stack)) return label("LOVEMODE");
+        if (wolf.isOwner(player)) return label(wolf.isSitting() ? "FOLLOWME" : "SIT");
+      }
+    }
+    if (target instanceof EntityOcelot) {
+      EntityOcelot cat = (EntityOcelot) target;
+      if (!cat.isTamed() && cat.isBreedingItem(stack)) return label("TAME");
+      if (cat.isTamed() && cat.isOwner(player) && !cat.isBreedingItem(stack))
+        return label(cat.isSitting() ? "FOLLOWME" : "SIT");
+    }
+    if (target instanceof EntityPig) {
+      EntityPig pig = (EntityPig) target;
+      if (player.getRidingEntity() == pig) return label("EXIT");
+      if (pig.getSaddled()) return label("RIDE");
+      if (item == Items.SADDLE && !pig.isChild()) return label("SADDLE");
+    }
+    if (target instanceof EntityAnimal && adultBreeding((EntityAnimal) target, stack)) return label("LOVEMODE");
+    return null;
+  }
+
+  private static boolean adultBreeding(EntityAnimal animal, ItemStack stack) {
+    return !stack.isEmpty() && animal.getGrowingAge() == 0 && !animal.isInLove()
+        && animal.isBreedingItem(stack);
+  }
 }

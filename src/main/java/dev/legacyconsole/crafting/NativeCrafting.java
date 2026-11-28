@@ -1,53 +1,12 @@
 package dev.legacyconsole.crafting;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import dev.legacyconsole.port.*;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.*;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
 import net.minecraftforge.common.ForgeHooks;
-
-
-
 
 /**
  * Server-only transaction: validate and simulate every change before touching the live inventory.
@@ -58,37 +17,35 @@ public final class NativeCrafting {
   private NativeCrafting() {}
 
   public static void craft(
-      Player player, ConsoleContainer container, long recipeKey, int batches) {
-    RecipeCatalog.Entry entry = RecipeCatalog.get(recipeKey,player.level,container);
+      EntityPlayer player, ConsoleContainer container, long recipeKey, int batches) {
+    RecipeCatalog.Entry entry = RecipeCatalog.get(recipeKey);
     craft(player, container, entry, batches);
   }
 
   public static void craft(
-      Player player, ConsoleContainer container, RecipeCatalog.Entry entry, int batches) {
+      EntityPlayer player, ConsoleContainer container, RecipeCatalog.Entry entry, int batches) {
     if (batches < 1
         || batches > 64
         || entry == null
-        || (container.kind==ConsoleContainer.STONECUTTER)!=StonecuttingRecipes.isStonecutting(entry)
-        || container.kind==ConsoleContainer.LOOM&&!(entry.recipe instanceof BannerDuplicateRecipe)
         || !entry.fits(container.table)
         || !container.canInteractWith(player)) {
       container.result(INVALID, 0);
       return;
     }
-    if (!container.getCarried().isEmpty()) {
+    if (!player.inventory.getItemStack().isEmpty()) {
       container.result(CURSOR, 0);
       return;
     }
     int total = 0, status = MISSING;
     for (int batch = 0; batch < Math.min(64, Math.max(1, batches)); batch++) {
-      List<ItemStack> simulated = copies(player.getInventory().items);
+      List<ItemStack> simulated = copies(player.inventory.mainInventory);
       int[] assignment = entry.allocate(simulated);
       if (assignment == null) {
         status = MISSING;
         break;
       }
       int size = container.table ? 3 : 2;
-      CraftingContainer matrix = matrix(size);
+      InventoryCrafting matrix = matrix(size);
       int ingredient = 0;
       for (int cell = 0; cell < entry.cells.size(); cell++) {
         if (entry.cells.get(cell).alternatives.isEmpty()) continue;
@@ -97,15 +54,15 @@ public final class NativeCrafting {
         input.setCount(1);
         int matrixSlot =
             entry.shapeless ? ingredient : (cell / entry.width) * size + cell % entry.width;
-        matrix.setItem(matrixSlot, input);
+        matrix.setInventorySlotContents(matrixSlot, input);
         simulated.get(slot).shrink(1);
         ingredient++;
       }
-      if (!entry.recipe.matches(matrix, player.level)) {
+      if (!entry.recipe.matches(matrix, player.world)) {
         status = INVALID;
         break;
       }
-      ItemStack output = entry.recipe.assemble(matrix);
+      ItemStack output = entry.recipe.getCraftingResult(matrix);
       if (output.isEmpty() || output.getCount() > output.getMaxStackSize()) {
         status = INVALID;
         break;
@@ -135,15 +92,15 @@ public final class NativeCrafting {
       }
       // Legacy4J RecipeMenu.tryCraft calls onCraft before inserting result.copy().
       // Finalize this exact output, so map ID/NBT mutations reach the inventory.
-      MapItemSavedData source = MapCrafting.sourceMap(output, player);
+      net.minecraft.world.storage.MapData source = MapCrafting.sourceMap(output, player);
       new CraftingAwards(player, matrix).award(output);
       MapCrafting.finishUpgrade(output, player, source);
       if (!insert(simulated, output.copy()))
         throw new IllegalStateException("Crafted output exceeded reserved capacity");
       for (int i = 0; i < simulated.size(); i++)
-        player.getInventory().items.set(i, simulated.get(i));
-      player.getInventory().setChanged();
-      if (output.getItem() == Items.FILLED_MAP) MapCrafting.syncOwned(player);
+        player.inventory.mainInventory.set(i, simulated.get(i));
+      player.inventory.markDirty();
+      if (output.getItem() == net.minecraft.init.Items.FILLED_MAP) MapCrafting.syncOwned(player);
       total += output.getCount();
       status = OK;
     }
@@ -160,8 +117,8 @@ public final class NativeCrafting {
   public static boolean insert(List<ItemStack> inventory, ItemStack incoming) {
     for (ItemStack stack : inventory)
       if (!stack.isEmpty()
-          && ItemStack.isSame(stack, incoming)
-          && ItemStack.tagMatches(stack, incoming)) {
+          && ItemStack.areItemsEqual(stack, incoming)
+          && ItemStack.areItemStackTagsEqual(stack, incoming)) {
         int moved =
             Math.min(incoming.getCount(), Math.min(64, stack.getMaxStackSize()) - stack.getCount());
         if (moved > 0) {
@@ -181,11 +138,11 @@ public final class NativeCrafting {
     return incoming.isEmpty();
   }
 
-  private static CraftingContainer matrix(int size) {
-    return new CraftingContainer(
-        new AbstractContainerMenu(null,-1) {
+  private static InventoryCrafting matrix(int size) {
+    return new InventoryCrafting(
+        new Container() {
           @Override
-          public boolean stillValid(Player player) {
+          public boolean canInteractWith(EntityPlayer player) {
             return false;
           }
         },
@@ -193,22 +150,13 @@ public final class NativeCrafting {
         size);
   }
 
-  static void awardCustom(Player player,ItemStack output,List<RecipeCatalog.Ingredient> ingredients) {
-    CraftingContainer matrix=new CraftingContainer(new AbstractContainerMenu(null,-1) {
-      @Override public boolean stillValid(Player owner){return false;}
-    },ingredients.size(),1);
-    for(int i=0;i<ingredients.size();i++)matrix.setItem(i,ingredients.get(i).alternatives.get(0).copy());
-    new CraftingAwards(player,matrix).award(output.copy());
-  }
-
-  private static final class CraftingAwards extends ResultSlot {
-    CraftingAwards(Player player, CraftingContainer matrix) {
-      super(player, matrix, new ResultContainer(), 0, 0, 0);
+  private static final class CraftingAwards extends SlotCrafting {
+    CraftingAwards(EntityPlayer player, InventoryCrafting matrix) {
+      super(player, matrix, new InventoryCraftResult(), 0, 0, 0);
     }
 
     void award(ItemStack output) {
-      onQuickCraft(output, output.getCount());
-      checkTakeAchievements(output);
+      onCrafting(output, output.getCount());
     }
   }
 }

@@ -2,11 +2,10 @@ package dev.legacyconsole.client.input;
 
 import static org.junit.Assert.*;
 
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.entity.player.InventoryPlayer;
 import org.junit.Test;
 
 public class HotbarRepeaterTest {
-  @org.junit.BeforeClass public static void bootstrap(){net.minecraft.SharedConstants.tryDetectVersion(); net.minecraft.server.Bootstrap.bootStrap();}
   private static final long MS = 1_000_000;
 
   @Test
@@ -23,16 +22,16 @@ public class HotbarRepeaterTest {
   @Test
   public void nativeInventoryWrapsBothWaysAndLeftWinsSimultaneousRepeats() {
     HotbarRepeater repeat = new HotbarRepeater();
-    Inventory inventory = new Inventory(null);
-    inventory.selected = 0;
-    inventory.swapPaint(repeat.tick(0, true, true, true));
-    assertEquals(8, inventory.selected);
-    inventory.swapPaint(repeat.tick(300 * MS, true, true, true));
-    assertEquals(7, inventory.selected);
+    InventoryPlayer inventory = new InventoryPlayer(null);
+    inventory.currentItem = 0;
+    inventory.changeCurrentItem(repeat.tick(0, true, true, true));
+    assertEquals(8, inventory.currentItem);
+    inventory.changeCurrentItem(repeat.tick(300 * MS, true, true, true));
+    assertEquals(7, inventory.currentItem);
     repeat.tick(310 * MS, false, false, true);
-    inventory.selected = 8;
-    inventory.swapPaint(repeat.tick(320 * MS, false, true, true));
-    assertEquals(0, inventory.selected);
+    inventory.currentItem = 8;
+    inventory.changeCurrentItem(repeat.tick(320 * MS, false, true, true));
+    assertEquals(0, inventory.currentItem);
   }
 
   @Test

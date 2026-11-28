@@ -1,79 +1,20 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.input.*;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.*;
-
-
+import net.minecraft.client.gui.*;
+import net.minecraft.world.EnumDifficulty;
+import net.minecraft.world.GameType;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import org.lwjgl.input.Keyboard;
 
 /**
  * LCE CreateWorldMenu's name/seed, mode, difficulty and texture-pack columns over native world
  * creation.
  */
 public final class ConsoleCreateWorld extends GuiCreateWorld implements ControllerScreen {
-  public static Difficulty selectedDifficulty=Difficulty.NORMAL;
-  public boolean fireSpreads(){return fireSpreads;}
   private final Map<Integer, GuiButton> models = new HashMap<>();
   private static final Method SAVE_NAME =
       ReflectionHelper.findMethod(GuiCreateWorld.class, "calcSaveDirName", "func_146314_g");
@@ -83,11 +24,9 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
   private final Map<Integer,String> terrainSettings=new HashMap<>();
   private int nonFlatIndex;
   boolean fireSpreads=true;
-  private boolean findBalancedSeed=true;
-  private boolean onlineGame;
   private ConsoleLaunchLayout layout;
 
-  public ConsoleCreateWorld(Screen parent) {
+  public ConsoleCreateWorld(GuiScreen parent) {
     super(parent);
   }
 
@@ -139,12 +78,12 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     buttonList.add(layout.place(new ConsoleSlider(102,0,0,220,
         ()->difficultyChoice()/4.0,
         value->difficultyChoice((int)Math.round(value*4)),
-        ()->"Difficulty: "+(hardcore()?I18n.get("gameMode.hardcore"):
-            I18n.get(selectedDifficulty.getKey()))),"difficulty"));
+        ()->"Difficulty: "+(hardcore()?net.minecraft.client.resources.I18n.format("gameMode.hardcore"):
+            net.minecraft.client.resources.I18n.format(mc.gameSettings.difficulty.getDifficultyResourceKey()))),"difficulty"));
     packSelector=layout.place(new ConsolePackSelector(103,packs),"packs");
     buttonList.add(packSelector);
-    ConsoleButton online=layout.place(new ConsoleButton(104,0,0,220,12,"Online Game: "+(onlineGame?"On":"Off")),"online");
-    online.allowCheckbox=true;buttonList.add(online);
+    ConsoleButton online=layout.place(new ConsoleButton(104,0,0,220,12,"Online Game: Off"),"online");
+    online.enabled=false;online.allowCheckbox=true;buttonList.add(online);
     buttonList.add(layout.place(new ConsoleButton(3,0,0,220,20,"More World Options..."),"more"));
     ConsoleButton create=layout.place(new ConsoleButton(0,0,0,220,20,"Create New World"),"launch");
     create.enabled=!name().getText().trim().isEmpty();buttonList.add(create);
@@ -160,31 +99,22 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
   }
 
   boolean hardcore() {return "hardcore".equals(mode());}
-  int difficultyChoice() {return hardcore()?4:selectedDifficulty.getId();}
+  int difficultyChoice() {return hardcore()?4:mc.gameSettings.difficulty.getDifficultyId();}
   void difficultyChoice(int value) {
     value=Math.max(0,Math.min(4,value));
     if(value==4)setMode("hardcore");
     else if(hardcore())setMode("survival");
-    selectedDifficulty=value==4?Difficulty.HARD:Difficulty.byId(value);
-    mc.options.save();
+    mc.gameSettings.difficulty=value==4?EnumDifficulty.HARD:EnumDifficulty.getDifficultyEnum(value);
+    mc.gameSettings.saveOptions();
   }
 
   String seedText() {return seed().getText();}
   private int terrainIndex() {
     return ReflectionHelper.getPrivateValue(GuiCreateWorld.class,this,"selectedIndex","field_146331_K");
   }
-  boolean legacyWorld(){return WorldPreset.WORLD_TYPES[terrainIndex()]==WorldPreset.LEGACY;}
-  dev.legacyconsole.worldgen.Ps4WorldSize legacyWorldSize(){return legacySize;}
-  void legacyWorldSize(int index){legacySize=dev.legacyconsole.worldgen.Ps4WorldSize.values()[Math.max(0,Math.min(3,index))];legacySizeChanged();}
-  dev.legacyconsole.worldgen.Ps4BiomeScale legacyBiomeScale(){return legacyScale;}
-  void legacyBiomeScale(int index){legacyScale=dev.legacyconsole.worldgen.Ps4BiomeScale.values()[Math.max(0,Math.min(2,index))];legacySizeChanged();}
-  void balancedSeed(String value){setWorldSeed(value);}
-  boolean balancedSeedAvailable(){return seedText().isEmpty();}
-  boolean findBalancedSeed(){return dev.legacyconsole.worldgen.ps4.Ps4BalancedSeed.shouldSearch(legacyWorld(),findBalancedSeed,seedText());}
-  void toggleBalancedSeed(){findBalancedSeed=!findBalancedSeed;}
-  boolean flatWorld() {return WorldPreset.WORLD_TYPES[terrainIndex()]==WorldPreset.FLAT;}
+  boolean flatWorld() {return net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()]==net.minecraft.world.WorldType.FLAT;}
   String terrainLabel() {
-    return I18n.get(WorldPreset.WORLD_TYPES[terrainIndex()].getTranslateName());
+    return net.minecraft.client.resources.I18n.format(net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()].getTranslateName());
   }
   void cycleTerrainType() {
     terrainSettings.put(terrainIndex(),chunkProviderSettingsJson);
@@ -193,28 +123,27 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     chunkProviderSettingsJson=terrainSettings.getOrDefault(terrainIndex(),"");
   }
   void toggleFlat() {
-    if(legacyWorld())return;
     terrainSettings.put(terrainIndex(),chunkProviderSettingsJson);
-    int target=flatWorld()?nonFlatIndex:WorldPreset.FLAT.getWorldTypeID();
+    int target=flatWorld()?nonFlatIndex:net.minecraft.world.WorldType.FLAT.getWorldTypeID();
     if(!flatWorld())nonFlatIndex=terrainIndex();
     for(int i=0;i<32 && terrainIndex()!=target;i++)nativeAction(5);
     chunkProviderSettingsJson=terrainSettings.getOrDefault(terrainIndex(),"");
   }
-  void customize(Screen returnScreen) {
-    if(flatWorld())mc.setScreen(new ConsoleFlatWorld(returnScreen,chunkProviderSettingsJson,
+  void customize(GuiScreen returnScreen) {
+    if(flatWorld())mc.displayGuiScreen(new ConsoleFlatWorld(returnScreen,chunkProviderSettingsJson,
         value->{chunkProviderSettingsJson=value;terrainSettings.put(terrainIndex(),value);}));
     else nativeAction(8);
   }
 
-  void editSeed(Screen returnScreen) {edit(101,returnScreen);}
+  void editSeed(GuiScreen returnScreen) {edit(101,returnScreen);}
 
 
   private void edit(int id) {edit(id,this);}
 
-  private void edit(int id,Screen returnScreen) {
+  private void edit(int id,GuiScreen returnScreen) {
     edit = id;
     GuiTextField field = id == 100 ? name() : seed();
-    mc.setScreen(
+    mc.displayGuiScreen(
         new ConsoleKeyboard(
             returnScreen,
             id == 100 ? "World Name" : "World Seed",
@@ -241,19 +170,9 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     if (b.id == 100 || b.id == 101) edit(b.id);
     else if (b.id == 2) cycleMode();
     else if (b.id == 103) packs.activate(this);
-    else if (b.id == 104) {
-      onlineGame=!onlineGame;
-      b.displayString="Online Game: "+(onlineGame?"On":"Off");
-    }
-    else if (b.id == 3) mc.setScreen(new ConsoleWorldSettings(this));
+    else if (b.id == 3) mc.displayGuiScreen(new ConsoleWorldSettings(this));
     else if (b.id == 0) {
       if (name().getText().trim().isEmpty()) return;
-      if(findBalancedSeed()){mc.setScreen(new ConsoleBalancedSeed(this,this));return;}
-      launchWorld();
-    }
-  }
-
-  void launchWorld() {
       try {
         SAVE_NAME.invoke(this);
       } catch (ReflectiveOperationException e) {
@@ -265,12 +184,13 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
       ConsoleWorldLaunch.prepare(
           folder,
           "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
-          "hardcore".equals(mode()) ? Difficulty.HARD : selectedDifficulty,fireSpreads,onlineGame);
+          "hardcore".equals(mode()) ? EnumDifficulty.HARD : mc.gameSettings.difficulty,fireSpreads);
       boolean privileges=ReflectionHelper.getPrivateValue(GuiCreateWorld.class,this,"allowCheats","field_146340_t");
       dev.legacyconsole.world.WorldPolicy.prepareCreation(folder,
           "creative".equals(mode())?GameType.CREATIVE:GameType.SURVIVAL,
-          !hardcore() && privileges,hardcore(),hardcore()?Difficulty.HARD:selectedDifficulty,fireSpreads);
+          !hardcore() && privileges,hardcore(),hardcore()?EnumDifficulty.HARD:mc.gameSettings.difficulty,fireSpreads);
       nativeAction(0);
+    }
   }
 
   @Override

@@ -1,0 +1,27 @@
+package dev.legacyconsole;
+
+import dev.legacyconsole.crafting.ConsoleContainer;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.network.IGuiHandler;
+
+public class CommonProxy implements IGuiHandler {
+  public void preInit(FMLPreInitializationEvent event) {}
+
+  public void init() {}
+
+  @Override
+  public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+    if (id != ConsoleContainer.PERSONAL && id != ConsoleContainer.TABLE) return null;
+    ConsoleContainer container =
+        new ConsoleContainer(player, id == ConsoleContainer.TABLE, new BlockPos(x, y, z));
+    return container.canInteractWith(player) ? container : null;
+  }
+
+  @Override
+  public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+    return null;
+  }
+}

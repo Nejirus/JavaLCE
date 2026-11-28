@@ -1,71 +1,19 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.ConsoleAudio;
 import dev.legacyconsole.client.input.*;
 import java.io.IOException;
 import java.util.*;
-
-
+import net.minecraft.block.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.init.*;
+import net.minecraft.item.*;
+import net.minecraft.util.NonNullList;
+import net.minecraft.world.gen.FlatLayerInfo;
+import org.lwjgl.input.*;
 
 /** Legacy4J FlatWorldLayerSelector's block grid, height control and native flat-layer result. */
 final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements ControllerScreen {
@@ -73,7 +21,7 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
   private static final class Entry {
     final Block block;final int metadata;final ItemStack stack;
     Entry(Block block,int metadata,ItemStack stack) {this.block=block;this.metadata=metadata;this.stack=stack;}
-    String name() {return stack.isEmpty()?block.getName().getString():stack.getHoverName().getString();}
+    String name() {return stack.isEmpty()?block.getLocalizedName():stack.getDisplayName();}
   }
   private final List<Entry> entries=new ArrayList<>();
   private final Apply apply;
@@ -82,21 +30,21 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
   private int sliderY,detailY,okY;
   private boolean dragging;
 
-  ConsoleFlatLayerSelector(Screen parent,FlatLayerInfo layer,int maxHeight,boolean edit,Apply apply) {
+  ConsoleFlatLayerSelector(GuiScreen parent,FlatLayerInfo layer,int maxHeight,boolean edit,Apply apply) {
     super(parent,edit?"Edit Layer":"Add Layer");this.apply=apply;this.maxHeight=maxHeight;
     entries.add(new Entry(Blocks.AIR,0,ItemStack.EMPTY));
     entries.add(new Entry(Blocks.WATER,0,new ItemStack(Items.WATER_BUCKET)));
     entries.add(new Entry(Blocks.LAVA,0,new ItemStack(Items.LAVA_BUCKET)));
-    for(Block block:net.minecraft.core.Registry.BLOCK) {
-      if(block instanceof LiquidBlock)continue;
-      Item item=Item.byBlock(block);if(item==Items.AIR)continue;
-      NonNullList<ItemStack> variants=NonNullList.create();variants.add(new ItemStack(item));
+    for(Block block:Block.REGISTRY) {
+      if(block instanceof BlockLiquid)continue;
+      Item item=Item.getItemFromBlock(block);if(item==Items.AIR)continue;
+      NonNullList<ItemStack> variants=NonNullList.create();block.getSubBlocks(item,CreativeTabs.SEARCH,variants);
       if(variants.isEmpty())variants.add(new ItemStack(item));
-      for(ItemStack stack:variants)entries.add(new Entry(block,stack.getDamageValue(),stack));
+      for(ItemStack stack:variants)entries.add(new Entry(block,stack.getMetadata(),stack));
     }
     if(edit) {
-      heightValue=layer.getHeight();Block block=layer.getBlockState().getBlock();
-      int metadata=0;
+      heightValue=layer.getLayerCount();Block block=layer.getLayerMaterial().getBlock();
+      int metadata=block.getMetaFromState(layer.getLayerMaterial());
       for(int i=0;i<entries.size();i++)if(entries.get(i).block==block && entries.get(i).metadata==metadata) {selected=i;break;}
     }
   }
@@ -153,7 +101,7 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
       if(MenuFocus.focused(this,hovered))ConsoleTheme.spriteSize("gui/sprites/container/slot_highlight",xPosition+1,yPosition+1,25,25);
       icon(entries.get(page*pageSize+id).stack,xPosition+3.5f,yPosition+3.5f);
     }
-    @Override public void playPressSound(SoundManager handler) {ConsoleAudio.play("focus");}
+    @Override public void playPressSound(net.minecraft.client.audio.SoundHandler handler) {ConsoleAudio.play("focus");}
   }
   @Override public void handleMouseInput() throws IOException {
     super.handleMouseInput();int wheel=Mouse.getEventDWheel();if(wheel!=0)page(page+(wheel>0?-1:1));
@@ -185,7 +133,7 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
   }
   @Override public boolean controllerButton(int button) {
     if(button==PadState.L2 || button==PadState.R2) {page(page+(button==PadState.L2?-1:1));return true;}
-    if(button==PadState.CROSS) {GuiButton b=MenuFocus.button(this);if(b!=null && b.id!=100) {b.playPressSound(mc.getSoundManager());actionPerformed(b);}return true;}
+    if(button==PadState.CROSS) {GuiButton b=MenuFocus.button(this);if(b!=null && b.id!=100) {b.playPressSound(mc.getSoundHandler());actionPerformed(b);}return true;}
     return false;
   }
 }

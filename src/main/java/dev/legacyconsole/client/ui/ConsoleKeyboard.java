@@ -1,71 +1,11 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.input.*;
 import java.io.IOException;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
-
-
+import net.minecraft.client.gui.*;
+import org.lwjgl.input.Keyboard;
 
 public final class ConsoleKeyboard extends ConsolePanelScreen implements ControllerScreen {
   private static final String[] LETTERS = {"1234567890", "qwertyuiop", "asdfghjkl_", "zxcvbnm.-/"};
@@ -78,12 +18,12 @@ public final class ConsoleKeyboard extends ConsolePanelScreen implements Control
   private final int maxLength;
   private final Predicate<String> valid;
 
-  public ConsoleKeyboard(Screen parent, String title, String value, Consumer<String> accept) {
+  public ConsoleKeyboard(GuiScreen parent, String title, String value, Consumer<String> accept) {
     this(parent, title, value, accept, 32767, s -> true);
   }
 
   public ConsoleKeyboard(
-      Screen parent,
+      GuiScreen parent,
       String title,
       String value,
       Consumer<String> accept,
@@ -141,7 +81,7 @@ public final class ConsoleKeyboard extends ConsolePanelScreen implements Control
   private void append(String s) {
     for (int i = 0; i < s.length() && value.length() < maxLength; i++) {
       char c = s.charAt(i);
-      if (SharedConstants.isAllowedChatCharacter(c) && valid.test(value + c))
+      if (net.minecraft.util.ChatAllowedCharacters.isAllowedCharacter(c) && valid.test(value + c))
         value += c;
     }
   }
@@ -166,7 +106,7 @@ public final class ConsoleKeyboard extends ConsolePanelScreen implements Control
 
   private void finish() {
     accept.accept(value);
-    mc.setScreen(parent);
+    mc.displayGuiScreen(parent);
   }
 
   @Override
@@ -180,7 +120,7 @@ public final class ConsoleKeyboard extends ConsolePanelScreen implements Control
     else if (key == Keyboard.KEY_RETURN) finish();
     else if (key == Keyboard.KEY_BACK) erase();
     else if (key == 1) back();
-    else if (SharedConstants.isAllowedChatCharacter(c))
+    else if (net.minecraft.util.ChatAllowedCharacters.isAllowedCharacter(c))
       append(String.valueOf(c));
   }
 

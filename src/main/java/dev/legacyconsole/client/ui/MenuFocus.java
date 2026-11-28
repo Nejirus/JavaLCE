@@ -1,75 +1,16 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.ConsoleAudio;
 import dev.legacyconsole.client.input.ControllerCursor;
 import dev.legacyconsole.client.input.ControllerMenus;
 import java.util.*;
-
-
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.*;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 /** A single focus owner; pointer hover and controller focus never compete. */
 public final class MenuFocus {
-  private static Screen screen;
+  private static GuiScreen screen;
   private static int id = Integer.MIN_VALUE;
 
   private MenuFocus() {}
@@ -108,7 +49,7 @@ public final class MenuFocus {
     return next == null ? wrap : next;
   }
 
-  public static boolean move(Screen owner, List<GuiButton> buttons, int delta) {
+  public static boolean move(GuiScreen owner, List<GuiButton> buttons, int delta) {
     GuiButton next = vertical(buttons, id(owner), delta);
     if (next == null) return false;
     int previous = id(owner);
@@ -118,7 +59,7 @@ public final class MenuFocus {
     return true;
   }
 
-  public static void enter(Screen next, List<GuiButton> buttons) {
+  public static void enter(GuiScreen next, List<GuiButton> buttons) {
     LceMenuButton.enter(next);
     screen = next;
     id = Integer.MIN_VALUE;
@@ -132,24 +73,24 @@ public final class MenuFocus {
     if (first != null) id = first.id;
   }
 
-  public static void set(Screen owner, int value) {
+  public static void set(GuiScreen owner, int value) {
     screen = owner;
     id = value;
   }
 
-  public static int id(Screen owner) {
+  public static int id(GuiScreen owner) {
     return screen == owner ? id : Integer.MIN_VALUE;
   }
 
   public static boolean focused(GuiButton b, boolean hover) {
     return ControllerCursor.active() && !ControllerCursor.pointerMode()
-        ? screen == Minecraft.getInstance().screen && id == b.id
+        ? screen == Minecraft.getMinecraft().currentScreen && id == b.id
         : hover;
   }
 
-  public static GuiButton button(Screen owner) {
+  public static GuiButton button(GuiScreen owner) {
     List<GuiButton> buttons =
-        LegacyWidgets.buttons(owner);
+        ReflectionHelper.getPrivateValue(GuiScreen.class, owner, "buttonList", "field_146292_n");
     for (GuiButton b : buttons) if (b.id == id(owner) && b.enabled && b.visible) return b;
     return null;
   }

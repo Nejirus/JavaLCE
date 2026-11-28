@@ -1,10 +1,33 @@
 package dev.legacyconsole.network;
+
 import dev.legacyconsole.LegacyConsole;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.fmllegacy.network.NetworkEvent;
-import java.util.function.Supplier;
-public final class OpenCraftingRequest {
- public OpenCraftingRequest(){}public OpenCraftingRequest(FriendlyByteBuf buf){}
- public void encode(FriendlyByteBuf buf){}
- public static void handle(OpenCraftingRequest m,Supplier<NetworkEvent.Context> ctx){var c=ctx.get();c.enqueueWork(()->{var p=c.getSender();if(p!=null&&p.isAlive()&&!p.isSpectator()&&p.containerMenu==p.inventoryMenu)LegacyConsole.openCrafting(p,false,p.blockPosition());});c.setPacketHandled(true);}
+import dev.legacyconsole.crafting.ConsoleContainer;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraftforge.fml.common.network.simpleimpl.*;
+
+public final class OpenCraftingRequest implements IMessage {
+  @Override
+  public void fromBytes(ByteBuf buf) {}
+
+  @Override
+  public void toBytes(ByteBuf buf) {}
+
+  public static final class Handler implements IMessageHandler<OpenCraftingRequest, IMessage> {
+    @Override
+    public IMessage onMessage(OpenCraftingRequest message, MessageContext context) {
+      final EntityPlayerMP player = context.getServerHandler().playerEntity;
+      player
+          .getServerWorld()
+          .addScheduledTask(
+              () -> {
+                if (!player.isDead
+                    && !player.isSpectator()
+                    && player.openContainer == player.inventoryContainer)
+                  player.openGui(
+                      LegacyConsole.instance, ConsoleContainer.PERSONAL, player.world, 0, 0, 0);
+              });
+      return null;
+    }
+  }
 }

@@ -50,19 +50,4 @@ public class PadStateTest {
     assertEquals(0, pad.lx + pad.ly + pad.rx + pad.ry, 0);
     assertSame(PadState.EMPTY, PadState.EMPTY.neutral());
   }
-  @Test public void gameplayUsesLceAxisFilteringWhileLookAndMenusKeepTheirFilter() throws Exception {
-    ControllerState state=raw("DualSense");
-    for(String name:new String[]{"leftStickX","rightStickX"}){
-      Field f=ControllerState.class.getField(name);f.setAccessible(true);f.setFloat(state,.2f);
-    }
-    PadState pad=new PadState(state);
-    assertEquals(0,pad.movementX,0);assertEquals(1,pad.movementY,0);
-    assertTrue(pad.lx>0);assertTrue(pad.rx>0);
-  }
-  @Test public void neutralStartupStateAlsoClearsMovementAxes() throws Exception {
-    PadState pad=new PadState(raw("PS4 Controller")).neutral();
-    assertEquals(0,pad.movementX+pad.movementY,0);
-    assertEquals(0,PadState.EMPTY.movementX+PadState.EMPTY.movementY,0);
-  }
-
 }

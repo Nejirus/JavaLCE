@@ -1,79 +1,14 @@
 package dev.legacyconsole.client;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import java.io.File;
-import dev.legacyconsole.port.Configuration;
-
-
-
+import net.minecraftforge.common.config.Configuration;
 
 public final class ClientConfig {
   private static Configuration config;
   private static boolean resolutionDefaultsPending;
-  private static boolean controlDefaultsPending;
   public static boolean controller = true, consoleMenus = true, consoleHud = true;
-  public static boolean crouchShield = true;
+  public static boolean crouchShield = false;
   public static boolean animatedCharacter = true;
-  public static boolean hints = true;
   public static boolean noSprintStrafe = true,
       invertY = false,
       menuSounds = true,
@@ -85,7 +20,6 @@ public final class ClientConfig {
   public static int glyphStyle = 0;
   public static int hudLift = 0;
   public static int hudSize = 1;
-  public static int consoleUiSize = 1;
 
   private ClientConfig() {}
 
@@ -103,7 +37,7 @@ public final class ClientConfig {
             0,
             4,
             "0 automatic; 1 PlayStation 4, 2 PlayStation 3, 3 Xbox 360, 4 Xbox One.");
-    deadzone = config.getFloat("deadzone", "controller", .18f, .05f, .6f, "Look/menu radial deadzone. Legacy movement uses LCE's per-axis 10000/32767 deadzone.");
+    deadzone = config.getFloat("deadzone", "controller", .18f, .05f, .6f, "Radial stick deadzone.");
     sensitivity =
         config.getFloat(
             "sensitivity",
@@ -128,21 +62,14 @@ public final class ClientConfig {
         config.getBoolean(
             "crouchShield",
             "controller",
-            true,
+            false,
             "Raise shields only by crouching; attacks and item use take priority.");
-    // Apply the requested new default once to profiles written by earlier releases.
-    if(!config.get("controller","crouchShieldDefaults218",false).getBoolean()) {
-      crouchShield=true;
-      config.get("controller","crouchShield",true).set(true);
-      config.get("controller","crouchShieldDefaults218",false).set(true);
-    }
     consoleMenus =
         config.getBoolean(
             "consoleMenus", "ui", true, "Console title, pause and inventory appearance.");
     consoleHud =
         config.getBoolean("consoleHud", "ui", true, "Original LCE HUD and controller prompts.");
     coordinates = config.getBoolean("coordinates", "ui", false, "Show player position.");
-    hints = config.getBoolean("hints", "ui", true, "PS4 contextual hints. Guided tutorial-world prompts remain active.");
     animatedCharacter =
         config.getBoolean(
             "animatedCharacter",
@@ -154,7 +81,7 @@ public final class ClientConfig {
             "noSprintStrafe",
             "movement",
             true,
-            "LCE movement: per-axis deadzone, sideways input retained, and walking below 0.8 forward input.");
+            "Suppress sideways input while sprinting, including keyboard input.");
     menuSounds =
         config.getBoolean("menuSounds", "audio", true, "Original LCE console interface sounds.");
     menuMusic =
@@ -177,7 +104,6 @@ public final class ClientConfig {
     config.getCategory("ui").remove("buttonScale");
     config.getCategory("ui").remove("buttonBrightness");
     resolutionDefaultsPending = !config.get("ui", "consoleResolutionDefaults", false).getBoolean();
-    controlDefaultsPending = !config.get("controller", "consoleControlsDefaults1171", false).getBoolean();
     if (resolutionDefaultsPending) {
       config.get("ui", "hudLift", 0).set(0);
     }
@@ -185,23 +111,19 @@ public final class ClientConfig {
         config.getInt("hudLift", "ui", 0, 0, 50, "Extra lift above LCE's original HUD position.");
     hudSize = config.getInt("hudSize", "ui", 1, 0, 2,
         "LCE HUD size: 0 Small, 1 Normal, 2 Large (the source's three HUD scenes).");
-    consoleUiSize=config.getInt("consoleUiSize","ui",1,0,2,"Console UI size: 0 Small, 1 Normal, 2 Large. PS4 menu/popup adapter; HUD Size is independent.");
     if (config.hasChanged()) config.save();
   }
 
   /** Forge ignores saveOptions during loading; commit the migration at the first real menu. */
   public static boolean applyResolutionDefaults() {
-    if ((!resolutionDefaultsPending && !controlDefaultsPending)
-        || net.minecraft.client.Minecraft.getInstance().getOverlay()!=null) return false;
-    Minecraft game = Minecraft.getInstance();
-    if (resolutionDefaultsPending) game.options.guiScale = 0;
-    if (controlDefaultsPending) game.options.autoJump = false;
-    game.options.save();
+    if (!resolutionDefaultsPending
+        || net.minecraftforge.fml.client.FMLClientHandler.instance().isLoading()) return false;
+    net.minecraft.client.Minecraft game = net.minecraft.client.Minecraft.getMinecraft();
+    game.gameSettings.guiScale = 0;
+    game.gameSettings.saveOptions();
     config.get("ui", "consoleResolutionDefaults", false).set(true);
-    config.get("controller", "consoleControlsDefaults1171", false).set(true);
     config.save();
     resolutionDefaultsPending = false;
-    controlDefaultsPending = false;
     return true;
   }
 
@@ -209,9 +131,7 @@ public final class ClientConfig {
   public static void resetDefaults() {
     controller = consoleMenus = consoleHud = noSprintStrafe = menuSounds = menuMusic = true;
     animatedCharacter = true;
-    hints = true;
-    invertY = coordinates = false;
-    crouchShield = true;
+    invertY = coordinates = crouchShield = false;
     deadzone = .18f;
     sensitivity = 170f;
     cursorSpeed = 210f;
@@ -219,11 +139,10 @@ public final class ClientConfig {
     controllerIndex = -1;
     musicMode = cursorStick = 0;
     glyphStyle = 0;
-    Minecraft.getInstance().options.guiScale = 0;
-    Minecraft.getInstance().options.save();
+    net.minecraft.client.Minecraft.getMinecraft().gameSettings.guiScale = 0;
+    net.minecraft.client.Minecraft.getMinecraft().gameSettings.saveOptions();
     hudLift = 0;
     hudSize = 1;
-    consoleUiSize = 1;
     if (config != null) save();
   }
 
@@ -236,12 +155,11 @@ public final class ClientConfig {
     config.get("controller", "cursorSpeed", 210).set((double) cursorSpeed);
     config.get("controller", "cursorStick", 0).set(cursorStick);
     config.get("controller", "invertY", false).set(invertY);
-    config.get("controller", "crouchShield", true).set(crouchShield);
+    config.get("controller", "crouchShield", false).set(crouchShield);
     config.get("ui", "consoleMenus", true).set(consoleMenus);
     config.get("ui", "consoleHud", true).set(consoleHud);
     config.get("ui", "animatedCharacter", true).set(animatedCharacter);
     config.get("ui", "coordinates", false).set(coordinates);
-    config.get("ui", "hints", true).set(hints);
     config.get("movement", "noSprintStrafe", true).set(noSprintStrafe);
     config.get("audio", "menuSounds", true).set(menuSounds);
     config.get("audio", "menuMusic", true).set(menuMusic);
@@ -251,8 +169,6 @@ public final class ClientConfig {
     config.getCategory("ui").remove("buttonBrightness");
     config.get("ui", "hudLift", 0).set(hudLift);
     config.get("ui", "hudSize", 1).set(hudSize);
-    config.get("ui","consoleUiSize",1).set(consoleUiSize);
     config.save();
   }
-
 }

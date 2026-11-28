@@ -1,64 +1,4 @@
 package dev.legacyconsole.client.ui;
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
-import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.player.*;
-import net.minecraft.client.multiplayer.*;
-import net.minecraft.client.server.*;
-import net.minecraft.client.resources.language.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.model.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.npc.*;
-import net.minecraft.world.entity.vehicle.*;
-import net.minecraft.world.entity.decoration.*;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.storage.*;
-import net.minecraft.world.level.saveddata.maps.*;
-import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.flat.*;
-import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.alchemy.*;
-import net.minecraft.world.item.trading.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.phys.*;
-import net.minecraft.resources.*;
-import net.minecraft.core.*;
-import net.minecraft.nbt.*;
-import net.minecraft.network.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
-import net.minecraft.util.*;
-import net.minecraft.server.*;
-import net.minecraft.server.level.*;
-import com.mojang.blaze3d.vertex.*;
-import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
-import net.minecraft.client.server.IntegratedServer;
-import dev.legacyconsole.port.*;
-import dev.legacyconsole.port.Gui;
-import dev.legacyconsole.port.GlStateManager;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.ClientConfig;
 import dev.legacyconsole.client.ConsoleAudio;
@@ -66,15 +6,20 @@ import dev.legacyconsole.client.input.*;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.*;
-
-
+import net.minecraft.client.gui.inventory.*;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.*;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import org.lwjgl.input.*;
 
 /** LCE ItemPickerMenu/TabSpec presentation with Minecraft's native creative transactions. */
 public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     implements ControllerScreen {
   private static final Method TAB =
       ReflectionHelper.findMethod(
-          GuiContainerCreative.class, "setCurrentCreativeTab", "func_147050_b", CreativeModeTab.class);
+          GuiContainerCreative.class, "setCurrentCreativeTab", "func_147050_b", CreativeTabs.class);
   private static final Method CLICK =
       ReflectionHelper.findMethod(
           GuiContainerCreative.class,
@@ -89,15 +34,15 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   private List<ConsoleCreativeCatalog.Tab> tabs;
   private List<ItemStack> displayItems;
   private final int[] tabPages = new int[8];
-  private int tab, page, stickDirection, stickTicks, lastHotbarSlot;
+  private int tab, page, stickDirection, stickTicks;
   private boolean initialized, editingSearch, draggingScroll;
   private String query = "";
 
-  public ConsoleCreativeScreen(Player player) {
+  public ConsoleCreativeScreen(EntityPlayer player) {
     this(player, new ConsoleCreativeContainer(player));
   }
 
-  private ConsoleCreativeScreen(Player player, ConsoleCreativeContainer picker) {
+  private ConsoleCreativeScreen(EntityPlayer player, ConsoleCreativeContainer picker) {
     super(picker);
     this.picker = picker;
     nativeGui = new GuiContainerCreative(player);
@@ -111,25 +56,22 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     }
   }
 
-  @Override protected boolean consoleUiScaling(){return true;}
-  @Override protected float consoleUiTopInset(){return 36;}
-
   @Override
   public void initGui() {
     editingSearch = false;
     if (initialized) {
-      net.minecraft.world.inventory.ContainerListener listener =
+      IContainerListener listener =
           ReflectionHelper.getPrivateValue(
               GuiContainerCreative.class, nativeGui, "listener", "field_147059_E");
-      mc.player.inventoryMenu.removeSlotListener(listener);
+      mc.player.inventoryContainer.removeListener(listener);
     }
     nativeGui.setWorldAndResolution(mc, width, height);
-    call(TAB, CreativeModeTab.TAB_BUILDING_BLOCKS);
+    call(TAB, CreativeTabs.BUILDING_BLOCKS);
     initialized = true;
+    super.initGui();
+    mc.player.openContainer = picker;
     ySize = Math.min(212, height - 58);
     xSize = Math.min(ySize >= 210 ? 321 : 270, width - 8);
-    super.initGui();
-    mc.player.containerMenu = picker;
     guiLeft = (width - xSize) / 2;
     guiTop = Math.max(35, (height - ySize + 20) / 2);
     if (tabs == null) tabs = ConsoleCreativeCatalog.build();
@@ -142,14 +84,14 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     int step = ySize >= 210 ? 27 : 22, firstY = ySize >= 210 ? 32 : 26;
     for (int i = 0; i < CreativePage.SIZE; i++) {
       Slot s = picker.getSlot(i);
-      s.x = (ySize >= 210 ? 18 : 15) + i % 10 * step;
-      s.y = firstY + i / 10 * step;
+      s.xPos = (ySize >= 210 ? 18 : 15) + i % 10 * step;
+      s.yPos = firstY + i / 10 * step;
     }
     int start = (xSize - 9 * step) / 2 + (ySize >= 210 ? 5 : 3);
     for (int i = 0; i < 9; i++) {
       Slot s = picker.getSlot(CreativePage.SIZE + i);
-      s.x = start + i * step;
-      s.y = ySize - 29;
+      s.xPos = start + i * step;
+      s.yPos = ySize - 29;
     }
   }
 
@@ -161,7 +103,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
       Set<String> seen = new HashSet<>();
       for (ConsoleCreativeCatalog.Tab t : tabs)
         for (ItemStack s : t.items)
-          if (s.getHoverName().getString().toLowerCase(Locale.ROOT).contains(term)
+          if (s.getDisplayName().toLowerCase(Locale.ROOT).contains(term)
               && seen.add(s.serializeNBT().toString())) displayItems.add(s);
     }
     fill();
@@ -177,7 +119,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     // TabSpec::populateMenu: page offset, fill fifty slots, clear the remainder.
     for (int i = 0; i < CreativePage.SIZE; i++) {
       int index = page * CreativePage.SIZE + i;
-      picker.catalog.setItem(
+      picker.catalog.setInventorySlotContents(
           i, index < displayItems.size() ? displayItems.get(index).copy() : ItemStack.EMPTY);
     }
   }
@@ -217,7 +159,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   private void search() {
     editingSearch = true;
-    mc.setScreen(
+    mc.displayGuiScreen(
         new ConsoleKeyboard(
             this,
             "Search Items",
@@ -251,11 +193,11 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
         guiLeft + xSize / 2,
         guiTop + 9,
         ConsoleTheme.DARK);
-    for (Slot s : picker.slots) {
+    for (Slot s : picker.inventorySlots) {
       boolean compact = ySize < 210;
       int pad = compact ? 3 : 5, size = compact ? 22 : 27;
       ConsoleTheme.sprite(
-          "lce/crafting_slot", guiLeft + s.x - pad, guiTop + s.y - pad, size, size);
+          "lce/crafting_slot", guiLeft + s.xPos - pad, guiTop + s.yPos - pad, size, size);
     }
     int sx = guiLeft + xSize - 25, sy = scrollTop(), sh = scrollHeight();
     ConsoleTheme.sprite("gui/sprites/tiles/square_recessed_panel", sx, sy, 13, sh);
@@ -272,7 +214,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   @Override
   public int[] controllerSlotBounds(Slot slot) {
     int size = ySize < 210 ? 22 : 27, pad = ySize < 210 ? 3 : 5;
-    return new int[] {slot.x - pad, slot.y - pad, size, size};
+    return new int[] {slot.xPos - pad, slot.yPos - pad, size, size};
   }
 
   @Override
@@ -300,11 +242,11 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     Slot actual = null;
     int nativeId = id;
     if (visible != null) {
-      if (visible.index < CreativePage.SIZE) {
+      if (visible.slotNumber < CreativePage.SIZE) {
         actual = nativeGui.inventorySlots.getSlot(0);
-        actual.set(visible.getItem().copy());
-      } else actual = nativeGui.inventorySlots.getSlot(45 + visible.index - CreativePage.SIZE);
-      nativeId = actual.index;
+        actual.putStack(visible.getStack().copy());
+      } else actual = nativeGui.inventorySlots.getSlot(45 + visible.slotNumber - CreativePage.SIZE);
+      nativeId = actual.slotNumber;
     }
     call(CLICK, actual, nativeId, button, type);
   }
@@ -316,39 +258,38 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   }
 
   private void creativeClick(Slot slot, int id, int button, ClickType type) {
-    if (slot == null && id == -999) {
-      // LCE handleOutsideClicked: drop the carried stack, or one item with right click.
-      ItemStack carried = picker.getCarried();
-      if (!carried.isEmpty()) {
-        ItemStack dropped = carried.split(button == 0 ? carried.getCount() : 1);
-        mc.gameMode.handleCreativeModeItemDrop(dropped);
-        if (carried.isEmpty()) picker.setCarried(ItemStack.EMPTY);
-      }
-      return;
-    }
-    if (slot != null && slot.index < CreativePage.SIZE
-        && (type == ClickType.PICKUP || type == ClickType.CLONE || type == ClickType.QUICK_MOVE)) {
-      if (button == 1 && type == ClickType.PICKUP) { clearHotbar(); return; }
-      int target = LceCreativeHotbar.take(mc.player.getInventory().items,
-          slot.getItem(), type != ClickType.PICKUP, lastHotbarSlot);
-      if (target >= 0) {
-        lastHotbarSlot = target;
-        picker.setCarried(ItemStack.EMPTY);
-        mc.gameMode.handleCreativeModeItemAdd(mc.player.getInventory().getItem(target), 36 + target);
-      }
-      return;
-    }
-    if (slot != null && slot.index >= CreativePage.SIZE)
-      lastHotbarSlot = slot.index - CreativePage.SIZE;
     nativeClick(slot, id, button, type);
-  }
-
-  private void clearHotbar() {
-    for (int i = 0; i < 9; i++) {
-      mc.player.getInventory().setItem(i, ItemStack.EMPTY);
-      mc.gameMode.handleCreativeModeItemAdd(ItemStack.EMPTY, 36 + i);
+    if (slot != null
+        && slot.slotNumber < CreativePage.SIZE
+        && button == 0
+        && (type == ClickType.PICKUP || type == ClickType.CLONE || type == ClickType.QUICK_MOVE)) {
+      // LCE handleSlotListClicked/getEmptyInventorySlot: merge into quick select, then an empty
+      // slot.
+      ItemStack carried = mc.player.inventory.getItemStack();
+      if (carried.isEmpty()) return;
+      Slot target = null;
+      for (int i = CreativePage.SIZE; i < CreativePage.SIZE + 9; i++) {
+        Slot s = picker.getSlot(i);
+        ItemStack existing = s.getStack();
+        if (!existing.isEmpty()
+            && existing.isItemEqual(carried)
+            && ItemStack.areItemStackTagsEqual(existing, carried)
+            && existing.getCount() + carried.getCount() <= existing.getMaxStackSize()) {
+          target = s;
+          break;
+        }
+      }
+      if (target == null)
+        for (int i = CreativePage.SIZE; i < CreativePage.SIZE + 9; i++)
+          if (!picker.getSlot(i).getHasStack()) {
+            target = picker.getSlot(i);
+            break;
+          }
+      if (target != null) nativeClick(target, target.slotNumber, 0, ClickType.PICKUP);
+      else if (ControllerCursor.active())
+        ControllerMenus.pointAt(
+            guiLeft + picker.getSlot(50).xPos + 8, guiTop + picker.getSlot(50).yPos + 8);
     }
-    ConsoleAudio.play("confirm");
   }
 
   @Override
@@ -417,26 +358,26 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
         width,
         height,
         "cross",
-        "Take One",
+        "Take",
         "square",
-        "Clear Quick Select",
-        "triangle",
         "Take Stack",
+        "triangle",
+        "Inventory",
         "circle",
         "Back");
   }
 
   @Override
   public void updateScreen() {
-    if (!mc.gameMode.hasInfiniteItems())
-      mc.setScreen(new ConsoleInventory(mc.player));
+    if (!mc.playerController.isInCreativeMode())
+      mc.displayGuiScreen(new ConsoleInventory(mc.player));
   }
 
   @Override
   public void onGuiClosed() {
     if (!editingSearch) nativeGui.onGuiClosed();
-    if (mc.player != null && mc.player.containerMenu == picker)
-      mc.player.containerMenu = mc.player.inventoryMenu;
+    if (mc.player != null && mc.player.openContainer == picker)
+      mc.player.openContainer = mc.player.inventoryContainer;
   }
 
   @Override
@@ -451,7 +392,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   @Override
   public void controllerOpened() {
-    ControllerMenus.pointAt(guiLeft + 28, guiTop + picker.getSlot(0).y + 8);
+    ControllerMenus.pointAt(guiLeft + 28, guiTop + picker.getSlot(0).yPos + 8);
   }
 
   @Override
@@ -476,9 +417,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
       return true;
     }
     if (button == PadState.TRIANGLE) {
-      Slot s = getSlotUnderMouse();
-      if (s != null && s.index < CreativePage.SIZE)
-        handleMouseClick(s, s.index, 0, ClickType.CLONE);
+      mc.displayGuiScreen(new ConsoleInventory(mc.player));
       return true;
     }
     if (button == PadState.L3) {
@@ -486,7 +425,8 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
       return true;
     }
     if (button == PadState.SQUARE) {
-      clearHotbar();
+      Slot s = getSlotUnderMouse();
+      if (s != null) handleMouseClick(s, s.slotNumber, 0, ClickType.CLONE);
       return true;
     }
     return false;
