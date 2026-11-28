@@ -16,12 +16,13 @@ public class GuiContainer extends AbstractContainerScreen<AbstractContainerMenu>
  private void syncOrigin(){leftPos=guiLeft;topPos=guiTop;}
  protected boolean consoleUiScaling(){return false;}
  protected float consoleUiTopInset(){return 0;}
+ protected float consoleUiReferenceScale(){return 1;}
  public final dev.legacyconsole.client.ui.ConsoleContainerScale consoleUiTransform(){
   if(!consoleUiScaling())return dev.legacyconsole.client.ui.ConsoleContainerScale.IDENTITY;
   var family=dev.legacyconsole.client.ui.ConsoleTheme.glyphFamily();
   float top=0;for(var glyph:family.glyphs.values())top=Math.min(top,glyph.bounds[2]/family.units);
   float inset=consoleUiTopInset();
-  return dev.legacyconsole.client.ui.ConsoleContainerScale.fit(width,height,guiLeft,guiTop-inset,xSize,ySize+inset,family.originY(height)+top,dev.legacyconsole.client.ClientConfig.consoleUiSize);
+  return dev.legacyconsole.client.ui.ConsoleContainerScale.fitScale(width,height,guiLeft,guiTop-inset,xSize,ySize+inset,family.originY(height)+top,dev.legacyconsole.client.ui.Ps4UiScale.factor(dev.legacyconsole.client.ClientConfig.consoleUiSize)*consoleUiReferenceScale());
  }
  /** Absolute on-screen holder rectangle for cursor snapping and quick move. */
  public final float[] consoleSlotBounds(Slot slot){

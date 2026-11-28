@@ -28,6 +28,12 @@ public class Ps4PlayerColorsTest {
    assertEquals(b.left(),v.get(0).getAsJsonArray().get(0).getAsFloat(),0);assertEquals(b.top(),v.get(0).getAsJsonArray().get(1).getAsFloat(),0);
    assertEquals(b.right(),v.get(2).getAsJsonArray().get(0).getAsFloat(),0);assertEquals(b.bottom(),v.get(2).getAsJsonArray().get(1).getAsFloat(),0);
    assertEquals(v.get(0),v.get(4));
+   var background=r.getAsJsonArray("background");
+   float left=Float.POSITIVE_INFINITY,top=left,right=Float.NEGATIVE_INFINITY,bottom=right;
+   for(var point:background){var p=point.getAsJsonArray();left=Math.min(left,p.get(0).getAsFloat());right=Math.max(right,p.get(0).getAsFloat());top=Math.min(top,p.get(1).getAsFloat());bottom=Math.max(bottom,p.get(1).getAsFloat());}
+   assertEquals(left,b.left(),0);assertEquals(right,b.right(),0);assertEquals(top,b.top(),0);assertEquals(bottom,b.bottom(),0);
+   int width=r.get("width").getAsInt();
+   assertEquals(right,Ps4NameTagLayout.backgroundRight(-width/2+width+1,width),0);
   }
  }
  @Test public void leavingReusesOnlyTheFreedSlotAndRespawnKeepsTheExistingSlot(){

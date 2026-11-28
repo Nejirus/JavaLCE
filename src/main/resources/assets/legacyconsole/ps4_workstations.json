@@ -5606,6 +5606,95 @@
           ]
         }
       }
+    },
+    "MessageBox": {
+      "root": [
+        0,
+        0
+      ],
+      "controls": {
+        "Button1": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            618.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button2": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            687.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button0": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            549.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Title": {
+          "matrix": [
+            2.646575927734375,
+            0.0,
+            0.0,
+            1.0,
+            660.0,
+            260.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "Content": {
+          "matrix": [
+            2.646575927734375,
+            0.0,
+            0.0,
+            1.0,
+            660.0,
+            312.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "Button3": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            756.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        }
+      },
+      "static": [
+        {
+          "symbol": "FJ_Panel9Grid",
+          "matrix": [
+            4.3394622802734375,
+            0.0,
+            0.0,
+            3.804962158203125,
+            615.0,
+            238.0
+          ]
+        }
+      ],
+      "objects": {},
+      "sha256": "38e220a1c077135293da09ac064a34dc02dc72ff9c74599ad0d2323b4962b924"
     }
   },
   "widgets": {
@@ -6518,6 +6607,26 @@
         2.0,
         2.0
       ]
+    },
+    "FJ_TextInputInGame": {
+      "bounds": [
+        -2.0,
+        339.5,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">TextInput</font></p>",
+      "matrix": [
+        1.02490234375,
+        0.0,
+        0.0,
+        1.0,
+        2.049999952316284,
+        2.0
+      ]
     }
   },
   "small_label": {
@@ -6593,7 +6702,21 @@
     "77569663": "Can Teleport",
     "4c8183da": "Kick Player",
     "db7b95e9": "Too Expensive!",
-    "f3a668fd": "Enchantment Cost: %d"
+    "f3a668fd": "Enchantment Cost: %d",
+    "4bb9d6ae": "Connection failed",
+    "f1c0f3d9": "Connection lost",
+    "8d6323ed": "Select",
+    "b9a1bf4d": "OK",
+    "ded2ef45": "Exit",
+    "3d8502af": "Take",
+    "1d6a6d67": "Take All",
+    "987f8d08": "Place",
+    "86ab3498": "Swap",
+    "9f741e39": "Clear Quick Select",
+    "b3a67e6d": "Place One",
+    "9a298990": "Place All",
+    "92835202": "Drop",
+    "8dfd872a": "Drop All"
   },
   "language_sha256": "b9469c038f1ce678d948e3611bff7f3a607e23415679af572998c2ed28e3fe77"
 }

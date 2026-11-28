@@ -4,8 +4,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fmllegacy.network.*;
 import net.minecraftforge.fmllegacy.network.simple.SimpleChannel;
 public final class ConsoleNetwork {
- private final SimpleChannel channel=NetworkRegistry.newSimpleChannel(new ResourceLocation(LegacyConsole.ID,"main"),()->"8",s->s.equals("8"),s->s.equals("8")||JoinCompatibility.enabled()&&(s.equals(NetworkRegistry.ABSENT)||s.equals(NetworkRegistry.ACCEPTVANILLA)));
+ private final SimpleChannel channel=NetworkRegistry.newSimpleChannel(new ResourceLocation(LegacyConsole.ID,"main"),()->"9",s->s.equals("9"),s->s.equals("9")||JoinCompatibility.enabled()&&(s.equals(NetworkRegistry.ABSENT)||s.equals(NetworkRegistry.ACCEPTVANILLA)));
  public void register(){
+  channel.registerMessage(11,MapPlayerState.class,MapPlayerState::encode,MapPlayerState::new,MapPlayerState::handle,java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
   channel.registerMessage(10,PlayerColorState.class,PlayerColorState::encode,PlayerColorState::new,PlayerColorState::handle,java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
   channel.registerMessage(8,HostRequest.class,HostRequest::encode,HostRequest::new,HostRequest::handle,java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
   channel.registerMessage(9,HostState.class,HostState::encode,HostState::new,HostState::handle,java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));

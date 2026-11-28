@@ -1,0 +1,1135 @@
+{
+  "automated": {
+    "tests": 459,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": {
+    "status": "passed",
+    "version": "1.0.12",
+    "forge": "37.1.1",
+    "captures": [
+      {
+        "file": "crafting-missing-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 301.44446,
+          "output_w": 24.000042,
+          "output_h": 24.000042,
+          "item": "Oak Planks",
+          "scale": 0.22222224,
+          "output_y": 216.55556
+        }
+      },
+      {
+        "file": "crafting-missing-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 292.1667,
+          "output_w": 36.00006,
+          "output_h": 36.00006,
+          "item": "Oak Planks",
+          "scale": 0.33333334,
+          "output_y": 234.83334
+        }
+      },
+      {
+        "file": "crafting-missing-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 283.39062,
+          "output_w": 47.351116,
+          "output_h": 47.351116,
+          "item": "Oak Planks",
+          "scale": 0.43843552,
+          "output_y": 252.12265
+        }
+      },
+      {
+        "file": "crafting-missing-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 301.44446,
+          "output_w": 24.000042,
+          "output_h": 24.000042,
+          "item": "Oak Planks",
+          "scale": 0.22222224,
+          "output_y": 216.55556
+        }
+      },
+      {
+        "file": "crafting-missing-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 292.1667,
+          "output_w": 36.00006,
+          "output_h": 36.00006,
+          "item": "Oak Planks",
+          "scale": 0.33333334,
+          "output_y": 234.83334
+        }
+      },
+      {
+        "file": "crafting-missing-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 283.39062,
+          "output_w": 47.351116,
+          "output_h": 47.351116,
+          "item": "Oak Planks",
+          "scale": 0.43843552,
+          "output_y": 252.12265
+        }
+      },
+      {
+        "file": "crafting-missing-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 301.44446,
+          "output_w": 24.000042,
+          "output_h": 24.000042,
+          "item": "Oak Planks",
+          "scale": 0.22222224,
+          "output_y": 216.55556
+        }
+      },
+      {
+        "file": "crafting-missing-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 292.1667,
+          "output_w": 36.00006,
+          "output_h": 36.00006,
+          "item": "Oak Planks",
+          "scale": 0.33333334,
+          "output_y": 234.83334
+        }
+      },
+      {
+        "file": "crafting-missing-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 283.39062,
+          "output_w": 47.351116,
+          "output_h": 47.351116,
+          "item": "Oak Planks",
+          "scale": 0.43843552,
+          "output_y": 252.12265
+        }
+      },
+      {
+        "file": "crafting-missing-3840x2160-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 301.44446,
+          "output_w": 24.000042,
+          "output_h": 24.000042,
+          "item": "Oak Planks",
+          "scale": 0.22222224,
+          "output_y": 216.55556
+        }
+      },
+      {
+        "file": "crafting-missing-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 292.1667,
+          "output_w": 36.00006,
+          "output_h": 36.00006,
+          "item": "Oak Planks",
+          "scale": 0.33333334,
+          "output_y": 234.83334
+        }
+      },
+      {
+        "file": "crafting-missing-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 283.39062,
+          "output_w": 47.351116,
+          "output_h": 47.351116,
+          "item": "Oak Planks",
+          "scale": 0.43843552,
+          "output_y": 252.12265
+        }
+      },
+      {
+        "file": "crafting-missing-1440x1080-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 301.44446,
+          "output_w": 24.000042,
+          "output_h": 24.000042,
+          "item": "Oak Planks",
+          "scale": 0.22222224,
+          "output_y": 216.55556
+        }
+      },
+      {
+        "file": "crafting-missing-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 328.6875,
+          "output_w": 40.50007,
+          "output_h": 40.50007,
+          "item": "Oak Planks",
+          "scale": 0.375,
+          "output_y": 331.6875
+        }
+      },
+      {
+        "file": "crafting-missing-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 318.25,
+          "output_w": 54.00009,
+          "output_h": 54.00009,
+          "item": "Oak Planks",
+          "scale": 0.5,
+          "output_y": 352.25
+        }
+      },
+      {
+        "file": "crafting-missing-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 339.125,
+          "output_w": 27.000046,
+          "output_h": 27.000046,
+          "item": "Oak Planks",
+          "scale": 0.25,
+          "output_y": 266.125
+        }
+      },
+      {
+        "file": "crafting-missing-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 328.6875,
+          "output_w": 40.50007,
+          "output_h": 40.50007,
+          "item": "Oak Planks",
+          "scale": 0.375,
+          "output_y": 286.6875
+        }
+      },
+      {
+        "file": "crafting-missing-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 318.25,
+          "output_w": 54.00009,
+          "output_h": 54.00009,
+          "item": "Oak Planks",
+          "scale": 0.5,
+          "output_y": 307.25
+        }
+      },
+      {
+        "file": "crafting-missing-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "output_x": 356.08124,
+          "output_w": 28.35005,
+          "output_h": 28.35005,
+          "item": "Oak Planks",
+          "scale": 0.26250002,
+          "output_y": 288.68124
+        }
+      },
+      {
+        "file": "crafting-missing-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 345.1219,
+          "output_w": 42.525074,
+          "output_h": 42.525074,
+          "item": "Oak Planks",
+          "scale": 0.39375,
+          "output_y": 310.27188
+        }
+      },
+      {
+        "file": "crafting-missing-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "output_x": 334.16248,
+          "output_w": 56.7001,
+          "output_h": 56.7001,
+          "item": "Oak Planks",
+          "scale": 0.52500004,
+          "output_y": 331.8625
+        }
+      },
+      {
+        "file": "crafting-available.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "output_x": 292.1667,
+          "output_w": 36.00006,
+          "output_h": 36.00006,
+          "item": "Oak Planks",
+          "scale": 0.33333334,
+          "output_y": 234.83334
+        }
+      },
+      {
+        "file": "opacity-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": [
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 246.66666,
+            "w": 27.333334,
+            "name": "empty"
+          },
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 283.33334,
+            "w": 27.333334,
+            "name": "available"
+          },
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 320.0,
+            "w": 27.333334,
+            "name": "unavailable"
+          },
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 356.66666,
+            "w": 27.333334,
+            "name": "warning"
+          }
+        ]
+      },
+      {
+        "file": "beds-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": [
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 200.0,
+            "w": 27.333334,
+            "name": "white"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 230.0,
+            "w": 27.333334,
+            "name": "orange"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 260.0,
+            "w": 27.333334,
+            "name": "magenta"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 290.0,
+            "w": 27.333334,
+            "name": "light_blue"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 320.0,
+            "w": 27.333334,
+            "name": "yellow"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 350.0,
+            "w": 27.333334,
+            "name": "lime"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 380.0,
+            "w": 27.333334,
+            "name": "pink"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 410.0,
+            "w": 27.333334,
+            "name": "gray"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 200.0,
+            "w": 27.333334,
+            "name": "light_gray"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 230.0,
+            "w": 27.333334,
+            "name": "cyan"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 260.0,
+            "w": 27.333334,
+            "name": "purple"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 290.0,
+            "w": 27.333334,
+            "name": "blue"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 320.0,
+            "w": 27.333334,
+            "name": "brown"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 350.0,
+            "w": 27.333334,
+            "name": "green"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 380.0,
+            "w": 27.333334,
+            "name": "red"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 410.0,
+            "w": 27.333334,
+            "name": "black"
+          }
+        ]
+      },
+      {
+        "file": "map-players-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": [
+          {
+            "h": 288.0,
+            "y": 36.0,
+            "x": 176.0,
+            "w": 288.0,
+            "name": "map"
+          }
+        ]
+      },
+      {
+        "file": "nametag-0-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "distance": 4,
+          "font_width": 33,
+          "name": "QAOddl"
+        }
+      },
+      {
+        "file": "nametag-0-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "distance": 8,
+          "font_width": 33,
+          "name": "QAOddl"
+        }
+      },
+      {
+        "file": "nametag-0-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "distance": 16,
+          "font_width": 33,
+          "name": "QAOddl"
+        }
+      },
+      {
+        "file": "opacity-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": [
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 246.66666,
+            "w": 27.333334,
+            "name": "empty"
+          },
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 283.33334,
+            "w": 27.333334,
+            "name": "available"
+          },
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 320.0,
+            "w": 27.333334,
+            "name": "unavailable"
+          },
+          {
+            "h": 27.333334,
+            "y": 166.33333,
+            "x": 356.66666,
+            "w": 27.333334,
+            "name": "warning"
+          }
+        ]
+      },
+      {
+        "file": "beds-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": [
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 200.0,
+            "w": 27.333334,
+            "name": "white"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 230.0,
+            "w": 27.333334,
+            "name": "orange"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 260.0,
+            "w": 27.333334,
+            "name": "magenta"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 290.0,
+            "w": 27.333334,
+            "name": "light_blue"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 320.0,
+            "w": 27.333334,
+            "name": "yellow"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 350.0,
+            "w": 27.333334,
+            "name": "lime"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 380.0,
+            "w": 27.333334,
+            "name": "pink"
+          },
+          {
+            "h": 27.333334,
+            "y": 148.33333,
+            "x": 410.0,
+            "w": 27.333334,
+            "name": "gray"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 200.0,
+            "w": 27.333334,
+            "name": "light_gray"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 230.0,
+            "w": 27.333334,
+            "name": "cyan"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 260.0,
+            "w": 27.333334,
+            "name": "purple"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 290.0,
+            "w": 27.333334,
+            "name": "blue"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 320.0,
+            "w": 27.333334,
+            "name": "brown"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 350.0,
+            "w": 27.333334,
+            "name": "green"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 380.0,
+            "w": 27.333334,
+            "name": "red"
+          },
+          {
+            "h": 27.333334,
+            "y": 180.0,
+            "x": 410.0,
+            "w": 27.333334,
+            "name": "black"
+          }
+        ]
+      },
+      {
+        "file": "map-players-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": [
+          {
+            "h": 288.0,
+            "y": 36.0,
+            "x": 176.0,
+            "w": 288.0,
+            "name": "map"
+          }
+        ]
+      },
+      {
+        "file": "nametag-1-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "distance": 4,
+          "font_width": 33,
+          "name": "QAOddl"
+        }
+      },
+      {
+        "file": "nametag-1-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "distance": 8,
+          "font_width": 33,
+          "name": "QAOddl"
+        }
+      },
+      {
+        "file": "nametag-1-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "distance": 16,
+          "font_width": 33,
+          "name": "QAOddl"
+        }
+      },
+      {
+        "file": "host-disabled.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "player_click_inert": true,
+          "host_button": false,
+          "players": 2
+        }
+      },
+      {
+        "file": "host-enabled.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1
+      }
+    ],
+    "real_lan_peer": "QAOddl",
+    "map_id": 36,
+    "distinct_map_player_slots": true,
+    "matching_name_tag_slot": true,
+    "readonly_player_list": true,
+    "disabled_actions_rejected": true,
+    "enabled_host_options_work": true,
+    "ps4_bed_layers": true,
+    "native_selector_opacity": true,
+    "no_gui_alpha_leak": true,
+    "shaders_off_and_lce_look": true,
+    "screenshots": {
+      "beds-0.png": "82697d740d61e545a0b31ae06c0d46e2c423c983bdc279cf4ad29db08bc45eef",
+      "beds-1.png": "03ceff6719527ca4c569c9152e45a107571c1dda70c4cbbd65665405f1ee4d79",
+      "crafting-available.png": "febd3d8813226a46cad85b35cb9badd7ad58e04c5617c58e05c4b865d02b6ddb",
+      "crafting-missing-1280x720-0.png": "fd3b4bc5806601c93dcefbe364da972751578d8cc552b6d365ed26fbbc665594",
+      "crafting-missing-1280x720-1.png": "0070663321c421a0a91d39630d0a42e0819ac8d77387947683672512dbb5095c",
+      "crafting-missing-1280x720-2.png": "eb7ebd000ec44d88bdf049954533531e5612bcd986c236b5f334251369ad2ffc",
+      "crafting-missing-1440x1080-0.png": "cc70d687b949b17b457a80aaf3a91e3fce96e00390342c22e08c56b0269c2dd0",
+      "crafting-missing-1440x1080-1.png": "60f25adff8f22bdfb07ee58b7e088faf8ad5ee065b1289ace299a6f848b485d9",
+      "crafting-missing-1440x1080-2.png": "b88c7f70d334fa696e23fc22a189ffc907414f492e0bb5a76d061da424b2e528",
+      "crafting-missing-1440x900-0.png": "28b2982d3725a55b4f7e2bfa25bdf4380e8af6ef43bf70fae959030b8d2a3765",
+      "crafting-missing-1440x900-1.png": "1f99117209df96e5d3450490e78e7dc4e15c941e819bc2f98257559082c58de9",
+      "crafting-missing-1440x900-2.png": "b3f7da3bd182d1e6f9eca72e4a7018f7662ff407aaae69985269a3af00d1d4ca",
+      "crafting-missing-1920x1080-0.png": "d3eed5e718490dff7848721a9680e344d30f5a18ffc78220dbeb164ac2abd921",
+      "crafting-missing-1920x1080-1.png": "027175b1028a90675c1ec75ae30938212064d7a9fe255beaa7d37754053f504e",
+      "crafting-missing-1920x1080-2.png": "7851551eb7aef50dcfbf5ed2af3932a5ba16910cf5851c2b6c06190148895150",
+      "crafting-missing-2560x1440-0.png": "6c7bb59b754d6ee4c021d18e6e054d5c50b40686feb9d049e80bf3504947fbc7",
+      "crafting-missing-2560x1440-1.png": "00fa604125e4104234918b68018117b6b241fb4c87c38904bcf6528a1f0c4b0b",
+      "crafting-missing-2560x1440-2.png": "5461b3cc1a643e3f0320ff12a02397120b00eab4b3fa3a601e51e17d57204e99",
+      "crafting-missing-3024x1964-0.png": "1c9d51d9f1a36f9f9481554082634465513b3408a41c6fc88617621abb1ae4b1",
+      "crafting-missing-3024x1964-1.png": "13a2d3e4d5bd2da432278f72a068f4bf919703fda30cc6e71c60162ac363b636",
+      "crafting-missing-3024x1964-2.png": "d5298ca057640d5dc24b2808a62931e00ada86a778efd4d9e405c14830949e86",
+      "crafting-missing-3840x2160-0.png": "932cfdb297d51c1795d4afaf18dfbebffef850c8dfbd6821c32535b454f428d4",
+      "crafting-missing-3840x2160-1.png": "17fb2acea0b1550e3659f080fe1399d5f3ccaa31318102edb8e073452982396c",
+      "crafting-missing-3840x2160-2.png": "c63c9c01c8f1e1d11e1f49540edf20d25c382ce3dc298d5f865212436fbfb0d1",
+      "host-disabled.png": "1e51bd37a0f6791b9b17c9400ce27300b72195813e5cff6cee59f4eded4a8b2e",
+      "host-enabled.png": "9c38b7e53e51849c500a02e5df308cfa5b895a61b362748c8509372851b02d9c",
+      "map-players-0.png": "3bfeb94e6f8e37041013236bb621901bfd802d3656fa9ce402deda4e827f10b0",
+      "map-players-1.png": "36078517e9b5e9fa72f49af800d76d47c3aa558df0f0102176ce188e7be31749",
+      "nametag-0-0.png": "c95558ceb5a52dff70b6409cda002de207c103c301f5ab12e3f36e12d8f205f6",
+      "nametag-0-1.png": "4b2f434a41d4cd1bb446d58c12bd7f693861f1f4d3dfc178b173a5d8ca782009",
+      "nametag-0-2.png": "30328497515acebbeb75031e1f92d04365b8be6a7a38827b60982db4cab4a4b2",
+      "nametag-1-0.png": "ec362a89d5afd210de51b3947ad20ee5b2338b94469706f5d62839e98e2fc89e",
+      "nametag-1-1.png": "1ad73b3694655c2dd8008c840d6904423c9cddb7653560645831723f1dcd3244",
+      "nametag-1-2.png": "40af8ea81ab9d4794cdc769a40ae27673f51543e72924645bd255c345888aadf",
+      "opacity-0.png": "05c192e01f627706c70c5a4b7d9fef0a2b03258a3c75fe78abb29f574eb5de0c",
+      "opacity-1.png": "ae067d284d7d0e96687e7d2b826737c9deaf52dd3fb15f198966c33ca65f1e63"
+    }
+  },
+  "lan_peer": {
+    "phase": "play",
+    "keepalive_replies": 4,
+    "teleport_replies": 8
+  },
+  "pixel_checks": {
+    "status": "passed",
+    "crafting": [
+      {
+        "file": "crafting-missing-1280x720-0.png",
+        "warning_pixels": 70,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1280x720-1.png",
+        "warning_pixels": 149,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1280x720-2.png",
+        "warning_pixels": 271,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1920x1080-0.png",
+        "warning_pixels": 149,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1920x1080-1.png",
+        "warning_pixels": 360,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1920x1080-2.png",
+        "warning_pixels": 655,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-2560x1440-0.png",
+        "warning_pixels": 276,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-2560x1440-1.png",
+        "warning_pixels": 681,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-2560x1440-2.png",
+        "warning_pixels": 1197,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-3840x2160-0.png",
+        "warning_pixels": 276,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-3840x2160-1.png",
+        "warning_pixels": 1472,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-3840x2160-2.png",
+        "warning_pixels": 2536,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1440x1080-0.png",
+        "warning_pixels": 681,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1440x1080-1.png",
+        "warning_pixels": 177,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1440x1080-2.png",
+        "warning_pixels": 368,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1440x900-0.png",
+        "warning_pixels": 92,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1440x900-1.png",
+        "warning_pixels": 177,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-1440x900-2.png",
+        "warning_pixels": 384,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-3024x1964-0.png",
+        "warning_pixels": 405,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-3024x1964-1.png",
+        "warning_pixels": 923,
+        "upper_left": true
+      },
+      {
+        "file": "crafting-missing-3024x1964-2.png",
+        "warning_pixels": 1560,
+        "upper_left": true
+      }
+    ],
+    "opacity": [
+      {
+        "shader": "OFF",
+        "measured_alpha": 0.5188741128403175,
+        "native_alpha": 0.5161290322580645,
+        "mean_rgb_error": 0.7224243192428689
+      },
+      {
+        "shader": "LCE Look",
+        "measured_alpha": 0.5188741128403175,
+        "native_alpha": 0.5161290322580645,
+        "mean_rgb_error": 0.7224243192428689
+      }
+    ],
+    "maps": [
+      {
+        "shader": "OFF",
+        "green_pixels": 1026,
+        "white_pixels": 648
+      },
+      {
+        "shader": "LCE Look",
+        "green_pixels": 1026,
+        "white_pixels": 648
+      }
+    ],
+    "nametags": [
+      {
+        "file": "nametag-0-0.png",
+        "font_width": 33,
+        "outline": [
+          1170,
+          538,
+          1390,
+          604
+        ],
+        "outside_right_difference": 0,
+        "outside_left_difference": 0,
+        "background_transmission": 0.7527733755942948
+      },
+      {
+        "file": "nametag-0-1.png",
+        "font_width": 33,
+        "outline": [
+          1225,
+          629,
+          1335,
+          662
+        ],
+        "outside_right_difference": 0,
+        "outside_left_difference": 0,
+        "background_transmission": 0.7527733755942948
+      },
+      {
+        "file": "nametag-0-2.png",
+        "font_width": 33,
+        "outline": [
+          1252,
+          674,
+          1308,
+          691
+        ],
+        "outside_right_difference": 0,
+        "outside_left_difference": 0,
+        "background_transmission": 0.7527733755942948
+      },
+      {
+        "file": "nametag-1-0.png",
+        "font_width": 33,
+        "outline": [
+          1170,
+          538,
+          1390,
+          604
+        ],
+        "outside_right_difference": 0,
+        "outside_left_difference": 0,
+        "background_transmission": 0.7527733755942948
+      },
+      {
+        "file": "nametag-1-1.png",
+        "font_width": 33,
+        "outline": [
+          1225,
+          629,
+          1335,
+          662
+        ],
+        "outside_right_difference": 0,
+        "outside_left_difference": 0,
+        "background_transmission": 0.7527733755942948
+      },
+      {
+        "file": "nametag-1-2.png",
+        "font_width": 33,
+        "outline": [
+          1252,
+          674,
+          1308,
+          691
+        ],
+        "outside_right_difference": 0,
+        "outside_left_difference": 0,
+        "background_transmission": 0.8351822503961964
+      }
+    ],
+    "available_result_warning_pixels": 0
+  },
+  "shader_packs": [
+    "OFF",
+    "LCE Look"
+  ],
+  "java": "17",
+  "optifine_hash": "1c7b7be3b6c81d863f58d031d7d98d82f9cbacb0aa68a22ac179a607b03cf793",
+  "main_jar_sha256": "1081566b756c53f0dab3e55e63e83f74aa754c4f26be46d8dcc3af782a9f4415",
+  "compatibility_jar_sha256": "16937d2752649e8373b8527f46ec0715d050529963eb6b763d4ecf723b8d0eaa"
+}

@@ -113,6 +113,9 @@ public final class ConsoleMainMenu extends GuiMainMenu {
 
   @Override
   public void drawScreen(int mx, int my, float partial) {
+    drawMenu(mx,my,partial,true);
+  }
+  void drawMenu(int mx,int my,float partial,boolean footer) {
     ConsoleTheme.background(width, height);
     ConsoleMenuLayout.logo(width, height);
     splash.draw(width, height);
@@ -126,6 +129,6 @@ public final class ConsoleMainMenu extends GuiMainMenu {
         width - fontRendererObj.getStringWidth(copyright) - 6,
         height - 12,
         ConsoleTheme.MUTED);
-    ConsoleTheme.footer(width, height, "cross", "Select");
+    if(footer)ConsoleTheme.footer(width, height, "cross", "Select");
   }
 }

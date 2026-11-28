@@ -1,0 +1,1745 @@
+{
+  "automated": {
+    "tests": 471,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": {
+    "status": "passed",
+    "version": "1.0.15",
+    "forge": "37.1.1",
+    "captures": [
+      {
+        "file": "creative-slot-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          269
+        ],
+        "carried_bounds": [
+          306.28592,
+          255.44621,
+          29.274364,
+          29.274204
+        ],
+        "slot0": [
+          139.58571,
+          94.84476,
+          32.933468,
+          32.933468
+        ]
+      },
+      {
+        "file": "creative-carried-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          269
+        ],
+        "carried_bounds": [
+          306.28592,
+          255.44621,
+          29.274364,
+          29.274204
+        ],
+        "slot0": [
+          139.58571,
+          94.84476,
+          32.933468,
+          32.933468
+        ]
+      },
+      {
+        "file": "creative-slot-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          271
+        ],
+        "carried_bounds": [
+          306.1767,
+          257.40857,
+          29.516304,
+          29.516142
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-carried-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          271
+        ],
+        "carried_bounds": [
+          306.1767,
+          257.40857,
+          29.516304,
+          29.516142
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-slot-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          271
+        ],
+        "carried_bounds": [
+          306.1767,
+          257.40857,
+          29.516304,
+          29.516142
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-carried-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          271
+        ],
+        "carried_bounds": [
+          306.1767,
+          257.40857,
+          29.516304,
+          29.516142
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-slot-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          227
+        ],
+        "carried_bounds": [
+          312.94443,
+          219.77776,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          254
+        ],
+        "carried_bounds": [
+          309.66663,
+          243.66664,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          271
+        ],
+        "carried_bounds": [
+          306.1767,
+          257.40857,
+          29.516304,
+          29.516142
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-carried-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          271
+        ],
+        "carried_bounds": [
+          306.1767,
+          257.40857,
+          29.516304,
+          29.516142
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-slot-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          360,
+          317
+        ],
+        "carried_bounds": [
+          352.9444,
+          309.77777,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          261.1667,
+          221.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          360,
+          317
+        ],
+        "carried_bounds": [
+          352.9444,
+          309.77777,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          261.1667,
+          221.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          360,
+          344
+        ],
+        "carried_bounds": [
+          349.66663,
+          333.66663,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          212.0,
+          201.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          360,
+          344
+        ],
+        "carried_bounds": [
+          349.66663,
+          333.66663,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          212.0,
+          201.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          360,
+          371
+        ],
+        "carried_bounds": [
+          345.0555,
+          356.22217,
+          32.00019,
+          32.000015
+        ],
+        "slot0": [
+          162.83334,
+          180.66666,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-carried-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          360,
+          371
+        ],
+        "carried_bounds": [
+          345.0555,
+          356.22217,
+          32.00019,
+          32.000015
+        ],
+        "slot0": [
+          162.83334,
+          180.66666,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-slot-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          360,
+          272
+        ],
+        "carried_bounds": [
+          352.9444,
+          264.77777,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          261.1667,
+          176.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          360,
+          272
+        ],
+        "carried_bounds": [
+          352.9444,
+          264.77777,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          261.1667,
+          176.33333,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          360,
+          299
+        ],
+        "carried_bounds": [
+          349.66663,
+          288.66663,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          212.0,
+          156.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          360,
+          299
+        ],
+        "carried_bounds": [
+          349.66663,
+          288.66663,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          212.0,
+          156.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          360,
+          326
+        ],
+        "carried_bounds": [
+          345.0555,
+          311.22217,
+          32.00019,
+          32.000015
+        ],
+        "slot0": [
+          162.83334,
+          135.66666,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-carried-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          360,
+          326
+        ],
+        "carried_bounds": [
+          345.0555,
+          311.22217,
+          32.00019,
+          32.000015
+        ],
+        "slot0": [
+          162.83334,
+          135.66666,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-slot-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          378,
+          292
+        ],
+        "carried_bounds": [
+          370.9444,
+          284.77777,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          279.1667,
+          196.33334,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-carried-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          378,
+          292
+        ],
+        "carried_bounds": [
+          370.9444,
+          284.77777,
+          16.000095,
+          16.000008
+        ],
+        "slot0": [
+          279.1667,
+          196.33334,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-slot-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          378,
+          319
+        ],
+        "carried_bounds": [
+          367.66663,
+          308.66663,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          230.0,
+          176.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-carried-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          378,
+          319
+        ],
+        "carried_bounds": [
+          367.66663,
+          308.66663,
+          24.000141,
+          24.00001
+        ],
+        "slot0": [
+          230.0,
+          176.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-slot-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          378,
+          346
+        ],
+        "carried_bounds": [
+          363.0555,
+          331.22217,
+          32.00019,
+          32.000015
+        ],
+        "slot0": [
+          180.83334,
+          155.66667,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-carried-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          378,
+          346
+        ],
+        "carried_bounds": [
+          363.0555,
+          331.22217,
+          32.00019,
+          32.000015
+        ],
+        "slot0": [
+          180.83334,
+          155.66667,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "inventory-slot-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          180
+        ],
+        "carried_bounds": [
+          313.1111,
+          173.11111,
+          16.000063,
+          15.999974
+        ]
+      },
+      {
+        "file": "inventory-carried-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          180
+        ],
+        "carried_bounds": [
+          313.1111,
+          173.11111,
+          16.000063,
+          15.999974
+        ]
+      },
+      {
+        "file": "inventory-slot-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          180
+        ],
+        "carried_bounds": [
+          309.66666,
+          169.66666,
+          24.000092,
+          23.99996
+        ]
+      },
+      {
+        "file": "inventory-carried-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          180
+        ],
+        "carried_bounds": [
+          309.66666,
+          169.66666,
+          24.000092,
+          23.99996
+        ]
+      },
+      {
+        "file": "inventory-slot-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": false,
+        "pointer": [
+          320,
+          180
+        ],
+        "carried_bounds": [
+          306.22223,
+          166.22223,
+          32.000126,
+          31.999949
+        ]
+      },
+      {
+        "file": "inventory-carried-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "clouds": "FANCY",
+        "carried": true,
+        "pointer": [
+          320,
+          180
+        ],
+        "carried_bounds": [
+          306.22223,
+          166.22223,
+          32.000126,
+          31.999949
+        ]
+      },
+      {
+        "file": "maps-off.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "effective_clouds": "OFF",
+        "render_distance": 2,
+        "fov": 40.0,
+        "graphics": "fancy",
+        "shader_transparency": false,
+        "shader_loaded": false,
+        "shader_framebuffer": false
+      },
+      {
+        "file": "maps-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "clouds": "FANCY",
+        "effective_clouds": "OFF",
+        "render_distance": 2,
+        "fov": 70.0,
+        "graphics": "fancy",
+        "shader_transparency": false,
+        "shader_loaded": true,
+        "shader_framebuffer": true
+      }
+    ],
+    "scope": "Creative rendering uses fixture-set carried stacks, not new transaction tests. Inventory is a three-size rendering regression check. Map fixtures cover all eight colors and three player-decoration types.",
+    "shaders_off_and_lce_look": true,
+    "screenshots": {
+      "creative-slot-1280x720-0.png": "03fd1383a7fbb0c61e51c4c1cd507a72f6113ef275f45e14f2035be11f951c3a",
+      "creative-carried-1280x720-0.png": "16e06e53bfa52a37dd13378387eb7b4979e1225ecee490784865b43b30336a2d",
+      "creative-slot-1280x720-1.png": "7a23307295bc73e156ab959bf96e0854c87d6680536754163cb9a249b9c86e3f",
+      "creative-carried-1280x720-1.png": "1076c572661c795e6afd9aef8d585461616281650aab15530ffa05f8954bb4de",
+      "creative-slot-1280x720-2.png": "cffbcaf194340795cdac901f05e570c250f49befeca6b4857c0efe440a9a2216",
+      "creative-carried-1280x720-2.png": "716c471e4a164a075268d547c5d3b8e8eb5fd533fadf58c3410b725e87b6733d",
+      "creative-slot-1920x1080-0.png": "4ab11311a49a46da916734e27f839367f86c7495307e898b7af23d220d8f2610",
+      "creative-carried-1920x1080-0.png": "b13f929dcaa361c287feb881190f4e2d04f9a32944952d047fde33f3e3c0f1de",
+      "creative-slot-1920x1080-1.png": "4e39dedd0621e77c8cb8cffa0e147df85f5005954986fe02f70bebd8df68c6f5",
+      "creative-carried-1920x1080-1.png": "832b1f67d874f1fcc9e5221bf247a2b44ae07d5c8d040e531c0903e676cfb8ce",
+      "creative-slot-1920x1080-2.png": "dfedf9b627263b37527ef91f5a9c46a591b2bb7128f45b24c05dbca2aa4a6ce5",
+      "creative-carried-1920x1080-2.png": "fd8931cf8e8a153fff4507a20a5bf66b27d5fb0418628e0ce77d98dc1a930f90",
+      "creative-slot-2560x1440-0.png": "4b40bdff79bbdbc910a0f744188176310859a5989fe125f8a39aef48c44dd3ea",
+      "creative-carried-2560x1440-0.png": "2ebe7e39512203183b0e226a3809673bb7ad818f09dd93b56c50a2e45690de4c",
+      "creative-slot-2560x1440-1.png": "4673f34b77ef330485e3592b2d07789c9413dbe2a64c1300e0c68b60ea8431db",
+      "creative-carried-2560x1440-1.png": "d9b7a27b49fbb85b674a8039e78e4a17365d215dd4fe89a4c9aebf891ac8bdac",
+      "creative-slot-2560x1440-2.png": "d0eb9611f7f88cdf1a9dc9ed7cbcffe1d29b848829aab6926f7267e62e9eff14",
+      "creative-carried-2560x1440-2.png": "83f637a87c4e32acdb6fe5ef766c8a3d3955914dd9bc4266b85e47f211e40e93",
+      "creative-slot-3840x2160-0.png": "3974bd9782e9df85225999ea082a435e6bf8dd26882e4cae586940c936b629d4",
+      "creative-carried-3840x2160-0.png": "401cfaa07674b0c64deb7ac83317a491e4763083634266d68bf913d9e8d76caf",
+      "creative-slot-3840x2160-1.png": "e1e1dd728bbbaf530fd3b43c9384d4da5280d2b1c1212899767855010b2277ae",
+      "creative-carried-3840x2160-1.png": "58eeb106d635c5eea1f05d92578eeeb4ea67b7e1a41e1f9395476d2ae9f26726",
+      "creative-slot-3840x2160-2.png": "57f012dd0fd6270d6c89a3790a8a2f3840716a98b67befcb0222345035946538",
+      "creative-carried-3840x2160-2.png": "3984d5b47935d1a205263207b67f97fcc8a39b5e6bda911ae226c3f7093c569a",
+      "creative-slot-1440x1080-0.png": "fbb1d159b8cebf0a6309fc3eecaaec29fd57b673093e17b3d7d1a365df31a594",
+      "creative-carried-1440x1080-0.png": "59ee40740b3a0485d40f0df7cf43b70f1061e61cbb7c1066339c76dc74173d80",
+      "creative-slot-1440x1080-1.png": "65a25e480d69813b81610ed5f2577c091a7b3a8793b001f0b629301cfe4dab51",
+      "creative-carried-1440x1080-1.png": "0ce52d1f094855b0f89345ca08098108898a5a9442ec3c78f1af72684144e64a",
+      "creative-slot-1440x1080-2.png": "1e2bba8508d3391bc5a66ce605348e7c0a6adb3c9ba846bf3a2e8565b3ea65c9",
+      "creative-carried-1440x1080-2.png": "21dafbdb672b998e9c574c0726743df74e409164542d64fa55723063ad696c0a",
+      "creative-slot-1440x900-0.png": "38e624282c842eb8d97180a4cb3f0460f95f43bc2f3a25f474f90a6df91f9f66",
+      "creative-carried-1440x900-0.png": "922bdcfee331dbd22c9d69a0e18eee389fb11c02c94a72421f5535d2a2232445",
+      "creative-slot-1440x900-1.png": "b200b7aefb4f0e81fa29b15fb416e34041657620645903f6e034f5a079e263bb",
+      "creative-carried-1440x900-1.png": "18a6f911617c5c20c9eb4ec0198e516b04fb6963ebd47bd6d08290ff55c38a87",
+      "creative-slot-1440x900-2.png": "e7fadfa47fed6f8004cc41f0ce399787a2c8f00f6fc40509a17969fb2b1f1438",
+      "creative-carried-1440x900-2.png": "8de00d66cad855d9e12c27ee2df91277d93c5d0dc5b224f0dd2504c6ffc087da",
+      "creative-slot-3024x1964-0.png": "a860a44a46a7d6526aa48d4a4e2b4501935a9b3edab9b42fe5d471f009f1060c",
+      "creative-carried-3024x1964-0.png": "1e7673485114ecf8b744703ed350db513aa9a41ed2ca237f3bac61c45ad5166a",
+      "creative-slot-3024x1964-1.png": "9ec062e0475c69803395c8ee64cdea8ead18d8d9e14cf480a51fdbcf006bb292",
+      "creative-carried-3024x1964-1.png": "459f7db8e89b345db7779c71f6320ea20116240c176174d63f1c511be459a1a3",
+      "creative-slot-3024x1964-2.png": "5d42ae7ee6aee7552adbb7a30dcd0ef6fcc58b32d169466f2696921392cecbfa",
+      "creative-carried-3024x1964-2.png": "e33db6934c8244109bebc040ca92428c1d4b19b273606b44d72426d3707546a6",
+      "inventory-slot-0.png": "1c9bf38b75f02add31f7668dff4cdbfd0fcf7617f1b473abd6284dc835fb8741",
+      "inventory-carried-0.png": "f671b906d72e57c5385779d4d4ac27d6c035fb5a563c13c422a15983cf1e2ecd",
+      "inventory-slot-1.png": "9052f3364db862a6a962f4d86ce39fba0f3d599f82277e62057fb6f3e9c34770",
+      "inventory-carried-1.png": "2d844a16ccc5f43e0e5919e78d8d8a96bf0ab3083ef1c4533c156a53a01f08e5",
+      "inventory-slot-2.png": "42bed8cf127684c570bdd6338f95edd49d12ac00e54472542260e8f288df67cd",
+      "inventory-carried-2.png": "6ecd1888c5a71612a323384636cccd00ff3d1dd033d3df97f829c416c9579f46",
+      "maps-off.png": "a69cd07c6967a692dd196de2effdda14201963489d3b038d42e847b9c57cb9a2",
+      "maps-look.png": "fc6316b939bc398efdafaa03318248a56081d479c3061ac72a0b7110a661ae93"
+    }
+  },
+  "pixel_checks": {
+    "status": "passed",
+    "scope": "Actual cyan block silhouette in a creative slot versus the carried framebuffer image at all seven resolutions and three UI sizes.",
+    "creative_pairs": [
+      {
+        "file": "creative-carried-1280x720-0.png",
+        "slot_pixels": [
+          28,
+          31
+        ],
+        "carried_pixels": [
+          27,
+          31
+        ]
+      },
+      {
+        "file": "creative-carried-1280x720-1.png",
+        "slot_pixels": [
+          41,
+          46
+        ],
+        "carried_pixels": [
+          42,
+          47
+        ]
+      },
+      {
+        "file": "creative-carried-1280x720-2.png",
+        "slot_pixels": [
+          51,
+          57
+        ],
+        "carried_pixels": [
+          51,
+          57
+        ]
+      },
+      {
+        "file": "creative-carried-1920x1080-0.png",
+        "slot_pixels": [
+          42,
+          47
+        ],
+        "carried_pixels": [
+          42,
+          47
+        ]
+      },
+      {
+        "file": "creative-carried-1920x1080-1.png",
+        "slot_pixels": [
+          62,
+          70
+        ],
+        "carried_pixels": [
+          64,
+          70
+        ]
+      },
+      {
+        "file": "creative-carried-1920x1080-2.png",
+        "slot_pixels": [
+          78,
+          87
+        ],
+        "carried_pixels": [
+          78,
+          87
+        ]
+      },
+      {
+        "file": "creative-carried-2560x1440-0.png",
+        "slot_pixels": [
+          56,
+          63
+        ],
+        "carried_pixels": [
+          56,
+          62
+        ]
+      },
+      {
+        "file": "creative-carried-2560x1440-1.png",
+        "slot_pixels": [
+          83,
+          94
+        ],
+        "carried_pixels": [
+          85,
+          94
+        ]
+      },
+      {
+        "file": "creative-carried-2560x1440-2.png",
+        "slot_pixels": [
+          104,
+          115
+        ],
+        "carried_pixels": [
+          103,
+          116
+        ]
+      },
+      {
+        "file": "creative-carried-3840x2160-0.png",
+        "slot_pixels": [
+          83,
+          94
+        ],
+        "carried_pixels": [
+          85,
+          94
+        ]
+      },
+      {
+        "file": "creative-carried-3840x2160-1.png",
+        "slot_pixels": [
+          127,
+          142
+        ],
+        "carried_pixels": [
+          127,
+          142
+        ]
+      },
+      {
+        "file": "creative-carried-3840x2160-2.png",
+        "slot_pixels": [
+          157,
+          174
+        ],
+        "carried_pixels": [
+          156,
+          174
+        ]
+      },
+      {
+        "file": "creative-carried-1440x1080-0.png",
+        "slot_pixels": [
+          28,
+          31
+        ],
+        "carried_pixels": [
+          27,
+          31
+        ]
+      },
+      {
+        "file": "creative-carried-1440x1080-1.png",
+        "slot_pixels": [
+          41,
+          46
+        ],
+        "carried_pixels": [
+          42,
+          47
+        ]
+      },
+      {
+        "file": "creative-carried-1440x1080-2.png",
+        "slot_pixels": [
+          56,
+          63
+        ],
+        "carried_pixels": [
+          56,
+          63
+        ]
+      },
+      {
+        "file": "creative-carried-1440x900-0.png",
+        "slot_pixels": [
+          28,
+          31
+        ],
+        "carried_pixels": [
+          27,
+          31
+        ]
+      },
+      {
+        "file": "creative-carried-1440x900-1.png",
+        "slot_pixels": [
+          41,
+          46
+        ],
+        "carried_pixels": [
+          42,
+          47
+        ]
+      },
+      {
+        "file": "creative-carried-1440x900-2.png",
+        "slot_pixels": [
+          56,
+          63
+        ],
+        "carried_pixels": [
+          56,
+          63
+        ]
+      },
+      {
+        "file": "creative-carried-3024x1964-0.png",
+        "slot_pixels": [
+          56,
+          63
+        ],
+        "carried_pixels": [
+          56,
+          62
+        ]
+      },
+      {
+        "file": "creative-carried-3024x1964-1.png",
+        "slot_pixels": [
+          83,
+          94
+        ],
+        "carried_pixels": [
+          85,
+          94
+        ]
+      },
+      {
+        "file": "creative-carried-3024x1964-2.png",
+        "slot_pixels": [
+          112,
+          125
+        ],
+        "carried_pixels": [
+          112,
+          125
+        ]
+      }
+    ],
+    "map_color_checks": [
+      {
+        "file": "maps-off.png",
+        "player_colors": [
+          [
+            221,
+            221,
+            221
+          ],
+          [
+            0,
+            221,
+            66
+          ],
+          [
+            221,
+            29,
+            22
+          ],
+          [
+            86,
+            116,
+            221
+          ],
+          [
+            221,
+            86,
+            189
+          ],
+          [
+            221,
+            135,
+            0
+          ],
+          [
+            221,
+            218,
+            22
+          ],
+          [
+            86,
+            221,
+            198
+          ]
+        ],
+        "types": [
+          "PLAYER_OFF_LIMITS",
+          "PLAYER",
+          "PLAYER_OFF_MAP"
+        ],
+        "all_three_types_match_player_color": true
+      },
+      {
+        "file": "maps-look.png",
+        "player_colors": [
+          [
+            227,
+            227,
+            227
+          ],
+          [
+            0,
+            227,
+            86
+          ],
+          [
+            227,
+            45,
+            36
+          ],
+          [
+            107,
+            136,
+            227
+          ],
+          [
+            227,
+            107,
+            201
+          ],
+          [
+            227,
+            153,
+            0
+          ],
+          [
+            227,
+            225,
+            36
+          ],
+          [
+            107,
+            227,
+            208
+          ]
+        ],
+        "types": [
+          "PLAYER_OFF_LIMITS",
+          "PLAYER",
+          "PLAYER_OFF_MAP"
+        ],
+        "all_three_types_match_player_color": true
+      }
+    ]
+  },
+  "native_reference": {
+    "commit": "37e258085773f11599cf0ffe29119926769554b7",
+    "map_cases": 128,
+    "vectors": "src/test/resources/ps4/visual115-native.json",
+    "creative_cursor": {
+      "columns": 10,
+      "rows": 5,
+      "container_matrix": [
+        16.199966430664062,
+        0.0,
+        0.0,
+        8.100021362304688,
+        55.0,
+        186.0
+      ],
+      "cursor_import": "fourj.Cursor.FJ_Cursor_Normal",
+      "pointer_matrix": [
+        1.107696533203125,
+        0.0,
+        0.0,
+        1.2203369140625,
+        -31.0,
+        -31.0
+      ],
+      "pointer_bounds": [
+        0.0,
+        65.0,
+        0.0,
+        59.0
+      ]
+    },
+    "off_map_atlas_sha256": "099bfedb02e25f808fc5c851b64425ec264a2d859adbc6ee1160fc00df4f1bdd"
+  },
+  "shader_packs": [
+    "OFF",
+    "LCE Look 2.0.0"
+  ],
+  "java": "17",
+  "optifine_hash": "1c7b7be3b6c81d863f58d031d7d98d82f9cbacb0aa68a22ac179a607b03cf793",
+  "main_jar_sha256": "69f2c28c5cd5700475f6a8e7367d2047ba17ea362a832d68f8cb869c86389876",
+  "compatibility_jar_sha256": "6044dcbe52d5d1978e8f43dd54db9f83a6506fe5c9e48416ebaa1083e6b173c2"
+}

@@ -20,6 +20,7 @@ public final class Ps4NameTagBorder extends RenderType {
    .setLayeringState(VIEW_OFFSET_Z_LAYERING).setTransparencyState(TRANSLUCENT_TRANSPARENCY)
    .setDepthTestState(LEQUAL_DEPTH_TEST).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
  private static final RenderType BORDER=new Ps4NameTagBorder();
+ private static int backgroundWidth;
  /** H1's ShadersRender only recognizes the two vanilla line types by identity.
   * Apply its same balanced line-program hooks to our one-pixel line type. */
  private static final class OptifineLines {
@@ -43,9 +44,20 @@ public final class Ps4NameTagBorder extends RenderType {
    try{end.invoke(null);}catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot leave OptiFine's line render pass",e);}
   }
  }
+ private static boolean eligible(Player player,Component label,EntityRenderDispatcher dispatcher){
+  return ClientPlayerColors.index(player.getUUID())>=0&&label.getString().equals(player.getDisplayName().getString())
+   &&net.minecraftforge.client.ForgeHooksClient.isNameplateInRenderDistance(player,dispatcher.distanceToSqr(player));
+ }
+ public static void clearBackground(){backgroundWidth=0;}
+ public static boolean beginBackground(Player player,Component label,Font font,EntityRenderDispatcher dispatcher){
+  if(!eligible(player,label,dispatcher))return false;
+  backgroundWidth=font.width(label);return true;
+ }
+ /** Retain Java's white-glyph background render pass, including OptiFine's alpha handling. */
+ public static float backgroundRight(float original){return Ps4NameTagLayout.backgroundRight(original,backgroundWidth);}
  public static void draw(Player player,Component label,PoseStack pose,MultiBufferSource buffers,Font font,EntityRenderDispatcher dispatcher){
   int index=ClientPlayerColors.index(player.getUUID());
-  if(index<0||!label.getString().equals(player.getDisplayName().getString())||!net.minecraftforge.client.ForgeHooksClient.isNameplateInRenderDistance(player,dispatcher.distanceToSqr(player)))return;
+  if(!eligible(player,label,dispatcher))return;
   var box=Ps4NameTagLayout.bounds(font.width(label),"deadmau5".equals(label.getString())?-10:0);
   pose.pushPose();pose.translate(0,player.getBbHeight()+.5F,0);pose.mulPose(dispatcher.cameraOrientation());pose.scale(-.025F,-.025F,.025F);
   var vertices=buffers.getBuffer(BORDER);int rgb=Ps4PlayerColors.nameTagColor(index);

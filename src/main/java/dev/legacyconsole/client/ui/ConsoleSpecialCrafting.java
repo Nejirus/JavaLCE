@@ -20,6 +20,7 @@ import static dev.legacyconsole.crafting.Ps4BannerPatterns.*;
 
 /** PS4 IUIScene_CraftingMenu's banner, firework and dye state machine and FUI scene. */
 public final class ConsoleSpecialCrafting extends ConsoleContainerScreen implements ControllerScreen {
+  private final Ps4MenuInputFocus inputFocus=new Ps4MenuInputFocus();
   private final ConsoleContainer container;
   private final int type;
   private int mode,selected,offset,ticks,seenRevision,inventoryHash;
@@ -276,6 +277,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen impleme
     else craft(1);
   }
   @Override protected void mouseClicked(int x,int y,int button)throws IOException {
+    inputFocus.mouse();
     for(GuiButton b:buttonList)if(x>=b.xPosition && y>=b.yPosition && x<b.xPosition+b.width && y<b.yPosition+b.height) {
       if(b.id==0 && button==1)craft(64);else if(button==0)actionPerformed(b);return;
     }
@@ -340,12 +342,12 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen impleme
         float sourceX=(r.x()-art.x())/art.scale()-19;
         float sourceY=(r.y()-art.y())/art.scale()-(three?153:71);
         art.sprite(three?"Crafting_3SlotLargeV":"Crafting_2SlotLargeV",sourceX,sourceY);
-        if(three)art.slot(icon(i,-1),new Ps4CraftingArt.Rect(r.x(),r.y()-r.h(),r.w(),r.h()),false,false,false);
-        art.slot(icon(i,1),new Ps4CraftingArt.Rect(r.x(),r.y()+r.h(),r.w(),r.h()),false,false,false);
+        if(three)art.selector(icon(i,-1),new Ps4CraftingArt.Rect(r.x(),r.y()-r.h(),r.w(),r.h()),false,false);
+        art.selector(icon(i,1),new Ps4CraftingArt.Rect(r.x(),r.y()+r.h(),r.w(),r.h()),false,false);
       }
       boolean missing=s.pattern==null && !value(i).isEmpty() && count(value(i))==0;
       if(banners() && mode==0 && craftingTable() && i==0)missing=!blankBannerAvailable;
-      art.slot(icon(i,0),r,i==selected,missing,false);
+      art.selector(icon(i,0),r,i==selected,missing);
       if(!editingBanner() && i==selected && s.choices.size()>1)art.selectorArrows(r);
   }
   private void drawGrid() {
@@ -387,11 +389,15 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen impleme
   @Override protected void drawGuiContainerForegroundLayer(int x,int y){}
   @Override public void drawScreen(int mx,int my,float partial) {
     drawDefaultBackground();super.drawScreen(mx,my,partial);
+    inputFocus.observe(mx,my);
+    boolean focus=inputFocus.focused(ControllerCursor.active(),
+        !selectors.isEmpty()&&selectorRect(selected).contains(mx,my)||
+        !output().isEmpty()&&art.control("CraftingOutput").contains(mx,my));
     List<String> prompts=new ArrayList<>();
-    if(canCraft())Collections.addAll(prompts,"cross",text(banners() && mode==0 && selected==copyBannerColumn()?"fe4f3a12":"5f116e91"));
-    if(banners() && mode==0 && canAdd())Collections.addAll(prompts,"triangle",text("8d6323ed"));
-    else if(canAdd())Collections.addAll(prompts,"triangle",text("91d18454"));
-    if(!added.isEmpty() || !layers.isEmpty())Collections.addAll(prompts,"square",text("9219698b"));
+    if(focus&&canCraft())Collections.addAll(prompts,"cross",text(banners() && mode==0 && selected==copyBannerColumn()?"fe4f3a12":"5f116e91"));
+    if(focus&&banners() && mode==0 && canAdd())Collections.addAll(prompts,"triangle",text("8d6323ed"));
+    else if(focus&&canAdd())Collections.addAll(prompts,"triangle",text("91d18454"));
+    if(focus&&(!added.isEmpty() || !layers.isEmpty()))Collections.addAll(prompts,"square",text("9219698b"));
     Collections.addAll(prompts,"circle",text("ded2ef45"));
     if(type!=5)Collections.addAll(prompts,"left_trigger","","right_trigger",text("f73b4f2d"));
     if(!banners() || !banner.isEmpty())Collections.addAll(prompts,"left_bumper","","right_bumper",text("06974812"));
@@ -411,6 +417,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen impleme
     else if(repeater.repeat(held,recipeKey(),ticks))sendCraft(1);
   }
   @Override protected void keyTyped(char c,int key)throws IOException {
+    inputFocus.keyboard();
     if(key==Keyboard.KEY_RETURN)craft(1);
     else if(key==Keyboard.KEY_O)addIngredient();
     else if(key==Keyboard.KEY_X)removeIngredient();

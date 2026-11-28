@@ -76,7 +76,9 @@ public final class Ps4CartographyScreen extends Ps4ContainerScreen {
           art.rect(m[4]-3,m[5]-3,462*.7922058f,54*1.111114f));
       art.image("TextInputBGBorder",art.rect(m[4],m[5],456*.789505f,48*1.125f));
       art.image("TextInputBG",art.rect(m[4]+3,m[5]+3,450*.78665f,42*1.14285f));
-      art.textAt(mapName,m[4]+3,m[5]+3,450*.78665f,enabled?ConsoleTheme.DARK:ConsoleTheme.MUTED,false);
+      // FJ_TextInputInGame is white and left aligned. Center the Java glyph line
+      // in the original 54-unit input rather than pinning its ink to the top edge.
+      art.inputText(mapName,m[4],m[5]);
     }
   }
 }

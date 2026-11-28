@@ -1,0 +1,259 @@
+{
+  "repository": "Nejirus/mcps4",
+  "revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "inputs": {
+    "items.png": "5cee42aa0fbb5cf837f85c9ef894a351136a89a5124d3b09f7f25031788b57c0",
+    "colours.col": "7f561b8f9c8546ba487b4ff23ab3b645fc5ea54bc203bac678fbbd2554d2fb27",
+    "mapicons.png": "ddbcebb3896c3c74032cee4e099571ec298a24194eacf9836cada16f536b0cdb",
+    "skinHDGraphicsInGame.fui": "4fd014d618f881b18231f1b5eadf2044f033ea0358edac2fd1b16fac2985b695",
+    "eboot.elf": "1bc106605c15cd23a02bc28c03c36060bf5e4f6a185e709e28c7e5ba45eb3cdb"
+  },
+  "bed": {
+    "vtable": "0x1211748",
+    "render_kind": "0x3af440",
+    "layer_count": "0x63dc0",
+    "layer_icon": "0x63ce0",
+    "color_provider": "0xc2d230",
+    "dye_constructor": "0x21fbe0",
+    "layers": [
+      {
+        "name": "bed_overlay",
+        "rectangle": [
+          160,
+          160,
+          16,
+          16
+        ],
+        "sha256": "22f0ed93cda66ddb4a1eeebe66e1ba99a7be3b4914add7e1a86f1eaee58692e3"
+      },
+      {
+        "name": "bed",
+        "rectangle": [
+          208,
+          32,
+          16,
+          16
+        ],
+        "sha256": "fd8a07cc3471ec2e579c83141e4a12f99164a196b7db1cb466371f53f36e3964"
+      }
+    ],
+    "colors": [
+      {
+        "id": 0,
+        "name": "white",
+        "source_name": "Bed_White",
+        "palette_id": 499,
+        "rgb": 16777215
+      },
+      {
+        "id": 1,
+        "name": "orange",
+        "source_name": "Bed_Orange",
+        "palette_id": 500,
+        "rgb": 16743188
+      },
+      {
+        "id": 2,
+        "name": "magenta",
+        "source_name": "Bed_Magenta",
+        "palette_id": 501,
+        "rgb": 15489503
+      },
+      {
+        "id": 3,
+        "name": "light_blue",
+        "source_name": "Bed_Light_Blue",
+        "palette_id": 502,
+        "rgb": 6409471
+      },
+      {
+        "id": 4,
+        "name": "yellow",
+        "source_name": "Bed_Yellow",
+        "palette_id": 503,
+        "rgb": 16763204
+      },
+      {
+        "id": 5,
+        "name": "lime",
+        "source_name": "Bed_Lime",
+        "palette_id": 504,
+        "rgb": 8116736
+      },
+      {
+        "id": 6,
+        "name": "pink",
+        "source_name": "Bed_Pink",
+        "palette_id": 505,
+        "rgb": 16750006
+      },
+      {
+        "id": 7,
+        "name": "gray",
+        "source_name": "Bed_Grey",
+        "palette_id": 506,
+        "rgb": 4212040
+      },
+      {
+        "id": 8,
+        "name": "light_gray",
+        "source_name": "Bed_Silver",
+        "palette_id": 507,
+        "rgb": 10526872
+      },
+      {
+        "id": 9,
+        "name": "cyan",
+        "source_name": "Bed_Cyan",
+        "palette_id": 508,
+        "rgb": 1478036
+      },
+      {
+        "id": 10,
+        "name": "purple",
+        "source_name": "Bed_Purple",
+        "palette_id": 509,
+        "rgb": 10174679
+      },
+      {
+        "id": 11,
+        "name": "blue",
+        "source_name": "Bed_Blue",
+        "palette_id": 510,
+        "rgb": 4016559
+      },
+      {
+        "id": 12,
+        "name": "brown",
+        "source_name": "Bed_Brown",
+        "palette_id": 511,
+        "rgb": 7883563
+      },
+      {
+        "id": 13,
+        "name": "green",
+        "source_name": "Bed_Green",
+        "palette_id": 512,
+        "rgb": 5664794
+      },
+      {
+        "id": 14,
+        "name": "red",
+        "source_name": "Bed_Red",
+        "palette_id": 513,
+        "rgb": 11673887
+      },
+      {
+        "id": 15,
+        "name": "black",
+        "source_name": "Bed_Black",
+        "palette_id": 514,
+        "rgb": 2829103
+      }
+    ]
+  },
+  "crafting": {
+    "update": "0x9b6890",
+    "draw": "0xa21bd0",
+    "available": 31,
+    "unavailable": 16,
+    "divisor": 31,
+    "warning": {
+      "texture": "warning",
+      "size": [
+        24,
+        24
+      ],
+      "source_sha256": "b1c696ef3c15798d572accbad1f373f60a9f3ebc7059fc27dedad80f7115ab02",
+      "sha256": "f16c635c2cf46073d2fd17d6d7236b9bf26c800bab92c78e0c4068e72a358c86"
+    },
+    "warning_positions": {
+      "routine": "0x83bb90",
+      "rounding": "0x3c0ea0",
+      "size": [
+        24,
+        24
+      ],
+      "cases": [
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 20.0,
+          "height": 20.0,
+          "warning_x": 11.25,
+          "warning_y": 21.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 31.5,
+          "height": 31.5,
+          "warning_x": 12.25,
+          "warning_y": 22.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 42.0,
+          "height": 42.0,
+          "warning_x": 12.25,
+          "warning_y": 22.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 63.0,
+          "height": 62.98,
+          "warning_x": 13.25,
+          "warning_y": 23.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 70.0,
+          "height": 70.0,
+          "warning_x": 14.25,
+          "warning_y": 24.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 82.0,
+          "height": 82.0,
+          "warning_x": 14.25,
+          "warning_y": 24.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 88.0,
+          "height": 88.0,
+          "warning_x": 14.25,
+          "warning_y": 24.75
+        },
+        {
+          "x": 10.25,
+          "y": 20.75,
+          "width": 108.0,
+          "height": 108.0,
+          "warning_x": 15.25,
+          "warning_y": 25.75
+        }
+      ]
+    }
+  },
+  "map": {
+    "draw": "0xc6fba0",
+    "atlas_columns": 4,
+    "player_images": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11
+    ]
+  }
+}

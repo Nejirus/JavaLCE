@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_16",
   "refmap": "legacyconsole.refmap.json",
   "client": [
+    "NameTagBackgroundMixin",
+    "GuiItemOpacityMixin",
     "SoundManagerMixin",
     "SoundBufferLibraryMixin",
     "SoundEngineMixin",
@@ -23,6 +25,7 @@
     "ToastComponentMixin",
     "ProgressScreenAccess",
     "ConnectScreenAccess",
+    "DisconnectedScreenAccess",
     "BackupConfirmScreenAccess",
     "LevelLoadingScreenAccess",
     "MouseHandlerAccess",
@@ -35,6 +38,8 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "MapPacketAccess",
+    "MapPlayerColorsMixin",
     "MapItemMixin",
     "EmptyMapItemMixin",
     "ServerPlayerSpawnMixin",

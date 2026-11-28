@@ -966,3 +966,103 @@ Native recipe checks cover the examples above, not every 1.17.1 recipe.
 
 Imported source/artwork provenance remains in the reference manifests and
 THIRD-PARTY-NOTICES.md. The 1.11.2 baseline is kept separately.
+
+## Release 1.0.13
+
+All 465 automated tests passed. New reference captures execute the original
+mcps4 normal-crafting footer and one-button message-box layout with synthetic
+UI callbacks: 24 footer cases and five layouts. Negative half-value rounding
+matches the original routine. The tests also guard compass frame consistency,
+mouse versus navigation focus, sold-out trade visuals and exported FUI styles.
+
+The final Forge 37.1.1 production-client run used the supplied OptiFine H1 on
+Java 17, with shaders off and LCE Look 2.0.0. It produced 74 captures. Cartography,
+trading and disconnect messages were captured at all three console UI stops
+for 1280×720, 1920×1080, 2560×1440, 3840×2160, 1440×1080, 1440×900 and 3024×1964.
+Live checks verified map-name synchronization, real trade payment/output and
+level updates, all 32 compass resource frames, mouse/keyboard crafting context,
+an actual server disconnect, an actual refused localhost connection, native
+popup labels, scrolling a 24-line reason, and mouse/Enter dismissal. GUI item
+opacity returned to 1 after rendering. Pixel assertions passed in all 44
+cartography/trading captures for name placement and warning marks. Private QA
+classes, worlds and supplied OptiFine are excluded from release downloads.
+See `docs/RELEASE-1.0.13-RESULTS.json` and `docs/PS4-MENU-FIXES-113.md`.
+
+## Release 1.0.14
+
+All 467 automated tests passed. The original mcps4 creative destination search
+and footer override execute with bounded synthetic item/slot callbacks in
+32 destination and 24 footer cases. Java comparisons cover merge-before-empty
+ordering, full-bar failure without replacement, native action labels, stack
+limits and item data. The captured routines and their scope are recorded in
+`docs/PS4-CREATIVE-114.md`.
+
+The final Java 17 / Forge 37.1.1 production-client run used the supplied
+OptiFine H1, with shaders off and LCE Look 2.0.0. It produced 52 captures.
+Pointer-outside and populated-catalogue contexts were checked at all three
+console UI sizes for 1280×720, 1920×1080, 2560×1440, 3840×2160, 1440×1080,
+1440×900 and 3024×1964. The packaged screen also survived repeated resizing;
+testing exposed and corrected the obsolete reflected listener lookup.
+
+Live input-fixture checks verified that a single-item selection fills an
+empty bar, matching stacks fill before earlier empty cells, a full bar remains
+unchanged until explicit placement, and only the chosen slot changes after
+that placement. Take All preserves the stack limit; custom item NBT survives
+placement. Triangle does nothing on an unstackable item, an empty catalogue
+click retains the carried stack, and Clear Quick Select reaches the server.
+First-action pixel assertions in 44 screenshots confirm the actual footer
+changes between contextual Take and global Exit, including the shader pair.
+The captures read the completed framebuffer before the next test stage changes
+its pointer context. Physical controllers and Retina hardware are not tested.
+See `docs/RELEASE-1.0.14-RESULTS.json` for the recorded assertions and image hashes.
+
+## Release 1.0.15
+
+All 471 automated tests passed. The native fixture executes the original PS4
+map projection in 128 cases: eight player colors at distances 0, 63, 64, 65,
+319, 320, 321 and 10000, with unlimited tracking both enabled and disabled.
+Java comparisons cover original marker image selection, texture-bank UVs,
+the unmodified colored edge atlas and the creative cursor's original FUI
+viewport and anchor. See `docs/PS4-VISUAL-FIXES-115.md`.
+
+The Java 17 / Forge 37.1.1 production client with the supplied OptiFine H1
+produced 50 release captures. Creative slot/carried pairs cover three console
+UI sizes at 1280×720, 1920×1080, 2560×1440, 3840×2160, 1440×1080, 1440×900
+and 3024×1964. All 21 pixel comparisons passed: the rendered diamond block
+retains approximately its slot size while carried. Inventory slot/carried
+pairs cover all three sizes at 1440p. The private fixture sets carried stacks
+directly to isolate rendering; these captures are not additional transaction
+or physical-controller tests. Release 1.0.14's transaction checks still apply.
+
+Map captures render all eight colors as on-map, nearby off-map and distant
+tracked decorations with shaders off and LCE Look 2.0.0. The shader capture
+requires both the loaded-pack flag and an allocated shader framebuffer, using
+Fancy graphics. Screenshots read the completed framebuffer before the next
+fixture stage. Hardware Retina displays and physical controllers are not tested.
+See `docs/RELEASE-1.0.15-RESULTS.json` for assertions and image hashes.
+
+## Release 1.0.16
+
+All 473 automated tests passed. The new native reference fixture executes
+the unchanged PS4 slot geometry routine `0x83b9b0` for the original creative
+catalogue and quick-select FUI cells. Java tests compare the rounded item
+rectangles and original cursor placeholder across aspect ratios and GUI
+scales. The shared reference-scale hook preserves existing menu-family
+behavior by default; creative uses the PS4 1920×1080 reference conversion.
+
+The production Java 17 / Forge 37.1.1 client with supplied OptiFine H1 produced
+54 captures. The seven resolution/aspect profiles were checked at all three
+console UI stops with shaders off. Three additional pairs use LCE Look 2.0.0
+at 1440p; three use global GUI Scale 3 at 720p, exercising the former compact
+layout. Each shader request was checked against OptiFine's actual loaded-pack
+state, including a shader framebuffer when enabled.
+
+The fixture uses full-stack creative pickup from a populated catalogue into
+the carried stack, followed by mouse placement through the transformed screen
+coordinates. The selected server slot receives all 64 items; the other eight
+slots retain their original stacks. These checks pass in all 27 profiles.
+Native viewport assertions and actual framebuffer silhouette measurements
+pass for all 27 slot/carried pairs. Captures read the completed framebuffer
+before changing cursor state. Physical controllers, hardware Retina displays
+and every possible item model are outside this check. See
+`docs/RELEASE-1.0.16-RESULTS.json` and `docs/PS4-CREATIVE-GEOMETRY-116.md`.

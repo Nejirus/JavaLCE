@@ -749,6 +749,15 @@
       ],
       "source_sha256": "64ae134f73c1c495e3b1e6118a66ed7f7e96396edaa1822b7aa23b2ce6220b86",
       "sha256": "a065b4e00e56e49c389b4a03fbfbec9801214b0668317ece2331984937d35143"
+    },
+    "Warning": {
+      "texture": "warning",
+      "size": [
+        24,
+        24
+      ],
+      "source_sha256": "b1c696ef3c15798d572accbad1f373f60a9f3ebc7059fc27dedad80f7115ab02",
+      "sha256": "f16c635c2cf46073d2fd17d6d7236b9bf26c800bab92c78e0c4068e72a358c86"
     }
   },
   "panels": {

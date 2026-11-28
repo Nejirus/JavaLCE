@@ -3,8 +3,9 @@ import static org.junit.Assert.*;
 import net.minecraft.nbt.*;
 import org.junit.Test;
 public class HostOptionsTest {
- @Test public void disabledPrivilegesRejectEveryActionEvenForTheHost(){
-  for(int action:new int[]{-1,0,1,15,16,17,18,100,105,107,108,109,110,112,200,201})
+ @Test public void disabledPrivilegesAllowThePlayerListButRejectChangesEvenForTheHost(){
+  assertTrue(HostOptions.mayRequest(false,false,false,false,HostOptions.OPEN));
+  for(int action:new int[]{0,1,15,16,17,18,100,105,107,108,109,110,112,200,201})
    assertFalse(HostOptions.mayRequest(false,true,true,true,action));
  }
  @Test public void personalGrantsNeverAuthorizeGlobalOptionsOrOtherPlayers(){

@@ -175,6 +175,14 @@ final class Ps4UiArt {
   void textAt(String text, float px, float py, float sourceWidth, int color, boolean center) {
     text(text, rect(px, py, sourceWidth, 30), color, center, 3);
   }
+  void inputText(String value,float px,float py) {
+    Label label=DATA.typography.get("FJ_TextInputInGame");
+    float width=(label.bounds[1]-label.bounds[0])*label.matrix[0];
+    float left=3+label.matrix[4]+label.bounds[0]*label.matrix[0];
+    float glyphLine=label.font_size*.8f;
+    text(value,rect(px+left,py+(54-glyphLine)/2,width,glyphLine),
+        Integer.rotateRight((int)label.color,8),label.alignment==2,label.font_size/10);
+  }
   void coloredLabel(String text,String control,String style){
     Label label=DATA.typography.get(style);float[] m=matrix(control);
     text(text,rect(m[4]+label.matrix[4]+label.bounds[0],m[5]+label.matrix[5]+label.bounds[2],

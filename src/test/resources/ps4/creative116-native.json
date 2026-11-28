@@ -1,0 +1,76 @@
+{
+  "repository": "Nejirus/mcps4",
+  "commit": "37e258085773f11599cf0ffe29119926769554b7",
+  "inputs": {
+    "eboot.bin": "c6089834fe1372854eed8f9acf2cb307f7009aaeb32ee303ce5bf6a1160786c8",
+    "CreativeMenu1080.fui": "ab9e7f72d8a7bcf70e78e48107b6bb3aaf925b83bcf201da7f05c4309c6a8234",
+    "skinHDInGame.fui": "7f23ceea63283bb054ee2f21e2d559d90783da80cf04a2e6e839c0ee92e6fc7f"
+  },
+  "reference": [
+    1920,
+    1080
+  ],
+  "slot_routine": "0x83b9b0",
+  "rounding_routine": "0x3c0ea0",
+  "slot_cases": [
+    {
+      "control": "containerList",
+      "columns": 10,
+      "rows": 5,
+      "matrix": [
+        16.199966430664062,
+        0.0,
+        0.0,
+        8.100021362304688,
+        55.0,
+        186.0
+      ],
+      "width": 80.99983215332031,
+      "height": 81.00021362304688,
+      "rectangle": [
+        4.0,
+        76.99983215332031,
+        4.0,
+        77.00021362304688
+      ]
+    },
+    {
+      "control": "hotbarList",
+      "columns": 9,
+      "rows": 1,
+      "matrix": [
+        14.58001708984375,
+        0.0,
+        0.0,
+        1.6199951171875,
+        95.5,
+        621.0
+      ],
+      "width": 81.00009494357639,
+      "height": 80.999755859375,
+      "rectangle": [
+        4.0,
+        77.00009155273438,
+        4.0,
+        76.999755859375
+      ]
+    }
+  ],
+  "cursor": {
+    "symbol": "fourj.Cursor.FJ_Cursor_Normal",
+    "matrix": [
+      1.107696533203125,
+      0.0,
+      0.0,
+      1.2203369140625,
+      -31.0,
+      -31.0
+    ],
+    "bounds": [
+      0.0,
+      65.0,
+      0.0,
+      59.0
+    ]
+  }
+}

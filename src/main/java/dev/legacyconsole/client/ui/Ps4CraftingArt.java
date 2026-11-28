@@ -135,7 +135,13 @@ final class Ps4CraftingArt {
     slot(stack,bounds,focus,missing,true);
   }
   void slot(ItemStack stack,Rect bounds,boolean focus,boolean missing,boolean decorations) {
-    image(missing?"IconHolderRed_1x1border":"IconHolder_1x1border",bounds);
+    renderSlot(stack,bounds,focus,missing,decorations,false);
+  }
+  void selector(ItemStack stack,Rect bounds,boolean focus,boolean unavailable) {
+    renderSlot(stack,bounds,focus,unavailable,false,true);
+  }
+  private void renderSlot(ItemStack stack,Rect bounds,boolean focus,boolean missing,boolean decorations,boolean selector) {
+    image(missing&&!selector?"IconHolderRed_1x1border":"IconHolder_1x1border",bounds);
     if(focus) {
       float extra=bounds.w*(108f/82-1)/2;
       image("Craft_Highlight_L_Small",new Rect(bounds.x-extra,bounds.y-extra,bounds.w+extra*2,bounds.h+extra*2));
@@ -146,14 +152,22 @@ final class Ps4CraftingArt {
     GlStateManager.scale(viewport[2]/16,viewport[3]/16,1);
     var game=net.minecraft.client.Minecraft.getInstance();
     GlStateManager.enableDepth();dev.legacyconsole.port.RenderHelper.enableGUIStandardItemLighting();
+    float previous=dev.legacyconsole.client.Ps4GuiItemOpacity.push(selector&&missing?dev.legacyconsole.client.Ps4GuiItemOpacity.UNAVAILABLE:1);
     try {
       game.getItemRenderer().renderAndDecorateItem(stack,0,0);
       if(decorations)game.getItemRenderer().renderGuiItemDecorations(game.font,stack,0,0);
     } finally {
+      dev.legacyconsole.client.Ps4GuiItemOpacity.pop(previous);
       // FUI paints the next selector frame above previous custom-drawn items.
       // Match ConsoleTheme.item's state cleanup, including undecorated selectors.
       dev.legacyconsole.port.RenderHelper.disableStandardItemLighting();
       GlStateManager.disableLighting();GlStateManager.disableDepth();GlStateManager.popMatrix();
+    }
+    if(missing&&!selector){
+      // 0x83bb90 adds the unscaled mark to the slot's parent at x/y + round(slot scale).
+      // Its original 24-unit bitmap stays independent of the stretched 20-unit frame.
+      var warning=Ps4ItemGeometry.warning(bounds.x,bounds.y,bounds.w,bounds.h,scale);
+      image("Warning",new Rect(warning[0],warning[1],warning[2],warning[3]));
     }
   }
 }

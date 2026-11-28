@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "legacyconsole:item/ps4_bed_overlay",
+    "layer1": "legacyconsole:item/ps4_bed"
+  }
+}

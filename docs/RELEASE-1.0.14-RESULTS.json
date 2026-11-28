@@ -1,0 +1,2460 @@
+{
+  "automated": {
+    "tests": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": {
+    "status": "passed",
+    "version": "1.0.14",
+    "forge": "37.1.1",
+    "captures": [
+      {
+        "file": "creative-outside-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          139.58571,
+          94.84476,
+          32.933468,
+          32.933468
+        ],
+        "hotbar6": [
+          368.9002,
+          279.0282,
+          32.933468,
+          32.933468
+        ]
+      },
+      {
+        "file": "creative-catalogue-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          139.58571,
+          94.84476,
+          32.933468,
+          32.933468
+        ],
+        "hotbar6": [
+          368.9002,
+          279.0282,
+          32.933468,
+          32.933468
+        ]
+      },
+      {
+        "file": "creative-outside-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ],
+        "hotbar6": [
+          369.30847,
+          281.1855,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-catalogue-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ],
+        "hotbar6": [
+          369.30847,
+          281.1855,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-outside-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ],
+        "hotbar6": [
+          369.30847,
+          281.1855,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-catalogue-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ],
+        "hotbar6": [
+          369.30847,
+          281.1855,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-outside-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          221.16667,
+          131.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          346.5,
+          232.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ],
+        "hotbar6": [
+          369.30847,
+          281.1855,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-catalogue-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          138.09879,
+          95.47984,
+          33.205647,
+          33.205647
+        ],
+        "hotbar6": [
+          369.30847,
+          281.1855,
+          33.205647,
+          33.205647
+        ]
+      },
+      {
+        "file": "creative-outside-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          261.1667,
+          221.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          386.5,
+          322.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          261.1667,
+          221.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          386.5,
+          322.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          212.0,
+          201.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          400.0,
+          352.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          212.0,
+          201.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          400.0,
+          352.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          162.83334,
+          180.66666,
+          36.0,
+          36.0
+        ],
+        "hotbar6": [
+          413.50003,
+          382.0,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          162.83334,
+          180.66666,
+          36.0,
+          36.0
+        ],
+        "hotbar6": [
+          413.50003,
+          382.0,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-outside-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          261.1667,
+          176.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          386.5,
+          277.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          261.1667,
+          176.33333,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          386.5,
+          277.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          212.0,
+          156.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          400.0,
+          307.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          212.0,
+          156.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          400.0,
+          307.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          162.83334,
+          135.66666,
+          36.0,
+          36.0
+        ],
+        "hotbar6": [
+          413.50003,
+          337.0,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          162.83334,
+          135.66666,
+          36.0,
+          36.0
+        ],
+        "hotbar6": [
+          413.50003,
+          337.0,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-outside-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          279.1667,
+          196.33334,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          404.5,
+          297.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          279.1667,
+          196.33334,
+          18.0,
+          18.0
+        ],
+        "hotbar6": [
+          404.5,
+          297.0,
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "file": "creative-outside-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          230.0,
+          176.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          418.0,
+          327.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          230.0,
+          176.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          418.0,
+          327.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          180.83334,
+          155.66667,
+          36.0,
+          36.0
+        ],
+        "hotbar6": [
+          431.50003,
+          357.0,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          180.83334,
+          155.66667,
+          36.0,
+          36.0
+        ],
+        "hotbar6": [
+          431.50003,
+          357.0,
+          36.0,
+          36.0
+        ]
+      },
+      {
+        "file": "merge-before-empty.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:64b,id:\"minecraft:stone\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "full-bar-carried-one.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:stone\"}",
+        "hotbar": [
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:0}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:1}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:2}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:3}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:4}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:5}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:6}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:7}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:8}}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "explicit-swap-one.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 56,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:0}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:1}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:2}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:3}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:4}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:5}}",
+          "{Count:1b,id:\"minecraft:stone\"}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:7}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:8}}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "full-bar-carried-stack.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:64b,id:\"minecraft:stone\"}",
+        "hotbar": [
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:0}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:1}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:2}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:3}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:4}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:5}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:6}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:7}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:8}}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "nonstackable-prompts.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:0}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:1}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:2}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:3}}",
+          "{Count:64b,id:\"minecraft:stone\"}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:5}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:6}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:7}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:8}}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "empty-catalogue.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:diamond_sword\",tag:{Damage:0,native_qa:\"preserved\"}}",
+        "hotbar": [
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:0}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:1}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:2}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:3}}",
+          "{Count:64b,id:\"minecraft:stone\"}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:5}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:6}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:7}}",
+          "{Count:64b,id:\"minecraft:dirt\",tag:{slot:8}}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "empty-hotbar.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 55,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-outside-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": -1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-catalogue-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "prompts": [
+          "cross",
+          "Take",
+          "square",
+          "Clear Quick Select",
+          "triangle",
+          "Take All",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 1,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      },
+      {
+        "file": "creative-empty-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "prompts": [
+          "square",
+          "Clear Quick Select",
+          "circle",
+          "Exit"
+        ],
+        "hover_slot": 0,
+        "carried": "{Count:1b,id:\"minecraft:air\"}",
+        "hotbar": [
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}",
+          "{Count:1b,id:\"minecraft:air\"}"
+        ],
+        "slot0": [
+          172.0,
+          111.0,
+          27.0,
+          27.0
+        ],
+        "hotbar6": [
+          360.0,
+          262.0,
+          27.0,
+          27.0
+        ]
+      }
+    ],
+    "contextual_creative_prompts": true,
+    "stackable_action_only": true,
+    "merge_before_empty": true,
+    "full_bar_unchanged_until_placement": true,
+    "take_all_stack_limit": true,
+    "explicit_destination_only": true,
+    "item_nbt_preserved": true,
+    "clear_hotbar_reaches_server": true,
+    "empty_catalogue_preserves_carried": true,
+    "shaders_off_and_lce_look": true,
+    "screenshots": {
+      "creative-catalogue-1280x720-0.png": "f98a55120866cf93c25edad0eeadaad2dffd68d13d60cc3afe0ddbaa742cf893",
+      "creative-catalogue-1280x720-1.png": "d2fe69445a29e01420da780256a80e88829e6ec5c23ed484fce01681977852ae",
+      "creative-catalogue-1280x720-2.png": "f10439368a684c33bf67cc2c701956433bfdc0f75273e98121b26a6f065003fe",
+      "creative-catalogue-1440x1080-0.png": "025554cb5ba1c621cf75f1c33cd218d8929c8759fcef4fa7e943595e723bfed2",
+      "creative-catalogue-1440x1080-1.png": "5ccee98358502f04363a2d558ee7a05d358f741c533dfbbddda499c5e6019c8d",
+      "creative-catalogue-1440x1080-2.png": "cb6553afc9df259aa01028388ac6378533067a97d23bf5961c9150aa16d6e801",
+      "creative-catalogue-1440x900-0.png": "70cbcbaf10b4d547167b80d4963c56ea10593e6b761a531cc926565edb9b736a",
+      "creative-catalogue-1440x900-1.png": "057ad3b27bc81d10eba68a074c05a2f90b3b67769111bdf535e30ae9ba9559ba",
+      "creative-catalogue-1440x900-2.png": "8b06428708d2ad87c889428fab5c3f0fec7e8988a6db0b0c4632936776218992",
+      "creative-catalogue-1920x1080-0.png": "befe00ad8150a0f16d16faa90bbd3c1d7fe283c17dcd6490111302046fcb67b5",
+      "creative-catalogue-1920x1080-1.png": "72c74e801049f7900bb6c804e7c05345fa159926948d2235672aa4e025d74490",
+      "creative-catalogue-1920x1080-2.png": "9e525044447efdecbc9d62bc410616d8cbc38f6abea40fb9e2b0026b25c2a214",
+      "creative-catalogue-2560x1440-0.png": "47d4ad0ee3d9944d53b3b8e20012f49839fb1abd45659c387853960cda94d911",
+      "creative-catalogue-2560x1440-1.png": "2788f5f5078ae4c4122cecfffd040694d555429fb0502a3de31748cd8c7dc80b",
+      "creative-catalogue-2560x1440-2.png": "c62d36539736cdb95c6a37d4302f59cd7a27248f59cf3d35ae34bb65185f3b5e",
+      "creative-catalogue-3024x1964-0.png": "a76653e7581453c16387737773ea466584ab124bf172dd0226f00064f6d14851",
+      "creative-catalogue-3024x1964-1.png": "a14633267378ec2d1b833c777f551fb26d897bbf80d06d4c1be3183c8ad89994",
+      "creative-catalogue-3024x1964-2.png": "6cb7f5d7a7d055e79cc8da3e4f4e9824d6d8c3ca469dd59cc40e7012a843ccbb",
+      "creative-catalogue-3840x2160-0.png": "ea05013217fb6089a8ae8d49b2afe3485ff28127f121964e31fab4811fe0a004",
+      "creative-catalogue-3840x2160-1.png": "f626a5074f709bbdded3f0f9f211133262eb432865a8e97e87a7930d49f6be9a",
+      "creative-catalogue-3840x2160-2.png": "57f2ed48c6259cf4180dfd150e4e80dc000fbe39d78bde1bb7996fd6f3296d0b",
+      "creative-catalogue-look.png": "b538bfba84e01f8709949614cf7dbca9f9f0cd969a787ff2287fffaee9fce331",
+      "creative-empty-look.png": "2d4af07fa6700be1607ec8868bbc3cd93360bd86f59705d262b604a00de63c62",
+      "creative-outside-1280x720-0.png": "db6f61ba89b3d00843121e7d30417b9bdd38078eabb1a29480a4bbb8eb36aed4",
+      "creative-outside-1280x720-1.png": "fb62d1c5044ef4daeaaf0fb5a0d19fabf1c4f5a617d27eac0e3ac80851488476",
+      "creative-outside-1280x720-2.png": "71efa809178ad1cec94327f96f5ef1fcbb4918bba23993feee4e4eb4dae78854",
+      "creative-outside-1440x1080-0.png": "e48e0513f21b522851c0e0b6177423b585cb6f0af905e3b471b71c4f173813dc",
+      "creative-outside-1440x1080-1.png": "0ca8a77ae9f835d3143fe4186ec0a14eee8b36c6468003a1bf19ed9a5a100705",
+      "creative-outside-1440x1080-2.png": "a17656a9ef086029cb7501a44f53b318755599d5f763819811e6d378c52cfb9c",
+      "creative-outside-1440x900-0.png": "6e42ef0478bfc27d41698a9d772a52df045cf13d4b33b150bcc6541de74db81a",
+      "creative-outside-1440x900-1.png": "1f2d361caba046ca376b12e2c16c9a62e9a346b222b776b5b509c4d392e5294e",
+      "creative-outside-1440x900-2.png": "b15100ddb1e18a3a1b82ee83f83dd6986ace1519ceb8e71993d66a3413e15a1e",
+      "creative-outside-1920x1080-0.png": "1ddbaed085d66cbe95e092d89e643b01bcd0efaa57c4fd9f4e300cec84affc33",
+      "creative-outside-1920x1080-1.png": "914b2f5cba59c70ec40a43b0490238eebeb19716cc486906b1d2b2efb6cb34ef",
+      "creative-outside-1920x1080-2.png": "35b6cb5edcf839830c75368080c1b638a3e9d49bfa9169fee01e44fde03fc142",
+      "creative-outside-2560x1440-0.png": "ad770c17db332c6f6bb2cacf55d012b3b4c1425fab43a5f6e95064d2625ea3a8",
+      "creative-outside-2560x1440-1.png": "60a1a34d017f157f765fafaaf98753fc2d74accf087232f252159a837261d9fd",
+      "creative-outside-2560x1440-2.png": "483e60a2952f3691cdbce466f260244de56f73b461ff2f495fdaf4f5da9ed45c",
+      "creative-outside-3024x1964-0.png": "230a58271267de0826054ec02aa7710299db5745f909d21d833bbb8c21f04583",
+      "creative-outside-3024x1964-1.png": "fca64fbef72f6b8506f47a2992147aea3b60d746470c13f47e6d4a5ed8277181",
+      "creative-outside-3024x1964-2.png": "edf54d0fd13c82b967de210c2baebf57df8f75bac4d1b73b1bca37bfd5ab265d",
+      "creative-outside-3840x2160-0.png": "fadca9191e9340c5803946092cfeac941b17917049c65823d620ebfc0c774e17",
+      "creative-outside-3840x2160-1.png": "99dcc39fba7526fccd466f6bdb563255aed253dfcbc34af7d4b16e6df16a0ad0",
+      "creative-outside-3840x2160-2.png": "c655b60db9fb7b919d8f1620adb339558c36bad4b69cb8563c272dbb8145e86d",
+      "creative-outside-look.png": "084bda57be5b3f0c5b443b9841161cebe01f7dd0dc3d520b63c2a12f231de4e1",
+      "empty-catalogue.png": "5c56604e32e38e09ff5768cfbcecf6c5dadb74c73fe7d05ebf12339522bbf6ac",
+      "empty-hotbar.png": "48336df14f469dbd859b98517d0ce49b6673cda8e82ba6f042666518e3432055",
+      "explicit-swap-one.png": "47ea14abbc96cce280def7edf85db19baf266555a185b4f6fe5a2c026d636ce4",
+      "full-bar-carried-one.png": "e0162d8b4dac52ef89624a021c39d5892347c93cc947e8aaf2073c1f61411453",
+      "full-bar-carried-stack.png": "e78684552eb6db56ebd3259f87bbdaf56f058f252770b9ddb258d9bac75ab0af",
+      "merge-before-empty.png": "65d7cb1dd3997acb6037d65fab0027be30814f71c99d766b500e1e2b83b55a12",
+      "nonstackable-prompts.png": "b8ce4771ee1e41648dddd58ab6110e83ee028f63292319e0a625ed9a3baa1e8d"
+    }
+  },
+  "pixel_checks": {
+    "status": "passed",
+    "glyph_family": "Xbox 360",
+    "scope": "First action changes from global Exit to contextual Take in actual framebuffer captures; all seven resolutions, three UI sizes, and the LCE Look pair.",
+    "pairs": [
+      {
+        "outside": "creative-outside-1280x720-0.png",
+        "catalogue": "creative-catalogue-1280x720-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 439,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1280x720-1.png",
+        "catalogue": "creative-catalogue-1280x720-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 439,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1280x720-2.png",
+        "catalogue": "creative-catalogue-1280x720-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 439,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1920x1080-0.png",
+        "catalogue": "creative-catalogue-1920x1080-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 986,
+        "catalogue_first_glyph_green_pixels": 991,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1920x1080-1.png",
+        "catalogue": "creative-catalogue-1920x1080-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 986,
+        "catalogue_first_glyph_green_pixels": 991,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1920x1080-2.png",
+        "catalogue": "creative-catalogue-1920x1080-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 986,
+        "catalogue_first_glyph_green_pixels": 991,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-2560x1440-0.png",
+        "catalogue": "creative-catalogue-2560x1440-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1755,
+        "catalogue_first_glyph_green_pixels": 1780,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-2560x1440-1.png",
+        "catalogue": "creative-catalogue-2560x1440-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1755,
+        "catalogue_first_glyph_green_pixels": 1780,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-2560x1440-2.png",
+        "catalogue": "creative-catalogue-2560x1440-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1755,
+        "catalogue_first_glyph_green_pixels": 1780,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-3840x2160-0.png",
+        "catalogue": "creative-catalogue-3840x2160-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 3966,
+        "catalogue_first_glyph_green_pixels": 4014,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-3840x2160-1.png",
+        "catalogue": "creative-catalogue-3840x2160-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 3966,
+        "catalogue_first_glyph_green_pixels": 4014,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-3840x2160-2.png",
+        "catalogue": "creative-catalogue-3840x2160-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 3966,
+        "catalogue_first_glyph_green_pixels": 4014,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1440x1080-0.png",
+        "catalogue": "creative-catalogue-1440x1080-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 434,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1440x1080-1.png",
+        "catalogue": "creative-catalogue-1440x1080-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 434,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1440x1080-2.png",
+        "catalogue": "creative-catalogue-1440x1080-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 434,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1440x900-0.png",
+        "catalogue": "creative-catalogue-1440x900-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 445,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1440x900-1.png",
+        "catalogue": "creative-catalogue-1440x900-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 445,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-1440x900-2.png",
+        "catalogue": "creative-catalogue-1440x900-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 445,
+        "catalogue_first_glyph_green_pixels": 442,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-3024x1964-0.png",
+        "catalogue": "creative-catalogue-3024x1964-0.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1767,
+        "catalogue_first_glyph_green_pixels": 1792,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-3024x1964-1.png",
+        "catalogue": "creative-catalogue-3024x1964-1.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1767,
+        "catalogue_first_glyph_green_pixels": 1792,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-3024x1964-2.png",
+        "catalogue": "creative-catalogue-3024x1964-2.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1767,
+        "catalogue_first_glyph_green_pixels": 1792,
+        "catalogue_first_glyph_red_pixels": 0
+      },
+      {
+        "outside": "creative-outside-look.png",
+        "catalogue": "creative-catalogue-look.png",
+        "outside_first_glyph_green_pixels": 0,
+        "outside_first_glyph_red_pixels": 1755,
+        "catalogue_first_glyph_green_pixels": 1780,
+        "catalogue_first_glyph_red_pixels": 0
+      }
+    ]
+  },
+  "native_reference": {
+    "commit": "37e258085773f11599cf0ffe29119926769554b7",
+    "destination_cases": 32,
+    "footer_cases": 24,
+    "vectors": "src/test/resources/ps4/creative114-native.json"
+  },
+  "shader_packs": [
+    "OFF",
+    "LCE Look"
+  ],
+  "java": "17",
+  "optifine_hash": "1c7b7be3b6c81d863f58d031d7d98d82f9cbacb0aa68a22ac179a607b03cf793",
+  "main_jar_sha256": "1d9eae862587e202c94a6d88b2fb9787fc75181f606bd58388223c754812263f",
+  "compatibility_jar_sha256": "567c974a06c95a7b64f29a266b83359df33ba6801b70d485a9646db18be76814"
+}

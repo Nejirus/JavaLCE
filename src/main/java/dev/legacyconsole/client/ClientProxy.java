@@ -39,6 +39,7 @@ public final class ClientProxy {
   Screen replacement=null;
   if(OptifineMenus.handles(screen,mc.screen))replacement=OptifineMenus.wrap(screen,mc.screen);
   else if(screen instanceof TitleScreen)replacement=new ConsoleMainMenu();
+  else if(screen instanceof DisconnectedScreen disconnected)replacement=new Ps4DisconnectedScreen(disconnected);
   else if(screen instanceof PauseScreen)replacement=new ConsolePauseMenu();
   else if(screen instanceof InBedChatScreen)replacement=new ConsoleSleepScreen();
   else if(screen instanceof ChatScreen)replacement=new ConsoleChatScreen("");
@@ -62,7 +63,7 @@ public final class ClientProxy {
   else if(screen instanceof AbstractContainerScreen<?> container)replacement=new ConsoleStorageScreen(container);
   if(replacement!=null)event.setGui(replacement);
  }
- @SubscribeEvent public void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggedOutEvent event){if(event.getPlayer()!=null)ConsoleWorldLaunch.clear();LegacyWorldView.clear();Ps4Hints.clear();ConsoleHostOptions.clear();ClientPlayerColors.clear();}
+ @SubscribeEvent public void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggedOutEvent event){if(event.getPlayer()!=null)ConsoleWorldLaunch.clear();LegacyWorldView.clear();Ps4Hints.clear();ConsoleHostOptions.clear();ClientPlayerColors.clear();ClientMapPlayers.clear();}
  @SubscribeEvent public void mouseClicked(GuiScreenEvent.MouseClickedEvent.Pre event){ControllerCursor.mouse();}
  @SubscribeEvent public void mouseScrolled(GuiScreenEvent.MouseScrollEvent.Pre event){ControllerCursor.mouse();}
  @SubscribeEvent public void loadingKey(GuiScreenEvent.KeyboardKeyPressedEvent.Pre event){int key=event.getKeyCode();if((key==org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER||key==org.lwjgl.glfw.GLFW.GLFW_KEY_SPACE)&&dev.legacyconsole.client.loading.ConsoleStartup.confirmBlocked())event.setCanceled(true);else if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE&&dev.legacyconsole.client.loading.ConsoleLoading.cancelConnection())event.setCanceled(true);}

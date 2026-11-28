@@ -1,0 +1,523 @@
+{
+  "source": "Nejirus/mcps4",
+  "commit": "37e258085773f11599cf0ffe29119926769554b7",
+  "elf_sha256": "1bc106605c15cd23a02bc28c03c36060bf5e4f6a185e709e28c7e5ba45eb3cdb",
+  "routines": {
+    "crafting_footer": "0x9ace20",
+    "message_layout": "0x8277e0",
+    "round": "0x3c0ea0",
+    "trade_update": "0xad2560",
+    "trade_draw": "0xad4960"
+  },
+  "crafting": [
+    {
+      "kind": 0,
+      "choices": 0,
+      "funded": false,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 0,
+      "funded": false,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 0,
+      "funded": true,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 0,
+      "funded": true,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 1,
+      "funded": false,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 1,
+      "funded": false,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 1,
+      "funded": true,
+      "show_all": false,
+      "prompts": [
+        "5f116e91",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 0,
+      "choices": 1,
+      "funded": true,
+      "show_all": true,
+      "prompts": [
+        "5f116e91",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 0,
+      "funded": false,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 0,
+      "funded": false,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 0,
+      "funded": true,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 0,
+      "funded": true,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 1,
+      "funded": false,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 1,
+      "funded": false,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 1,
+      "funded": true,
+      "show_all": false,
+      "prompts": [
+        "5f116e91",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 1,
+      "choices": 1,
+      "funded": true,
+      "show_all": true,
+      "prompts": [
+        "5f116e91",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "fffffffe",
+        "f73b4f2d",
+        "fffffffe",
+        "06974812"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 0,
+      "funded": false,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 0,
+      "funded": false,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 0,
+      "funded": true,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 0,
+      "funded": true,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 1,
+      "funded": false,
+      "show_all": false,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 1,
+      "funded": false,
+      "show_all": true,
+      "prompts": [
+        "ffffffff",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 1,
+      "funded": true,
+      "show_all": false,
+      "prompts": [
+        "5f116e91",
+        "ded2ef45",
+        "fdec4423",
+        "2fddc05c",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    },
+    {
+      "kind": 2,
+      "choices": 1,
+      "funded": true,
+      "show_all": true,
+      "prompts": [
+        "5f116e91",
+        "ded2ef45",
+        "fdec4423",
+        "21ae8965",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "content_y": 312.0,
+      "content_height": 37.0,
+      "button_y": 756.0,
+      "button_height": 59.98077392578125,
+      "delta": -377.0,
+      "shift": 188.0
+    },
+    {
+      "content_y": 312.0,
+      "content_height": 74.0,
+      "button_y": 756.0,
+      "button_height": 59.98077392578125,
+      "delta": -340.0,
+      "shift": 170.0
+    },
+    {
+      "content_y": 312.0,
+      "content_height": 111.0,
+      "button_y": 756.0,
+      "button_height": 59.98077392578125,
+      "delta": -303.0,
+      "shift": 151.0
+    },
+    {
+      "content_y": 312.0,
+      "content_height": 222.0,
+      "button_y": 756.0,
+      "button_height": 59.98077392578125,
+      "delta": -192.0,
+      "shift": 96.0
+    },
+    {
+      "content_y": 312.0,
+      "content_height": 444.0,
+      "button_y": 756.0,
+      "button_height": 59.98077392578125,
+      "delta": 30.0,
+      "shift": -15.0
+    }
+  ],
+  "trade_opacity": [
+    1.0,
+    0.5
+  ],
+  "message_scene_sha256": "38e220a1c077135293da09ac064a34dc02dc72ff9c74599ad0d2323b4962b924",
+  "message_controls": {
+    "BackgroundPanel": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      615.0,
+      238.0
+    ],
+    "Button1": [
+      1.0,
+      0.0,
+      0.0,
+      0.9996795654296875,
+      660.0,
+      618.0
+    ],
+    "Button2": [
+      1.0,
+      0.0,
+      0.0,
+      0.9996795654296875,
+      660.0,
+      687.0
+    ],
+    "Button0": [
+      1.0,
+      0.0,
+      0.0,
+      0.9996795654296875,
+      660.0,
+      549.0
+    ],
+    "Title": [
+      2.646575927734375,
+      0.0,
+      0.0,
+      1.0,
+      660.0,
+      260.0
+    ],
+    "Content": [
+      2.646575927734375,
+      0.0,
+      0.0,
+      1.0,
+      660.0,
+      312.0
+    ],
+    "Button3": [
+      1.0,
+      0.0,
+      0.0,
+      0.9996795654296875,
+      660.0,
+      756.0
+    ]
+  },
+  "text_input": {
+    "bounds": [
+      -2.0,
+      339.5,
+      -2.0,
+      35.0
+    ],
+    "font_size": 30.0,
+    "color": 4294967295,
+    "alignment": 0,
+    "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">TextInput</font></p>",
+    "matrix": [
+      1.02490234375,
+      0.0,
+      0.0,
+      1.0,
+      2.049999952316284,
+      2.0
+    ]
+  }
+}

@@ -33,13 +33,12 @@ public final class ConsoleHostOptions extends LegacyScreen implements Controller
  }
  public static void receive(CompoundTag state){
   var mc=Minecraft.getInstance();if(state==null)return;
-  if(!state.getBoolean("enabled")){clear();if(mc.screen instanceof ConsoleHostOptions screen)mc.setScreen(screen.parent);return;}
-  if(mc.screen instanceof ConsoleHostOptions screen){if(screen.weatherPreview>=0)state.putInt("weather",screen.weatherPreview);if(!state.equals(screen.state)){screen.state=state;screen.initGui();}}
+  if(mc.screen instanceof ConsoleHostOptions screen){if(screen.weatherPreview>=0&&state.getBoolean("enabled"))state.putInt("weather",screen.weatherPreview);if(!state.equals(screen.state)){screen.state=state;if(!state.getBoolean("enabled"))screen.page=0;screen.initGui();}}
   else if(awaiting){Screen parent=pendingParent;clear();mc.setScreen(new ConsoleHostOptions(parent,state));}
  }
  private CompoundTag player(UUID id){for(var v:state.getList("players",10)){CompoundTag p=(CompoundTag)v;if(p.getUUID("uuid").equals(id))return p;}return null;}
- private boolean admin(){return state.getBoolean("admin");}
- private boolean canTeleport(){var p=player(state.getUUID("viewer"));return admin()||p!=null&&p.getBoolean("teleport");}
+ private boolean admin(){return state.getBoolean("enabled")&&state.getBoolean("admin");}
+ private boolean canTeleport(){var p=player(state.getUUID("viewer"));return state.getBoolean("enabled")&&(admin()||p!=null&&p.getBoolean("teleport"));}
  @Override public void updateScreen(){if(++pollTicks>=20){pollTicks=0;send(HostOptions.OPEN,0,null);}}
  private boolean self(){return target!=null&&target.equals(state.getUUID("viewer"));}
  private String text(String hash){return Ps4UiArt.text(hash);}
@@ -89,7 +88,7 @@ public final class ConsoleHostOptions extends LegacyScreen implements Controller
  private String listControl(){return page==0||page>=3?"GamePlayers":page==1?"HostOptionsList":"PlayerOptionsList";}
  private void rebuild(){rebuild(-1);}
  private void rebuild(int reveal){
-  buttonList.clear();if(page==0){var r=art.control("GameOptions",600,60);buttonList.add(new HostButton(new Row(300,"Host Options",60,canTeleport(),0,false,null),r));}
+  buttonList.clear();if(page==0&&state.getBoolean("enabled")){var r=art.control("GameOptions",600,60);buttonList.add(new HostButton(new Row(300,"Host Options",60,canTeleport(),0,false,null),r));}
   var list=art.control(listControl());int[] heights=new int[rows.size()];boolean[] boxes=new boolean[rows.size()];
   for(int i=0;i<rows.size();i++){heights[i]=rows.get(i).height;boxes[i]=rows.get(i).kind==1;}
   var layout=new HostOptionsLayout(heights,boxes,list.h()/art.scale,first,reveal);first=layout.first;
@@ -104,7 +103,7 @@ public final class ConsoleHostOptions extends LegacyScreen implements Controller
  @Override protected void actionPerformed(GuiButton button){
   if(!(button instanceof HostButton b)||!b.enabled)return;selected=b.id;Row row=b.row;
   if(b.id==300){changePage(1);return;}
-  if(page==0){target=row.target;changePage(2);return;}
+  if(page==0){if(state.getBoolean("enabled")){target=row.target;changePage(2);}return;}
   if(page>=3){send(page==3?HostOptions.TELEPORT_TO:HostOptions.TELEPORT_HERE,0,row.target);return;}
   if(page==1&&(row.id==10||row.id==11)){changePage(row.id==10?3:4);return;}
   if(row.kind==2)return; // Slider presses and drags choose an absolute stop, like Settings.
@@ -134,7 +133,8 @@ public final class ConsoleHostOptions extends LegacyScreen implements Controller
   }}
   else if(page>=3)art.label(text(page==3?"dd235a1d":"4296e646"),"Title");
   for(var b:buttonList)b.drawButton(mc,mx,my);
-  ConsoleTheme.footer(width,height,"cross","Select","circle","Back");
+  if(page==0&&!state.getBoolean("enabled"))ConsoleTheme.footer(width,height,"circle","Back");
+  else ConsoleTheme.footer(width,height,"cross","Select","circle","Back");
  }
  @Override public void onClose(){if(page==0)mc.setScreen(parent);else changePage(page>=3?1:0);}
  @Override protected void keyTyped(char c,int key)throws IOException{

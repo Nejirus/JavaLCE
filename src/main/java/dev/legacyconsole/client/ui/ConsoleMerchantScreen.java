@@ -25,6 +25,7 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
   private final String merchantName;
   private final Ps4TradeList trades=new Ps4TradeList();
   private final CraftRepeater repeater=new CraftRepeater();
+  private final Ps4MenuInputFocus inputFocus=new Ps4MenuInputFocus();
   private Ps4UiArt art;
   private int ticks,seenHash;
 
@@ -77,6 +78,7 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
     else trade();
   }
   @Override protected void mouseClicked(int x,int y,int button) throws IOException {
+    inputFocus.mouse();
     if(button!=0)return;
     for(GuiButton hit:buttonList)if(((Hit)hit).bounds.contains(x,y)){actionPerformed(hit);return;}
   }
@@ -92,8 +94,14 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
   }
   @Override protected void drawSlot(Slot slot) {}
   private void slot(ItemStack stack,Ps4UiArt.Rect r,boolean warning,boolean exhausted) {
-    art.image(exhausted?"IconHolderLocked_1x1border":warning?"IconHolderRed_1x1border":"IconHolder_1x1border",r);
-    art.item(stack,r);
+    // 0x83c0c0 clears both warning and level-lock frames for a sold-out offer.
+    art.image(warning?"IconHolderRed_1x1border":"IconHolder_1x1border",r);
+    float previous=dev.legacyconsole.client.Ps4GuiItemOpacity.push(exhausted?.5f:1);
+    try {art.item(stack,r);} finally {dev.legacyconsole.client.Ps4GuiItemOpacity.pop(previous);}
+    if(warning&&!stack.isEmpty()) {
+      float[] mark=Ps4ItemGeometry.warning(r.x(),r.y(),r.w(),r.h(),art.scale);
+      art.image("Warning",new Ps4UiArt.Rect(mark[0],mark[1],mark[2],mark[3]));
+    }
   }
   private Ps4UiArt.Rect scrollBounds(String control) {
     float[] m=art.matrix(control);var sprite=Ps4UiArt.DATA.sprites.get("scrollLeft");
@@ -120,8 +128,9 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
     }
     for(int i=0;i<Ps4TradeList.COLUMNS;i++) {
       int id=trades.serverIndex(trades.offset()+i);MerchantOffer offer=id<0||id>=offers().size()?null:offers().get(id);
-      slot(offer==null?ItemStack.EMPTY:offer.getResult(),offerCell(i),
-          offer!=null&&!NativeTrading.canTrade(mc.player,offer),offer!=null&&offer.isOutOfStock());
+      var visual=Ps4TradeVisuals.selector(offer!=null,offer!=null&&NativeTrading.canTrade(mc.player,offer),
+          offer!=null&&offer.isOutOfStock());
+      slot(offer==null?ItemStack.EMPTY:offer.getResult(),offerCell(i),visual.warning(),visual.opacity()<1);
     }
     // FJ_TradingMenu::setSelectedSlot (0x832f90): center the native highlight on its cell.
     var r=offerCell(trades.column());var highlight=Ps4UiArt.DATA.sprites.get("Craft_Highlight_L_Small");
@@ -137,7 +146,9 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
     if(!second)first=new Ps4UiArt.Rect(first.x(),art.control("Result").y(),first.w(),first.h());
     slot(offer==null?ItemStack.EMPTY:offer.getCostA(),first,missing[0],false);
     if(second)slot(offer==null?ItemStack.EMPTY:offer.getCostB(),art.control("Request2"),missing[1],false);
-    slot(offer==null?ItemStack.EMPTY:offer.getResult(),art.control("Result"),missing[0]||missing[1],false);
+    slot(offer==null?ItemStack.EMPTY:offer.getResult(),art.control("Result"),
+        Ps4TradeVisuals.resultWarning(offer!=null,offer!=null&&NativeTrading.canTrade(mc.player,offer),
+            offer!=null&&offer.isOutOfStock()),false);
     art.object("RightArrow1");
     if(offer!=null&&offer.isOutOfStock())art.object("RedCross");
     if(trades.left())art.image("scrollLeft",scrollBounds("ScrollLeft"));
@@ -148,7 +159,9 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
   @Override protected void handleMouseClick(Slot slot,int id,int button,ClickType type) {}
   @Override public void drawScreen(int mx,int my,float partial) {
     drawDefaultBackground();super.drawScreen(mx,my,partial);
-    if(available())ConsoleTheme.footer(width,height,"cross",Ps4UiArt.text("80cf40eb"),"circle","Back");
+    inputFocus.observe(mx,my);
+    boolean focus=inputFocus.focused(ControllerCursor.active(),offerCell(trades.column()).contains(mx,my)||art.control("Result").contains(mx,my));
+    if(focus&&available())ConsoleTheme.footer(width,height,"cross",Ps4UiArt.text("80cf40eb"),"circle","Back");
     else ConsoleTheme.footer(width,height,"circle","Back");
     // Java item rendering writes depth; PS4's flat HTML overlay must remain above it.
     GlStateManager.pushMatrix();GlStateManager.translate(0,0,400);
@@ -178,6 +191,7 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
         label.bounds[1]-label.bounds[0],20),lines.get(i).color(),false,2);
   }
   @Override protected void keyTyped(char c,int key) throws IOException {
+    inputFocus.keyboard();
     if(key==Keyboard.KEY_LEFT)choose(trades.selected()-1);
     else if(key==Keyboard.KEY_RIGHT)choose(trades.selected()+1);
     else if(key==Keyboard.KEY_RETURN)trade();else super.keyTyped(c,key);

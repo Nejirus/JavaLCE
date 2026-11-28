@@ -21432,27 +21432,6 @@
       "sha256": "59c19db5e8cb9fdaa6e56f02ebd1744faddf66f63278cb6c7ab4aac42e3f3dd6",
       "pixels_sha256": "a8bfc9730f13ec91d3a79286b1361fae86039040b7d260fb5aa504d8b465f782"
     },
-    "assets/minecraft/textures/item/compass_19.png": {
-      "provider": "mcps4",
-      "file": "items.png",
-      "registration": {
-        "pc": "0xd3f46f",
-        "routine": "0xd549d0",
-        "atlas": 0,
-        "row": 3,
-        "column": 6,
-        "name": "compass"
-      },
-      "rectangle": [
-        96,
-        48,
-        16,
-        16
-      ],
-      "mapping": "Identical visible pixels in the Java texture catalog",
-      "sha256": "7b8d91dcfe547567625c8eb121e30f92313f968124246a5afeb1d01c20830153",
-      "pixels_sha256": "4b501b484488d64880713dfaa05baec2e511d2b99880ad9c5800ad9f2f5891d6"
-    },
     "assets/minecraft/textures/item/cooked_beef.png": {
       "provider": "mcps4",
       "file": "items.png",

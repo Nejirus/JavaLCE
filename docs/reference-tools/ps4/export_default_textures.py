@@ -163,6 +163,11 @@ def export(eboot, resource_root, vanilla, programmer_art, fixes, project):
                         registration=entry, rectangle=[x, y, 16, 16])
         targets = sorted(catalog.get(visible_pixels(image), set()))
         for target in targets:
+            # A match to ONE animation frame does not establish the other 31.
+            # CompassAtlasSprite (0xbaa5c0) selects a complete animation, not a
+            # static cell overlaid on one direction of Java's different dial.
+            if entry['name'] == 'compass' and '/compass_' in target:
+                continue
             emit(target, image, dict(evidence, mapping='Identical visible pixels in the Java texture catalog'), 20)
         names = ITEM_NAMES if entry['atlas'] == 0 else BLOCK_NAMES
         renamed = names.get(entry['name'], entry['name'])

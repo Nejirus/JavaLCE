@@ -1,0 +1,1394 @@
+{
+  "automated": {
+    "tests": 465,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": {
+    "status": "passed",
+    "version": "1.0.13",
+    "forge": "37.1.1",
+    "captures": [
+      {
+        "file": "cartography-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 250.66667,
+          "y": 95.11111,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "cartography-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 216.0,
+          "y": 52.666668,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "cartography-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 187.68585,
+          "y": 18.0,
+          "scale": 0.42408377
+        }
+      },
+      {
+        "file": "cartography-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 250.66667,
+          "y": 95.11111,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "cartography-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 216.0,
+          "y": 52.666668,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "cartography-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 187.68585,
+          "y": 18.0,
+          "scale": 0.42408377
+        }
+      },
+      {
+        "file": "cartography-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 250.66667,
+          "y": 95.11111,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "cartography-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 216.0,
+          "y": 52.666668,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "cartography-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 187.68585,
+          "y": 18.0,
+          "scale": 0.42408377
+        }
+      },
+      {
+        "file": "cartography-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 250.66667,
+          "y": 95.11111,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "cartography-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 216.0,
+          "y": 52.666668,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "cartography-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 187.68585,
+          "y": 18.0,
+          "scale": 0.42408377
+        }
+      },
+      {
+        "file": "cartography-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 282.0,
+          "y": 174.5,
+          "scale": 0.25
+        }
+      },
+      {
+        "file": "cartography-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 243.0,
+          "y": 126.75,
+          "scale": 0.375
+        }
+      },
+      {
+        "file": "cartography-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 204.0,
+          "y": 79.0,
+          "scale": 0.5
+        }
+      },
+      {
+        "file": "cartography-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 282.0,
+          "y": 129.5,
+          "scale": 0.25
+        }
+      },
+      {
+        "file": "cartography-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 243.0,
+          "y": 81.75,
+          "scale": 0.375
+        }
+      },
+      {
+        "file": "cartography-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 204.0,
+          "y": 34.0,
+          "scale": 0.5
+        }
+      },
+      {
+        "file": "cartography-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 296.09998,
+          "y": 145.22499,
+          "scale": 0.26250002
+        }
+      },
+      {
+        "file": "cartography-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 255.15001,
+          "y": 95.0875,
+          "scale": 0.39375
+        }
+      },
+      {
+        "file": "cartography-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 214.19998,
+          "y": 44.949974,
+          "scale": 0.52500004
+        }
+      },
+      {
+        "file": "trading-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 224.66666,
+          "y": 113.33333,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "trading-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 177.0,
+          "y": 80.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "trading-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 129.33333,
+          "y": 46.666656,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "trading-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 224.66666,
+          "y": 113.33333,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "trading-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 177.0,
+          "y": 80.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "trading-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 129.33333,
+          "y": 46.666656,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "trading-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 224.66666,
+          "y": 113.33333,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "trading-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 177.0,
+          "y": 80.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "trading-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 129.33333,
+          "y": 46.666656,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "trading-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 224.66666,
+          "y": 113.33333,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "trading-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 177.0,
+          "y": 80.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "trading-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 129.33333,
+          "y": 46.666656,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "trading-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 252.75,
+          "y": 195.0,
+          "scale": 0.25
+        }
+      },
+      {
+        "file": "trading-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 199.125,
+          "y": 157.5,
+          "scale": 0.375
+        }
+      },
+      {
+        "file": "trading-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 145.5,
+          "y": 120.0,
+          "scale": 0.5
+        }
+      },
+      {
+        "file": "trading-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 252.75,
+          "y": 150.0,
+          "scale": 0.25
+        }
+      },
+      {
+        "file": "trading-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 199.125,
+          "y": 112.5,
+          "scale": 0.375
+        }
+      },
+      {
+        "file": "trading-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 145.5,
+          "y": 75.0,
+          "scale": 0.5
+        }
+      },
+      {
+        "file": "trading-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 265.3875,
+          "y": 166.74998,
+          "scale": 0.26250002
+        }
+      },
+      {
+        "file": "trading-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 209.08125,
+          "y": 127.375,
+          "scale": 0.39375
+        }
+      },
+      {
+        "file": "trading-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": 152.775,
+          "y": 87.99998,
+          "scale": 0.52500004
+        }
+      },
+      {
+        "file": "crafting-unavailable.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 165.5,
+          "y": 56.833336,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "crafting-keyboard.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 165.5,
+          "y": 56.833336,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "crafting-mouse-outside.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 165.5,
+          "y": 56.833336,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "compass-cycle-off.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "frames": 32,
+          "mixed_overrides": false
+        }
+      },
+      {
+        "file": "compass-cycle-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "frames": 32
+        }
+      },
+      {
+        "file": "cartography-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "x": 216.0,
+          "y": 52.666668,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "trading-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "x": 177.0,
+          "y": 80.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "disconnected-look.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "LCE Look",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "disconnected-1280x720-0.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 106.66666,
+          "y": 59.999992,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "disconnected-1280x720-1.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "disconnected-1280x720-2.png",
+        "width": 1280,
+        "height": 720,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -106.66669,
+          "y": -60.000015,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "disconnected-1920x1080-0.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 106.66666,
+          "y": 59.999992,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "disconnected-1920x1080-1.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "disconnected-1920x1080-2.png",
+        "width": 1920,
+        "height": 1080,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -106.66669,
+          "y": -60.000015,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "disconnected-2560x1440-0.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 106.66666,
+          "y": 59.999992,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "disconnected-2560x1440-1.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "disconnected-2560x1440-2.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -106.66669,
+          "y": -60.000015,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "disconnected-3840x2160-0.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 106.66666,
+          "y": 59.999992,
+          "scale": 0.22222224
+        }
+      },
+      {
+        "file": "disconnected-3840x2160-1.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 0.33333334
+        }
+      },
+      {
+        "file": "disconnected-3840x2160-2.png",
+        "width": 3840,
+        "height": 2160,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -106.66669,
+          "y": -60.000015,
+          "scale": 0.44444448
+        }
+      },
+      {
+        "file": "disconnected-1440x1080-0.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 120.0,
+          "y": 135.0,
+          "scale": 0.25
+        }
+      },
+      {
+        "file": "disconnected-1440x1080-1.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 67.5,
+          "scale": 0.375
+        }
+      },
+      {
+        "file": "disconnected-1440x1080-2.png",
+        "width": 1440,
+        "height": 1080,
+        "gui_width": 720,
+        "gui_height": 540,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -120.0,
+          "y": 0.0,
+          "scale": 0.5
+        }
+      },
+      {
+        "file": "disconnected-1440x900-0.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 120.0,
+          "y": 90.0,
+          "scale": 0.25
+        }
+      },
+      {
+        "file": "disconnected-1440x900-1.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 22.5,
+          "scale": 0.375
+        }
+      },
+      {
+        "file": "disconnected-1440x900-2.png",
+        "width": 1440,
+        "height": 900,
+        "gui_width": 720,
+        "gui_height": 450,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -120.0,
+          "y": -45.0,
+          "scale": 0.5
+        }
+      },
+      {
+        "file": "disconnected-3024x1964-0.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 0,
+        "details": {
+          "x": 125.999985,
+          "y": 103.749985,
+          "scale": 0.26250002
+        }
+      },
+      {
+        "file": "disconnected-3024x1964-1.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "x": 0.0,
+          "y": 32.875,
+          "scale": 0.39375
+        }
+      },
+      {
+        "file": "disconnected-3024x1964-2.png",
+        "width": 3024,
+        "height": 1964,
+        "gui_width": 756,
+        "gui_height": 491,
+        "shader": "OFF",
+        "ui_size": 2,
+        "details": {
+          "x": -126.00003,
+          "y": -38.00003,
+          "scale": 0.52500004
+        }
+      },
+      {
+        "file": "could-not-connect.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "reason": "io.netty.channel.AbstractChannel$AnnotatedConnectException: syscall:getsockopt(..) failed: Connection refused: localhost/127.0.0.1:1",
+          "real_connection_failure": true
+        }
+      },
+      {
+        "file": "long-reason-first.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "lines": 24
+        }
+      },
+      {
+        "file": "long-reason-scrolled.png",
+        "width": 2560,
+        "height": 1440,
+        "gui_width": 640,
+        "gui_height": 360,
+        "shader": "OFF",
+        "ui_size": 1,
+        "details": {
+          "scroll": 12
+        }
+      }
+    ],
+    "compass_cycle_consistent": true,
+    "map_name_synchronized": true,
+    "trade_transaction": true,
+    "trade_level_preserved": true,
+    "native_message_reflow": true,
+    "disconnect_reason_preserved": true,
+    "real_connection_failure": true,
+    "main_menu_return": true,
+    "no_gui_alpha_leak": true,
+    "shaders_off_and_lce_look": true,
+    "long_reason_scroll": true,
+    "crafting_focus_context": true,
+    "popup_native_labels": true,
+    "screenshots": {
+      "cartography-1280x720-0.png": "a4758cda758ce88250fb72dc6839be7dd4fc9c6ddb15ebae9c72baa464e7c3dd",
+      "cartography-1280x720-1.png": "ad9c08c9b6aefd8e683af264e71d6ae8845fbfc968a03d15fdfd511b0260a704",
+      "cartography-1280x720-2.png": "2133fcef8def764dcdab484846557a71854be389644f8927fbdcc75d68eb9cb6",
+      "cartography-1440x1080-0.png": "74020e71ca0218bf66a0806ca50b3b9c6f3d1761b48c4cd284fc4537f1a46597",
+      "cartography-1440x1080-1.png": "84f3d63046e8d808afa4e14d5f9bde044719d81fdf2748caa041d6037c71d1a9",
+      "cartography-1440x1080-2.png": "1b353ceaae35dc525fac582d32011aa8407761d39821f0ab38ba3b31fa55c796",
+      "cartography-1440x900-0.png": "9578ef59ae5a0c9d48b58f8449bdd986a89e5aa5beabaab61a39eb6ed0fdbf7a",
+      "cartography-1440x900-1.png": "6d6c1cc9d745705d42f4cc131ca9fa816417ce77940ac27a8414a5e2981c1632",
+      "cartography-1440x900-2.png": "3696987f9ee6a7f0752da9de629b4a1341fee153fea8e990d356d49f9c19226d",
+      "cartography-1920x1080-0.png": "f3ded64efd8dffd3624b2f96b054a5a2a5c31e19b941c9a2a3df51f4334df516",
+      "cartography-1920x1080-1.png": "cbe9a4d59e80f0003e3a11851146f15b6920ed66dc281f4e008fc579f8abe680",
+      "cartography-1920x1080-2.png": "03def18ee0f099f5e63f3f6caebe6f0ff06a021900b884795b53a87a8c9dd3fe",
+      "cartography-2560x1440-0.png": "7c59a89772d65b23699b9facfcc9a1cd3f3c22f1ebec9dc765a3b95cd0790949",
+      "cartography-2560x1440-1.png": "25545c0fd33a869bf8486ed88e48b341ffd7f71e7b0d043b8ac0f3d29abe9959",
+      "cartography-2560x1440-2.png": "aa35e6bbfeb0704a1ff3ccc61a377115b8e1a3f1eb7ec829f4ac32db8184fe2f",
+      "cartography-3024x1964-0.png": "ebd017be66e73c47fb4be31742c0e27f5abdecdbd4e236a9f8ce9635ee91f4b4",
+      "cartography-3024x1964-1.png": "2fd72f4659d85a33b5a69a621fa2fceb0bc7cc7571d21d87533edcb638fb2c81",
+      "cartography-3024x1964-2.png": "c349c77b5c27d8802319051abfb5b6b324a4941ec4845d6668caab4a132dfb9e",
+      "cartography-3840x2160-0.png": "d1a2661b3185dfe0a318a944fea204752c3e646796bdfd4361010b843f571dbc",
+      "cartography-3840x2160-1.png": "814e665229009f72625692a4c3145cd66d305d09e195757a85453ec5fde09d68",
+      "cartography-3840x2160-2.png": "d518e0c5c126e92f5e79a5e02516c43847e7857a5d7eab597776c331de920dca",
+      "cartography-look.png": "9c5b799bc6d58cd5ba963b2f9136164f0d2c90df222fa76c2f3f3dfb67705dc1",
+      "compass-cycle-look.png": "ef73343adcee7ea0936c30748a3deb56c52f6433a20f44d35155a7c218af4c4f",
+      "compass-cycle-off.png": "6dc2b541e4dbd9352466af8a7c7edb81029acafc48d3fd55ff6782ecce57aa0f",
+      "could-not-connect.png": "320076adf0b20347f9a1e8d43cd8dd5f78311cfc403e6f7e6678d33ab8a39e60",
+      "crafting-keyboard.png": "5dfa74ce0850af0b9c4cc6cacfb00b23a095a39e5b148ed41047a3a331c8d22f",
+      "crafting-mouse-outside.png": "1a5a8ffb2c410bd00f9b290259820487da2cca5e54867171b227f0c842e7947c",
+      "crafting-unavailable.png": "0d038ee4d7520db45888d127f7e8965f356646d853e9b7c33ee79255be0220ba",
+      "disconnected-1280x720-0.png": "4bec3e0777e627afca8003f79b3a3ed493268a0cf68a6ea18af0d62629d81ef7",
+      "disconnected-1280x720-1.png": "af0c4684c4368638f7ee0a7a32246ac9d8407c6d9f0f9d5ad2fc8d7c3dd71c3a",
+      "disconnected-1280x720-2.png": "b68fb569d6d3a6b21438f08761e06ef2254fab13717ac5a3218308544365a411",
+      "disconnected-1440x1080-0.png": "da98ecefe12078b1f9b518b0c0f83c76e18b4120a00492272142d3d70ce49a86",
+      "disconnected-1440x1080-1.png": "4982d5bf707b2436949ed172444fe6b681927384b28e93463e70751aaacc2772",
+      "disconnected-1440x1080-2.png": "a4648f8622dec8e9b0fcef54e1c9399f75b18c1919e331c65f401a976b0b8884",
+      "disconnected-1440x900-0.png": "013a71768e3392d9cad254a0497bb7bcc22e0e3af1bd3935edab2890dbe45cfb",
+      "disconnected-1440x900-1.png": "68aad7e457728a69dce0870d5379e530b61e5c0503da69a486c3ed81fe08f7bc",
+      "disconnected-1440x900-2.png": "e9c8ff079304e0249326bc595d46ed34839ea5d0e1b9a0ba9076f7e60006c564",
+      "disconnected-1920x1080-0.png": "ecfdf35ee6be041685581d235f9851605f949502045461f64fca0de7d03ad51e",
+      "disconnected-1920x1080-1.png": "7406f11fdfa9cf07b71141cd0b6a5d6ca7f280a4da2ae03be62e70f07d8fcd34",
+      "disconnected-1920x1080-2.png": "3a2c62e21c00969d1af902c296135416b1d3a60c04b1eca7a32b40d17b69e3f8",
+      "disconnected-2560x1440-0.png": "8f4f5d776d811cb737f7651f3aecea0c396a795e855c4fb769dfff4cea6ecab3",
+      "disconnected-2560x1440-1.png": "b60a420c2a20c790c37ae829e1135175a2ac1b2bb4f3259cd8fd4c61ec016568",
+      "disconnected-2560x1440-2.png": "33f58c1adbf5ad06e9203f0df0eff0ea6517c7d1c4f700afde900bca2c4938c6",
+      "disconnected-3024x1964-0.png": "ef681b2983bdbb8d13dbbf03fed34e7146b32046259e151f7605cc7da033d8dd",
+      "disconnected-3024x1964-1.png": "1488c3cf50580a422754133656dc8a4f576f063ed1d589cd4dfe2f78be36bd02",
+      "disconnected-3024x1964-2.png": "fbf95ddaf4f295aae9d3333b58ff928098c584a4ce0d66fbfc1b76487f2c137c",
+      "disconnected-3840x2160-0.png": "c1bb0d153334b3f92f25409acee740a0773e2de2c626f9cd5166d25be740a3f5",
+      "disconnected-3840x2160-1.png": "2a8e723c1b7b517095fa349c6e0af1e0ef42c9b36365b8ca82a9704340fa6d61",
+      "disconnected-3840x2160-2.png": "4792a3f258bfc4999f1ab0ea8528a4fd4278c93e75ee44aaddfd256a301677db",
+      "disconnected-look.png": "787083d1ce20d0c2dd61f71250d3bd068e79bfc4600db141acfc6eb37f91c80b",
+      "long-reason-first.png": "146f3752530dd6546fb5986226c5ce382bb015e2aba4566f100ef114d9bea720",
+      "long-reason-scrolled.png": "4beb72a6adf8bb7997dbb8c87ec212e953615572363b369ea80606ca5a13b60a",
+      "trading-1280x720-0.png": "f4957fdafbea420e2a56a20b231412e56ca4d904f46ccd7c739e475e4e9dc0c5",
+      "trading-1280x720-1.png": "c0aa8f368f14b375689927dc7222ca519468f0651a682488c94dee20eef216ec",
+      "trading-1280x720-2.png": "bb3315c687a29dc6d579ef8802daa71f9ad44175e6d04cb5c07e55a763abac3e",
+      "trading-1440x1080-0.png": "0255246bcb9a4186ea600318af1622309ffde7d5a7ed2b3bf572471e94a0d413",
+      "trading-1440x1080-1.png": "b76dc31d2e101c0805b3bd79d180f584019d1c6d6328c6fb20acb30025de5ff5",
+      "trading-1440x1080-2.png": "9d12f1ecc10446631879efc6deae724057002331f58965cca38a38cd4ae87ce7",
+      "trading-1440x900-0.png": "8fde111565f2b0f1015f128e59b6690d985f76fd661f4775a24c68083c4f0ea8",
+      "trading-1440x900-1.png": "7a4575164a03d74e1a0028f446e6181fb52e9c89e4e041ac6578daee1750e639",
+      "trading-1440x900-2.png": "6734c4f81643383a301ad3d75695b37a03f2acb539df328c073d7d0222cbe66d",
+      "trading-1920x1080-0.png": "b7b32abea2eb34036928f9601ba89e5a49250d5e512832457c87ea4d00a1a51b",
+      "trading-1920x1080-1.png": "e1703da399169013d91d7ddd7c8b477878993cc78619b52899449dfaa41ec0c8",
+      "trading-1920x1080-2.png": "ab4c40841d2fd5ba311829cab42f03e21e11365153fd81adb8ed14820978a41a",
+      "trading-2560x1440-0.png": "37588d4a066cf6def5badde91b38068e38006c44890e8464bf2d50f2328f954d",
+      "trading-2560x1440-1.png": "dafbfa045da68be82016be586681f20dd1f0f39a0c5bea909f4a3c7e48d10508",
+      "trading-2560x1440-2.png": "fe87b7c72f359605c7634d83ed6c9261eb1afa49d552a35406b01ee05a420e12",
+      "trading-3024x1964-0.png": "c244de043657a57b0ee65bc80128e0d9acfd827125859ddce30b79cf2a4a63b1",
+      "trading-3024x1964-1.png": "dbd73f7b6b72e38cfa3a665f3ca1fc005e24b733c04116665eb2eb8bd2bb9f59",
+      "trading-3024x1964-2.png": "7aeccba23b982e5b6c746655a4da0762adf8f703bc13e5704b78628b63b06edb",
+      "trading-3840x2160-0.png": "fea0a5579e9173d23112d5c8978198cf1455f83c9812c7cb0eee3c0c77431be7",
+      "trading-3840x2160-1.png": "9f0aff18b7d6df11cf845404ab9a00e060fcf220b45b8279f5ab1313e35f3db5",
+      "trading-3840x2160-2.png": "e3d9db0297a03dbe8f6701c68d7bd1d28ce22751a5ebf58b345ec7f7d1c79e56",
+      "trading-look.png": "3ed60876240939535f326f28e06df720b9b59fbe15bdbe15dcf7aa13ec8a8369"
+    }
+  },
+  "pixel_checks": {
+    "status": "passed",
+    "screenshots": 74,
+    "cartography_and_trading_pixel_checks": [
+      {
+        "file": "cartography-1280x720-0.png",
+        "text_vertical_error_pixels": 0.27778064000000313,
+        "tolerance_pixels": 2,
+        "white_text_pixels": 412
+      },
+      {
+        "file": "cartography-1280x720-1.png",
+        "text_vertical_error_pixels": 0.33332876000000056,
+        "tolerance_pixels": 2.66666672,
+        "white_text_pixels": 796
+      },
+      {
+        "file": "cartography-1280x720-2.png",
+        "text_vertical_error_pixels": 0.28795822000000726,
+        "tolerance_pixels": 3.39267016,
+        "white_text_pixels": 1329
+      },
+      {
+        "file": "cartography-1920x1080-0.png",
+        "text_vertical_error_pixels": 0.3333290399999669,
+        "tolerance_pixels": 2.6666668799999997,
+        "white_text_pixels": 796
+      },
+      {
+        "file": "cartography-1920x1080-1.png",
+        "text_vertical_error_pixels": 6.859999984953902e-06,
+        "tolerance_pixels": 4.0000000799999995,
+        "white_text_pixels": 1791
+      },
+      {
+        "file": "cartography-1920x1080-2.png",
+        "text_vertical_error_pixels": 0.06806266999998911,
+        "tolerance_pixels": 5.0890052400000005,
+        "white_text_pixels": 2829
+      },
+      {
+        "file": "cartography-2560x1440-0.png",
+        "text_vertical_error_pixels": 0.05556128000000626,
+        "tolerance_pixels": 3.55555584,
+        "white_text_pixels": 1425
+      },
+      {
+        "file": "cartography-2560x1440-1.png",
+        "text_vertical_error_pixels": 0.3333424799999989,
+        "tolerance_pixels": 5.33333344,
+        "white_text_pixels": 3184
+      },
+      {
+        "file": "cartography-2560x1440-2.png",
+        "text_vertical_error_pixels": 0.07591644000001452,
+        "tolerance_pixels": 6.78534032,
+        "white_text_pixels": 5229
+      },
+      {
+        "file": "cartography-3840x2160-0.png",
+        "text_vertical_error_pixels": 0.33334192000006624,
+        "tolerance_pixels": 5.3333337599999995,
+        "white_text_pixels": 3184
+      },
+      {
+        "file": "cartography-3840x2160-1.png",
+        "text_vertical_error_pixels": 1.3719999969907803e-05,
+        "tolerance_pixels": 8.000000159999999,
+        "white_text_pixels": 7164
+      },
+      {
+        "file": "cartography-3840x2160-2.png",
+        "text_vertical_error_pixels": 0.3638746600000218,
+        "tolerance_pixels": 10.178010480000001,
+        "white_text_pixels": 11549
+      },
+      {
+        "file": "cartography-1440x1080-0.png",
+        "text_vertical_error_pixels": 0.5,
+        "tolerance_pixels": 2,
+        "white_text_pixels": 473
+      },
+      {
+        "file": "cartography-1440x1080-1.png",
+        "text_vertical_error_pixels": 0.25,
+        "tolerance_pixels": 3.0,
+        "white_text_pixels": 1082
+      },
+      {
+        "file": "cartography-1440x1080-2.png",
+        "text_vertical_error_pixels": 0.0,
+        "tolerance_pixels": 4.0,
+        "white_text_pixels": 1791
+      },
+      {
+        "file": "cartography-1440x900-0.png",
+        "text_vertical_error_pixels": 0.5,
+        "tolerance_pixels": 2,
+        "white_text_pixels": 480
+      },
+      {
+        "file": "cartography-1440x900-1.png",
+        "text_vertical_error_pixels": 0.25,
+        "tolerance_pixels": 3.0,
+        "white_text_pixels": 1082
+      },
+      {
+        "file": "cartography-1440x900-2.png",
+        "text_vertical_error_pixels": 0.0,
+        "tolerance_pixels": 4.0,
+        "white_text_pixels": 1791
+      },
+      {
+        "file": "cartography-3024x1964-0.png",
+        "text_vertical_error_pixels": 0.04997144000003573,
+        "tolerance_pixels": 4.20000032,
+        "white_text_pixels": 2032
+      },
+      {
+        "file": "cartography-3024x1964-1.png",
+        "text_vertical_error_pixels": 0.07500000000004547,
+        "tolerance_pixels": 6.3,
+        "white_text_pixels": 4432
+      },
+      {
+        "file": "cartography-3024x1964-2.png",
+        "text_vertical_error_pixels": 0.09991888000001836,
+        "tolerance_pixels": 8.40000064,
+        "white_text_pixels": 7977
+      },
+      {
+        "file": "trading-1280x720-0.png",
+        "missing_offer_warning_pixels": 38,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1280x720-1.png",
+        "missing_offer_warning_pixels": 101,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1280x720-2.png",
+        "missing_offer_warning_pixels": 159,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1920x1080-0.png",
+        "missing_offer_warning_pixels": 101,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1920x1080-1.png",
+        "missing_offer_warning_pixels": 216,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1920x1080-2.png",
+        "missing_offer_warning_pixels": 373,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-2560x1440-0.png",
+        "missing_offer_warning_pixels": 159,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-2560x1440-1.png",
+        "missing_offer_warning_pixels": 373,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-2560x1440-2.png",
+        "missing_offer_warning_pixels": 681,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-3840x2160-0.png",
+        "missing_offer_warning_pixels": 373,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-3840x2160-1.png",
+        "missing_offer_warning_pixels": 864,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-3840x2160-2.png",
+        "missing_offer_warning_pixels": 1557,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1440x1080-0.png",
+        "missing_offer_warning_pixels": 53,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1440x1080-1.png",
+        "missing_offer_warning_pixels": 134,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1440x1080-2.png",
+        "missing_offer_warning_pixels": 216,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1440x900-0.png",
+        "missing_offer_warning_pixels": 53,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1440x900-1.png",
+        "missing_offer_warning_pixels": 134,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-1440x900-2.png",
+        "missing_offer_warning_pixels": 216,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-3024x1964-0.png",
+        "missing_offer_warning_pixels": 232,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-3024x1964-1.png",
+        "missing_offer_warning_pixels": 542,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "trading-3024x1964-2.png",
+        "missing_offer_warning_pixels": 911,
+        "sold_out_warning_pixels": 0
+      },
+      {
+        "file": "cartography-look.png",
+        "text_vertical_error_pixels": 0.3333424799999989,
+        "tolerance_pixels": 5.33333344,
+        "white_text_pixels": 3184
+      },
+      {
+        "file": "trading-look.png",
+        "missing_offer_warning_pixels": 373,
+        "sold_out_warning_pixels": 0
+      }
+    ]
+  },
+  "native_reference": {
+    "commit": "37e258085773f11599cf0ffe29119926769554b7",
+    "footer_cases": 24,
+    "message_layouts": 5,
+    "vectors": "src/test/resources/ps4/menu113-native.json"
+  },
+  "shader_packs": [
+    "OFF",
+    "LCE Look"
+  ],
+  "java": "17",
+  "optifine_hash": "1c7b7be3b6c81d863f58d031d7d98d82f9cbacb0aa68a22ac179a607b03cf793",
+  "main_jar_sha256": "0292a8a4b0f402d43e93017c271d8939d094c946fce688db36f83b3f65cd5672",
+  "compatibility_jar_sha256": "42f6e38a82f74ab02f3363daba3be6f258b628da9d34c3a9773b7a384056d1c5"
+}

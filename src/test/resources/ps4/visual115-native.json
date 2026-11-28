@@ -1,0 +1,938 @@
+{
+  "repository": "Nejirus/mcps4",
+  "revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "inputs": {
+    "eboot.bin": "c6089834fe1372854eed8f9acf2cb307f7009aaeb32ee303ce5bf6a1160786c8",
+    "CreativeMenu1080.fui": "ab9e7f72d8a7bcf70e78e48107b6bb3aaf925b83bcf201da7f05c4309c6a8234",
+    "skinHDInGame.fui": "7f23ceea63283bb054ee2f21e2d559d90783da80cf04a2e6e839c0ee92e6fc7f",
+    "additionalmapicons.png": "099bfedb02e25f808fc5c851b64425ec264a2d859adbc6ee1160fc00df4f1bdd"
+  },
+  "map_projection": "0x44a610",
+  "map_type_table": "0x1418ed0",
+  "map_draw": "0xc6fba0",
+  "map_cases": [
+    {
+      "player_image": 0,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 0
+    },
+    {
+      "player_image": 0,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 0
+    },
+    {
+      "player_image": 0,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 0
+    },
+    {
+      "player_image": 0,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 0
+    },
+    {
+      "player_image": 0,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 16
+    },
+    {
+      "player_image": 0,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 16
+    },
+    {
+      "player_image": 0,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 16
+    },
+    {
+      "player_image": 0,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 16
+    },
+    {
+      "player_image": 0,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 16
+    },
+    {
+      "player_image": 0,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 16
+    },
+    {
+      "player_image": 0,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 0,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 0
+    },
+    {
+      "player_image": 0,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 0,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 0
+    },
+    {
+      "player_image": 0,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 0,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 0
+    },
+    {
+      "player_image": 1,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 1
+    },
+    {
+      "player_image": 1,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 1
+    },
+    {
+      "player_image": 1,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 1
+    },
+    {
+      "player_image": 1,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 1
+    },
+    {
+      "player_image": 1,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 17
+    },
+    {
+      "player_image": 1,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 17
+    },
+    {
+      "player_image": 1,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 17
+    },
+    {
+      "player_image": 1,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 17
+    },
+    {
+      "player_image": 1,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 17
+    },
+    {
+      "player_image": 1,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 17
+    },
+    {
+      "player_image": 1,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 1,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 1
+    },
+    {
+      "player_image": 1,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 1,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 1
+    },
+    {
+      "player_image": 1,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 1,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 1
+    },
+    {
+      "player_image": 2,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 2
+    },
+    {
+      "player_image": 2,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 2
+    },
+    {
+      "player_image": 2,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 2
+    },
+    {
+      "player_image": 2,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 2
+    },
+    {
+      "player_image": 2,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 18
+    },
+    {
+      "player_image": 2,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 18
+    },
+    {
+      "player_image": 2,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 18
+    },
+    {
+      "player_image": 2,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 18
+    },
+    {
+      "player_image": 2,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 18
+    },
+    {
+      "player_image": 2,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 18
+    },
+    {
+      "player_image": 2,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 2,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 2
+    },
+    {
+      "player_image": 2,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 2,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 2
+    },
+    {
+      "player_image": 2,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 2,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 2
+    },
+    {
+      "player_image": 3,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 3
+    },
+    {
+      "player_image": 3,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 3
+    },
+    {
+      "player_image": 3,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 3
+    },
+    {
+      "player_image": 3,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 3
+    },
+    {
+      "player_image": 3,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 19
+    },
+    {
+      "player_image": 3,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 19
+    },
+    {
+      "player_image": 3,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 19
+    },
+    {
+      "player_image": 3,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 19
+    },
+    {
+      "player_image": 3,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 19
+    },
+    {
+      "player_image": 3,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 19
+    },
+    {
+      "player_image": 3,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 3,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 3
+    },
+    {
+      "player_image": 3,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 3,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 3
+    },
+    {
+      "player_image": 3,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 3,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 3
+    },
+    {
+      "player_image": 8,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 8
+    },
+    {
+      "player_image": 8,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 8
+    },
+    {
+      "player_image": 8,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 8
+    },
+    {
+      "player_image": 8,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 8
+    },
+    {
+      "player_image": 8,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 24
+    },
+    {
+      "player_image": 8,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 24
+    },
+    {
+      "player_image": 8,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 24
+    },
+    {
+      "player_image": 8,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 24
+    },
+    {
+      "player_image": 8,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 24
+    },
+    {
+      "player_image": 8,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 24
+    },
+    {
+      "player_image": 8,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 8,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 8
+    },
+    {
+      "player_image": 8,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 8,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 8
+    },
+    {
+      "player_image": 8,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 8,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 8
+    },
+    {
+      "player_image": 9,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 9
+    },
+    {
+      "player_image": 9,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 9
+    },
+    {
+      "player_image": 9,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 9
+    },
+    {
+      "player_image": 9,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 9
+    },
+    {
+      "player_image": 9,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 25
+    },
+    {
+      "player_image": 9,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 25
+    },
+    {
+      "player_image": 9,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 25
+    },
+    {
+      "player_image": 9,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 25
+    },
+    {
+      "player_image": 9,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 25
+    },
+    {
+      "player_image": 9,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 25
+    },
+    {
+      "player_image": 9,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 9,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 9
+    },
+    {
+      "player_image": 9,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 9,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 9
+    },
+    {
+      "player_image": 9,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 9,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 9
+    },
+    {
+      "player_image": 10,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 10
+    },
+    {
+      "player_image": 10,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 10
+    },
+    {
+      "player_image": 10,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 10
+    },
+    {
+      "player_image": 10,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 10
+    },
+    {
+      "player_image": 10,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 26
+    },
+    {
+      "player_image": 10,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 26
+    },
+    {
+      "player_image": 10,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 26
+    },
+    {
+      "player_image": 10,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 26
+    },
+    {
+      "player_image": 10,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 26
+    },
+    {
+      "player_image": 10,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 26
+    },
+    {
+      "player_image": 10,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 10,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 10
+    },
+    {
+      "player_image": 10,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 10,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 10
+    },
+    {
+      "player_image": 10,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 10,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 10
+    },
+    {
+      "player_image": 11,
+      "distance": 0,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 11
+    },
+    {
+      "player_image": 11,
+      "distance": 0,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 11
+    },
+    {
+      "player_image": 11,
+      "distance": 63,
+      "unlimited": false,
+      "java_type": "PLAYER",
+      "native_image": 11
+    },
+    {
+      "player_image": 11,
+      "distance": 63,
+      "unlimited": true,
+      "java_type": "PLAYER",
+      "native_image": 11
+    },
+    {
+      "player_image": 11,
+      "distance": 64,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 27
+    },
+    {
+      "player_image": 11,
+      "distance": 64,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 27
+    },
+    {
+      "player_image": 11,
+      "distance": 65,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 27
+    },
+    {
+      "player_image": 11,
+      "distance": 65,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 27
+    },
+    {
+      "player_image": 11,
+      "distance": 319,
+      "unlimited": false,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 27
+    },
+    {
+      "player_image": 11,
+      "distance": 319,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_MAP",
+      "native_image": 27
+    },
+    {
+      "player_image": 11,
+      "distance": 320,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 11,
+      "distance": 320,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 11
+    },
+    {
+      "player_image": 11,
+      "distance": 321,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 11,
+      "distance": 321,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 11
+    },
+    {
+      "player_image": 11,
+      "distance": 10000,
+      "unlimited": false,
+      "java_type": "REMOVED",
+      "native_image": -1
+    },
+    {
+      "player_image": 11,
+      "distance": 10000,
+      "unlimited": true,
+      "java_type": "PLAYER_OFF_LIMITS",
+      "native_image": 11
+    }
+  ],
+  "creative": {
+    "columns": 10,
+    "rows": 5,
+    "container_matrix": [
+      16.199966430664062,
+      0.0,
+      0.0,
+      8.100021362304688,
+      55.0,
+      186.0
+    ],
+    "cursor_import": "fourj.Cursor.FJ_Cursor_Normal",
+    "pointer_matrix": [
+      1.107696533203125,
+      0.0,
+      0.0,
+      1.2203369140625,
+      -31.0,
+      -31.0
+    ],
+    "pointer_bounds": [
+      0.0,
+      65.0,
+      0.0,
+      59.0
+    ]
+  }
+}

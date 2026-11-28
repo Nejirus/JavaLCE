@@ -91,6 +91,8 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   private final int[] tabPages = new int[8];
   private int tab, page, stickDirection, stickTicks, lastHotbarSlot;
   private boolean initialized, editingSearch, draggingScroll;
+  private boolean carryingCreativeItem;
+  private int returnCatalogSlot;
   private String query = "";
 
   public ConsoleCreativeScreen(Player player) {
@@ -113,21 +115,23 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   @Override protected boolean consoleUiScaling(){return true;}
   @Override protected float consoleUiTopInset(){return 36;}
+  @Override protected float consoleUiReferenceScale(){
+    return Ps4ItemGeometry.creativeReferenceScale(width,height,27);
+  }
 
   @Override
   public void initGui() {
     editingSearch = false;
     if (initialized) {
-      net.minecraft.world.inventory.ContainerListener listener =
-          ReflectionHelper.getPrivateValue(
-              GuiContainerCreative.class, nativeGui, "listener", "field_147059_E");
-      mc.player.inventoryMenu.removeSlotListener(listener);
+      mc.player.inventoryMenu.removeSlotListener(nativeGui.listener);
     }
     nativeGui.setWorldAndResolution(mc, width, height);
     call(TAB, CreativeModeTab.TAB_BUILDING_BLOCKS);
     initialized = true;
-    ySize = Math.min(212, height - 58);
-    xSize = Math.min(ySize >= 210 ? 321 : 270, width - 8);
+    // Keep one authored layout; the shared transform fits the reference scale
+    // to the window instead of substituting different-sized compact icons.
+    ySize = 212;
+    xSize = 321;
     super.initGui();
     mc.player.containerMenu = picker;
     guiLeft = (width - xSize) / 2;
@@ -139,13 +143,13 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   }
 
   private void layout() {
-    int step = ySize >= 210 ? 27 : 22, firstY = ySize >= 210 ? 32 : 26;
+    int step = 27, firstY = 32;
     for (int i = 0; i < CreativePage.SIZE; i++) {
       Slot s = picker.getSlot(i);
-      s.x = (ySize >= 210 ? 18 : 15) + i % 10 * step;
+      s.x = 18 + i % 10 * step;
       s.y = firstY + i / 10 * step;
     }
-    int start = (xSize - 9 * step) / 2 + (ySize >= 210 ? 5 : 3);
+    int start = (xSize - 9 * step) / 2 + 5;
     for (int i = 0; i < 9; i++) {
       Slot s = picker.getSlot(CreativePage.SIZE + i);
       s.x = start + i * step;
@@ -204,7 +208,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   }
 
   private int scrollHeight() {
-    return ySize >= 210 ? 135 : 109;
+    return 135;
   }
 
   private void scrollBar(int my) {
@@ -252,10 +256,8 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
         guiTop + 9,
         ConsoleTheme.DARK);
     for (Slot s : picker.slots) {
-      boolean compact = ySize < 210;
-      int pad = compact ? 3 : 5, size = compact ? 22 : 27;
       ConsoleTheme.sprite(
-          "lce/crafting_slot", guiLeft + s.x - pad, guiTop + s.y - pad, size, size);
+          "ps4/workstations/iconholder_1x1border", guiLeft + s.x - 5, guiTop + s.y - 5, 27, 27);
     }
     int sx = guiLeft + xSize - 25, sy = scrollTop(), sh = scrollHeight();
     ConsoleTheme.sprite("gui/sprites/tiles/square_recessed_panel", sx, sy, 13, sh);
@@ -271,8 +273,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   @Override
   public int[] controllerSlotBounds(Slot slot) {
-    int size = ySize < 210 ? 22 : 27, pad = ySize < 210 ? 3 : 5;
-    return new int[] {slot.x - pad, slot.y - pad, size, size};
+    return new int[] {slot.x - 5, slot.y - 5, 27, 27};
   }
 
   @Override
@@ -283,14 +284,23 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   @Override
   protected float[] inventoryHighlightFace(Slot slot) {
     int[] bounds = controllerSlotBounds(slot);
-    // Crafting_SlotLarge.png has a 3px bevel on each side of its 54px holder.
-    float inset = bounds[2] / 18f, inner = bounds[2] * 48f / 54f;
+    // Original PS4 holder: 20-unit bitmap with an 18-unit highlight face.
+    float inset = bounds[2] / 20f, inner = bounds[2] * 18f / 20f;
     return new float[] {bounds[0] + inset, bounds[1] + inset, inner, inner};
+  }
+
+  @Override protected void highlightSprite(float width,float height) {
+    ConsoleTheme.spriteSize("ps4/workstations/slothighlight",0,0,width,height);
   }
 
   @Override
   protected float[] itemDisplayBounds(Slot slot) {
-    return inventoryHighlightFace(slot);
+    int[] bounds=controllerSlotBounds(slot);
+    return Ps4ItemGeometry.creativeViewport(bounds[0],bounds[1],bounds[2],slot.index>=CreativePage.SIZE);
+  }
+
+  @Override public float[] floatingItemBounds(int x,int y) {
+    return Ps4ItemGeometry.creativeCarried(x+8,y+8,27);
   }
 
   @Override
@@ -329,18 +339,25 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     if (slot != null && slot.index < CreativePage.SIZE
         && (type == ClickType.PICKUP || type == ClickType.CLONE || type == ClickType.QUICK_MOVE)) {
       if (button == 1 && type == ClickType.PICKUP) { clearHotbar(); return; }
-      int target = LceCreativeHotbar.take(mc.player.getInventory().items,
-          slot.getItem(), type != ClickType.PICKUP, lastHotbarSlot);
-      if (target >= 0) {
-        lastHotbarSlot = target;
-        picker.setCarried(ItemStack.EMPTY);
-        mc.gameMode.handleCreativeModeItemAdd(mc.player.getInventory().getItem(target), 36 + target);
-      }
+      if(slot.getItem().isEmpty())return;
+      // 0xa35ff0 clones to the cursor first. Instant placement is allowed only
+      // when 0xa36890 finds a complete merge or an empty quick-select cell.
+      picker.setCarried(Ps4CreativeHotbar.take(slot.getItem(),type!=ClickType.PICKUP));
+      carryingCreativeItem=true;returnCatalogSlot=slot.index;
+      int target=Ps4CreativeHotbar.findRoom(mc.player.getInventory().items,picker.getCarried());
+      if(target>=0) {
+        Slot destination=picker.getSlot(CreativePage.SIZE+target);
+        creativeClick(destination,destination.index,0,ClickType.PICKUP);
+      }else if(ControllerCursor.active())pointToSlot(CreativePage.SIZE+lastHotbarSlot);
       return;
     }
-    if (slot != null && slot.index >= CreativePage.SIZE)
-      lastHotbarSlot = slot.index - CreativePage.SIZE;
     nativeClick(slot, id, button, type);
+    if(slot!=null&&slot.index>=CreativePage.SIZE&&carryingCreativeItem) {
+      lastHotbarSlot=slot.index-CreativePage.SIZE;
+      picker.setCarried(ItemStack.EMPTY);nativeGui.inventorySlots.setCarried(ItemStack.EMPTY);
+      carryingCreativeItem=false;
+      if(ControllerCursor.active())pointToSlot(returnCatalogSlot);
+    }
   }
 
   private void clearHotbar() {
@@ -413,17 +430,16 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     }
     drawDefaultBackground();
     super.drawScreen(mx, my, partial);
-    ConsoleTheme.footer(
-        width,
-        height,
-        "cross",
-        "Take One",
-        "square",
-        "Clear Quick Select",
-        "triangle",
-        "Take Stack",
-        "circle",
-        "Back");
+    ConsoleTheme.footer(width,height,creativeActionPrompts(mx,my));
+  }
+
+  private String[] creativeActionPrompts(int mx,int my){
+    return Ps4CreativePrompts.prompts(getSlotUnderMouse(),picker.getCarried(),mc.player,
+        mx<guiLeft||mx>=guiLeft+xSize||my<guiTop||my>=guiTop+ySize);
+  }
+  private void pointToSlot(int index) {
+    float[] r=consoleSlotBounds(picker.getSlot(index));
+    ControllerMenus.pointAt(Math.round(r[0]+r[2]/2),Math.round(r[1]+r[3]/2));
   }
 
   @Override
@@ -451,7 +467,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   @Override
   public void controllerOpened() {
-    ControllerMenus.pointAt(guiLeft + 28, guiTop + picker.getSlot(0).y + 8);
+    pointToSlot(0);
   }
 
   @Override
@@ -477,7 +493,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     }
     if (button == PadState.TRIANGLE) {
       Slot s = getSlotUnderMouse();
-      if (s != null && s.index < CreativePage.SIZE)
+      if (s != null && s.index < CreativePage.SIZE && s.getItem().isStackable())
         handleMouseClick(s, s.index, 0, ClickType.CLONE);
       return true;
     }

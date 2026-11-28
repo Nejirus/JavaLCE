@@ -1,0 +1,144 @@
+{
+  "vtable": "0x1211748",
+  "render_kind": "0x3af440",
+  "layer_count": "0x63dc0",
+  "layer_icon": "0x63ce0",
+  "color_provider": "0xc2d230",
+  "dye_constructor": "0x21fbe0",
+  "layers": [
+    {
+      "name": "bed_overlay",
+      "rectangle": [
+        160,
+        160,
+        16,
+        16
+      ],
+      "sha256": "22f0ed93cda66ddb4a1eeebe66e1ba99a7be3b4914add7e1a86f1eaee58692e3"
+    },
+    {
+      "name": "bed",
+      "rectangle": [
+        208,
+        32,
+        16,
+        16
+      ],
+      "sha256": "fd8a07cc3471ec2e579c83141e4a12f99164a196b7db1cb466371f53f36e3964"
+    }
+  ],
+  "colors": [
+    {
+      "id": 0,
+      "name": "white",
+      "source_name": "Bed_White",
+      "palette_id": 499,
+      "rgb": 16777215
+    },
+    {
+      "id": 1,
+      "name": "orange",
+      "source_name": "Bed_Orange",
+      "palette_id": 500,
+      "rgb": 16743188
+    },
+    {
+      "id": 2,
+      "name": "magenta",
+      "source_name": "Bed_Magenta",
+      "palette_id": 501,
+      "rgb": 15489503
+    },
+    {
+      "id": 3,
+      "name": "light_blue",
+      "source_name": "Bed_Light_Blue",
+      "palette_id": 502,
+      "rgb": 6409471
+    },
+    {
+      "id": 4,
+      "name": "yellow",
+      "source_name": "Bed_Yellow",
+      "palette_id": 503,
+      "rgb": 16763204
+    },
+    {
+      "id": 5,
+      "name": "lime",
+      "source_name": "Bed_Lime",
+      "palette_id": 504,
+      "rgb": 8116736
+    },
+    {
+      "id": 6,
+      "name": "pink",
+      "source_name": "Bed_Pink",
+      "palette_id": 505,
+      "rgb": 16750006
+    },
+    {
+      "id": 7,
+      "name": "gray",
+      "source_name": "Bed_Grey",
+      "palette_id": 506,
+      "rgb": 4212040
+    },
+    {
+      "id": 8,
+      "name": "light_gray",
+      "source_name": "Bed_Silver",
+      "palette_id": 507,
+      "rgb": 10526872
+    },
+    {
+      "id": 9,
+      "name": "cyan",
+      "source_name": "Bed_Cyan",
+      "palette_id": 508,
+      "rgb": 1478036
+    },
+    {
+      "id": 10,
+      "name": "purple",
+      "source_name": "Bed_Purple",
+      "palette_id": 509,
+      "rgb": 10174679
+    },
+    {
+      "id": 11,
+      "name": "blue",
+      "source_name": "Bed_Blue",
+      "palette_id": 510,
+      "rgb": 4016559
+    },
+    {
+      "id": 12,
+      "name": "brown",
+      "source_name": "Bed_Brown",
+      "palette_id": 511,
+      "rgb": 7883563
+    },
+    {
+      "id": 13,
+      "name": "green",
+      "source_name": "Bed_Green",
+      "palette_id": 512,
+      "rgb": 5664794
+    },
+    {
+      "id": 14,
+      "name": "red",
+      "source_name": "Bed_Red",
+      "palette_id": 513,
+      "rgb": 11673887
+    },
+    {
+      "id": 15,
+      "name": "black",
+      "source_name": "Bed_Black",
+      "palette_id": 514,
+      "rgb": 2829103
+    }
+  ]
+}

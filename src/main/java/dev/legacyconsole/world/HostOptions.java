@@ -47,8 +47,8 @@ public final class HostOptions extends SavedData {
  public static boolean allowed(ServerPlayer p,String key){if(!enabled(p.getServer()))return true;return !get(p.getServer()).flags(p.getUUID()).contains(key)||get(p.getServer()).flags(p.getUUID()).getBoolean(key);}
  public static boolean noExhaustion(Player p){return p instanceof ServerPlayer server&&enabled(server.getServer())&&get(server.getServer()).flags(p.getUUID()).getBoolean("exhaustion");}
  public static boolean mayRequest(boolean enabled,boolean moderator,boolean self,boolean grant,int action){
-  if(!enabled)return false;
   if(action==OPEN)return true;
+  if(!enabled)return false;
   if(action>=0&&action<=18||action==TELEPORT_TO||action==TELEPORT_HERE)return moderator||grant&&(action==TELEPORT_TO||action==TELEPORT_HERE);
   return action>=100&&action<=112&&(moderator||self&&grant&&(action==107||action==108||action==109));
  }
@@ -105,8 +105,7 @@ public final class HostOptions extends SavedData {
  }
  public CompoundTag snapshot(ServerPlayer viewer){
   MinecraftServer server=viewer.getServer();CompoundTag tag=new CompoundTag();tag.putBoolean("enabled",enabled(server));
-  if(!enabled(server))return tag;
-  tag.putBoolean("owner",owner(viewer));tag.putBoolean("admin",moderator(viewer));tag.putUUID("viewer",viewer.getUUID());
+  tag.putBoolean("owner",owner(viewer));tag.putBoolean("admin",enabled(server)&&moderator(viewer));tag.putUUID("viewer",viewer.getUUID());
   for(int i=0;i<RULES.length;i++)if(RULES[i]!=null)tag.putBoolean("rule"+i,server.getGameRules().getBoolean(RULES[i]));
   tag.putBoolean("rule1",tnt);tag.putBoolean("rule18",server.getGameRules().getBoolean(GameRules.RULE_DO_IMMEDIATE_RESPAWN));
   tag.putInt("difficulty",server.getWorldData().getDifficulty().getId());tag.putInt("mode",server.getDefaultGameType().getId());

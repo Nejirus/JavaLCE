@@ -15,6 +15,7 @@ import net.minecraft.world.item.*;
 
 /** PS4 CraftingMenu1080: twelve horizontal families and the original vertical variant selector. */
 public final class ConsoleCraftingScreen extends ConsoleContainerScreen implements ControllerScreen {
+  private final Ps4MenuInputFocus inputFocus=new Ps4MenuInputFocus();
   private final ConsoleContainer container;
   private Ps4CraftingArt art;
   private List<ConsoleRecipeGroups.Group> groups=List.of();
@@ -131,12 +132,12 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen implemen
           (r.x()-art.x())/art.scale()-19,(r.y()-art.y())/art.scale()-(three?153:71));
       if(three) {
         var previous=g.recipes.get(Math.floorMod(index-1,g.recipes.size()));
-        art.slot(previous.output,new Ps4CraftingArt.Rect(r.x(),r.y()-r.h(),r.w(),r.h()),false,!available(previous),false);
+        art.selector(previous.output,new Ps4CraftingArt.Rect(r.x(),r.y()-r.h(),r.w(),r.h()),false,!available(previous));
       }
       var next=g.recipes.get((index+1)%g.recipes.size());
-      art.slot(next.output,new Ps4CraftingArt.Rect(r.x(),r.y()+r.h(),r.w(),r.h()),false,!available(next),false);
+      art.selector(next.output,new Ps4CraftingArt.Rect(r.x(),r.y()+r.h(),r.w(),r.h()),false,!available(next));
     }
-    var e=g.recipes.get(index);art.slot(e.output,r,i==selected,!available(e),false);
+    var e=g.recipes.get(index);art.selector(e.output,r,i==selected,!available(e));
   }
   private void drawGrid() {
     int size=container.table?3:2;
@@ -158,7 +159,7 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen implemen
     for(int i=0;i<cells.size();i++)art.slot(cells.get(i),new Ps4CraftingArt.Rect(
         r.x()+i%size*r.w()/size,r.y()+i/size*r.h()/size,r.w()/size,r.h()/size),false,missing[i]);
     art.sprite("Arrow_Small_Off",290,564);
-    art.slot(e==null?ItemStack.EMPTY:e.output,art.control("CraftingOutput"),false,false);
+    art.slot(e==null?ItemStack.EMPTY:e.output,art.control("CraftingOutput"),false,e!=null&&!available(e));
   }
   @Override protected void drawGuiContainerBackgroundLayer(float partial,int mx,int my) {
     tabs(false);art.panels();tabs(true);
@@ -185,9 +186,18 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen implemen
   @Override protected void drawGuiContainerForegroundLayer(int x,int y){}
   @Override public void drawScreen(int x,int y,float partial) {
     drawDefaultBackground();super.drawScreen(x,y,partial);
-    if(stone())ConsoleTheme.footer(width,height,"cross",Ps4CraftingArt.label("5f116e91"),"triangle",Ps4UiArt.text(showAll?"21ae8965":"2fddc05c"),"circle",Ps4CraftingArt.label("ded2ef45"),"square",Ps4CraftingArt.label(Ps4CraftingInformation.prompt(information)));
-    else ConsoleTheme.footer(width,height,"cross",Ps4CraftingArt.label("5f116e91"),"circle",Ps4CraftingArt.label("ded2ef45"),
-        "triangle",Ps4UiArt.text(showAll?"21ae8965":"2fddc05c"),"square",Ps4CraftingArt.label(Ps4CraftingInformation.prompt(information)),"left_bumper","","right_bumper",Ps4CraftingArt.label("06974812"),"left_trigger","","right_trigger",Ps4CraftingArt.label("f73b4f2d"));
+    inputFocus.observe(x,y);
+    var e=entry();boolean focus=inputFocus.focused(ControllerCursor.active(),
+        e!=null&&(selector(selected).contains(x,y)||art.control("CraftingOutput").contains(x,y)));
+    var actions=Ps4CraftingPrompts.actions(focus,e!=null,e!=null&&available(e));
+    List<String> prompts=new ArrayList<>();
+    if(actions.create())Collections.addAll(prompts,"cross",Ps4CraftingArt.label("5f116e91"));
+    Collections.addAll(prompts,"circle",Ps4CraftingArt.label("ded2ef45"),
+        "triangle",Ps4UiArt.text(showAll?"21ae8965":"2fddc05c"));
+    if(actions.information())Collections.addAll(prompts,"square",Ps4CraftingArt.label(Ps4CraftingInformation.prompt(information)));
+    if(!stone())Collections.addAll(prompts,"left_bumper","","right_bumper",Ps4CraftingArt.label("06974812"),
+        "left_trigger","","right_trigger",Ps4CraftingArt.label("f73b4f2d"));
+    ConsoleTheme.footer(width,height,prompts.toArray(String[]::new));
   }
   @Override public void updateScreen() {
     ticks++;
@@ -202,6 +212,7 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen implemen
     else if(repeater.repeat(held,e.key,ticks))LegacyConsole.NETWORK.sendToServer(new CraftRequest(container.containerId,e.key,1));
   }
   @Override protected void mouseClicked(int x,int y,int button)throws IOException {
+    inputFocus.mouse();
     for(GuiButton b:buttonList)if(x>=b.xPosition&&y>=b.yPosition&&x<b.xPosition+b.width&&y<b.yPosition+b.height) {
       if(button==0)actionPerformed(b);else if(button==1&&b.id==0)craft(64);return;
     }
@@ -212,6 +223,7 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen implemen
   }
   @Override public void handleMouseInput()throws IOException{super.handleMouseInput();int wheel=Mouse.getEventDWheel();if(wheel!=0)variant(wheel>0?-1:1);}
   @Override protected void keyTyped(char c,int key)throws IOException {
+    inputFocus.keyboard();
     if(key==Keyboard.KEY_RETURN)craft(1);
     else if(key==Keyboard.KEY_O)toggleRecipes();
     else if(key==Keyboard.KEY_X)cycleInformation();
