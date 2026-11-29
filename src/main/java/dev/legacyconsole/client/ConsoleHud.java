@@ -21,12 +21,14 @@ public final class ConsoleHud {
           RenderGameOverlayEvent.ElementType.JUMPBAR,
               RenderGameOverlayEvent.ElementType.EXPERIENCE);
   private boolean tooltips, tooltipsSuppressed, originalHud;
-  private static final java.lang.reflect.Method TOOL =
-      net.minecraftforge.fml.relauncher.ReflectionHelper.findMethod(
-          net.minecraftforge.client.GuiIngameForge.class,
-          "renderToolHighlight",
-          "renderToolHighlight",
-          net.minecraft.client.gui.ScaledResolution.class);
+  private final dev.legacyconsole.client.ui.Ps4ItemInformation information =
+      new dev.legacyconsole.client.ui.Ps4ItemInformation();
+
+  @SubscribeEvent
+  public void tick(net.minecraftforge.fml.common.gameevent.TickEvent.ClientTickEvent event) {
+    information.tick(event);
+  }
+
   private final EnumSet<RenderGameOverlayEvent.ElementType> pushed =
       EnumSet.noneOf(RenderGameOverlayEvent.ElementType.class);
 
@@ -50,9 +52,13 @@ public final class ConsoleHud {
       Minecraft.getMinecraft().gameSettings.heldItemTooltips = false;
       tooltipsSuppressed = true;
     }
+    if (ClientConfig.consoleHud && e.getType() == RenderGameOverlayEvent.ElementType.POTION_ICONS) {
+      e.setCanceled(true);
+      return;
+    }
     if (ClientConfig.consoleHud
-        && e.getType()==RenderGameOverlayEvent.ElementType.CROSSHAIRS
-        && (Minecraft.getMinecraft().currentScreen!=null
+        && e.getType() == RenderGameOverlayEvent.ElementType.CROSSHAIRS
+        && (Minecraft.getMinecraft().currentScreen != null
             || originalHud && !Minecraft.getMinecraft().gameSettings.showDebugInfo)) {
       e.setCanceled(true);
       return;
@@ -65,11 +71,11 @@ public final class ConsoleHud {
     }
     if (ClientConfig.consoleHud && BOTTOM.contains(e.getType()) && !e.isCanceled()) {
       GlStateManager.pushMatrix();
-      float factor=LceHudLayout.factor(ClientConfig.hudSize);
-      float cx=e.getResolution().getScaledWidth()/2f,cy=e.getResolution().getScaledHeight();
-      GlStateManager.translate(cx,cy-(20+ClientConfig.hudLift),0);
-      GlStateManager.scale(factor,factor,1);
-      GlStateManager.translate(-cx,-cy,0);
+      float factor = LceHudLayout.factor(ClientConfig.hudSize);
+      float cx = e.getResolution().getScaledWidth() / 2f, cy = e.getResolution().getScaledHeight();
+      GlStateManager.translate(cx, cy - (20 + ClientConfig.hudLift), 0);
+      GlStateManager.scale(factor, factor, 1);
+      GlStateManager.translate(-cx, -cy, 0);
       pushed.add(e.getType());
     }
   }
@@ -83,28 +89,9 @@ public final class ConsoleHud {
       tooltipsSuppressed = false;
       if (originalHud && mc.currentScreen == null && !mc.gameSettings.hideGUI)
         LceHudRenderer.render(e.getResolution(), e.getPartialTicks());
-      if (tooltips && mc.currentScreen == null) {
-        GlStateManager.pushMatrix();
-        float offset = -(20 + ClientConfig.hudLift);
-        if (originalHud) {
-          float target =
-              LceHudRenderer.layout(e.getResolution()).rootY
-                  + (mc.playerController.shouldDrawHUD() ? -16 : 11)
-                      * LceHudRenderer.layout(e.getResolution()).factor;
-          offset =
-              target
-                  - (e.getResolution().getScaledHeight()
-                      - (mc.playerController.shouldDrawHUD() ? 59 : 45));
-        }
-        GlStateManager.translate(0, offset, 0);
-        try {
-          TOOL.invoke(mc.ingameGUI, e.getResolution());
-        } catch (ReflectiveOperationException error) {
-          dev.legacyconsole.LegacyConsole.log.warn("Cannot render held item label", error);
-        } finally {
-          GlStateManager.popMatrix();
-        }
-      }
+      information.hotbar(e.getPartialTicks());
+      dev.legacyconsole.client.ui.Ps4Effects.hud(
+          e.getResolution().getScaledWidth(), e.getResolution().getScaledHeight());
     }
   }
 

@@ -1,3 +1,40 @@
+# Legacy Console 1.13.0 validation
+
+**302 automated tests pass** on Java 8 and Forge 13.20.1.2588. New coverage
+ports the source information-layout and horse-navigation fixtures, checks all
+HUD presets and display profiles, and verifies selected-item identity, subtype,
+name, enchantment, count and durability behavior. Source stick-click placement
+and Xbox 360 glyph sizing are checked. Loading hooks, including the native
+server-wait replacement and full-frame rendering scope, pass bytecode stack
+verification. Existing world-generation and menu tests remain in the suite.
+
+The production client uses Forge 13.20.1.2588, Java 8, OptiFine 1.11.2 HD U G5,
+shaders OFF and the supplied LCE Look 1.1.3. The HUD matrix covers on-foot,
+horse, donkey and mule states at all three HUD sizes and six framebuffers:
+1280x720, 1920x1080, 2560x1440, 3840x2160, 1440x1080 (4:3) and 3024x1964.
+Native checks exercise equipment and cargo transactions, riding inventory,
+jump charging/release, dismounting, and popup expiry without resets on wear.
+Loading timing is observed through the native renderer during actual Classic /
+Small Biomes / seed `TNT` creation. Fixed-time panorama comparisons check exact
+RGB agreement under neutral versus world fog, lighting, lightmap and sRGB
+state, including LCE Look. The report records the measured results.
+
+`HUD-RIDING-1130-REFERENCE.json` pins the 1.17.1 source commit, code/asset hashes
+and 1.11.2 adaptations. Final results, the tested production-JAR hash and
+representative captures are in `docs/validation/1.13.0`. The optional fixture
+in `tools/integration/hud-riding-qa` is excluded from production. Its private
+poll shim supplies button states to the real controller tick; the production
+control decisions, native key processing, menus and server transactions run
+unchanged. It waits for the normal menu cooldown before sending a new press.
+
+These are software OpenGL framebuffer checks on Linux, with simulated
+controller input. Physical PS4, controller, 4K and Retina hardware and remote
+multiplayer are unverified. Popup time is held during layout captures only;
+separate live ticks check expiry and wear behavior. The earlier 1.12.1 world,
+menu, loading-message and pause-background validation remains documented below.
+
+## Earlier release validation
+
 # Legacy Console 1.12.1 validation
 
 **286 automated tests pass** on Java 8 and Forge 13.20.1.2588. New regression

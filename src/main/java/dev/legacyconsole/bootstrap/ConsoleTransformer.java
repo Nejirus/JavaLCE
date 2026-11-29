@@ -62,6 +62,36 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
       if (loadingRenderer && matches(method, "setLoadingProgress", "func_73718_a")) {
+        method.instructions.insert(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/client/loading/ConsoleLoading",
+                "beginFrame",
+                "()V",
+                false));
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == RETURN)
+            method.instructions.insertBefore(
+                insn,
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/client/loading/ConsoleLoading",
+                    "endFrame",
+                    "()V",
+                    false));
+        changed = true;
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof LdcInsnNode && Long.valueOf(100L).equals(((LdcInsnNode) insn).cst)) {
+            method.instructions.set(
+                insn,
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/client/loading/ConsoleLoading",
+                    "frameInterval",
+                    "()J",
+                    false));
+            changed = true;
+          }
         for (AbstractInsnNode insn : method.instructions.toArray())
           if (insn instanceof MethodInsnNode) {
             MethodInsnNode invoke = (MethodInsnNode) insn;
@@ -93,6 +123,21 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
                       "(ZLnet/minecraft/client/LoadingScreenRenderer;I)Z",
                       false));
               method.instructions.insert(invoke, state);
+              changed = true;
+            }
+          }
+      }
+      if (minecraft
+          && (matches(method, "launchIntegratedServer", "func_71371_a")
+              || matches(method, "loadWorld", "func_71353_a"))) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode call = (MethodInsnNode) insn;
+            if (call.owner.equals("java/lang/Thread")
+                && call.name.equals("sleep")
+                && call.desc.equals("(J)V")) {
+              call.owner = "dev/legacyconsole/client/loading/ConsoleLoading";
+              call.name = "waitForServer";
               changed = true;
             }
           }

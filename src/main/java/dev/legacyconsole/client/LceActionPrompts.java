@@ -129,6 +129,14 @@ public final class LceActionPrompts {
           || block instanceof BlockEnderChest
           || block instanceof BlockShulkerBox) use = label("OPEN");
     }
+    if (player.getRidingEntity() instanceof AbstractHorse) {
+      result.add("right_stick_button");
+      result.add("Dismount");
+      if (((AbstractHorse) player.getRidingEntity()).canJump()) {
+        result.add("cross");
+        result.add("Jump");
+      }
+    }
     if (use != null) {
       result.add("left_trigger");
       result.add(use);

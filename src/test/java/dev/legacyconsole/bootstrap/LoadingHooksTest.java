@@ -121,6 +121,39 @@ public class LoadingHooksTest {
     assertEquals(returns, ends);
   }
 
+  @Test
+  public void nativeWaitLoopPumpsFramesAndProgressGateUsesTheConsoleInterval() throws Exception {
+    ClassNode mc = transformed("net.minecraft.client.Minecraft");
+    int waits = 0;
+    for (MethodNode m : mc.methods)
+      if (m.name.equals("launchIntegratedServer") || m.name.equals("func_71371_a"))
+        for (AbstractInsnNode n : m.instructions.toArray())
+          if (n instanceof MethodInsnNode) {
+            MethodInsnNode c = (MethodInsnNode) n;
+            if (c.owner.equals(OWNER) && c.name.equals("waitForServer")) waits++;
+            assertFalse(c.owner.equals("java/lang/Thread") && c.name.equals("sleep"));
+          }
+    assertTrue(waits > 0);
+    ClassNode loading = transformed("net.minecraft.client.LoadingScreenRenderer");
+    int intervals = 0, begins = 0, ends = 0, returns = 0;
+    for (MethodNode m : loading.methods)
+      if (m.name.equals("setLoadingProgress") || m.name.equals("func_73718_a"))
+        for (AbstractInsnNode n : m.instructions.toArray()) {
+          if (n.getOpcode() == Opcodes.RETURN) returns++;
+          if (n instanceof MethodInsnNode) {
+            MethodInsnNode c = (MethodInsnNode) n;
+            if (c.owner.equals(OWNER)) {
+              if (c.name.equals("frameInterval")) intervals++;
+              if (c.name.equals("beginFrame")) begins++;
+              if (c.name.equals("endFrame")) ends++;
+            }
+          }
+        }
+    assertEquals(1, intervals);
+    assertEquals(1, begins);
+    assertEquals(returns, ends);
+  }
+
   private ClassNode transformed(String name) throws Exception {
     byte[] original;
     try (InputStream in =

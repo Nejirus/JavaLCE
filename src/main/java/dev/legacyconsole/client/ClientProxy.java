@@ -212,6 +212,15 @@ public final class ClientProxy extends CommonProxy {
                   "field_146332_f")));
     else if (screen.getClass() == GuiContainerCreative.class)
       event.setGui(new ConsoleCreativeScreen(Minecraft.getMinecraft().player));
+    else if (screen.getClass() == GuiScreenHorseInventory.class)
+      event.setGui(
+          new Ps4HorseScreen(
+              (GuiScreenHorseInventory) screen,
+              ReflectionHelper.getPrivateValue(
+                  GuiScreenHorseInventory.class,
+                  (GuiScreenHorseInventory) screen,
+                  "horseEntity",
+                  "field_147034_x")));
     else if (screen.getClass() == GuiRepair.class)
       event.setGui(new Ps4AnvilScreen((GuiContainer) screen));
     else if (screen.getClass() == GuiEnchantment.class)

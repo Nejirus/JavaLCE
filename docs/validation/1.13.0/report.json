@@ -1,0 +1,780 @@
+{
+  "status": "passed",
+  "mod_version": "1.13.0",
+  "forge": "13.20.1.2588",
+  "optifine": "1.11.2 HD U G5",
+  "checks": {
+    "look_loaded": false,
+    "loading_frames": 260,
+    "loading_median_ms": 29,
+    "triangle_horse_inventory": true,
+    "native_saddle_and_armor": true,
+    "cross_jump_charge": 0.825,
+    "native_jump_height": 1.0981565388797492,
+    "panorama_mismatched_pixels": 0,
+    "r3_dismount_without_latched_crouch": true,
+    "native_donkey_cargo_transaction": true,
+    "native_mule_inventory": true,
+    "wear_did_not_restart_popup": true,
+    "lce_look_verified": true
+  },
+  "cases": [
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 0,
+      "mount": 0,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 1,
+      "mount": 0,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 2,
+      "mount": 0,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 0,
+      "mount": 0,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 1,
+      "mount": 0,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 2,
+      "mount": 0,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 0,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 0,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 0,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 0,
+      "factor": 0.6666667,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 0,
+      "factor": 1.0,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 0,
+      "factor": 1.3333334,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 0,
+      "mount": 0,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 1,
+      "mount": 0,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 2,
+      "mount": 0,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 0,
+      "mount": 0,
+      "factor": 0.6666667,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 1,
+      "mount": 0,
+      "factor": 1.0,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 2,
+      "mount": 0,
+      "factor": 1.3333334,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 0,
+      "mount": 1,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 1,
+      "mount": 1,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 2,
+      "mount": 1,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 0,
+      "mount": 1,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 1,
+      "mount": 1,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 2,
+      "mount": 1,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 1,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 1,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 1,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 1,
+      "factor": 0.6666667,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 1,
+      "factor": 1.0,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 1,
+      "factor": 1.3333334,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 0,
+      "mount": 1,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 1,
+      "mount": 1,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 2,
+      "mount": 1,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 0,
+      "mount": 1,
+      "factor": 0.6666667,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 1,
+      "mount": 1,
+      "factor": 1.0,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 2,
+      "mount": 1,
+      "factor": 1.3333334,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 0,
+      "mount": 2,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 1,
+      "mount": 2,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 2,
+      "mount": 2,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 0,
+      "mount": 2,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 1,
+      "mount": 2,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 2,
+      "mount": 2,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 2,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 2,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 2,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 2,
+      "factor": 0.6666667,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 2,
+      "factor": 1.0,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 2,
+      "factor": 1.3333334,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 0,
+      "mount": 2,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 1,
+      "mount": 2,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 2,
+      "mount": 2,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 0,
+      "mount": 2,
+      "factor": 0.6666667,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 1,
+      "mount": 2,
+      "factor": 1.0,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 2,
+      "mount": 2,
+      "factor": 1.3333334,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 0,
+      "mount": 3,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 1,
+      "mount": 3,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "hud_size": 2,
+      "mount": 3,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 0,
+      "mount": 3,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 1,
+      "mount": 3,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "hud_size": 2,
+      "mount": 3,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 3,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 3,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 3,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 0,
+      "mount": 3,
+      "factor": 0.6666667,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 1,
+      "mount": 3,
+      "factor": 1.0,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "hud_size": 2,
+      "mount": 3,
+      "factor": 1.3333334,
+      "popup_scale": 1.125
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 0,
+      "mount": 3,
+      "factor": 0.6666667,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 1,
+      "mount": 3,
+      "factor": 1.0,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "hud_size": 2,
+      "mount": 3,
+      "factor": 1.3333334,
+      "popup_scale": 1.0
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 0,
+      "mount": 3,
+      "factor": 0.6666667,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 1,
+      "mount": 3,
+      "factor": 1.0,
+      "popup_scale": 1.1812501
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "hud_size": 2,
+      "mount": 3,
+      "factor": 1.3333334,
+      "popup_scale": 1.1812501
+    }
+  ],
+  "captures": [
+    "horse-inventory-empty",
+    "horse-inventory-equipped",
+    "hud-0-1-0",
+    "hud-0-1-2",
+    "hud-1-1-0",
+    "hud-1-1-2",
+    "hud-1-3-2",
+    "hud-1-4-1",
+    "hud-2-1-0",
+    "hud-2-1-2",
+    "hud-3-1-0",
+    "hud-3-1-2",
+    "loading-panorama-color",
+    "donkey-inventory",
+    "mule-inventory",
+    "hud-with-look",
+    "loading-panorama-color"
+  ],
+  "limits": "Software GL framebuffer tests; simulated SDL input through a private poll shim. Physical PS4/Retina/controller hardware and remote multiplayer are unverified. Popup timer is held only for layout captures; separate live ticks verify expiry and durability behavior.",
+  "automated_tests": 302,
+  "automated_failures": 0,
+  "production_jar_sha256": "65c78f0e98c45cb5efe9ba4b0d6e1ad9f917cafdcf8ccd82639fbfb4c3080e98",
+  "java": "Temurin 8u514",
+  "renderer": "Mesa software OpenGL",
+  "native_hud_cases": 72,
+  "capture_events": 17,
+  "unique_capture_files": 16,
+  "retained_captures": [
+    "horse-inventory-equipped",
+    "hud-1-1-0",
+    "hud-1-1-2",
+    "hud-1-3-2",
+    "hud-with-look",
+    "loading-panorama-color"
+  ],
+  "capture_note": "Immediate inventory-open captures can precede the first menu draw; only the horse equipment capture after the transaction/render wait is retained as menu artwork. The fixed-time gamma capture is written in both shader modes; its retained file is the final LCE Look comparison. look_loaded is the final shader state after cleanup; lce_look_verified asserts the pack was loaded during testing."
+}

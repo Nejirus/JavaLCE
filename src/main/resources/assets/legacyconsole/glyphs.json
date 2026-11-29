@@ -218,17 +218,17 @@
       "right_stick_button": {
         "bounds": [
           0,
-          30,
+          32,
           0,
-          30
+          32
         ],
         "layers": [
           {
             "path": "lce/prompts/ps4/40",
             "x": 0,
             "y": 0,
-            "width": 30,
-            "height": 30
+            "width": 32,
+            "height": 32
           }
         ],
         "symbol": "ButtonRS"
@@ -552,16 +552,16 @@
       "right_stick_button": {
         "bounds": [
           0,
-          58,
+          48,
           0,
           48
         ],
         "layers": [
           {
-            "path": "lce/prompts/ps4_hd/252",
+            "path": "lce/prompts/ps4/40",
             "x": 0,
             "y": 0,
-            "width": 58,
+            "width": 48,
             "height": 48
           }
         ],
@@ -1761,228 +1761,228 @@
     "textInset": 2,
     "textGutter": 4,
     "glyphs": {
-      "triangle": {
+      "cross": {
         "bounds": [
           0.0,
-          38.0,
+          33.0,
           0.0,
-          38.0
+          33.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/71",
-            "x": 0,
-            "y": 0,
-            "width": 38.0,
-            "height": 38.0
-          },
-          {
-            "path": "lce/prompts/xbox360/72",
+            "path": "lce/prompts/xbox360/Legend_Button_Green_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 37.999420166015625,
-            "height": 37.999420166015625
+            "width": 33.0,
+            "height": 33.0
+          },
+          {
+            "path": "lce/prompts/xbox360/a_graphic",
+            "x": 9.5,
+            "y": 9.5,
+            "width": 15.0,
+            "height": 15.0
           }
         ],
-        "frame": "Button_Y"
+        "frame": "A_Button"
       },
       "circle": {
         "bounds": [
           0.0,
-          38.0,
+          33.0,
           0.0,
-          38.0
+          33.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/77",
+            "path": "lce/prompts/xbox360/Legend_Button_Red_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 38.0,
-            "height": 38.0
+            "width": 33.0,
+            "height": 33.0
           },
           {
-            "path": "lce/prompts/xbox360/69",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 37.999420166015625,
-            "height": 37.999420166015625
+            "path": "lce/prompts/xbox360/b_graphic",
+            "x": 9.5,
+            "y": 9.5,
+            "width": 15.0,
+            "height": 15.0
           }
         ],
-        "frame": "Button_B"
+        "frame": "B_Button"
       },
       "square": {
         "bounds": [
           0.0,
-          38.0,
+          33.0,
           0.0,
-          38.0
+          33.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/79",
+            "path": "lce/prompts/xbox360/Legend_Button_Blu_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 38.0,
-            "height": 38.0
+            "width": 33.0,
+            "height": 33.0
           },
           {
-            "path": "lce/prompts/xbox360/81",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 37.999420166015625,
-            "height": 37.999420166015625
+            "path": "lce/prompts/xbox360/x_graphic",
+            "x": 9.6,
+            "y": 9.5,
+            "width": 15.0,
+            "height": 15.0
           }
         ],
-        "frame": "Button_X"
+        "frame": "X_Button"
       },
-      "cross": {
+      "triangle": {
         "bounds": [
           0.0,
-          38.0,
+          33.0,
           0.0,
-          38.0
+          33.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/86",
+            "path": "lce/prompts/xbox360/Legend_Button_Yello_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 38.0,
-            "height": 38.0
+            "width": 33.0,
+            "height": 33.0
           },
           {
-            "path": "lce/prompts/xbox360/65",
-            "x": 0,
-            "y": 0,
-            "width": 38.0,
-            "height": 38.0
+            "path": "lce/prompts/xbox360/y_graphic",
+            "x": 9.46,
+            "y": 9.5,
+            "width": 15.0,
+            "height": 15.0
           }
         ],
-        "frame": "Button_A"
+        "frame": "Y_Button"
       },
       "left_bumper": {
         "bounds": [
           0.0,
           49.0,
-          0.0,
-          45.0
+          -3.0,
+          42.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/91",
+            "path": "lce/prompts/xbox360/ButtonLeftBumper_TT",
             "x": 0.0,
-            "y": 0.0,
+            "y": -3.0,
             "width": 49.0,
             "height": 45.0
           }
         ],
-        "frame": "Button_LeftBumper"
+        "frame": "LB_Button"
       },
       "right_bumper": {
         "bounds": [
           0.0,
           49.0,
-          0.0,
-          45.0
+          -3.0,
+          42.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/94",
+            "path": "lce/prompts/xbox360/ButtonRightBumper_TT",
             "x": 0.0,
-            "y": 0.0,
+            "y": -3.0,
             "width": 49.0,
             "height": 45.0
           }
         ],
-        "frame": "Button_RightBumper"
+        "frame": "RB_Button"
       },
       "left_trigger": {
         "bounds": [
           0.0,
           37.0,
-          0.0,
-          45.0
+          -3.0,
+          42.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/97",
+            "path": "lce/prompts/xbox360/ButtonLeftTrigger_TT",
             "x": 0.0,
-            "y": 0.0,
+            "y": -3.0,
             "width": 37.0,
             "height": 45.0
           }
         ],
-        "frame": "Button_LeftTrigger"
+        "frame": "LTrigger"
       },
       "right_trigger": {
         "bounds": [
           0.0,
           37.0,
-          0.0,
-          45.0
+          -3.0,
+          42.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/100",
+            "path": "lce/prompts/xbox360/ButtonRightTrigger_TT",
             "x": 0.0,
-            "y": 0.0,
+            "y": -3.0,
             "width": 37.0,
             "height": 45.0
           }
         ],
-        "frame": "Button_RightTrigger"
+        "frame": "RTrigger"
       },
       "left_stick": {
         "bounds": [
           0.0,
           58.0,
-          0.0,
-          50.0
+          -5.0,
+          43.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/103",
+            "path": "lce/prompts/xbox360/ButtonLeftStick_Navigate",
             "x": 0.0,
-            "y": 0.0,
+            "y": -5.0,
             "width": 58.0,
-            "height": 50.0
+            "height": 48.0
           }
         ],
-        "frame": "Button_LeftStick"
+        "frame": "LStick_Nav"
       },
       "left_stick_button": {
         "bounds": [
           0,
           67,
           0,
-          67
+          64
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/197",
+            "path": "lce/prompts/xbox360/ButtonLS",
             "x": 0,
             "y": 0,
             "width": 67,
-            "height": 67
+            "height": 64
           }
         ],
         "symbol": "ButtonLS"
       },
       "right_stick_button": {
         "bounds": [
-          0,
-          67,
-          0,
-          67
+          0.0,
+          34.546875,
+          0.0,
+          33.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/193",
-            "x": 0,
-            "y": 0,
-            "width": 67,
-            "height": 67
+            "path": "lce/prompts/xbox360/ButtonRS",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 34.546875,
+            "height": 33.0
           }
         ],
         "symbol": "ButtonRS"
@@ -1992,15 +1992,15 @@
           0,
           67,
           0,
-          67
+          64
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/195",
+            "path": "lce/prompts/xbox360/ButtonRightStick",
             "x": 0,
             "y": 0,
             "width": 67,
-            "height": 67
+            "height": 64
           }
         ],
         "symbol": "ButtonRightStick"
@@ -2014,7 +2014,7 @@
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/192",
+            "path": "lce/prompts/xbox360/ButtonStart",
             "x": 0,
             "y": 0,
             "width": 69,
@@ -2032,7 +2032,7 @@
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/207",
+            "path": "lce/prompts/xbox360/ButtonBack",
             "x": 0,
             "y": 0,
             "width": 69,
@@ -2044,17 +2044,17 @@
       "dpad_up": {
         "bounds": [
           0,
-          60,
+          64,
           0,
-          60
+          67
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/203",
+            "path": "lce/prompts/xbox360/ButtonDpadU",
             "x": 0,
             "y": 0,
-            "width": 60,
-            "height": 60
+            "width": 64,
+            "height": 67
           }
         ],
         "symbol": "ButtonDpadU"
@@ -2062,17 +2062,17 @@
       "dpad_down": {
         "bounds": [
           0,
-          60,
+          64,
           0,
-          60
+          67
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/206",
+            "path": "lce/prompts/xbox360/ButtonDpadD",
             "x": 0,
             "y": 0,
-            "width": 60,
-            "height": 60
+            "width": 64,
+            "height": 67
           }
         ],
         "symbol": "ButtonDpadD"
@@ -2080,17 +2080,17 @@
       "dpad_left": {
         "bounds": [
           0,
-          60,
+          67,
           0,
-          60
+          64
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/205",
+            "path": "lce/prompts/xbox360/ButtonDpadL",
             "x": 0,
             "y": 0,
-            "width": 60,
-            "height": 60
+            "width": 67,
+            "height": 64
           }
         ],
         "symbol": "ButtonDpadL"
@@ -2098,17 +2098,17 @@
       "dpad_right": {
         "bounds": [
           0,
-          60,
+          67,
           0,
-          60
+          64
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360/204",
+            "path": "lce/prompts/xbox360/ButtonDpadR",
             "x": 0,
             "y": 0,
-            "width": 60,
-            "height": 60
+            "width": 67,
+            "height": 64
           }
         ],
         "symbol": "ButtonDpadR"
@@ -2123,354 +2123,354 @@
     "textInset": 2,
     "textGutter": 4,
     "glyphs": {
-      "triangle": {
+      "cross": {
         "bounds": [
           0.0,
-          58.0,
+          49.5,
           0.0,
-          58.0
+          49.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/146",
-            "x": 0,
-            "y": 0,
-            "width": 58.0,
-            "height": 58.0
-          },
-          {
-            "path": "lce/prompts/xbox360_hd/147",
+            "path": "lce/prompts/xbox360/Legend_Button_Green_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "width": 49.5,
+            "height": 49.5
+          },
+          {
+            "path": "lce/prompts/xbox360/a_graphic",
+            "x": 14.25,
+            "y": 14.25,
+            "width": 22.5,
+            "height": 22.5
           }
         ],
-        "frame": "Button_Y"
+        "frame": "A_Button"
       },
       "circle": {
         "bounds": [
           0.0,
-          58.0,
+          49.5,
           0.0,
-          58.0
+          49.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/150",
+            "path": "lce/prompts/xbox360/Legend_Button_Red_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "width": 49.5,
+            "height": 49.5
           },
           {
-            "path": "lce/prompts/xbox360_hd/143",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 57.999114990234375,
-            "height": 57.999114990234375
+            "path": "lce/prompts/xbox360/b_graphic",
+            "x": 14.25,
+            "y": 14.25,
+            "width": 22.5,
+            "height": 22.5
           }
         ],
-        "frame": "Button_B"
+        "frame": "B_Button"
       },
       "square": {
         "bounds": [
           0.0,
-          58.0,
+          49.5,
           0.0,
-          58.0
+          49.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/152",
+            "path": "lce/prompts/xbox360/Legend_Button_Blu_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "width": 49.5,
+            "height": 49.5
           },
           {
-            "path": "lce/prompts/xbox360_hd/154",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 57.999114990234375,
-            "height": 57.999114990234375
+            "path": "lce/prompts/xbox360/x_graphic",
+            "x": 14.399999999999999,
+            "y": 14.25,
+            "width": 22.5,
+            "height": 22.5
           }
         ],
-        "frame": "Button_X"
+        "frame": "X_Button"
       },
-      "cross": {
+      "triangle": {
         "bounds": [
           0.0,
-          58.0,
+          49.5,
           0.0,
-          58.0
+          49.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/159",
+            "path": "lce/prompts/xbox360/Legend_Button_Yello_Normal",
             "x": 0.0,
             "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "width": 49.5,
+            "height": 49.5
           },
           {
-            "path": "lce/prompts/xbox360_hd/139",
-            "x": 0,
-            "y": 0,
-            "width": 58.0,
-            "height": 58.0
+            "path": "lce/prompts/xbox360/y_graphic",
+            "x": 14.190000000000001,
+            "y": 14.25,
+            "width": 22.5,
+            "height": 22.5
           }
         ],
-        "frame": "Button_A"
+        "frame": "Y_Button"
       },
       "left_bumper": {
         "bounds": [
           0.0,
-          58.0,
-          0.0,
-          58.0
+          73.5,
+          -4.5,
+          63.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/164",
+            "path": "lce/prompts/xbox360/ButtonLeftBumper_TT",
             "x": 0.0,
-            "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "y": -4.5,
+            "width": 73.5,
+            "height": 67.5
           }
         ],
-        "frame": "Button_LeftBumper"
+        "frame": "LB_Button"
       },
       "right_bumper": {
         "bounds": [
           0.0,
-          58.0,
-          0.0,
-          58.0
+          73.5,
+          -4.5,
+          63.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/167",
+            "path": "lce/prompts/xbox360/ButtonRightBumper_TT",
             "x": 0.0,
-            "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "y": -4.5,
+            "width": 73.5,
+            "height": 67.5
           }
         ],
-        "frame": "Button_RightBumper"
+        "frame": "RB_Button"
       },
       "left_trigger": {
         "bounds": [
           0.0,
-          58.0,
-          0.0,
-          58.0
+          55.5,
+          -4.5,
+          63.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/170",
+            "path": "lce/prompts/xbox360/ButtonLeftTrigger_TT",
             "x": 0.0,
-            "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "y": -4.5,
+            "width": 55.5,
+            "height": 67.5
           }
         ],
-        "frame": "Button_LeftTrigger"
+        "frame": "LTrigger"
       },
       "right_trigger": {
         "bounds": [
           0.0,
-          58.0,
-          0.0,
-          58.0
+          55.5,
+          -4.5,
+          63.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/173",
+            "path": "lce/prompts/xbox360/ButtonRightTrigger_TT",
             "x": 0.0,
-            "y": 0.0,
-            "width": 58.0,
-            "height": 58.0
+            "y": -4.5,
+            "width": 55.5,
+            "height": 67.5
           }
         ],
-        "frame": "Button_RightTrigger"
+        "frame": "RTrigger"
       },
       "left_stick": {
         "bounds": [
           0.0,
-          74.0,
-          -6.0,
-          58.0
+          87.0,
+          -7.5,
+          64.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/176",
+            "path": "lce/prompts/xbox360/ButtonLeftStick_Navigate",
             "x": 0.0,
-            "y": -6.0,
-            "width": 74.0,
-            "height": 64.0
+            "y": -7.5,
+            "width": 87.0,
+            "height": 72.0
           }
         ],
-        "frame": "Button_LeftStick"
+        "frame": "LStick_Nav"
       },
       "left_stick_button": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          100.5,
+          0.0,
+          96.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/192",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonLS",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 100.5,
+            "height": 96.0
           }
         ],
         "symbol": "ButtonLS"
       },
       "right_stick_button": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          51.8203125,
+          0.0,
+          49.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/188",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonRS",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 51.8203125,
+            "height": 49.5
           }
         ],
         "symbol": "ButtonRS"
       },
       "right_stick": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          100.5,
+          0.0,
+          96.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/190",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonRightStick",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 100.5,
+            "height": 96.0
           }
         ],
         "symbol": "ButtonRightStick"
       },
       "start_button": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          103.5,
+          0.0,
+          96.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/187",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonStart",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 103.5,
+            "height": 96.0
           }
         ],
         "symbol": "ButtonStart"
       },
       "back_button": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          103.5,
+          0.0,
+          96.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/202",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonBack",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 103.5,
+            "height": 96.0
           }
         ],
         "symbol": "ButtonBack"
       },
       "dpad_up": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          96.0,
+          0.0,
+          100.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/198",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonDpadU",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 96.0,
+            "height": 100.5
           }
         ],
         "symbol": "ButtonDpadU"
       },
       "dpad_down": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          96.0,
+          0.0,
+          100.5
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/201",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonDpadD",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 96.0,
+            "height": 100.5
           }
         ],
         "symbol": "ButtonDpadD"
       },
       "dpad_left": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          100.5,
+          0.0,
+          96.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/200",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonDpadL",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 100.5,
+            "height": 96.0
           }
         ],
         "symbol": "ButtonDpadL"
       },
       "dpad_right": {
         "bounds": [
-          0,
-          45,
-          0,
-          45
+          0.0,
+          100.5,
+          0.0,
+          96.0
         ],
         "layers": [
           {
-            "path": "lce/prompts/xbox360_hd/199",
-            "x": 0,
-            "y": 0,
-            "width": 45,
-            "height": 45
+            "path": "lce/prompts/xbox360/ButtonDpadR",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 100.5,
+            "height": 96.0
           }
         ],
         "symbol": "ButtonDpadR"

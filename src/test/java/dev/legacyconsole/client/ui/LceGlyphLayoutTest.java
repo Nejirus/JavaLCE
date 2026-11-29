@@ -37,24 +37,39 @@ public class LceGlyphLayoutTest {
   @Test
   public void reference720CoordinatesMatchTheSourceSafeZoneAndCommonBaseline() {
     LceGlyphLayout.Family sd = LceGlyphLayout.family("ps4", 720);
-    List<LceGlyphLayout.Prompt> prompts = LceGlyphLayout.footer(
-        sd, 640, 360, s -> s.length() * 4, "cross", "Select");
+    List<LceGlyphLayout.Prompt> prompts =
+        LceGlyphLayout.footer(sd, 640, 360, s -> s.length() * 4, "cross", "Select");
     LceGlyphLayout.Prompt p = prompts.get(0);
     assertEquals(64, p.x * 2, 0); // UIComponent_Tooltips: 5% of 1280.
     assertEquals(646, p.y * 2, 0); // 720 - 36 safe zone - 38 A/label getRect bottom.
     assertEquals(98, p.textX * 2, 0); // 64 + 32 normal symbol + 2 TextField inset.
     assertEquals(660, (p.textY + LcePromptFont.INSTANCE.ink("Select")[2]) * 2, 0);
     assertEquals(100, (p.textX + LcePromptFont.INSTANCE.ink("Select")[0]) * 2, 0);
-    assertEquals(p.y, LceGlyphLayout.footer(sd, 640, 360, s -> 0,
-        "left_trigger", "Use").get(0).y, 0); // Hidden A still supplies the baseline.
+    assertEquals(
+        p.y,
+        LceGlyphLayout.footer(sd, 640, 360, s -> 0, "left_trigger", "Use").get(0).y,
+        0); // Hidden A still supplies the baseline.
   }
 
   @Test
   public void actionsUseTheSourceOrderAndAdvanceByTheirActualWidthsAndTwoSpaces() {
     LceGlyphLayout.Family f = LceGlyphLayout.family("ps4", 720);
-    List<LceGlyphLayout.Prompt> p = LceGlyphLayout.footer(f, 640, 360,
-        s -> s.length() * 4, "right_bumper", "Change Group", "square", "Craft All",
-        "left_bumper", "", "circle", "Back", "cross", "Craft");
+    List<LceGlyphLayout.Prompt> p =
+        LceGlyphLayout.footer(
+            f,
+            640,
+            360,
+            s -> s.length() * 4,
+            "right_bumper",
+            "Change Group",
+            "square",
+            "Craft All",
+            "left_bumper",
+            "",
+            "circle",
+            "Back",
+            "cross",
+            "Craft");
     assertEquals("cross", p.get(0).glyph);
     assertEquals("circle", p.get(1).glyph);
     assertEquals("square", p.get(2).glyph);
@@ -76,12 +91,17 @@ public class LceGlyphLayoutTest {
           assertTrue(glyph.bounds[3] > glyph.bounds[2]);
           assertTrue(glyph.layers.length > 0);
           for (LceGlyphLayout.Layer layer : glyph.layers) {
-            BufferedImage bitmap = ImageIO.read(getClass().getResourceAsStream(
-                "/assets/legacyconsole/textures/" + layer.path + ".png"));
+            BufferedImage bitmap =
+                ImageIO.read(
+                    getClass()
+                        .getResourceAsStream(
+                            "/assets/legacyconsole/textures/" + layer.path + ".png"));
             assertNotNull(bitmap);
             assertTrue(layer.width > 0 && layer.height > 0);
-            assertEquals(bitmap.getWidth() / (double) bitmap.getHeight(),
-                layer.width / (double) layer.height, .03);
+            assertEquals(
+                bitmap.getWidth() / (double) bitmap.getHeight(),
+                layer.width / (double) layer.height,
+                .03);
           }
         }
       }
@@ -93,9 +113,24 @@ public class LceGlyphLayoutTest {
     for (String name : new String[] {"ps4", "ps3", "xbox360", "xboxone"})
       for (int i = 0; i < heights.length; i++) {
         LceGlyphLayout.Family f = LceGlyphLayout.family(name, heights[i]);
-        List<LceGlyphLayout.Prompt> prompts = LceGlyphLayout.footer(f, 640, 360,
-            s -> s.length() * 4, "cross", "Craft", "circle", "Back", "square", "Craft All",
-            "triangle", "Craftable", "left_bumper", "", "right_bumper", "Change Group");
+        List<LceGlyphLayout.Prompt> prompts =
+            LceGlyphLayout.footer(
+                f,
+                640,
+                360,
+                s -> s.length() * 4,
+                "cross",
+                "Craft",
+                "circle",
+                "Back",
+                "square",
+                "Craft All",
+                "triangle",
+                "Craftable",
+                "left_bumper",
+                "",
+                "right_bumper",
+                "Change Group");
         assertTrue(prompts.get(prompts.size() - 1).nextX < 608);
         for (LceGlyphLayout.Prompt p : prompts)
           for (LceGlyphLayout.Layer l : f.glyph(p.glyph).layers) {
@@ -112,8 +147,10 @@ public class LceGlyphLayoutTest {
       // Embedded Mojangles7 uses half an em for space: 20px/2/2 or 30px/2/3.
       assertEquals(5, f.space, 0);
       assertEquals(37, f.labelWidth("Craft All", s -> s.length() * 4), 0);
-      assertEquals(10, f.width("cross", "", s -> 0)
-          - (f.glyph("cross").bounds[1] + f.textGutter) / f.units, 0);
+      assertEquals(
+          10,
+          f.width("cross", "", s -> 0) - (f.glyph("cross").bounds[1] + f.textGutter) / f.units,
+          0);
     }
   }
 
@@ -123,5 +160,45 @@ public class LceGlyphLayoutTest {
     assertSame(LceGlyphLayout.family("ps3", 720), f);
     assertArrayEquals(new float[] {-1, 31, 6, 38}, f.glyph("cross").bounds, .001f);
     assertEquals(2, f.units, 0);
+  }
+
+  @Test
+  public void ps4DismountUsesTheLceR3ArtworkAtFaceButtonHeight() {
+    for (int height : new int[] {720, 1080, 1440, 2160}) {
+      LceGlyphLayout.Family family = LceGlyphLayout.family("ps4", height);
+      List<LceGlyphLayout.Prompt> prompts =
+          LceGlyphLayout.footer(
+              family, 640, 360, String::length, "cross", "Jump", "right_stick_button", "Dismount");
+      LceGlyphLayout.Prompt jump = prompts.get(0);
+      LceGlyphLayout.Prompt dismount = prompts.get(1);
+      float[] cross = family.glyph(jump.glyph).bounds;
+      LceGlyphLayout.Layer r3 = family.glyph(dismount.glyph).layers[0];
+      assertEquals("lce/prompts/ps4/40", r3.path);
+      assertEquals(cross[3] - cross[2], r3.height, .001f);
+      assertEquals(jump.y + cross[2] / family.units, dismount.y + r3.y / family.units, .001f);
+    }
+  }
+
+  @Test
+  public void xbox360DismountMatchesTheFaceButtonRowAtBothScales() throws Exception {
+    BufferedImage bitmap =
+        ImageIO.read(
+            getClass()
+                .getResourceAsStream(
+                    "/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRS.png"));
+    for (int height : new int[] {720, 1080, 1440, 2160}) {
+      LceGlyphLayout.Family family = LceGlyphLayout.family("xbox360", height);
+      List<LceGlyphLayout.Prompt> prompts =
+          LceGlyphLayout.footer(
+              family, 640, 360, String::length, "cross", "Jump", "right_stick_button", "Dismount");
+      LceGlyphLayout.Prompt jump = prompts.get(0);
+      LceGlyphLayout.Prompt dismount = prompts.get(1);
+      float[] face = family.glyph(jump.glyph).bounds;
+      LceGlyphLayout.Layer rs = family.glyph(dismount.glyph).layers[0];
+      assertEquals("lce/prompts/xbox360/ButtonRS", rs.path);
+      assertEquals((face[3] - face[2]) / family.units, rs.height / family.units, .001f);
+      assertEquals(jump.y + face[2] / family.units, dismount.y + rs.y / family.units, .001f);
+      assertEquals((double) bitmap.getWidth() / bitmap.getHeight(), rs.width / rs.height, .001);
+    }
   }
 }

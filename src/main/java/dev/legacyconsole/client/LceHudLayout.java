@@ -9,21 +9,33 @@ public final class LceHudLayout {
     this(width, height, displayHeight, scale, extraLift, 1);
   }
 
-  public LceHudLayout(int width, int height, int displayHeight, int scale, int extraLift,
-      int size) {
+  public LceHudLayout(
+      int width, int height, int displayHeight, int scale, int extraLift, int size) {
     int index = Math.max(0, Math.min(2, size));
-    factor = factor(index);
+    // A manually enlarged Java GUI can be narrower than the source HUD preset.
+    // Keep the original preset when it fits, and fit its geometry inside LCE's 5% safe zone.
+    factor = Math.min(factor(index), width * .9f / WIDTH);
     float sourceHeight = displayHeight >= 1080 ? 1080 : 720;
-    float sourceY = (sourceHeight == 1080
-        ? new float[] {851, 775, 698} : new float[] {567, 516, 476.3f})[index];
-    rootY = (sourceY / sourceHeight - .05f) * height - extraLift;
+    float sourceY =
+        (sourceHeight == 1080 ? new float[] {851, 775, 698} : new float[] {567, 516, 476.3f})
+            [index];
+    rootY =
+        Math.min((sourceY / sourceHeight - .05f) * height, height * .95f - 73.5f * factor)
+            - extraLift;
     this.width = WIDTH * factor;
     x = (width - this.width) / 2f;
     hotbarY = rootY + 42 * factor;
   }
 
-  public float slotX(int slot) { return x + (slot * 30 + 4.5f) * factor; }
-  public float slotY() { return hotbarY + 4.5f * factor; }
+  public float slotX(int slot) {
+    return x + (slot * 30 + 4.5f) * factor;
+  }
 
-  public static float factor(int size) {return new float[]{2f/3,1,4f/3}[Math.max(0,Math.min(2,size))];}
+  public float slotY() {
+    return hotbarY + 4.5f * factor;
+  }
+
+  public static float factor(int size) {
+    return new float[] {2f / 3, 1, 4f / 3}[Math.max(0, Math.min(2, size))];
+  }
 }

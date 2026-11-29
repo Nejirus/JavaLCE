@@ -11,7 +11,7 @@ final class Ps4InventoryEffects {
     0, 15, 12, 3, 17, 14, 8, 4, 9, 16, 19, 10, 11, 2, 1, 5, 13, 18, 20, 22, 21, 24, 25, 26, 27
   };
 
-  private static int nativeId(PotionEffect e) {
+  static int nativeId(PotionEffect e) {
     int id = Potion.getIdFromPotion(e.getPotion());
     for (int i = 1; i < JAVA_IDS.length; i++) if (JAVA_IDS[i] == id) return i;
     return 30 + id;

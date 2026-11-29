@@ -1,0 +1,8 @@
+{
+  "tests": 302,
+  "failures": 0,
+  "suites": 77,
+  "build_log": "port1130-build3.log",
+  "command": "python3 /workspace/analysis1112/build.py -I /workspace/qa1112/hud.init.gradle qaJar build",
+  "production_jar_sha256": "65c78f0e98c45cb5efe9ba4b0d6e1ad9f917cafdcf8ccd82639fbfb4c3080e98"
+}

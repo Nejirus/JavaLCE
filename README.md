@@ -1,4 +1,4 @@
-# Legacy Console 1.12.1 — Minecraft 1.11.2
+# Legacy Console 1.13.0 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.12.1.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.13.0.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,22 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.13.0
+
+- Smooth loading-frame presentation over the existing PS4 panorama, with UI
+  colors isolated from world fog/lightmap/shader state. Native loading progress,
+  saving and completion remain in use; tip shuffling keeps the 1.17.1 logic.
+- Horse/donkey/mule inventory scenes, riding glyphs and native controls from
+  the 1.17.1 build: Cross to jump, Triangle for inventory and R3 to dismount.
+- Mounted horse health/jump widgets use the same HUD size as on foot. The
+  source HUD safe-zone fit, wither/air visibility and effect tiles are included.
+- Selected-item information uses the 1.17.1 source colors, sizing, fade and
+  selection rules. Mining wear does not restart the popup; additional lines
+  move it clear of the crosshair without shrinking its font with HUD size.
+
+See [release notes](RELEASE-1.13.0.md), [source/adaptation details](HUD-RIDING-1130-REFERENCE.json)
+and [validation](TESTING.md).
 
 ## What changed in 1.12.1
 

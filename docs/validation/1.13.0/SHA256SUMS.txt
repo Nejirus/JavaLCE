@@ -1,0 +1,1 @@
+65c78f0e98c45cb5efe9ba4b0d6e1ad9f917cafdcf8ccd82639fbfb4c3080e98  legacy-console-1.11.2-1.13.0.jar

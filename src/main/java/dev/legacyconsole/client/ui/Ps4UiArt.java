@@ -123,7 +123,7 @@ final class Ps4UiArt {
   }
 
   Ps4UiArt(String scene, int width, int height, float popupHeight) {
-    this.scene = DATA.scenes.get(scene);
+    this.scene = scene.equals("HorseInventoryMenu") ? Ps4Riding.DATA.scene : DATA.scenes.get(scene);
     Ps4UiScale.Layout layout;
     if (scene.equals("TutorialPopup"))
       layout =

@@ -76,6 +76,18 @@ public final class ConsoleLoading {
   private static Kind lastKind = Kind.NONE;
   private static long sceneStarted;
   private static boolean leaving, reloading;
+  private static int lastPercentage;
+  private static final java.util.Stack<ConsoleLoadingCanvas> canvases = new java.util.Stack<>();
+
+  public static void beginFrame() {
+    canvases.push(ready() ? new ConsoleLoadingCanvas() : null);
+  }
+
+  public static void endFrame() {
+    ConsoleLoadingCanvas canvas = canvases.pop();
+    if (canvas != null) canvas.close();
+  }
+
   private static long lastReloadFrame;
 
   private static boolean ready() {
@@ -108,6 +120,7 @@ public final class ConsoleLoading {
       LoadingScreenRenderer renderer,
       int percentage) {
     if (handled || !ready()) return handled;
+    lastPercentage = percentage;
     String header =
         ReflectionHelper.getPrivateValue(
             LoadingScreenRenderer.class, renderer, "currentlyDisplayedText", "field_73726_c");
@@ -141,6 +154,29 @@ public final class ConsoleLoading {
     leaving = incoming == null && Minecraft.getMinecraft().world != null;
   }
 
+  public static long frameInterval() {
+    return ready() ? 16L : 100L;
+  }
+
+  /** Keep native server-wait deadlines while drawing on Minecraft's owning GL thread. */
+  public static void waitForServer(long millis) throws InterruptedException {
+    Minecraft mc = Minecraft.getMinecraft();
+    if (!ready()
+        || !mc.isCallingFromMinecraftThread()
+        || lastKind == Kind.NONE
+        || mc.loadingScreen == null) {
+      Thread.sleep(millis);
+      return;
+    }
+    long deadline = System.nanoTime() + millis * 1_000_000L;
+    while (System.nanoTime() < deadline) {
+      mc.loadingScreen.setLoadingProgress(lastPercentage);
+      long remaining = (deadline - System.nanoTime()) / 1_000_000L;
+      if (remaining > 0) Thread.sleep(Math.min(frameInterval(), remaining));
+      else break;
+    }
+  }
+
   public static void beginRefresh() {
     if (!ready()) return;
     reloading = true;
@@ -158,7 +194,7 @@ public final class ConsoleLoading {
     Minecraft mc = Minecraft.getMinecraft();
     if (!mc.isCallingFromMinecraftThread() || mc.loadingScreen == null) return;
     long now = Minecraft.getSystemTime();
-    if (now - lastReloadFrame < 100) return;
+    if (now - lastReloadFrame < frameInterval()) return;
     lastReloadFrame = now;
     Iterator<ProgressManager.ProgressBar> bars = ProgressManager.barIterator();
     if (bars.hasNext()) {
@@ -279,12 +315,14 @@ public final class ConsoleLoading {
       else Tips.SEQUENCE.end();
     }
     int index = view.tips() ? Tips.SEQUENCE.current(now) : -1;
-    ConsoleLoadingView.draw(
-        width,
-        height,
-        view,
-        index < 0 || Tips.TEXT.isEmpty() ? "" : Tips.TEXT.get(index),
-        now - sceneStarted);
+    try (ConsoleLoadingCanvas canvas = canvases.empty() ? new ConsoleLoadingCanvas() : null) {
+      ConsoleLoadingView.draw(
+          width,
+          height,
+          view,
+          index < 0 || Tips.TEXT.isEmpty() ? "" : Tips.TEXT.get(index),
+          now - sceneStarted);
+    }
   }
 
   private static List<String> readTips() {

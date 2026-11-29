@@ -1,0 +1,339 @@
+{
+  "release": "1.13.0",
+  "minecraft": "1.11.2",
+  "java": 8,
+  "source_repository": "https://github.com/Nejirus/JavaLCE",
+  "source_revision": "a122d5d0a9014db8739b7e6fd080847d217dc936",
+  "source_build": "Minecraft 1.17.1",
+  "files": [
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ConsoleHud.java",
+      "source_sha256": "7f021dbcd5bdbe82ac839e1358facdd7414d40f51c409a6de1e3da2bcc4838b3",
+      "destination": "src/main/java/dev/legacyconsole/client/ConsoleHud.java",
+      "destination_sha256": "15e3dfb9f533a0cf1a7ea5187ca8b1cfec6c911076916561116f51e40f2c73fe",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/LceHudLayout.java",
+      "source_sha256": "e397a216ff17fa7f8fe8af2f36a4b588369ca356c429b36657c93ad3228089ca",
+      "destination": "src/main/java/dev/legacyconsole/client/LceHudLayout.java",
+      "destination_sha256": "40b4425371a6a6303fda7988f52ca3e623c401a5964ed1d001d01b65a80dd08b",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/LceHudRenderer.java",
+      "source_sha256": "e21d54cb7eb24f92d3e5606a1eab9b9e599045b0bda372204ff5eea8e1637e49",
+      "destination": "src/main/java/dev/legacyconsole/client/LceHudRenderer.java",
+      "destination_sha256": "274c4b00936151d9cb48def168f46766dd39c576e4904b36960be5d9dcb9eb50",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/LceActionPrompts.java",
+      "source_sha256": "c0f9e77389b2d9779af52f3247bfdc972b5c9919ad83c191564e265b37a8fdb1",
+      "destination": "src/main/java/dev/legacyconsole/client/LceActionPrompts.java",
+      "destination_sha256": "7ba4dcccc8db0a6260b35037e2e7546835119e8a125ff4030cb75a07f0ce19f9",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/input/ControllerInput.java",
+      "source_sha256": "04bf6a984dc67dc7b8bfc37ce6efb7d3bdd84bbaa2405e6e24222966a7f19d20",
+      "destination": "src/main/java/dev/legacyconsole/client/input/ControllerInput.java",
+      "destination_sha256": "fb6ab9364cfc691dea4c948fbf1438616888bcb6cb6a87f58ee4ab3247dbc000",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4Riding.java",
+      "source_sha256": "0fc29904920ccc809431596841621c8edfbde36cc15ad7267da7cc8fb8d24f44",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4Riding.java",
+      "destination_sha256": "21795cade209c389d202749e91226a9ae532de8643347c02640ccc72b539e875",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4HorseScreen.java",
+      "source_sha256": "432eab26f25df58c9c9aa12b23099e0f9faca8de0cda7c67579959dfc50f4426",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4HorseScreen.java",
+      "destination_sha256": "055e21a0511b497d8f3d7e122778961c29a9d208c586d96008ed0fb64fecf85d",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4InformationLayout.java",
+      "source_sha256": "ad7b86d2b252b54c704db343305f9d9afb9d6ee9166b5ec990f67848d91771f6",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4InformationLayout.java",
+      "destination_sha256": "f44f4043fcc36f8f35e3acdb0b85af35a485de8ca262a5aba77150c98807db16",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4SelectedItem.java",
+      "source_sha256": "b8a288322e42aec26882beacb97ca8bc31dc9690b2eb1b6f6bd58d590b948caa",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4SelectedItem.java",
+      "destination_sha256": "db1aa106daac66019b1c6a460f1558913d47f30c511c66de0b2d89da3ed904fc",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4HotbarTooltip.java",
+      "source_sha256": "82a48ff3f5c370d23553578220bb28f57a41079499a85e5c10a367dfb3dc8993",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4HotbarTooltip.java",
+      "destination_sha256": "03c9235b0a5ffda3934d66b809d0ee8a5f9291add2389210850d580631829906",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4ItemInformation.java",
+      "source_sha256": "9c5d200ddbc6a334792afd3d908ca06f75131af2a8b2781767222f56cd31c107",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4ItemInformation.java",
+      "destination_sha256": "ecf32e9e1a847629236239369bb73d8d5c492a487a5e6ddb8bcaf51236736d51",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/Ps4Effects.java",
+      "source_sha256": "c3a6d63a1903437a13c7dc3c63bd63db82346f33a5a3001ab28fc9afd8309019",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/Ps4Effects.java",
+      "destination_sha256": "c9a6991dad94ab6830eaee9fa6b6ba06af6845f3a857dd70f9099b6b7f4fb701",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/LceGlyphLayout.java",
+      "source_sha256": "ceab1a32d2c0c4091f6b776ba0ceeed51a5664909a5ee0913120358d1bd76af7",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/LceGlyphLayout.java",
+      "destination_sha256": "c98da1a307e5c0044b60fcad62d88afb4ed24e53b06ade18de8f367df03133af",
+      "kind": "Java 8 / Minecraft 1.11.2 API adaptation"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/glyphs.json",
+      "destination": "src/main/resources/assets/legacyconsole/glyphs.json",
+      "sha256": "11063e819cf6163a27873bce230045c92950eac5332ac8a7f5c959efd7562c29",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/ps4_riding.json",
+      "destination": "src/main/resources/assets/legacyconsole/ps4_riding.json",
+      "sha256": "cccec7b88316e5ef3111a97b4999c0e6ad14d87aa4d8e935367f4b0238ddf2cd",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_full_wither.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_full_wither.png",
+      "sha256": "aae24d815d3ecd45d7e6ac02240247624b18c87a17b3e02c8799c1408cabf689",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_full_wither_flash.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_full_wither_flash.png",
+      "sha256": "0ca8c72340108a7c0b95d1fac5578c486872ab185c5d96443e9a0bd27fdd865c",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_half_wither.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_half_wither.png",
+      "sha256": "3cd367005fe3db58958e92a88958a5ed328114935082d15d71f319cdb5ec9f13",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_half_wither_flash.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/hud/health_half_wither_flash.png",
+      "sha256": "b0dec181a3a4a1a2779390fe8317a5c5dc42f1b22ba687a0756d22de8510e595",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonBack.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonBack.png",
+      "sha256": "171ea295432ec7674f3fd57a738540970b93b411ca19fda31acc6e2e1dc4fc19",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadD.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadD.png",
+      "sha256": "7e8de0b4864e8ef074f76251794f3a14e230aaae8279fb805e046ff216a7ebf2",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadL.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadL.png",
+      "sha256": "d90ae153a0cd7b72f2ce807e6e640702d042a4b3927b8a819c21a9928476db4b",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadR.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadR.png",
+      "sha256": "b9e0319c78efa3c65ca27af38ad7dbec99f3c7857958db62bc871a739325739d",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadU.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonDpadU.png",
+      "sha256": "d44b4272b3fc901071a72e360bea5324d18872b012aeee3059be327e9fe927e3",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLS.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLS.png",
+      "sha256": "30321167461a5bf34c03667f5bfba93a9e9395b6613ab2d7ca00c3141ae33f48",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLeftBumper_TT.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLeftBumper_TT.png",
+      "sha256": "50ee2431e214443bb94c8f88824c1cc4bdd6ed4d0a6fdca1cafa73db9f960b33",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLeftStick_Navigate.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLeftStick_Navigate.png",
+      "sha256": "d912a0485e6cc04298d76a25852569f1718bb1aa19c768dcf5fb03d243725889",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLeftTrigger_TT.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonLeftTrigger_TT.png",
+      "sha256": "9d39c4883415db9b9b27f86fc2bb3a2803cf15c28d6c23fdde18527ea8947595",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRS.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRS.png",
+      "sha256": "3ab4fea5e34b3eea7b68bc9a55dc90be43cb34b43a46c42cfb3ec2142bf652e7",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRightBumper_TT.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRightBumper_TT.png",
+      "sha256": "67b56a2ef7686f80324c176c743ea8a6fb4c817667721540011f6755850cfdd4",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRightStick.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRightStick.png",
+      "sha256": "4ca7ccef9a266a168326310ede980fc3d6f0e94cb874d5a9cad23589fcf5ec73",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRightTrigger_TT.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonRightTrigger_TT.png",
+      "sha256": "af6ea5d2af27c54933c9f607b7c6da160d66acea51ae4d5b5cb226127bac13e1",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonStart.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/ButtonStart.png",
+      "sha256": "fb11f935f236a1ee59f70cf054208c16c9662a1e4508284a3168a6c09711a78d",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Blu_Normal.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Blu_Normal.png",
+      "sha256": "459c5168614c77265d03ea6ff5fce954ca30de1b63ab177b69774c7679271980",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Green_Normal.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Green_Normal.png",
+      "sha256": "2bfa14908fed2b14b34c5c7880082ed527a503b1b2f264107173b87220a7e2a8",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Red_Normal.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Red_Normal.png",
+      "sha256": "862aa1bfa21f68705597446b9a546710a9a0f8513a8a1ea5cefff8663e431d43",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Yello_Normal.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/Legend_Button_Yello_Normal.png",
+      "sha256": "6141e470d133dfd28cb8bdcc596a1b6d1aed4a9261a73ec8fc1109060e526baa",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/a_graphic.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/a_graphic.png",
+      "sha256": "d9f54192c967fdae26ed76ad3b4bf30fb84f70f3bc583c067aaa0205db5a98d8",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/b_graphic.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/b_graphic.png",
+      "sha256": "a8a5cdde862bc9ee4fd4c3b9c1658056ceaa850537f7e7695114e6825d00a83e",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/x_graphic.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/x_graphic.png",
+      "sha256": "35d750ba8f38a2b0e0440fc83bf70027067d869baed99ee67e9c8c5609413258",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/y_graphic.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/lce/prompts/xbox360/y_graphic.png",
+      "sha256": "db196bf3a3d196e3433e8fe6ed0ccc47ed454d108aca2263dcf0d6c47ec84f9a",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/health_background.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/health_background.png",
+      "sha256": "a3c17fbe2e38163a31e4e7a5634e1ae7ad6809e6b313f0c7c931d2e1dd21b0e5",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/health_background_flash.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/health_background_flash.png",
+      "sha256": "828cab4c129096e5000bad89911fa708d929126f643b688f07cab71e76a47963",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_full.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_full.png",
+      "sha256": "21ce3f5446b52a8c016bed84f61ef9a05a1e290ed576e5b10579bd156ac9cd93",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_full_flash.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_full_flash.png",
+      "sha256": "0b6f01b81bf09f1ff2ea31c96d811eecd590a7413ebab18339ac1e68c3ee7357",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_half.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_half.png",
+      "sha256": "d351e34f60174f2defc5360b6cdcade168620f1806f0abee67f663b11ffdf4d3",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_half_flash.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsehealth_half_flash.png",
+      "sha256": "67369515056aebe5fe112a06860371742b32435f8ee8bb5242de03082a77844e",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsejump_bar_empty.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsejump_bar_empty.png",
+      "sha256": "b71a29da87c914c1a2c6e08b488c4359f56ca5ff7dbb5d9e4c22969c9505e0f8",
+      "kind": "verbatim 1.17.1 asset"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsejump_bar_full.png",
+      "destination": "src/main/resources/assets/legacyconsole/textures/ps4/riding/horsejump_bar_full.png",
+      "sha256": "2b6736f4a64d4f302691d33e9c62d82e5787f3b6d26e03cf9c8529617e1a9e21",
+      "kind": "verbatim 1.17.1 asset"
+    }
+  ],
+  "source_rules": [
+    "HorseInventoryMenu1080, authored portrait scale/foot anchor, original saddle/armor/cargo controls, source horse navigation and HUD health/jump widgets.",
+    "CONTROLLER_ACTION_DISMOUNT / INVENTORY / JUMP: R3 / Triangle / Cross, using the corrected 1.17.1 glyph families and source alignment.",
+    "HUD size frames Small/Normal/Large and their safe-zone fit, supported-mode policy, wither icons, native-air recovery visibility and mounted health/jump rendering.",
+    "SelectedLabel 30-point source scale outside HUD size frames; 60-tick selection notification and 20-tick authored fade, maximum five lines with fifth-line ellipsis, crosshair clearance and width safeguard.",
+    "Inventory selection changes ignore durability wear/count updates, while item/enchantment/name changes notify.",
+    "PS4 hotbar attribute selection uses native IDs below seven plus armor; Java slot headings, attack speed, armor toughness and luck are omitted.",
+    "HUD effect tile ordering, positive/negative rows, sizing and pulse copied from the 1.17.1 PS4 presentation."
+  ],
+  "version_adapters": [
+    "Native 1.11.2 horse containers, item transactions, jumping, taming, ownership and server networking remain in use. AbstractChestHorse and canBeSaddled/wearsArmor replace their newer API equivalents.",
+    "Native 1.11.2 durability lives outside NBT; subtype metadata changes are distinguished from wear.",
+    "1.11.2 exposes string tooltips. A copied stack with equipment-attribute HideFlags avoids localized-heading text matching; registered native attribute data is rendered with the source whitelist/format. Original stack flags remain untouched. GuiScreen rarity/gray formatting recreates the styles supplied by modern tooltip Components.",
+    "Native 1.11.2 air supply has a fixed 300-tick maximum; source visibility rules read that value without changing air gameplay.",
+    "Existing unsupported health/hardcore/spectator/mount HUD modes retain the source build's native fallback."
+  ],
+  "loading_fixes": [
+    "The 1.11 integrated-server wait polls every 200ms and its renderer throttles to 100ms. During those existing waits, native progress frames are pumped on the owning GL thread with a 16ms render gate. Native wait deadlines, completion, cancellation, errors and real server percentage remain authoritative.",
+    "The whole native frame, including framebuffer blit, uses a neutral UI canvas: fog, lighting, lightmap, previous GLSL program and framebuffer-sRGB state cannot darken the panorama. Caller state is restored after the blit.",
+    "Original PS4 panorama bitmaps and 30fps timeline are unchanged. The 1.17.1 tip shuffle/cursor/timer port from 1.12.1 remains unchanged."
+  ],
+  "validation": "TESTING.md and docs/validation/1.13.0"
+}

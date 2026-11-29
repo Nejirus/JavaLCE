@@ -83,6 +83,9 @@ abstract class Ps4ContainerScreen extends ConsoleContainerScreen implements Cont
       case "FurnaceMenu":
         hotbar = 4;
         break;
+      case "HorseInventoryMenu":
+        hotbar = 0x48;
+        break;
       case "InventoryMenu":
         hotbar = 10;
         break;
@@ -292,6 +295,9 @@ abstract class Ps4ContainerScreen extends ConsoleContainerScreen implements Cont
           break;
         case "FurnaceMenu":
           route = Ps4MenuNavigation.furnace(current, d, x, false);
+          break;
+        case "HorseInventoryMenu":
+          route = horseRoute(current, d, x, y);
           break;
         case "InventoryMenu":
           route = Ps4ContainerLogic.inventory(current, d, x, y, false);

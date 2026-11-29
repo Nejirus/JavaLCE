@@ -143,7 +143,9 @@ public final class ControllerInput {
     }
     if (pressed(PadState.L3)) tap(mc.gameSettings.keyBindTogglePerspective);
     boolean flying = mc.player.capabilities.isFlying;
-    if (flying || ridingVehicle) sneak = false;
+    boolean ridingHorse =
+        mc.player.getRidingEntity() instanceof net.minecraft.entity.passive.AbstractHorse;
+    if (flying || ridingVehicle || ridingHorse) sneak = false;
     else if (pressed(PadState.R3)) sneak = !sneak;
     if (state.ly < .65f || mc.player.isCollidedHorizontally) sprint = false;
     hold(
@@ -151,7 +153,8 @@ public final class ControllerInput {
         !ridingVehicle && state.held(PadState.CROSS) && !menuBuffer.blocksJump());
     hold(
         mc.gameSettings.keyBindSneak,
-        vehicleUse.dismount() || (!ridingVehicle && (flying ? state.held(PadState.R3) : sneak)));
+        vehicleUse.dismount()
+            || (!ridingVehicle && (flying || ridingHorse ? state.held(PadState.R3) : sneak)));
 
     hold(mc.gameSettings.keyBindAttack, state.held(PadState.R2));
     hold(
