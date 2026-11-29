@@ -10,6 +10,29 @@ import org.objectweb.asm.tree.analysis.*;
 
 public class ConsoleTransformerTest {
   @Test
+  public void itemOpacityHooksVerifyBothForgeQuadsAndTheVanillaFallback() throws Exception {
+    for (String name :
+        new String[] {
+          "net.minecraftforge.client.ForgeHooksClient", "net.minecraft.client.renderer.RenderItem"
+        }) {
+      ClassNode node = transformed(name);
+      int hooks = 0;
+      for (MethodNode method : node.methods) {
+        int count = calls(method, "dev/legacyconsole/client/Ps4GuiItemOpacity", "tint");
+        if (count > 0) {
+          new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+          hooks += count;
+        }
+      }
+      assertTrue(name + " has no scoped alpha hook", hooks > 0);
+    }
+    float previous = dev.legacyconsole.client.Ps4GuiItemOpacity.push(16f / 31);
+    assertEquals(0x8488aacc, dev.legacyconsole.client.Ps4GuiItemOpacity.tint(0xff88aacc));
+    dev.legacyconsole.client.Ps4GuiItemOpacity.push(previous);
+    assertEquals(0xff88aacc, dev.legacyconsole.client.Ps4GuiItemOpacity.tint(0xff88aacc));
+  }
+
+  @Test
   public void worldLoadingKeepsConsoleMusicWithoutChangingResourceReloadOrShutdown()
       throws Exception {
     ClassNode node = transformed("net.minecraft.client.Minecraft");

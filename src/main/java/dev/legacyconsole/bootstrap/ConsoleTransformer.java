@@ -12,6 +12,9 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
   @Override
   public byte[] transform(String name, String transformedName, byte[] bytes) {
     if (bytes == null) return null;
+    boolean quadColor = transformedName.equals("net.minecraftforge.client.ForgeHooksClient");
+    boolean renderItem = transformedName.equals("net.minecraft.client.renderer.RenderItem");
+    boolean guiColor = transformedName.equals("net.minecraft.client.renderer.GlStateManager");
     boolean minecraft = transformedName.equals("net.minecraft.client.Minecraft");
     boolean soundManager = transformedName.equals("net.minecraft.client.audio.SoundManager");
     boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
@@ -23,7 +26,10 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean progress =
         transformedName.equals("net.minecraftforge.fml.common.ProgressManager")
             || transformedName.equals("net.minecraftforge.fml.common.ProgressManager$ProgressBar");
-    if (!minecraft
+    if (!quadColor
+        && !renderItem
+        && !guiColor
+        && !minecraft
         && !soundManager
         && !soundHandler
         && !boat
@@ -36,13 +42,62 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     new ClassReader(bytes).accept(node, 0);
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
-      if (shaderMacros && method.name.equals("getFixedMacroLines")
+      if (quadColor && method.name.equals("putQuadColor") && method.desc.endsWith(";I)V")) {
+        InsnList tint = new InsnList();
+        tint.add(new VarInsnNode(ILOAD, 2));
+        tint.add(
+            new MethodInsnNode(
+                INVOKESTATIC, "dev/legacyconsole/client/Ps4GuiItemOpacity", "tint", "(I)I", false));
+        tint.add(new VarInsnNode(ISTORE, 2));
+        method.instructions.insert(tint);
+        changed = true;
+      }
+      if (renderItem)
+        for (AbstractInsnNode instruction : method.instructions.toArray())
+          if (instruction instanceof MethodInsnNode) {
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if (call.owner.equals("net/minecraft/client/renderer/VertexBuffer")
+                && (call.name.equals("putColor4") || call.name.equals("func_178968_d"))
+                && call.desc.equals("(I)V")) {
+              method.instructions.insertBefore(
+                  call,
+                  new MethodInsnNode(
+                      INVOKESTATIC,
+                      "dev/legacyconsole/client/Ps4GuiItemOpacity",
+                      "tint",
+                      "(I)I",
+                      false));
+              changed = true;
+            }
+          }
+      if (guiColor
+          && (matches(method, "color", "func_179131_c"))
+          && method.desc.equals("(FFFF)V")) {
+        InsnList alpha = new InsnList();
+        alpha.add(new VarInsnNode(FLOAD, 3));
+        alpha.add(
+            new MethodInsnNode(
+                INVOKESTATIC, "dev/legacyconsole/client/Ps4GuiItemOpacity", "value", "()F", false));
+        alpha.add(new InsnNode(FMUL));
+        alpha.add(new VarInsnNode(FSTORE, 3));
+        method.instructions.insert(alpha);
+        changed = true;
+      }
+
+      if (shaderMacros
+          && method.name.equals("getFixedMacroLines")
           && method.desc.equals("()Ljava/lang/String;")) {
-        for(AbstractInsnNode insn:method.instructions.toArray())
-          if(insn.getOpcode()==ARETURN)method.instructions.insertBefore(insn,
-              new MethodInsnNode(INVOKESTATIC,"dev/legacyconsole/client/ConsoleDisplayGamma",
-                  "shaderHeader","(Ljava/lang/String;)Ljava/lang/String;",false));
-        changed=true;
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == ARETURN)
+            method.instructions.insertBefore(
+                insn,
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/client/ConsoleDisplayGamma",
+                    "shaderHeader",
+                    "(Ljava/lang/String;)Ljava/lang/String;",
+                    false));
+        changed = true;
       }
       if (soundHandler && matches(method, "onResourceManagerReload", "func_110549_a")) {
         for (AbstractInsnNode insn : method.instructions.toArray()) {

@@ -10,9 +10,83 @@ import net.minecraft.inventory.Slot;
 /** Shared console sound for native inventory actions from mouse or controller. */
 public abstract class ConsoleContainerScreen extends GuiContainer {
   private Slot highlightedSlot;
+  private net.minecraft.item.ItemStack description = net.minecraft.item.ItemStack.EMPTY;
+
+  public final boolean descriptionButton(int button) {
+    if (!description.isEmpty()) {
+      if (button == dev.legacyconsole.client.input.PadState.CIRCLE
+          || button == dev.legacyconsole.client.input.PadState.CROSS
+          || button == dev.legacyconsole.client.input.PadState.R2)
+        description = net.minecraft.item.ItemStack.EMPTY;
+      return true;
+    }
+    if (button != dev.legacyconsole.client.input.PadState.R2
+        || this instanceof ConsoleCraftingScreen
+        || this instanceof ConsoleSpecialCrafting
+        || this instanceof ConsoleCreativeScreen) return false;
+    Slot slot = getSlotUnderMouse();
+    if (slot == null || slot.getStack().isEmpty() || Ps4Descriptions.get(slot.getStack()).isEmpty())
+      return false;
+    description = slot.getStack().copy();
+    return true;
+  }
+
+  @Override
+  protected void keyTyped(char c, int key) throws java.io.IOException {
+    if (!description.isEmpty()) {
+      description = net.minecraft.item.ItemStack.EMPTY;
+      return;
+    }
+    if (key == org.lwjgl.input.Keyboard.KEY_X
+        && descriptionButton(dev.legacyconsole.client.input.PadState.R2)) return;
+    super.keyTyped(c, key);
+  }
+
+  @Override
+  protected void mouseClicked(int x, int y, int button) throws java.io.IOException {
+    if (!description.isEmpty()) {
+      description = net.minecraft.item.ItemStack.EMPTY;
+      return;
+    }
+    super.mouseClicked(x, y, button);
+  }
+
+  @Override
+  public void drawScreen(int mx, int my, float partial) {
+    super.drawScreen(mx, my, partial);
+    if (!description.isEmpty()) Ps4DescriptionPopup.draw(width, height, description);
+  }
 
   protected ConsoleContainerScreen(Container container) {
     super(container);
+  }
+
+  protected final String[] containerActionPrompts() {
+    Slot slot = getSlotUnderMouse();
+    return Ps4InventoryActions.prompts(slot, mc.player.inventory.getItemStack(), mc.player);
+  }
+
+  public float[] floatingItemBounds(int x, int y) {
+    return null;
+  }
+
+  @Override
+  protected void drawItemStack(net.minecraft.item.ItemStack stack, int x, int y, String count) {
+    float[] r = floatingItemBounds(x, y);
+    if (r == null) {
+      super.drawItemStack(stack, x, y, count);
+      return;
+    }
+    GlStateManager.pushMatrix();
+    GlStateManager.translate(r[0], r[1], 0);
+    GlStateManager.scale(r[2] / 16f, r[3] / 16f, 1);
+    GlStateManager.translate(-x, -y, 0);
+    super.drawItemStack(stack, x, y, count);
+    GlStateManager.popMatrix();
+  }
+
+  protected void highlightSprite(float width, float height) {
+    ConsoleTheme.spriteSize("gui/sprites/container/slot_highlight", 0, 0, width, height);
   }
 
   /** Regular holders opt in; composite and enlarged result slots keep their native overlay. */
@@ -72,7 +146,7 @@ public abstract class ConsoleContainerScreen extends GuiContainer {
       // Empty equipment artwork is already drawn; actual items render in the native item pass.
       GlStateManager.pushMatrix();
       GlStateManager.translate(guiLeft + face[0], guiTop + face[1], 0);
-      ConsoleTheme.spriteSize("gui/sprites/container/slot_highlight", 0, 0, face[2], face[3]);
+      highlightSprite(face[2], face[3]);
       GlStateManager.popMatrix();
       break;
     }

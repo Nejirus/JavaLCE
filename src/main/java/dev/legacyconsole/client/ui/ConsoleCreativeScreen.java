@@ -35,6 +35,8 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   private List<ItemStack> displayItems;
   private final int[] tabPages = new int[8];
   private int tab, page, stickDirection, stickTicks;
+  private boolean carryingCreativeItem;
+  private int returnCatalogSlot, lastHotbarSlot;
   private boolean initialized, editingSearch, draggingScroll;
   private String query = "";
 
@@ -238,6 +240,17 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   @Override
   protected void drawGuiContainerForegroundLayer(int mx, int my) {}
 
+  private void pointToSlot(int index) {
+    Slot slot = picker.getSlot(index);
+    int[] r = controllerSlotBounds(slot);
+    ControllerMenus.pointAt(guiLeft + r[0] + r[2] / 2, guiTop + r[1] + r[3] / 2);
+  }
+
+  @Override
+  public float[] floatingItemBounds(int x, int y) {
+    return Ps4ItemGeometry.creativeCarried(x + 8, y + 8, ySize < 210 ? 22 : 27);
+  }
+
   private void nativeClick(Slot visible, int id, int button, ClickType type) {
     Slot actual = null;
     int nativeId = id;
@@ -258,38 +271,55 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   }
 
   private void creativeClick(Slot slot, int id, int button, ClickType type) {
-    nativeClick(slot, id, button, type);
+    if (slot == null && id == -999) {
+      // LCE handleOutsideClicked: drop the carried stack, or one item with right click.
+      ItemStack carried = mc.player.inventory.getItemStack();
+      if (!carried.isEmpty()) {
+        ItemStack dropped = carried.splitStack(button == 0 ? carried.getCount() : 1);
+        mc.playerController.sendPacketDropItem(dropped);
+        if (carried.isEmpty()) mc.player.inventory.setItemStack(ItemStack.EMPTY);
+      }
+      return;
+    }
     if (slot != null
         && slot.slotNumber < CreativePage.SIZE
-        && button == 0
         && (type == ClickType.PICKUP || type == ClickType.CLONE || type == ClickType.QUICK_MOVE)) {
-      // LCE handleSlotListClicked/getEmptyInventorySlot: merge into quick select, then an empty
-      // slot.
-      ItemStack carried = mc.player.inventory.getItemStack();
-      if (carried.isEmpty()) return;
-      Slot target = null;
-      for (int i = CreativePage.SIZE; i < CreativePage.SIZE + 9; i++) {
-        Slot s = picker.getSlot(i);
-        ItemStack existing = s.getStack();
-        if (!existing.isEmpty()
-            && existing.isItemEqual(carried)
-            && ItemStack.areItemStackTagsEqual(existing, carried)
-            && existing.getCount() + carried.getCount() <= existing.getMaxStackSize()) {
-          target = s;
-          break;
-        }
+      if (button == 1 && type == ClickType.PICKUP) {
+        clearHotbar();
+        return;
       }
-      if (target == null)
-        for (int i = CreativePage.SIZE; i < CreativePage.SIZE + 9; i++)
-          if (!picker.getSlot(i).getHasStack()) {
-            target = picker.getSlot(i);
-            break;
-          }
-      if (target != null) nativeClick(target, target.slotNumber, 0, ClickType.PICKUP);
-      else if (ControllerCursor.active())
-        ControllerMenus.pointAt(
-            guiLeft + picker.getSlot(50).xPos + 8, guiTop + picker.getSlot(50).yPos + 8);
+      if (slot.getStack().isEmpty()) return;
+      // 0xa35ff0 clones to the cursor first. Instant placement is allowed only
+      // when 0xa36890 finds a complete merge or an empty quick-select cell.
+      mc.player.inventory.setItemStack(
+          Ps4CreativeHotbar.take(slot.getStack(), type != ClickType.PICKUP));
+      carryingCreativeItem = true;
+      returnCatalogSlot = slot.slotNumber;
+      int target =
+          Ps4CreativeHotbar.findRoom(
+              mc.player.inventory.mainInventory, mc.player.inventory.getItemStack());
+      if (target >= 0) {
+        Slot destination = picker.getSlot(CreativePage.SIZE + target);
+        creativeClick(destination, destination.slotNumber, 0, ClickType.PICKUP);
+      } else if (ControllerCursor.active()) pointToSlot(CreativePage.SIZE + lastHotbarSlot);
+      return;
     }
+    nativeClick(slot, id, button, type);
+    if (slot != null && slot.slotNumber >= CreativePage.SIZE && carryingCreativeItem) {
+      lastHotbarSlot = slot.slotNumber - CreativePage.SIZE;
+      mc.player.inventory.setItemStack(ItemStack.EMPTY);
+      mc.player.inventory.setItemStack(ItemStack.EMPTY);
+      carryingCreativeItem = false;
+      if (ControllerCursor.active()) pointToSlot(returnCatalogSlot);
+    }
+  }
+
+  private void clearHotbar() {
+    for (int i = 0; i < 9; i++) {
+      mc.player.inventory.setInventorySlotContents(i, ItemStack.EMPTY);
+      mc.playerController.sendSlotPacket(ItemStack.EMPTY, 36 + i);
+    }
+    ConsoleAudio.play("confirm");
   }
 
   @Override
@@ -357,14 +387,11 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     ConsoleTheme.footer(
         width,
         height,
-        "cross",
-        "Take",
-        "square",
-        "Take Stack",
-        "triangle",
-        "Inventory",
-        "circle",
-        "Back");
+        Ps4CreativePrompts.prompts(
+            getSlotUnderMouse(),
+            mc.player.inventory.getItemStack(),
+            mc.player,
+            mx < guiLeft || mx >= guiLeft + xSize || my < guiTop || my >= guiTop + ySize));
   }
 
   @Override
@@ -417,7 +444,9 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
       return true;
     }
     if (button == PadState.TRIANGLE) {
-      mc.displayGuiScreen(new ConsoleInventory(mc.player));
+      Slot slot = getSlotUnderMouse();
+      if (slot != null && slot.slotNumber < CreativePage.SIZE && slot.getStack().isStackable())
+        handleMouseClick(slot, slot.slotNumber, 0, ClickType.CLONE);
       return true;
     }
     if (button == PadState.L3) {
@@ -425,8 +454,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
       return true;
     }
     if (button == PadState.SQUARE) {
-      Slot s = getSlotUnderMouse();
-      if (s != null) handleMouseClick(s, s.slotNumber, 0, ClickType.CLONE);
+      clearHotbar();
       return true;
     }
     return false;

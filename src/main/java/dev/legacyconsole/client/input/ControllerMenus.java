@@ -120,7 +120,10 @@ public final class ControllerMenus {
           PadState.OPTIONS
         }) {
       if (!pad.held(button) || previous.held(button)) continue;
-      if(button==PadState.CROSS)
+      if (screen instanceof dev.legacyconsole.client.ui.ConsoleContainerScreen
+          && ((dev.legacyconsole.client.ui.ConsoleContainerScreen) screen)
+              .descriptionButton(button)) continue;
+      if (button == PadState.CROSS)
         dev.legacyconsole.client.ui.ConsoleTheme.buttonPressed(MenuFocus.button(screen));
       if (!(button == PadState.CROSS && ControllerCursor.pointerMode())
           && screen instanceof ControllerScreen
@@ -137,11 +140,9 @@ public final class ControllerMenus {
           && screen instanceof GuiContainer
           && mc.player != null) {
         GuiContainer container = (GuiContainer) screen;
-        for (Slot slot : container.inventorySlots.inventorySlots) {
-          int x = container.getGuiLeft() + slot.xPos, y = container.getGuiTop() + slot.yPos;
-          if (pointerX >= x && pointerX < x + 16 && pointerY >= y && pointerY < y + 16)
-            invoke(SLOT_CLICK, container, slot, slot.slotNumber, 0, ClickType.QUICK_MOVE);
-        }
+        Slot slot = container.getSlotUnderMouse();
+        if (slot != null && slot.getHasStack() && slot.canTakeStack(mc.player))
+          invoke(SLOT_CLICK, container, slot, slot.slotNumber, 0, ClickType.QUICK_MOVE);
       } else if (button == PadState.L1 || button == PadState.R1) {
         invoke(KEY, screen, '\0', button == PadState.L1 ? Keyboard.KEY_LEFT : Keyboard.KEY_RIGHT);
       } else if (button == PadState.L2 || button == PadState.R2) {
@@ -213,11 +214,11 @@ public final class ControllerMenus {
     }
   }
 
-  static float pointerX() {
+  public static float pointerX() {
     return pointerX;
   }
 
-  static float pointerY() {
+  public static float pointerY() {
     return pointerY;
   }
 

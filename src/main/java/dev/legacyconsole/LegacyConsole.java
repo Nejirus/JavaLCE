@@ -31,7 +31,7 @@ import org.apache.logging.log4j.Logger;
     dependencies = "required-after:forge@[13.20.1.2588,)")
 public final class LegacyConsole {
   public static final String ID = "legacyconsole";
-  public static final String VERSION = "1.9.6";
+  public static final String VERSION = "1.10.0";
 
   @Mod.Instance(ID)
   public static LegacyConsole instance;
@@ -58,6 +58,11 @@ public final class LegacyConsole {
     NETWORK.registerMessage(
         DynamicCraftRequest.Handler.class, DynamicCraftRequest.class, 2, Side.SERVER);
     NETWORK.registerMessage(TradeRequest.Handler.class, TradeRequest.class, 3, Side.SERVER);
+    NETWORK.registerMessage(
+        dev.legacyconsole.network.Ps4BannerCraftRequest.Handler.class,
+        dev.legacyconsole.network.Ps4BannerCraftRequest.class,
+        4,
+        Side.SERVER);
     proxy.preInit(event);
   }
 

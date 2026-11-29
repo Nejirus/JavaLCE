@@ -52,8 +52,8 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
   }
 
   private void toggle(String name, BooleanSupplier read, Runnable change) {
-    Setting setting=new Setting(() -> name + ": " + on(read.getAsBoolean()),d -> change.run());
-    setting.binary=true;
+    Setting setting = new Setting(() -> name + ": " + on(read.getAsBoolean()), d -> change.run());
+    setting.binary = true;
     entries.add(setting);
   }
 
@@ -101,16 +101,19 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
     }
     Setting s =
         new Setting(
-            () -> option.getEnumBoolean()
-                ? net.minecraft.client.resources.I18n.format(option.getEnumString())+": "+on(mc.gameSettings.getOptionOrdinalValue(option))
-                : mc.gameSettings.getKeyBinding(option),
+            () ->
+                option.getEnumBoolean()
+                    ? net.minecraft.client.resources.I18n.format(option.getEnumString())
+                        + ": "
+                        + on(mc.gameSettings.getOptionOrdinalValue(option))
+                    : mc.gameSettings.getKeyBinding(option),
             d -> {
               if (option.getEnumFloat()) {
                 float f = mc.gameSettings.getOptionFloatValue(option);
                 mc.gameSettings.setOptionFloatValue(option, NativeOptionStep.next(option, f, d));
               } else mc.gameSettings.setOptionValue(option, d);
             });
-    s.binary=option.getEnumBoolean();
+    s.binary = option.getEnumBoolean();
     if (option.getEnumFloat()) {
       s.value = () -> option.normalizeValue(mc.gameSettings.getOptionFloatValue(option));
       s.change =
@@ -226,11 +229,22 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
     }
     if (section == USER_INTERFACE) {
       nativeOption(GameSettings.Options.GUI_SCALE);
-      Setting hud = new Setting(() -> "HUD Size: " + (ClientConfig.hudSize + 1),
-          d -> ClientConfig.hudSize = Math.max(0, Math.min(2, ClientConfig.hudSize + d)));
+      Setting hud =
+          new Setting(
+              () -> "HUD Size: " + (ClientConfig.hudSize + 1),
+              d -> ClientConfig.hudSize = Math.max(0, Math.min(2, ClientConfig.hudSize + d)));
       hud.value = () -> ClientConfig.hudSize / 2.0;
       hud.change = v -> ClientConfig.hudSize = (int) Math.round(v * 2);
       entries.add(hud);
+      Setting menus =
+          new Setting(
+              () -> "Console UI Size: " + (ClientConfig.consoleUiSize + 1),
+              d ->
+                  ClientConfig.consoleUiSize =
+                      Math.max(0, Math.min(2, ClientConfig.consoleUiSize + d)));
+      menus.value = () -> ClientConfig.consoleUiSize / 2.0;
+      menus.change = v -> ClientConfig.consoleUiSize = (int) Math.round(v * 2);
+      entries.add(menus);
       scalar(
           "HUD Extra Lift",
           () -> ClientConfig.hudLift,
@@ -332,11 +346,24 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
 
   private void rebuild() {
     boolean[] boxes = new boolean[entries.size()];
-    for (int i=0;i<boxes.length;i++) boxes[i]=entries.get(i).binary;
-    ConsoleOptionLayout layout = new ConsoleOptionLayout(width,height,boxes,0,first,selected,
-        section==USER_INTERFACE ? ConsoleOptionLayout.UI_CHECKBOX_PITCH : ConsoleOptionLayout.CHECKBOX_PITCH);
-    panelW=layout.w; panelH=layout.h; panelX=layout.x; panelY=layout.y;
-    first=layout.first; visibleRows=layout.rows;
+    for (int i = 0; i < boxes.length; i++) boxes[i] = entries.get(i).binary;
+    ConsoleOptionLayout layout =
+        new ConsoleOptionLayout(
+            width,
+            height,
+            boxes,
+            0,
+            first,
+            selected,
+            section == USER_INTERFACE
+                ? ConsoleOptionLayout.UI_CHECKBOX_PITCH
+                : ConsoleOptionLayout.CHECKBOX_PITCH);
+    panelW = layout.w;
+    panelH = layout.h;
+    panelX = layout.x;
+    panelY = layout.y;
+    first = layout.first;
+    visibleRows = layout.rows;
     buttonList.clear();
     for (int i = first; i < Math.min(entries.size(), first + visibleRows); i++) {
       Setting setting = entries.get(i);
@@ -348,7 +375,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
               : new ConsoleSlider(
                   i, panelX + 8, y, panelW - 16, setting.value, setting.change, setting.label);
       button.height = layout.rowHeight(i);
-      if(button instanceof ConsoleButton)((ConsoleButton)button).allowCheckbox=setting.binary;
+      if (button instanceof ConsoleButton) ((ConsoleButton) button).allowCheckbox = setting.binary;
       buttonList.add(button);
     }
     MenuFocus.set(this, selected);

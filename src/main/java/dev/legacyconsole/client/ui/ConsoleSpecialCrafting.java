@@ -1,32 +1,46 @@
 package dev.legacyconsole.client.ui;
 
+import static dev.legacyconsole.crafting.Ps4BannerPatterns.*;
+
 import dev.legacyconsole.LegacyConsole;
 import dev.legacyconsole.client.ConsoleAudio;
 import dev.legacyconsole.client.input.*;
 import dev.legacyconsole.crafting.*;
-import dev.legacyconsole.network.DynamicCraftRequest;
+import dev.legacyconsole.network.*;
 import java.io.IOException;
 import java.util.*;
 import java.util.function.Predicate;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.*;
-import net.minecraft.init.*;
+import java.util.stream.Collectors;
+import net.minecraft.client.gui.GuiButton;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.*;
-import net.minecraft.nbt.*;
-import net.minecraft.tileentity.BannerPattern;
 import org.lwjgl.input.*;
+import org.lwjgl.opengl.Display;
 
-/** LegacyCraftingScreen / CustomRecipeIconHolder translated to native 1.11 recipes. */
+/** PS4 IUIScene_CraftingMenu's banner, firework and dye state machine and FUI scene. */
 public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
     implements ControllerScreen {
+  private final Ps4MenuInputFocus inputFocus = new Ps4MenuInputFocus();
   private final ConsoleContainer container;
   private final int type;
-  private int mode, selected, ticks, seenRevision, inventoryHash;
-  private boolean inventoryFocus, bannerPatterns, overflow;
+  private int mode, selected, offset, ticks, seenRevision, inventoryHash;
+
+  public int tutorialType() {
+    return type;
+  }
+
   private final List<Selector> selectors = new ArrayList<>();
-  private List<ItemStack> grid = new ArrayList<>();
+  private final List<ItemStack> added = new ArrayList<>();
+  private List<ItemStack> fixedGrid = Collections.emptyList();
+  private final List<Layer> layers = new ArrayList<>();
+  private ItemStack banner = ItemStack.EMPTY;
   private RecipeCatalog.Entry recipe;
+  private Ps4BannerCrafting.Plan bannerPlan;
+  private boolean blankBannerAvailable;
+  private List<ItemStack> grid = Collections.emptyList();
+  private Ps4CraftingArt art;
   private final CraftRepeater repeater = new CraftRepeater();
   private int repeatSource;
 
@@ -34,376 +48,398 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
     super(container);
     this.container = container;
     this.type = type;
+    seenRevision = container.revision;
+    if (type < 1 || type > 3) throw new IllegalArgumentException("Unsupported PS4 crafting type");
   }
 
-  private final class Selector {
-    final String title;
-    final List<ItemStack> fixed;
-    final Predicate<ItemStack> inventoryFilter;
-    final List<ItemStack> added = new ArrayList<>();
-    final int addLimit;
-    final boolean unique;
-    ItemStack current = ItemStack.EMPTY;
-    List<ItemStack> choices = new ArrayList<>();
-    int index;
-
-    Selector(
-        String title,
-        List<ItemStack> fixed,
-        Predicate<ItemStack> filter,
-        int addLimit,
-        boolean unique) {
-      this.title = title;
-      this.fixed = fixed;
-      inventoryFilter = filter;
-      this.addLimit = addLimit;
-      this.unique = unique;
-      refresh();
-    }
-
-    void refresh() {
-      choices = fixed == null ? inventoryChoices(inventoryFilter) : fixed;
-      int old = -1;
-      for (int i = 0; i < choices.size(); i++)
-        if (same(current, choices.get(i))) {
-          old = i;
-          break;
-        }
-      index = old < 0 ? Math.floorMod(index, Math.max(1, choices.size())) : old;
-      current = choices.isEmpty() ? ItemStack.EMPTY : choices.get(index);
-    }
-
-    void cycle(int delta) {
-      refresh();
-      if (!choices.isEmpty()) {
-        index = Math.floorMod(index + delta, choices.size());
-        current = choices.get(index);
-      }
-    }
-
-    boolean canAdd() {
-      if (current.isEmpty() || added.size() >= addLimit || !hasItem(current)) return false;
-      if (unique && added.stream().anyMatch(s -> same(s, current))) return false;
-      if (grid.stream().noneMatch(ItemStack::isEmpty)) return false;
-      // Count duplicates too: adding a second identical dye/powder needs another item.
-      int needed = 1;
-      for (ItemStack s : grid) if (same(s, current)) needed++;
-      return itemCount(current) >= needed;
-    }
+  private static String text(String id) {
+    return Ps4CraftingArt.label(id);
   }
 
-  private static boolean same(ItemStack a, ItemStack b) {
+  private boolean same(ItemStack a, ItemStack b) {
     return !a.isEmpty()
         && !b.isEmpty()
         && a.isItemEqual(b)
         && ItemStack.areItemStackTagsEqual(a, b);
   }
 
-  private List<ItemStack> inventoryChoices(Predicate<ItemStack> filter) {
-    List<ItemStack> values = new ArrayList<>();
-    for (ItemStack stack : mc.player.inventory.mainInventory)
-      if (!stack.isEmpty()
-          && filter.test(stack)
-          && values.stream().noneMatch(s -> same(s, stack))) {
-        ItemStack unit = stack.copy();
-        unit.setCount(1);
-        values.add(unit);
-      }
-    return values;
+  private List<ItemStack> inventory() {
+    return mc.player.inventory.mainInventory;
   }
 
-  private int itemCount(ItemStack item) {
+  private int count(ItemStack item) {
     int count = 0;
-    for (ItemStack stack : mc.player.inventory.mainInventory)
-      if (same(item, stack)) count += stack.getCount();
+    for (ItemStack s : inventory()) if (same(s, item)) count += s.getCount();
     return count;
   }
 
-  private boolean hasItem(ItemStack item) {
-    return itemCount(item) > 0;
+  private final class Selector {
+    final String title;
+    final List<ItemStack> fixed;
+    final Predicate<ItemStack> filter;
+    final Pattern pattern;
+    List<ItemStack> choices = Collections.emptyList();
+    ItemStack current = ItemStack.EMPTY;
+    int index;
+
+    Selector(String title, List<ItemStack> fixed, Predicate<ItemStack> filter, Pattern pattern) {
+      this.title = title;
+      this.fixed = fixed;
+      this.filter = filter;
+      this.pattern = pattern;
+      refresh();
+    }
+
+    void refresh() {
+      if (fixed != null) choices = fixed;
+      else {
+        List<ItemStack> found = new ArrayList<>();
+        for (ItemStack item : inventory())
+          if (!item.isEmpty() && filter.test(item) && found.stream().noneMatch(s -> same(s, item)))
+            found.add(unit(item));
+        choices = found;
+      }
+      int old = -1;
+      for (int i = 0; i < choices.size(); i++)
+        if (same(current, choices.get(i))) {
+          old = i;
+          break;
+        }
+      index = old < 0 ? Math.min(index, Math.max(0, choices.size() - 1)) : old;
+      current = choices.isEmpty() ? ItemStack.EMPTY : choices.get(index);
+    }
+
+    void cycle(int delta) {
+      refresh();
+      if (choices.isEmpty()) return;
+      index = Math.floorMod(index + delta, choices.size());
+      current = choices.get(index);
+    }
   }
 
-  private Selector byInventory(String title, Predicate<ItemStack> filter, int addLimit) {
-    return new Selector(title, null, filter, addLimit, false);
+  private void fixed(String title, ItemStack... items) {
+    selectors.add(new Selector(title, Arrays.asList(items), null, null));
   }
 
-  private Selector byList(String title, int addLimit, boolean unique, ItemStack... choices) {
-    return new Selector(title, Arrays.asList(choices), null, addLimit, unique);
+  private void owned(String title, Predicate<ItemStack> filter) {
+    selectors.add(new Selector(title, null, filter, null));
   }
 
-  private Selector colours(String title, boolean add) {
-    ItemStack[] dyes = new ItemStack[16];
-    for (int i = 0; i < 16; i++)
-      dyes[i] = new ItemStack(Items.DYE, 1, EnumDyeColor.byMetadata(i).getDyeDamage());
-    return byList(title, add ? 8 : 0, false, dyes);
+  private ItemStack[] colors() {
+    return Ps4Dyes.choices();
   }
 
-  private boolean patterned(ItemStack item) {
-    return item.hasTagCompound()
-        && item.getTagCompound()
-                .getCompoundTag("BlockEntityTag")
-                .getTagList("Patterns", 10)
-                .tagCount()
-            > 0;
+  private ItemStack value(int column) {
+    return selectors.get(column).current;
+  }
+
+  private int color(Selector s) {
+    return Ps4Dyes.color(s.current) == null ? 0 : Ps4Dyes.color(s.current).getMetadata();
+  }
+
+  private boolean banners() {
+    return type == 1 || type == 5;
+  }
+
+  private boolean craftingTable() {
+    return container.table;
+  }
+
+  private int groups() {
+    return banners() ? (craftingTable() || type == 5 ? 6 : 3) : type == 2 ? 3 : 1;
+  }
+
+  private int patternGroup() {
+    return craftingTable() || type == 5 ? mode : mode == 1 ? 4 : 5;
+  }
+
+  private boolean editingBanner() {
+    return banners() && mode > 0;
+  }
+
+  private int selectBannerColumn() {
+    return craftingTable() ? 1 : 0;
+  }
+
+  private int copyBannerColumn() {
+    return selectBannerColumn() + 1;
+  }
+
+  private boolean selectingBanner() {
+    return banners() && mode == 0 && selected == selectBannerColumn();
   }
 
   private void resetSelectors() {
     selectors.clear();
-    selected = 0;
-    inventoryFocus = false;
+    selected = offset = 0;
     repeater.cancel();
-    if (type == 4) {
-      selectors.add(byInventory("Select Map", s -> s.getItem() == Items.FILLED_MAP, 0));
-      if (mode == 1)
-        selectors.add(
-            byList("Blank Maps", container.table ? 7 : 2, false, new ItemStack(Items.MAP)));
-    } else if (type == 1 && bannerPatterns) {
-      selectors.add(byInventory("Select Banner", s -> s.getItem() == Items.BANNER, 0));
-      selectors.add(colours("Colour", false));
-      List<ItemStack> patterns = new ArrayList<>();
-      for (int i = 1; i < BannerPattern.values().length; i++) {
-        BannerPattern pattern = BannerPattern.values()[i];
-        if (!container.table && !pattern.hasPatternItem()) continue;
-        ItemStack sample = new ItemStack(Items.BANNER, 1, 15);
-        NBTTagCompound tag = sample.getOrCreateSubCompound("BlockEntityTag");
-        NBTTagList list = new NBTTagList();
-        NBTTagCompound layer = new NBTTagCompound();
-        layer.setString("Pattern", pattern.getHashname());
-        layer.setInteger("Color", 14);
-        list.appendTag(layer);
-        tag.setTag("Patterns", list);
-        patterns.add(sample);
+    if (banners()) {
+      if (mode == 0) {
+        if (craftingTable()) {
+          ItemStack[] banners = new ItemStack[16];
+          for (int i = 0; i < 16; i++)
+            banners[i] = new ItemStack(Items.BANNER, 1, EnumDyeColor.byMetadata(i).getDyeDamage());
+          fixed(text("7f57b5e0"), banners);
+        }
+        owned(text("93d2882c"), s -> s.getItem() == Items.BANNER && Ps4BannerPatterns.count(s) < 6);
+        owned(text("f6bfb839"), s -> s.getItem() == Items.BANNER && Ps4BannerPatterns.count(s) > 0);
+      } else {
+        for (Pattern p : Ps4BannerPatterns.group(patternGroup(), container.table, type == 5))
+          selectors.add(new Selector("", Arrays.asList(Ps4Dyes.bannerChoices()), null, p));
       }
-      selectors.add(new Selector("Pattern", patterns, null, 0, false));
-    } else if (type == 1 && mode == 0) {
-      selectors.add(
-          byInventory("Copy Banner", s -> s.getItem() == Items.BANNER && patterned(s), 0));
-    } else if (type == 1) {
-      selectors.add(
-          byInventory("Select Shield", s -> s.getItem() == Items.SHIELD && !patterned(s), 0));
-      selectors.add(byInventory("Select Banner", s -> s.getItem() == Items.BANNER, 0));
-    } else if (type == 2 && mode == 0) {
-      selectors.add(colours("Colour", true));
-      selectors.add(
-          byList(
-              "Shape",
-              1,
-              true,
-              new ItemStack(Items.FIRE_CHARGE),
-              new ItemStack(Items.GOLD_NUGGET),
-              new ItemStack(Items.SKULL, 1, 4),
-              new ItemStack(Items.FEATHER)));
-      selectors.add(
-          byList(
-              "Effect",
-              2,
-              true,
-              new ItemStack(Items.GLOWSTONE_DUST),
-              new ItemStack(Items.DIAMOND)));
-    } else if (type == 2 && mode == 1) {
-      selectors.add(byInventory("Select Star", s -> s.getItem() == Items.FIREWORK_CHARGE, 0));
-      selectors.add(colours("Add Fade", true));
     } else if (type == 2) {
-      selectors.add(byList("Add Power", 2, false, new ItemStack(Items.GUNPOWDER)));
-      selectors.add(byInventory("Select Star", s -> s.getItem() == Items.FIREWORK_CHARGE, 7));
+      if (mode == 0) {
+        fixed(text("d0d94a48"), colors());
+        fixed(
+            text("dcca69ba"),
+            new ItemStack(Items.FIRE_CHARGE),
+            new ItemStack(Items.GOLD_NUGGET),
+            new ItemStack(Items.SKULL, 1, 0),
+            new ItemStack(Items.SKULL, 1, 1),
+            new ItemStack(Items.SKULL, 1, 2),
+            new ItemStack(Items.SKULL, 1, 3),
+            new ItemStack(Items.SKULL, 1, 4),
+            new ItemStack(Items.SKULL, 1, 5),
+            new ItemStack(Items.FEATHER));
+        fixed(text("7a3f69fa"), new ItemStack(Items.GLOWSTONE_DUST), new ItemStack(Items.DIAMOND));
+      } else if (mode == 1) {
+        owned(text("80ac0ce1"), s -> s.getItem() == Items.FIREWORK_CHARGE);
+        fixed(text("529a620a"), colors());
+      } else {
+        fixed(text("3a0766fb"), new ItemStack(Items.GUNPOWDER));
+        owned(text("80ac0ce1"), s -> s.getItem() == Items.FIREWORK_CHARGE);
+      }
     } else {
-      selectors.add(
-          byInventory(
-              mode == 0 ? "Armour" : "Item",
-              s ->
-                  mode == 0
-                      ? s.getItem() instanceof ItemArmor
-                          && ((ItemArmor) s.getItem()).getArmorMaterial()
-                              == ItemArmor.ArmorMaterial.LEATHER
-                      : s.getItem() instanceof ItemShulkerBox,
-              0));
-      selectors.add(colours("Colour", mode == 0));
+      owned(
+          text("6ca19582"),
+          s ->
+              s.getItem() instanceof ItemArmor
+                  && ((ItemArmor) s.getItem()).getArmorMaterial()
+                      == ItemArmor.ArmorMaterial.LEATHER);
+      fixed(text("d0d94a48"), colors());
     }
     compose();
     rebuildButtons();
   }
 
-  private int baseGridY() {
-    return ySize >= 210 ? 133 : 112;
-  }
-
-  private int outputX() {
-    return container.table ? 124 : 113;
-  }
-
-  private int outputY() {
-    return baseGridY() + 18;
-  }
-
   @Override
   public void initGui() {
-    xSize = 348;
-    ySize = Math.min(215, height - 54);
+    art = new Ps4CraftingArt(width, height);
+    xSize = Math.round(1034 * art.scale());
+    ySize = Math.round(739 * art.scale());
     super.initGui();
-    guiTop = Math.max(38, (height - ySize + 12) / 2);
+    guiLeft = (int) Math.floor(art.x());
+    guiTop = (int) Math.floor(art.y());
     mc.player.openContainer = container;
     for (int i = 0; i < 36; i++) {
       Slot slot = container.getSlot(i);
-      slot.xPos = 186 + i % 9 * 16;
-      slot.yPos = i < 27 ? baseGridY() + i / 9 * 16 : ySize >= 210 ? 186 : baseGridY() + 52;
+      Ps4CraftingArt.Rect r = inventoryRect(i);
+      slot.xPos = Math.round(r.x() - guiLeft);
+      slot.yPos = Math.round(r.y() - guiTop);
     }
     if (selectors.isEmpty()) resetSelectors();
     else rebuildButtons();
   }
 
-  private ItemStack value(int i) {
-    return selectors.get(i).current;
+  private Ps4CraftingArt.Rect inventoryRect(int index) {
+    return art.rect(556 + index % 9 * 48, index < 27 ? 466 + index / 9 * 48 : 634, 48, 48);
   }
 
-  private void set(int x, int y, ItemStack item) {
-    int size = container.table ? 3 : 2;
-    if (!item.isEmpty()) {
-      ItemStack copy = item.copy();
-      copy.setCount(1);
-      grid.set(y * size + x, copy);
+  private ItemStack displayBanner() {
+    return banner.isEmpty() ? new ItemStack(Items.BANNER, 1, 15) : banner;
+  }
+
+  private ItemStack previewBanner() {
+    ItemStack preview = displayBanner();
+    for (Layer layer : layers) preview = apply(preview, get(layer.recipe()), layer.color());
+    return preview;
+  }
+
+  private List<ItemStack> emptyGrid() {
+    return new ArrayList<>(Collections.nCopies(container.table ? 9 : 4, ItemStack.EMPTY));
+  }
+
+  private List<ItemStack> blankBannerGrid(ItemStack result) {
+    List<ItemStack> cells = emptyGrid();
+    if (craftingTable() && result.getItem() == Items.BANNER) {
+      for (int i = 0; i < 6; i++)
+        cells.set(
+            i,
+            new ItemStack(
+                Blocks.WOOL, 1, EnumDyeColor.byDyeDamage(result.getMetadata()).getMetadata()));
+      cells.set(7, new ItemStack(Items.STICK));
     }
-  }
-
-  private void append(ItemStack item) {
-    if (item.isEmpty()) return;
-    for (int i = 0; i < grid.size(); i++)
-      if (grid.get(i).isEmpty()) {
-        ItemStack copy = item.copy();
-        copy.setCount(1);
-        grid.set(i, copy);
-        return;
-      }
-    overflow = true;
+    return cells;
   }
 
   private void compose() {
-    int size = container.table ? 3 : 2;
-    overflow = false;
-    grid = new ArrayList<>(Collections.nCopies(size * size, ItemStack.EMPTY));
     for (Selector selector : selectors) selector.refresh();
-    if (type == 4) {
-      if (mode == 0 && container.table) {
-        for (int y = 0; y < 3; y++)
-          for (int x = 0; x < 3; x++)
-            set(x, y, x == 1 && y == 1 ? value(0) : new ItemStack(Items.PAPER));
-      } else if (mode == 1) {
-        set(0, 0, value(0));
-        set(1, 0, new ItemStack(Items.MAP));
+    recipe = null;
+    bannerPlan = null;
+    grid = emptyGrid();
+    int size = container.table ? 3 : 2;
+    if (editingBanner()) {
+      if (!selectors.isEmpty()) {
+        Selector selector = selectors.get(selected);
+        grid = selector.pattern.grid(banner, unit(selector.current), container.table, type == 5);
       }
-    } else if (type == 1 && bannerPatterns) {
-      ItemStack sample = value(2);
-      if (!sample.isEmpty()) {
-        String hash =
-            sample
-                .getTagCompound()
-                .getCompoundTag("BlockEntityTag")
-                .getTagList("Patterns", 10)
-                .getCompoundTagAt(0)
-                .getString("Pattern");
-        for (BannerPattern pattern : BannerPattern.values())
-          if (pattern.getHashname().equals(hash)) {
-            if (pattern.hasPatternItem()) {
-              append(value(0));
-              append(value(1));
-              append(pattern.getPatternItem());
-            } else if (container.table) {
-              String[] rows = pattern.getPatterns();
-              for (int y = 0; y < 3; y++)
-                for (int x = 0; x < 3; x++) if (rows[y].charAt(x) != ' ') set(x, y, value(1));
-              append(value(0));
-            }
+      bannerPlan = Ps4BannerCrafting.plan(banner, layers, container.table, type == 5);
+    } else if (banners()) {
+      if (craftingTable() && selected == 0) {
+        grid = blankBannerGrid(value(0));
+      } else if (selected == copyBannerColumn() && !value(selected).isEmpty()) {
+        grid.set(0, unit(value(selected)));
+        grid.set(1, new ItemStack(value(selected).getItem(), 1, value(selected).getMetadata()));
+      } else if (selectingBanner()) grid.set(0, unit(value(selected)));
+      if (!selectingBanner()) recipe = DynamicRecipes.entry(grid, mc.world, container.table);
+    } else {
+      if (type == 2 && mode == 0) {
+        grid.set(1, unit(value(0)));
+        grid.set(size + 1, new ItemStack(Items.GUNPOWDER));
+      } else if (type == 2 && mode == 1) {
+        grid.set(1, unit(value(1)));
+        grid.set(size + 1, unit(value(0)));
+      } else if (type == 2) {
+        grid.set(1, new ItemStack(Items.GUNPOWDER));
+        grid.set(size + 1, new ItemStack(Items.PAPER));
+      } else {
+        grid.set(1, unit(value(1)));
+        grid.set(size + 1, unit(value(0)));
+      }
+      if (!added.isEmpty()) grid = new ArrayList<>(fixedGrid);
+      for (ItemStack extra : added) {
+        int slot = -1;
+        for (int i = 0; i < grid.size(); i++)
+          if (grid.get(i).isEmpty()) {
+            slot = i;
             break;
           }
+        if (slot < 0) break;
+        grid.set(slot, unit(extra));
       }
-    } else if (type == 1 && mode == 0) {
-      ItemStack banner = value(0);
-      if (!banner.isEmpty()) {
-        set(0, 1, new ItemStack(Items.BANNER, 1, banner.getMetadata()));
-        set(1, 1, banner);
-      }
-    } else if (type == 1) {
-      set(0, 1, value(0));
-      set(1, 1, value(1));
-    } else if (type == 2 && mode == 0) {
-      set(1, 0, value(0));
-      set(1, 1, new ItemStack(Items.GUNPOWDER));
-    } else if (type == 2 && mode == 1) {
-      set(1, 0, value(1));
-      set(1, 1, value(0));
-    } else if (type == 2) {
-      set(1, 0, new ItemStack(Items.GUNPOWDER));
-      set(1, 1, new ItemStack(Items.PAPER));
-    } else {
-      set(1, 0, value(1));
-      set(1, 1, value(0));
+      boolean missing = (type == 3 || type == 2 && mode == 1) && value(0).isEmpty();
+      if (!missing) recipe = DynamicRecipes.entry(grid, mc.world, container.table);
     }
-    for (Selector selector : selectors) for (ItemStack item : selector.added) append(item);
-    boolean sourceMissing =
-        type == 1
-            ? value(0).isEmpty() || (mode == 1 && value(1).isEmpty())
-            : type == 3 || type == 4 || type == 2 && mode == 1 ? value(0).isEmpty() : false;
-    recipe =
-        overflow || sourceMissing ? null : DynamicRecipes.entry(grid, mc.world, container.table);
+    blankBannerAvailable = false;
+    if (banners() && mode == 0 && craftingTable() && !selectors.isEmpty()) {
+      RecipeCatalog.Entry creation =
+          selected == 0 ? recipe : DynamicRecipes.entry(blankBannerGrid(value(0)), mc.world, true);
+      blankBannerAvailable = creation != null && creation.allocate(inventory()) != null;
+    }
     inventoryHash = inventoryHash();
   }
 
   private int inventoryHash() {
     int hash = 1;
-    for (ItemStack stack : mc.player.inventory.mainInventory)
-      hash = 31 * hash + stack.serializeNBT().hashCode();
+    for (ItemStack s : inventory()) hash = 31 * hash + s.serializeNBT().hashCode();
     return hash;
   }
 
   private boolean canCraft() {
-    return recipe != null && recipe.allocate(mc.player.inventory.mainInventory) != null;
+    return editingBanner()
+        ? bannerPlan != null && bannerPlan.allocate(inventory()) != null
+        : recipe != null && recipe.allocate(inventory()) != null;
   }
 
-  private void rebuildButtons() {
-    buttonList.clear();
-    ConsoleCraftingTypes.add(buttonList, guiLeft, guiTop, type, 8);
-    for (int i = 0; i < selectors.size(); i++) {
-      int count = selectors.size();
-      int x = count == 1 ? 77 : count == 2 ? 52 + i * 62 : 21 + i * 55;
-      buttonList.add(new SelectorButton(i, guiLeft + x, guiTop + (type == 4 ? 40 : 39)));
-    }
-    buttonList.add(
-        new GuiButton(0, guiLeft + outputX(), guiTop + outputY(), 36, 36, "") {
-          @Override
-          public void drawButton(Minecraft mc, int x, int y) {}
-        });
+  private long recipeKey() {
+    return editingBanner()
+        ? layers.hashCode() * 31L + banner.serializeNBT().hashCode()
+        : recipe == null ? 0 : recipe.key;
   }
 
-  private ItemStack[] tabIcons() {
-    if (type == 4) return new ItemStack[] {new ItemStack(Items.PAPER), new ItemStack(Items.MAP, 2)};
-    if (type == 1)
-      return new ItemStack[] {new ItemStack(Items.BANNER, 1, 15), new ItemStack(Items.SHIELD)};
-    if (type == 2) {
-      ItemStack red = new ItemStack(Items.FIREWORK_CHARGE);
-      red.getOrCreateSubCompound("Explosion")
-          .setIntArray("Colors", new int[] {ItemDye.DYE_COLORS[EnumDyeColor.RED.getDyeDamage()]});
-      return new ItemStack[] {
-        new ItemStack(Items.FIREWORK_CHARGE), red, new ItemStack(Items.FIREWORKS)
-      };
+  private boolean canAdd() {
+    if (selectors.isEmpty() || !mc.player.inventory.getItemStack().isEmpty()) return false;
+    if (editingBanner()) {
+      List<Layer> trial = new ArrayList<>(layers);
+      Selector s = selectors.get(selected);
+      trial.add(new Layer(s.pattern.source_hash, color(s)));
+      Ps4BannerCrafting.Plan plan =
+          Ps4BannerCrafting.plan(banner, trial, container.table, type == 5);
+      return plan != null && plan.allocate(inventory()) != null;
     }
-    ItemStack green = new ItemStack(Items.LEATHER_CHESTPLATE);
-    ((ItemArmor) green.getItem())
-        .setColor(green, ItemDye.DYE_COLORS[EnumDyeColor.GREEN.getDyeDamage()]);
-    return new ItemStack[] {green, new ItemStack(Items.DYE, 1, 6)};
+    if (banners())
+      return (selectingBanner() || selected == copyBannerColumn())
+          && !value(selected).isEmpty()
+          && Ps4BannerPatterns.count(value(selected)) < 6;
+    if (type == 2 && mode == 1 && selected == 0 || type == 3 && selected == 0) return false;
+    if (type == 3 && mode == 1) return false;
+    ItemStack current = value(selected);
+    if (current.isEmpty() || grid.stream().noneMatch(ItemStack::isEmpty)) return false;
+    if (type == 2 && mode == 0) {
+      if (selected == 1
+          && added.stream()
+              .anyMatch(
+                  s ->
+                      Ps4Dyes.color(s) == null
+                          && s.getItem() != Items.GLOWSTONE_DUST
+                          && s.getItem() != Items.DIAMOND)) return false;
+      if (selected == 2 && added.stream().anyMatch(s -> s.getItem() == current.getItem()))
+        return false;
+    }
+    if (type == 2
+        && mode == 2
+        && selected == 0
+        && added.stream().filter(s -> s.getItem() == Items.GUNPOWDER).count() >= 2) return false;
+    return count(current) > grid.stream().filter(s -> same(s, current)).count();
+  }
+
+  private void addIngredient() {
+    if (!canAdd()) {
+      ConsoleAudio.play("fail");
+      return;
+    }
+    if (banners() && mode == 0) {
+      banner = unit(value(selected));
+      layers.clear();
+      changeMode(1);
+      return;
+    }
+    if (editingBanner()) {
+      Selector selector = selectors.get(selected);
+      layers.add(new Layer(selector.pattern.source_hash, color(selector)));
+    } else {
+      if (added.isEmpty())
+        fixedGrid = grid.stream().map(ItemStack::copy).collect(Collectors.toList());
+      added.add(unit(value(selected)));
+    }
+    repeater.cancel();
+    compose();
+    ConsoleAudio.play("focus");
+  }
+
+  private void removeIngredient() {
+    if (editingBanner() && !layers.isEmpty()) layers.remove(layers.size() - 1);
+    else if (!added.isEmpty()) {
+      added.remove(added.size() - 1);
+      if (added.isEmpty()) fixedGrid = Collections.emptyList();
+    }
+    repeater.cancel();
+    compose();
+    ConsoleAudio.play("focus");
   }
 
   private void changeMode(int next) {
-    if (!mc.player.inventory.getItemStack().isEmpty()) return;
-    mode = Math.floorMod(next, tabIcons().length);
-    bannerPatterns = false;
+    if (banners()) {
+      if (banner.isEmpty()) {
+        if (next != 0) return;
+        mode = 0;
+      } else mode = 1 + Math.floorMod(next - 1, groups() - 1);
+    } else {
+      mode = Math.floorMod(next, groups());
+      added.clear();
+      fixedGrid = Collections.emptyList();
+    }
     resetSelectors();
     ConsoleAudio.play("tab");
   }
 
   private void changeType(int next) {
+    if (type == 5) return;
     if (!mc.player.inventory.getItemStack().isEmpty()) {
       ConsoleAudio.play("fail");
       return;
     }
+    next = Math.floorMod(next, 4);
     mc.displayGuiScreen(
         next == 0
             ? new ConsoleCraftingScreen(container)
@@ -411,317 +447,350 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
   }
 
   private void edit(int delta) {
-    inventoryFocus = false;
+    if (selectors.isEmpty()) return;
     selectors.get(selected).cycle(delta);
     repeater.cancel();
     compose();
     ConsoleAudio.play("focus");
   }
 
-  private void addIngredient() {
-    if (type == 1 && mode == 0) {
-      bannerPatterns = !bannerPatterns;
-      resetSelectors();
-      return;
-    }
-    Selector selector = selectors.get(selected);
-    if (selector.canAdd()) {
-      selector.added.add(selector.current.copy());
-      compose();
-      ConsoleAudio.play("focus");
-    } else ConsoleAudio.play("fail");
+  private void selectColumn(int index) {
+    if (selectors.isEmpty()) return;
+    selected = Math.floorMod(index, selectors.size());
+    if (selected < offset) offset = selected;
+    if (selected >= offset + 12) offset = selected - 11;
     repeater.cancel();
-  }
-
-  private void removeIngredient() {
-    Selector selector = selectors.get(selected);
-    if (!selector.added.isEmpty()) {
-      selector.added.remove(selector.added.size() - 1);
-      compose();
-    }
-    repeater.cancel();
+    compose();
+    ConsoleAudio.play("focus");
   }
 
   private void craft(int batches) {
+    if (selectingBanner()) {
+      addIngredient();
+      return;
+    }
     if (!canCraft() || !mc.player.inventory.getItemStack().isEmpty()) {
       ConsoleAudio.play("fail");
       return;
     }
-    LegacyConsole.NETWORK.sendToServer(new DynamicCraftRequest(container.windowId, grid, batches));
+    sendCraft(batches);
     if (batches == 1) {
-      repeater.press(recipe.key, ticks);
-      repeatSource = ControllerCursor.active() ? 1 : Mouse.isButtonDown(0) ? 2 : 3;
+      repeater.press(recipeKey(), ticks);
+      repeatSource =
+          ControllerInput.INSTANCE.state.held(PadState.CROSS) ? 1 : Mouse.isButtonDown(0) ? 2 : 3;
     }
   }
 
+  private void sendCraft(int batches) {
+    if (editingBanner())
+      LegacyConsole.NETWORK.sendToServer(
+          new Ps4BannerCraftRequest(container.windowId, banner, layers, batches));
+    else
+      LegacyConsole.NETWORK.sendToServer(
+          new DynamicCraftRequest(container.windowId, grid, batches));
+  }
+
+  private ItemStack output() {
+    return editingBanner() ? previewBanner() : recipe == null ? ItemStack.EMPTY : recipe.output;
+  }
+
+  private Ps4CraftingArt.Rect selectorRect(int column) {
+    if (editingBanner()) return art.rect(30 + (column - offset) * 82, 215, 82, 82);
+    String prefix = selectors.size() == 3 ? "Slot3_" : "Slot2_";
+    return art.control(prefix + (column + 1));
+  }
+
+  private GuiButton hit(int id, Ps4CraftingArt.Rect r) {
+    return new GuiButton(
+        id, (int) r.x(), (int) r.y(), (int) Math.ceil(r.w()), (int) Math.ceil(r.h()), "") {
+      @Override
+      public void drawButton(net.minecraft.client.Minecraft mc, int x, int y) {}
+    };
+  }
+
+  private void rebuildButtons() {
+    if (art == null) return;
+    buttonList.clear();
+    if (type != 5)
+      for (int i = 0; i < 4; i++)
+        buttonList.add(hit(900 + i, art.rect(-113, 119 + i * 120, 135, 120)));
+    for (int i = 0; i < groups(); i++)
+      buttonList.add(hit(200 + i, art.rect(6 + i * 147, 0, 147, 104)));
+    for (int i = 0; i < selectors.size(); i++)
+      if (i >= offset && i < offset + 12) buttonList.add(hit(100 + i, selectorRect(i)));
+    buttonList.add(hit(0, art.control("CraftingOutput")));
+  }
+
   @Override
-  protected void actionPerformed(GuiButton button) {
-    if (button.id >= 900) changeType(button.id - 900);
-    else if (button.id >= 100) {
-      if (selected == button.id - 100 && !inventoryFocus) craft(1);
-      else {
-        selected = button.id - 100;
-        inventoryFocus = false;
-        repeater.cancel();
-      }
-    } else if (button.id == 0) craft(1);
+  protected void actionPerformed(GuiButton b) {
+    if (b.id >= 900) changeType(b.id - 900);
+    else if (b.id >= 200) changeMode(b.id - 200);
+    else if (b.id >= 100) {
+      if (selected == b.id - 100) craft(1);
+      else selectColumn(b.id - 100);
+    } else craft(1);
   }
 
   @Override
   protected void mouseClicked(int x, int y, int button) throws IOException {
-    ItemStack[] icons = tabIcons();
-    if (y >= guiTop - 37
-        && y < guiTop
-        && x >= guiLeft
-        && x < guiLeft + Math.round(icons.length * 49.5f)) {
-      changeMode(Math.min(icons.length - 1, (int) ((x - guiLeft) / 49.5f)));
-      return;
-    }
+    inputFocus.mouse();
     for (GuiButton b : buttonList)
       if (x >= b.xPosition
-          && x < b.xPosition + b.width
           && y >= b.yPosition
+          && x < b.xPosition + b.width
           && y < b.yPosition + b.height) {
         if (b.id == 0 && button == 1) craft(64);
-        else actionPerformed(b);
+        else if (button == 0) actionPerformed(b);
         return;
       }
-    if (!inventoryFocus) {
-      GuiButton b = buttonList.get(ConsoleCraftingTypes.NAMES.length + selected);
-      if (x >= b.xPosition
-          && x < b.xPosition + 27
-          && y >= b.yPosition - 16
-          && y < b.yPosition + 44) {
-        edit(y < b.yPosition ? 1 : -1);
-        return;
-      }
+    if (!selectors.isEmpty()) {
+      Ps4CraftingArt.Rect r = selectorRect(selected);
+      float half = r.h();
+      if (x >= r.x() && x < r.x() + r.w() && y >= r.y() - half && y < r.y() + half * 2)
+        edit(y < r.y() ? -1 : 1);
     }
-    super.mouseClicked(x, y, button);
   }
 
   @Override
   public void handleMouseInput() throws IOException {
     super.handleMouseInput();
     int wheel = Mouse.getEventDWheel();
-    if (wheel != 0 && !inventoryFocus) edit(wheel > 0 ? 1 : -1);
+    if (wheel != 0) edit(wheel > 0 ? -1 : 1);
+  }
+
+  private ItemStack icon(int column, int delta) {
+    Selector s = selectors.get(column);
+    if (s.choices.isEmpty()) return ItemStack.EMPTY;
+    ItemStack value = s.choices.get(Math.floorMod(s.index + delta, s.choices.size()));
+    if (s.pattern != null)
+      return apply(displayBanner(), s.pattern, Ps4Dyes.color(value).getMetadata());
+    return value;
+  }
+
+  private ItemStack tabIcon(int group) {
+    if (banners()) {
+      ItemStack result = new ItemStack(Items.BANNER, 1, 15);
+      if (group > 0) {
+        int id = craftingTable() || type == 5 ? group : group == 1 ? 4 : 5;
+        List<Pattern> patterns = Ps4BannerPatterns.group(id, container.table, type == 5);
+        if (!patterns.isEmpty())
+          result =
+              apply(
+                  result,
+                  get(Ps4CraftingArt.DATA.tab_patterns.get(id - 1)),
+                  EnumDyeColor.BLACK.getMetadata());
+      }
+      return result;
+    }
+    if (type == 2) {
+      ItemStack result = new ItemStack(group == 2 ? Items.FIREWORKS : Items.FIREWORK_CHARGE);
+      if (group == 1)
+        result
+            .getOrCreateSubCompound("Explosion")
+            .setIntArray(
+                "Colors",
+                new int[] {net.minecraft.item.ItemDye.DYE_COLORS[EnumDyeColor.RED.getDyeDamage()]});
+      return result;
+    }
+    if (group == 1) return new ItemStack(Items.DYE);
+    return tabIconForDye();
+  }
+
+  private ItemStack typeIcon(int index) {
+    return index == 0
+        ? new ItemStack(Blocks.CRAFTING_TABLE)
+        : index == 1
+            ? new ItemStack(Items.BANNER, 1, 15)
+            : index == 2 ? new ItemStack(Items.FIREWORKS) : tabIconForDye();
+  }
+
+  private ItemStack tabIconForDye() {
+    ItemStack stack = new ItemStack(Items.LEATHER_CHESTPLATE);
+    ((ItemArmor) stack.getItem()).setColor(stack, 0x5e7c16);
+    return stack;
+  }
+
+  private String heading() {
+    if (editingBanner())
+      return text(
+          new String[] {"", "133e5cd4", "b35ee68b", "dd9417ba", "f8e4117f", "8078384b"}
+              [patternGroup()]);
+    return selectors.isEmpty() ? "" : selectors.get(selected).title;
+  }
+
+  private void tabs(boolean active) {
+    for (int i = 0; i < groups(); i++)
+      if ((i == mode) == active) {
+        if (active)
+          art.sprite(
+              i == 0 ? "LargeTabLeft" : i == groups() - 1 ? "LargeTabRight" : "LargeTabMiddle",
+              6 + i * 147,
+              0);
+        else art.sprite("LargeOffTab", 6 + i * 147, 10);
+        art.item(tabIcon(i), art.rect(46 + i * 147, active ? 18 : 28, 72, 72), 72);
+      }
+    if (type != 5)
+      for (int i = 0; i < 4; i++)
+        if ((i == type) == active) {
+          art.verticalTab(i, active, typeIcon(i));
+        }
+  }
+
+  private void drawSelectors() {
+    int end = Math.min(selectors.size(), offset + 12);
+    for (int i = offset; i < end; i++) if (i != selected) drawSelector(i);
+    // The wider focused selector overlaps its neighbours. Paint it above the
+    // entire row so later squares cannot cover its right border or highlight.
+    if (selected >= offset && selected < end) drawSelector(selected);
+  }
+
+  private void drawSelector(int i) {
+    Ps4CraftingArt.Rect r = selectorRect(i);
+    Selector s = selectors.get(i);
+    if (editingBanner() && i == selected && s.choices.size() > 1) {
+      boolean three = s.choices.size() > 2;
+      float sourceX = (r.x() - art.x()) / art.scale() - 19;
+      float sourceY = (r.y() - art.y()) / art.scale() - (three ? 153 : 71);
+      art.sprite(three ? "Crafting_3SlotLargeV" : "Crafting_2SlotLargeV", sourceX, sourceY);
+      if (three)
+        art.selector(
+            icon(i, -1), new Ps4CraftingArt.Rect(r.x(), r.y() - r.h(), r.w(), r.h()), false, false);
+      art.selector(
+          icon(i, 1), new Ps4CraftingArt.Rect(r.x(), r.y() + r.h(), r.w(), r.h()), false, false);
+    }
+    boolean missing = s.pattern == null && !value(i).isEmpty() && count(value(i)) == 0;
+    if (banners() && mode == 0 && craftingTable() && i == 0) missing = !blankBannerAvailable;
+    art.selector(icon(i, 0), r, i == selected, missing);
+    if (!editingBanner() && i == selected && s.choices.size() > 1) art.selectorArrows(r);
+  }
+
+  private void drawGrid() {
+    int size = container.table ? 3 : 2;
+    Ps4CraftingArt.Rect r =
+        art.control(container.table ? "IngredientsLayout" : "IngredientsLayout_Small");
+    boolean[] missing = RecipeCatalog.missingGridItems(grid, inventory());
+    for (int i = 0; i < grid.size(); i++) {
+      Ps4CraftingArt.Rect cell =
+          new Ps4CraftingArt.Rect(
+              r.x() + i % size * r.w() / size,
+              r.y() + i / size * r.h() / size,
+              r.w() / size,
+              r.h() / size);
+      art.slot(grid.get(i), cell, false, missing[i]);
+    }
+    art.sprite("Arrow_Small_Off", 290, 564);
+    art.slot(output(), art.control("CraftingOutput"), false, !output().isEmpty() && !canCraft());
+    String name = output().isEmpty() ? text("cb14bd42") : output().getDisplayName();
+    if (name == null) name = "Ingredients";
+    art.label(name, 31, 426, 460, true, ConsoleTheme.DARK);
   }
 
   @Override
   protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
-    ConsoleCraftingTypes.draw(buttonList, false);
-    ItemStack[] icons = tabIcons();
-    for (int i = 0; i < icons.length; i++)
-      if (i != mode)
-        ConsoleTheme.craftingIconTab(guiLeft + Math.round(i * 49.5f), guiTop, false, i, icons[i]);
-    ConsoleTheme.sprite("gui/sprites/tiles/small_panel", guiLeft, guiTop, xSize, ySize);
-    ConsoleTheme.craftingIconTab(
-        guiLeft + Math.round(mode * 49.5f), guiTop, true, mode, icons[mode]);
-    ConsoleCraftingTypes.draw(buttonList, true);
-    int recessY = baseGridY() - 30;
-    ConsoleTheme.recess(guiLeft + 9, guiTop + recessY, 163, ySize - recessY - 4);
-    ConsoleTheme.recess(guiLeft + 176, guiTop + recessY, 163, ySize - recessY - 4);
-    ConsoleTheme.recess(guiLeft + 176, guiTop + 8, 163, recessY - 10);
-    ConsoleTheme.centered(
-        type == 4 ? (mode == 0 ? "Zoom Out" : "Copy Map") : selectors.get(selected).title,
-        guiLeft + 87,
-        guiTop + (type == 4 ? 8 : 17),
-        ConsoleTheme.DARK);
-    if (type == 4) {
-      ItemStack map = value(0);
-      net.minecraft.world.storage.MapData data =
-          map.isEmpty() ? null : Items.FILLED_MAP.getMapData(map, mc.world);
-      String status =
-          map.isEmpty()
-              ? "Select a Filled Map"
-              : mode == 0 && !container.table
-                  ? "Use a Crafting Table"
-                  : data == null
-                      ? "Loading Map..."
-                      : mode == 0 && data.scale >= 4
-                          ? "Maximum Map Size"
-                          : "Map #" + map.getMetadata() + " | Level " + data.scale + "/4";
-      ConsoleTheme.centered(
-          ConsoleTheme.fit(status, 155), guiLeft + 87, guiTop + 18, ConsoleTheme.DARK);
+    tabs(false);
+    art.panels();
+    tabs(true);
+    if (!editingBanner()) art.descriptionPanel();
+    if (editingBanner()) art.label(heading(), 23, 143, 970, true, ConsoleTheme.DARK);
+    else art.label(heading(), 31, 143, 460, true, ConsoleTheme.DARK);
+    drawSelectors();
+    drawGrid();
+    if (editingBanner()) {
+      art.label(text("d047a3ce"), 535, 412, 465, true, ConsoleTheme.DARK);
+      art.item(previewBanner(), art.control("PreviewSlot"), 233);
+    } else {
+      art.label(text("a89bcc3a"), 535, 412, 465, true, ConsoleTheme.DARK);
+      for (int i = 0; i < 36; i++)
+        art.slot(container.getSlot(i).getStack(), inventoryRect(i), false, false);
     }
-    ConsoleTheme.centered(
-        recipe == null ? "Ingredients" : ConsoleTheme.fit(recipe.output.getDisplayName(), 151),
-        guiLeft + 90,
-        guiTop + recessY + 11,
-        ConsoleTheme.DARK);
-    ConsoleTheme.centered("Inventory", guiLeft + 257, guiTop + recessY + 11, ConsoleTheme.DARK);
-    int size = container.table ? 3 : 2,
-        gx = container.table ? 21 : 33,
-        gy = baseGridY() + (container.table ? 0 : 12);
-    for (int i = 0; i < grid.size(); i++) {
-      int x = guiLeft + gx + i % size * 23, y = guiTop + gy + i / size * 23;
-      ConsoleTheme.sprite(
-          "gui/sprites/container/"
-              + (!grid.get(i).isEmpty() && !hasItem(grid.get(i))
-                  ? "red_icon_holder"
-                  : "icon_holder"),
-          x,
-          y,
-          23,
-          23);
-      ConsoleTheme.centeredItem(grid.get(i), x, y, 23, 23, 20);
+    if (!selectors.isEmpty() && !editingBanner()) {
+      ItemStack info = editingBanner() ? previewBanner() : icon(selected, 0);
+      if (!info.isEmpty()) {
+        art.description(info, true);
+      }
     }
-    ConsoleTheme.sprite(
-        "gui/sprites/container/small_arrow",
-        guiLeft + (container.table ? 97 : 87),
-        guiTop + outputY() + 10,
-        16,
-        13);
-    ConsoleTheme.sprite(
-        "gui/sprites/container/"
-            + (recipe != null && !canCraft() ? "red_icon_holder" : "icon_holder"),
-        guiLeft + outputX(),
-        guiTop + outputY(),
-        36,
-        36);
-    if (recipe != null)
-      ConsoleTheme.itemScaled(recipe.output, guiLeft + outputX() + 2, guiTop + outputY() + 2, 32);
-    for (Slot slot : container.inventorySlots)
-      ConsoleTheme.slot(guiLeft + slot.xPos, guiTop + slot.yPos, 16, false);
-    ItemStack tooltip = recipe == null ? selectors.get(selected).current : recipe.output;
-    if (!tooltip.isEmpty()) {
-      List<String> lines = tooltip.getTooltip(mc.player, false);
-      int limit = Math.min(lines.size(), (recessY - 16) / 13);
-      for (int i = 0; i < limit; i++)
-        ConsoleTheme.text(
-            ConsoleTheme.fit(
-                net.minecraft.util.text.TextFormatting.getTextWithoutFormattingCodes(lines.get(i)),
-                151),
-            guiLeft + 181,
-            guiTop + 15 + i * 13,
-            ConsoleTheme.DARK);
-    }
-    if (!inventoryFocus)
-      for (Slot slot : container.inventorySlots)
-        if (same(slot.getStack(), selectors.get(selected).current)) {
-          ConsoleTheme.sprite(
-              "gui/sprites/container/slot_highlight",
-              guiLeft + slot.xPos - 1,
-              guiTop + slot.yPos - 1,
-              18,
-              18);
-          break;
-        }
+    rebuildButtons();
   }
 
-  private final class SelectorButton extends GuiButton {
-    final int selectorIndex;
+  @Override
+  protected void drawSlot(Slot slot) {} // PS4 crafting inventory is a read-only display.
 
-    SelectorButton(int index, int x, int y) {
-      super(100 + index, x, y, 27, 27, "");
-      selectorIndex = index;
-    }
-
-    @Override
-    public void drawButton(Minecraft mc, int mx, int my) {
-      Selector selector = selectors.get(selectorIndex);
-      ConsoleTheme.sprite("gui/sprites/container/icon_holder", xPosition, yPosition, 27, 27);
-      if (!selector.current.isEmpty()) {
-        net.minecraft.client.renderer.GlStateManager.color(
-            1, 1, 1, hasItem(selector.current) ? 1 : .5f);
-        ConsoleTheme.centeredItem(selector.current, xPosition, yPosition, 27, 27, 24);
-      }
-      if (selected == selectorIndex && !inventoryFocus) {
-        ConsoleTheme.sprite(
-            "gui/sprites/container/select_icon_highlight", xPosition - 3, yPosition - 3, 33, 33);
-        if (selector.choices.size() > 1) {
-          ConsoleTheme.sprite("gui/sprites/widget/scroll_up", xPosition + 7, yPosition - 14, 13, 8);
-          ConsoleTheme.sprite(
-              "gui/sprites/widget/scroll_down", xPosition + 7, yPosition + 32, 13, 8);
-        }
-      }
-    }
+  @Override
+  protected boolean isPointInRegion(int x, int y, int w, int h, int mx, int my) {
+    return false;
   }
 
   @Override
   protected void drawGuiContainerForegroundLayer(int x, int y) {}
 
   @Override
-  public void drawScreen(int x, int y, float partial) {
+  public void drawScreen(int mx, int my, float partial) {
     drawDefaultBackground();
-    super.drawScreen(x, y, partial);
-    if (type == 4 && !inventoryFocus) {
-      if (mode == 0) ConsoleTheme.footer(width, height, "cross", "Zoom Out", "circle", "Back");
-      else
-        ConsoleTheme.footer(
-            width,
-            height,
-            "cross",
-            "Copy",
-            "triangle",
-            "Add Blank Map",
-            "square",
-            "Remove",
-            "circle",
-            "Back");
-      return;
-    }
-    String extra = type == 1 && mode == 0 ? (bannerPatterns ? "Copy Banner" : "Patterns") : "Add";
-    ConsoleTheme.footer(
-        width,
-        height,
-        "cross",
-        inventoryFocus ? "Take" : "Craft",
-        "square",
-        inventoryFocus ? "Split" : "Remove",
-        "triangle",
-        extra,
-        "circle",
-        "Back");
+    super.drawScreen(mx, my, partial);
+    inputFocus.observe(mx, my);
+    boolean focus =
+        inputFocus.focused(
+            ControllerCursor.active(),
+            !selectors.isEmpty() && selectorRect(selected).contains(mx, my)
+                || !output().isEmpty() && art.control("CraftingOutput").contains(mx, my));
+    List<String> prompts = new ArrayList<>();
+    if (focus && canCraft())
+      Collections.addAll(
+          prompts,
+          "cross",
+          text(banners() && mode == 0 && selected == copyBannerColumn() ? "fe4f3a12" : "5f116e91"));
+    if (focus && banners() && mode == 0 && canAdd())
+      Collections.addAll(prompts, "triangle", text("8d6323ed"));
+    else if (focus && canAdd()) Collections.addAll(prompts, "triangle", text("91d18454"));
+    if (focus && (!added.isEmpty() || !layers.isEmpty()))
+      Collections.addAll(prompts, "square", text("9219698b"));
+    Collections.addAll(prompts, "circle", text("ded2ef45"));
+    if (type != 5)
+      Collections.addAll(prompts, "left_trigger", "", "right_trigger", text("f73b4f2d"));
+    if (!banners() || !banner.isEmpty())
+      Collections.addAll(prompts, "left_bumper", "", "right_bumper", text("06974812"));
+    ConsoleTheme.footer(width, height, prompts.toArray(new String[0]));
   }
 
   @Override
   public void updateScreen() {
     super.updateScreen();
     ticks++;
-    if (ticks % 5 == 0 && (type == 4 || inventoryHash() != inventoryHash)) compose();
     if (seenRevision != container.revision) {
       seenRevision = container.revision;
       ConsoleAudio.play(container.status == NativeCrafting.OK ? "craft" : "fail");
-      if (container.status != NativeCrafting.OK) repeater.cancel();
+      if (editingBanner() && container.status == NativeCrafting.OK && bannerPlan != null) {
+        banner = ItemStack.EMPTY;
+        layers.clear();
+        mode = 0;
+        resetSelectors();
+        repeater.cancel();
+      }
       compose();
-    }
+      if (container.status != NativeCrafting.OK) repeater.cancel();
+    } else if (inventoryHash() != inventoryHash) compose();
     boolean held =
         repeatSource == 1
             ? ControllerInput.INSTANCE.state.held(PadState.CROSS)
             : repeatSource == 2 ? Mouse.isButtonDown(0) : Keyboard.isKeyDown(Keyboard.KEY_RETURN);
-    if (inventoryFocus || recipe == null || !canCraft() || !org.lwjgl.opengl.Display.isActive())
-      repeater.cancel();
-    else if (repeater.repeat(held, recipe.key, ticks))
-      LegacyConsole.NETWORK.sendToServer(new DynamicCraftRequest(container.windowId, grid, 1));
-  }
-
-  private void inventory() {
-    inventoryFocus = !inventoryFocus;
-    repeater.cancel();
-    ControllerCursor.navigation();
-    if (inventoryFocus) ControllerMenus.pointAt(guiLeft + 194, guiTop + baseGridY() + 8);
+    if (!canCraft() || !Display.isActive()) repeater.cancel();
+    else if (repeater.repeat(held, recipeKey(), ticks)) sendCraft(1);
   }
 
   @Override
   protected void keyTyped(char c, int key) throws IOException {
-    if (key == Keyboard.KEY_ESCAPE && bannerPatterns) {
-      bannerPatterns = false;
-      resetSelectors();
-    } else if (key == Keyboard.KEY_RETURN) craft(isShiftKeyDown() ? 64 : 1);
-    else if (key == Keyboard.KEY_I) inventory();
+    inputFocus.keyboard();
+    if (key == Keyboard.KEY_RETURN) craft(1);
     else if (key == Keyboard.KEY_O) addIngredient();
     else if (key == Keyboard.KEY_X) removeIngredient();
-    else if (key == Keyboard.KEY_LEFT || key == Keyboard.KEY_RIGHT) {
-      selected = Math.floorMod(selected + (key == Keyboard.KEY_LEFT ? -1 : 1), selectors.size());
-      inventoryFocus = false;
-      repeater.cancel();
-    } else if (key == Keyboard.KEY_UP || key == Keyboard.KEY_DOWN)
-      edit(key == Keyboard.KEY_UP ? 1 : -1);
+    else if (key == Keyboard.KEY_LEFT || key == Keyboard.KEY_RIGHT)
+      selectColumn(selected + (key == Keyboard.KEY_LEFT ? -1 : 1));
+    else if (key == Keyboard.KEY_UP || key == Keyboard.KEY_DOWN)
+      edit(key == Keyboard.KEY_UP ? -1 : 1);
     else if (key == Keyboard.KEY_TAB) changeMode(mode + (isShiftKeyDown() ? -1 : 1));
     else if (key == Keyboard.KEY_LBRACKET || key == Keyboard.KEY_RBRACKET) {
       int delta = key == Keyboard.KEY_LBRACKET ? -1 : 1;
-      if (isShiftKeyDown())
-        changeType(Math.floorMod(type + delta, ConsoleCraftingTypes.NAMES.length));
+      if (isShiftKeyDown()) changeType(type + delta);
       else changeMode(mode + delta);
     } else super.keyTyped(c, key);
   }
@@ -733,31 +802,22 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
 
   @Override
   public boolean controllerDirection(int direction) {
-    if (inventoryFocus) return false;
-    if (direction == PadState.LEFT || direction == PadState.RIGHT) {
-      selected = Math.floorMod(selected + (direction == PadState.LEFT ? -1 : 1), selectors.size());
-      repeater.cancel();
-    } else edit(direction == PadState.UP ? 1 : -1);
+    if (direction == PadState.LEFT || direction == PadState.RIGHT)
+      selectColumn(selected + (direction == PadState.LEFT ? -1 : 1));
+    else edit(direction == PadState.UP ? -1 : 1);
     return true;
   }
 
   @Override
   public boolean controllerButton(int button) {
     if (button == PadState.L2 || button == PadState.R2) {
-      changeType(
-          Math.floorMod(
-              type + (button == PadState.L2 ? -1 : 1), ConsoleCraftingTypes.NAMES.length));
+      changeType(type + (button == PadState.L2 ? -1 : 1));
       return true;
     }
     if (button == PadState.L1 || button == PadState.R1) {
       changeMode(mode + (button == PadState.L1 ? -1 : 1));
       return true;
     }
-    if (button == PadState.L3) {
-      inventory();
-      return true;
-    }
-    if (inventoryFocus) return false;
     if (button == PadState.CROSS) {
       craft(1);
       return true;
@@ -768,11 +828,6 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
     }
     if (button == PadState.SQUARE) {
       removeIngredient();
-      return true;
-    }
-    if (button == PadState.CIRCLE && bannerPatterns) {
-      bannerPatterns = false;
-      resetSelectors();
       return true;
     }
     return false;

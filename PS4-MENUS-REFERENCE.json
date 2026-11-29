@@ -1,0 +1,81 @@
+{
+  "reference_repository": "Nejirus/mcps4155",
+  "commit": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "eboot_sha256": "4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224",
+  "media_sha256": "f7ffd17d0631c003cb1e205d72200f46e1d58a1e491e2ef9ca20acf9244d35de",
+  "branch_base": "39448d68b9df4001b2d925373726890e80eedac8",
+  "port_source_commit": "a122d5d0a9014db8739b7e6fd080847d217dc936",
+  "version": "1.10.0",
+  "target": {
+    "minecraft": "1.11.2",
+    "forge": "13.20.1.2588",
+    "java_bytecode": 8
+  },
+  "port_strategy": "Backport the audited Release 1.0.16 PS4 translations for common menus, preserve the 1.11 recipe/container/server APIs, extract and audit the older 1.55 trading scene separately.",
+  "modern_source_repository": "Nejirus/JavaLCE",
+  "modern_native_repository": "Nejirus/mcps4",
+  "modern_native_revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "trading_155": {
+    "scene": "TradingMenu1080.fui",
+    "columns": 7,
+    "interface_rtti": "20IUIScene_TradingMenu",
+    "interface_vtable": "0x11b8788",
+    "scene_rtti": "19UIScene_TradingMenu",
+    "scene_vtable": "0x11c92e0",
+    "interface_subobject_offset": "0x180",
+    "offer_grid_routine": "0x8982f0",
+    "scroll_arrow_routine": "0x939690",
+    "scroll_right_test": "offset + 7 < offer_count",
+    "scroll_left_test": "offset > 0",
+    "offset_clamp": "max(0, offer_count - 7)",
+    "selector_column_field": "IUIScene+0x4c",
+    "scroll_offset_field": "IUIScene+0x50",
+    "scene_data_key": "TradingMenu155",
+    "sprite_namespace": "v155:",
+    "native_level_xp_bar": false,
+    "source_format": "The supplied mcps4155 revision contains the native SELF executable and FUI assets, not C++ source files. The narrow routines were statically decompiled from its reconstructed ELF.",
+    "sha256": "e8c2c086f0d278cb99a33e24cf18fd81231ace746d371b99c1cd6c25606250cd",
+    "graphics_sha256": "a37ae031d0365a679cac3b598d33acd87fef79c95c1b216f1c1f081722e1960e",
+    "labels_sha256": "b941342ac606641ff4d5ff2723063bc495025fc9f5613916249377d9c8a3b3d1"
+  },
+  "common_native_routines": {
+    "item_viewport": "0x83b9b0",
+    "warning_icon": "0x83bb90",
+    "enchanting_book": "0x9e0b10",
+    "enchanting_names": "0x9e1df0",
+    "beacon": "0xa0ef50 / 0xa0f9d0",
+    "anvil": "0xa036f0 / 0xa0c970 / 0xa0dbc0",
+    "crafting_information": "0x9ac698 / 0x9b7930",
+    "creative_prompts": "0xa36bb0",
+    "creative_quick_select": "0xa36890",
+    "pointer_panel_padding": "0x7d57c0 / 0x7d5920 / 0x864f80"
+  },
+  "target_adapters": [
+    "Java 8 syntax and Forge 1.11.2 mappings; original scene floats and arithmetic retained.",
+    "Actual 1.11.2 RecipeCatalog, dynamic recipe manager and pre-flattening item metadata; no 1.17-only registry entries.",
+    "Original vanilla window IDs, slot IDs, MC|ItemName, MC|Beacon, MC|TrSel and MC|TrList payloads.",
+    "Java mouse/keyboard focus and vanilla item/entity/book rendering bridge.",
+    "Existing server crafting/trading transactions; staged banner messages validate source patterns, quantities, six-layer limits and capacity atomically.",
+    "The dye-item page and loom-only/reusable pattern items are omitted.",
+    "Original PS4 four crafting types replace the old Legacy4J screen layouts; banner-on-shield remains absent.",
+    "The existing LCE menus/HUD/gameplay context probes outside this UI backport remain in use.",
+    "1.11 FontRenderer eight-unit glyph extent and original nine-unit inline bitmap icons bridge the pointer-panel typography. Scoped quad-alpha hooks cover Forge and vanilla render paths."
+  ],
+  "resources": [
+    "ps4_workstations.json",
+    "ps4_crafting.json",
+    "ps4_banner_patterns.json",
+    "ps4_information.json",
+    "ps4_enchantment_names.json",
+    "ps4_block_descriptions.json",
+    "ps4_item_descriptions.json",
+    "ps4_stone_descriptions.json"
+  ],
+  "artwork": "Original exported PNG pixels with only required BGRA-to-RGBA channel conversion. Per-file source and output SHA-256 hashes are in the resource JSON manifests.",
+  "not_shipped": [
+    "PS4 executable",
+    "PS4 full media archive",
+    "OptiFine test binary",
+    "private test-driver mod"
+  ]
+}

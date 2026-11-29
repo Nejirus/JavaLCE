@@ -9,6 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Bootstrap;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.Slot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.profiler.Profiler;
@@ -442,5 +443,121 @@ public class NativeCraftingTest {
       if (s.getItem() == Items.BANNER && s.hasTagCompound()) decorated += s.getCount();
     assertEquals(2, decorated);
     assertEquals(2, count(p, Items.BANNER));
+  }
+
+  @Test
+  public void supportedPs4BannerRowsProduceTheNative111PatternAndMetadata() {
+    for (Ps4BannerPatterns.Pattern pattern : Ps4BannerPatterns.all())
+      if (pattern.fits(true))
+        for (int color : new int[] {0, 5, 15}) {
+          ItemStack base = new ItemStack(Items.BANNER, 1, 15);
+          RecipeCatalog.Entry nativeRecipe =
+              DynamicRecipes.entry(pattern.grid(base, color, true), new TestWorld(), true);
+          assertNotNull(pattern.source_hash + " did not match a 1.11 recipe", nativeRecipe);
+          Ps4BannerCrafting.Plan plan =
+              Ps4BannerCrafting.plan(
+                  base,
+                  Collections.singletonList(
+                      new Ps4BannerPatterns.Layer(pattern.source_hash, color)),
+                  true);
+          assertNotNull(plan);
+          assertTrue(
+              pattern.source_hash + " wrong banner metadata/NBT",
+              ItemStack.areItemStacksEqual(nativeRecipe.output, plan.output));
+        }
+  }
+
+  @Test
+  public void stagedBannerCraftingConsumesEveryLayerWithoutConsumingTheBaseTwice() {
+    TestPlayer player = new TestPlayer();
+    ConsoleContainer menu = new ConsoleContainer(player, true, BlockPos.ORIGIN);
+    player.inventory.mainInventory.set(0, new ItemStack(Items.BANNER, 1, 15));
+    player.inventory.mainInventory.set(1, Ps4Dyes.dye(14));
+    player.inventory.mainInventory.get(1).setCount(6);
+    java.util.List<Ps4BannerPatterns.Layer> layers =
+        Arrays.asList(new Ps4BannerPatterns.Layer("bs", 14), new Ps4BannerPatterns.Layer("ts", 14));
+    Ps4BannerCrafting.craft(player, menu, new ItemStack(Items.BANNER, 1, 15), layers, 1);
+    assertEquals(NativeCrafting.OK, menu.status);
+    assertEquals(0, count(player, Items.DYE));
+    assertEquals(1, count(player, Items.BANNER));
+    ItemStack result =
+        player.inventory.mainInventory.stream()
+            .filter(stack -> stack.getItem() == Items.BANNER)
+            .findFirst()
+            .get();
+    assertEquals(2, Ps4BannerPatterns.count(result));
+  }
+
+  @Test
+  public void missingBannerMaterialsAndInvalidLayersLeaveLiveInventoryUntouched() {
+    TestPlayer player = new TestPlayer();
+    ConsoleContainer menu = new ConsoleContainer(player, true, BlockPos.ORIGIN);
+    ItemStack base = new ItemStack(Items.BANNER, 1, 15);
+    player.inventory.mainInventory.set(0, base.copy());
+    player.inventory.mainInventory.set(1, Ps4Dyes.dye(5));
+    String before = player.inventory.writeToNBT(new net.minecraft.nbt.NBTTagList()).toString();
+    Ps4BannerCrafting.craft(
+        player, menu, base, Collections.singletonList(new Ps4BannerPatterns.Layer("bs", 5)), 1);
+    assertEquals(NativeCrafting.MISSING, menu.status);
+    assertEquals(
+        before, player.inventory.writeToNBT(new net.minecraft.nbt.NBTTagList()).toString());
+    Ps4BannerCrafting.craft(
+        player,
+        menu,
+        base,
+        Collections.singletonList(new Ps4BannerPatterns.Layer("java117:pig", 5)),
+        1);
+    assertEquals(NativeCrafting.INVALID, menu.status);
+    assertEquals(
+        before, player.inventory.writeToNBT(new net.minecraft.nbt.NBTTagList()).toString());
+  }
+
+  @Test
+  public void inventoryActionsRequireAnItemAndRespectLockedAndFullSlots() {
+    TestPlayer player = new TestPlayer();
+    net.minecraft.inventory.InventoryBasic inv =
+        new net.minecraft.inventory.InventoryBasic("Test", false, 1);
+    Slot slot = new Slot(inv, 0, 0, 0);
+    assertArrayEquals(
+        new String[] {"circle", "Back"},
+        dev.legacyconsole.client.ui.Ps4InventoryActions.prompts(slot, ItemStack.EMPTY, player));
+    inv.setInventorySlotContents(0, new ItemStack(Items.DIAMOND, 1));
+    List<String> one =
+        Arrays.asList(
+            dev.legacyconsole.client.ui.Ps4InventoryActions.prompts(slot, ItemStack.EMPTY, player));
+    assertTrue(one.contains("Take"));
+    assertTrue(one.contains("Quick Move"));
+    assertFalse(one.contains("Split"));
+    inv.getStackInSlot(0).setCount(2);
+    assertTrue(
+        Arrays.asList(
+                dev.legacyconsole.client.ui.Ps4InventoryActions.prompts(
+                    slot, ItemStack.EMPTY, player))
+            .contains("Split"));
+    inv.getStackInSlot(0).setCount(64);
+    List<String> full =
+        Arrays.asList(
+            dev.legacyconsole.client.ui.Ps4InventoryActions.prompts(
+                slot, new ItemStack(Items.DIAMOND, 5), player));
+    assertFalse(full.contains("Place"));
+    assertFalse(full.contains("Place One"));
+    Slot locked =
+        new Slot(inv, 0, 0, 0) {
+          @Override
+          public boolean canTakeStack(EntityPlayer p) {
+            return false;
+          }
+
+          @Override
+          public boolean isItemValid(ItemStack item) {
+            return false;
+          }
+        };
+    List<String> disabled =
+        Arrays.asList(
+            dev.legacyconsole.client.ui.Ps4InventoryActions.prompts(
+                locked, ItemStack.EMPTY, player));
+    assertFalse(disabled.contains("Take"));
+    assertFalse(disabled.contains("Quick Move"));
   }
 }

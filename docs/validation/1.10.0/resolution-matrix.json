@@ -1,0 +1,7818 @@
+{
+  "status": "passed",
+  "forge": "13.20.1.2588",
+  "mod_version": "1.10.0",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "cases": [
+    {
+      "profile": 0,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "banners",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "fireworks",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "enchanting",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "anvil",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "beacon",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "brewing",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "inventory",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "chest",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "double-chest",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 0,
+      "menu": "trading",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "banners",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "fireworks",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "enchanting",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "anvil",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "beacon",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "brewing",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "inventory",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "chest",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "double-chest",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "trading",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "banners",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "fireworks",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "enchanting",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "anvil",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "beacon",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44139135,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "brewing",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.40601504,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "inventory",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "chest",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 2,
+      "menu": "double-chest",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39901477,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-1280x720-2.png"
+    },
+    {
+      "profile": 2,
+      "menu": "trading",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "banners",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "fireworks",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "enchanting",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "anvil",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "beacon",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "brewing",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "inventory",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "chest",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "double-chest",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "trading",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "banners",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "fireworks",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "enchanting",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "anvil",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "beacon",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "brewing",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "inventory",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "chest",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "double-chest",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "trading",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "banners",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "fireworks",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "enchanting",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "anvil",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "beacon",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44139135,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "brewing",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.40601504,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "inventory",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "chest",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "double-chest",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39901477,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-1920x1080-2.png"
+    },
+    {
+      "profile": 5,
+      "menu": "trading",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "crafting-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "banners",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "fireworks",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "dye-armor",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "enchanting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "anvil",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "beacon",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "brewing",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "inventory",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "double-chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 6,
+      "menu": "trading",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 7,
+      "menu": "crafting-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "crafting-table-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "personal-crafting-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "banners",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "banners-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "fireworks",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "fireworks-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "dye-armor",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "dye-armor-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "enchanting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "enchanting-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "anvil",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "anvil-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "beacon",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "beacon-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "brewing",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "brewing-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "inventory",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "inventory-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "chest-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "double-chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-2560x1440-1.png"
+    },
+    {
+      "profile": 7,
+      "menu": "trading",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "trading-2560x1440-1.png"
+    },
+    {
+      "profile": 8,
+      "menu": "crafting-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "banners",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "fireworks",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "dye-armor",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "enchanting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "anvil",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "beacon",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44139135,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "brewing",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.40601504,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "inventory",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 8,
+      "menu": "double-chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39901477,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-2560x1440-2.png"
+    },
+    {
+      "profile": 8,
+      "menu": "trading",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "crafting-table",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "banners",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "fireworks",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "dye-armor",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "enchanting",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "anvil",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "beacon",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "brewing",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "inventory",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "chest",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "double-chest",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 9,
+      "menu": "trading",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "crafting-table",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "banners",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "fireworks",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "dye-armor",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "enchanting",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "anvil",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "beacon",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "brewing",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "inventory",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "chest",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "double-chest",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 10,
+      "menu": "trading",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "crafting-table",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "banners",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "fireworks",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "dye-armor",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "enchanting",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "anvil",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "beacon",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44139135,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "brewing",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.40601504,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "inventory",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "chest",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 11,
+      "menu": "double-chest",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39901477,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-3840x2160-2.png"
+    },
+    {
+      "profile": 11,
+      "menu": "trading",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "banners",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "fireworks",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "enchanting",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "anvil",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "beacon",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "brewing",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "inventory",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "chest",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "double-chest",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 12,
+      "menu": "trading",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "banners",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "fireworks",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "enchanting",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "anvil",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "beacon",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "brewing",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "inventory",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "chest",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "double-chest",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 13,
+      "menu": "trading",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "banners",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "fireworks",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "enchanting",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "anvil",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "beacon",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "brewing",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "inventory",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "chest",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 14,
+      "menu": "double-chest",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-1440x1080-2.png"
+    },
+    {
+      "profile": 14,
+      "menu": "trading",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "banners",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "fireworks",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "enchanting",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "anvil",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "beacon",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "brewing",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "inventory",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "chest",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "double-chest",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.25,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 15,
+      "menu": "trading",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "banners",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "fireworks",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "enchanting",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "anvil",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "beacon",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "brewing",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "inventory",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "chest",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "double-chest",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.375,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 16,
+      "menu": "trading",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "crafting-table",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "banners",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "fireworks",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "dye-armor",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "enchanting",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "anvil",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "beacon",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "brewing",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "inventory",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "chest",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 17,
+      "menu": "double-chest",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.49876848,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-1440x900-2.png"
+    },
+    {
+      "profile": 17,
+      "menu": "trading",
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "gui": [
+        720,
+        450
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "crafting-table",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "banners",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "fireworks",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "dye-armor",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "enchanting",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "anvil",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "beacon",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "brewing",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "inventory",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "chest",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "double-chest",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.26250002,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 18,
+      "menu": "trading",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "crafting-table",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "banners",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "fireworks",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "dye-armor",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "enchanting",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "anvil",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "beacon",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "brewing",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "inventory",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "chest",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "double-chest",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 19,
+      "menu": "trading",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "crafting-table",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "banners",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "fireworks",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "dye-armor",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "enchanting",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "anvil",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "beacon",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "brewing",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "inventory",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "chest",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 20,
+      "menu": "double-chest",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.52500004,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-3024x1964-2.png"
+    },
+    {
+      "profile": 20,
+      "menu": "trading",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "crafting-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "banners",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "fireworks",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "dye-armor",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "enchanting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "anvil",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "beacon",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "brewing",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "inventory",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "double-chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 21,
+      "menu": "trading",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 22,
+      "menu": "crafting-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "crafting-table-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "personal-crafting-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "banners",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "banners-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "fireworks",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "fireworks-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "dye-armor",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "dye-armor-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "enchanting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "enchanting-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "anvil",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "anvil-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "beacon",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "beacon-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "brewing",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "brewing-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "inventory",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "inventory-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "chest-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "double-chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-2560x1440-1-look.png"
+    },
+    {
+      "profile": 22,
+      "menu": "trading",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "screenshot": "trading-2560x1440-1-look.png"
+    },
+    {
+      "profile": 23,
+      "menu": "crafting-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "personal-crafting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "banners",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "fireworks",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "dye-armor",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "enchanting",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 38,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "anvil",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "beacon",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44139135,
+      "holders": 37,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "brewing",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.40601504,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "inventory",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 63,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 23,
+      "menu": "double-chest",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39901477,
+      "holders": 90,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "double-chest-2560x1440-2-look.png"
+    },
+    {
+      "profile": 23,
+      "menu": "trading",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ]
+    }
+  ]
+}

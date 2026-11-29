@@ -16,6 +16,7 @@ public final class ClientConfig {
       coordinates = false;
   public static float deadzone = .18f, sensitivity = 170f, cursorSpeed = 210f, musicVolume = .55f;
   public static int controllerIndex = -1, musicMode = 0, cursorStick = 0;
+  public static int consoleUiSize = 1;
   public static final float buttonScale = 1f, buttonBrightness = .67f;
   public static int glyphStyle = 0;
   public static int hudLift = 0;
@@ -46,6 +47,8 @@ public final class ClientConfig {
             40f,
             400f,
             "Camera degrees per second at full stick.");
+    consoleUiSize =
+        config.getInt("consoleUiSize", "ui", 1, 0, 2, "PS4 menu size: small, normal, large.");
     cursorSpeed =
         config.getFloat(
             "cursorSpeed", "controller", 210f, 80f, 600f, "Menu cursor pixels per second.");
@@ -109,8 +112,14 @@ public final class ClientConfig {
     }
     hudLift =
         config.getInt("hudLift", "ui", 0, 0, 50, "Extra lift above LCE's original HUD position.");
-    hudSize = config.getInt("hudSize", "ui", 1, 0, 2,
-        "LCE HUD size: 0 Small, 1 Normal, 2 Large (the source's three HUD scenes).");
+    hudSize =
+        config.getInt(
+            "hudSize",
+            "ui",
+            1,
+            0,
+            2,
+            "LCE HUD size: 0 Small, 1 Normal, 2 Large (the source's three HUD scenes).");
     if (config.hasChanged()) config.save();
   }
 
@@ -138,6 +147,7 @@ public final class ClientConfig {
     musicVolume = .55f;
     controllerIndex = -1;
     musicMode = cursorStick = 0;
+    consoleUiSize = 1;
     glyphStyle = 0;
     net.minecraft.client.Minecraft.getMinecraft().gameSettings.guiScale = 0;
     net.minecraft.client.Minecraft.getMinecraft().gameSettings.saveOptions();
@@ -152,6 +162,7 @@ public final class ClientConfig {
     config.get("controller", "glyphStyle", 0).set(glyphStyle);
     config.get("controller", "deadzone", .18).set((double) deadzone);
     config.get("controller", "sensitivity", 170).set((double) sensitivity);
+    config.get("ui", "consoleUiSize", 1).set(consoleUiSize);
     config.get("controller", "cursorSpeed", 210).set((double) cursorSpeed);
     config.get("controller", "cursorStick", 0).set(cursorStick);
     config.get("controller", "invertY", false).set(invertY);

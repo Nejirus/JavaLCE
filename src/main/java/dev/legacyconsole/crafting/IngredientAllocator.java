@@ -8,6 +8,13 @@ public final class IngredientAllocator {
   private IngredientAllocator() {}
 
   public static int[] allocate(boolean[][] matches, int[] quantities) {
+    int[] result = partial(matches, quantities);
+    for (int slot : result) if (slot < 0) return null;
+    return result;
+  }
+
+  /** Maximum partial allocation; -1 marks each requirement still missing. */
+  public static int[] partial(boolean[][] matches, int[] quantities) {
     int ingredients = matches.length, stacks = quantities.length;
     int source = ingredients + stacks, sink = source + 1, nodes = sink + 1;
     int[][] residual = new int[nodes][nodes];
@@ -32,7 +39,7 @@ public final class IngredientAllocator {
             queue.add(to);
           }
       }
-      if (parent[sink] == -1) return null;
+      if (parent[sink] == -1) break;
       for (int to = sink; to != source; to = parent[to]) {
         residual[parent[to]][to]--;
         residual[to][parent[to]]++;

@@ -1,3 +1,45 @@
+# Legacy Console 1.10.0 validation
+
+193 automated tests pass on Java 8 and Forge 13.20.1.2588. The additional
+coverage compares every supported original PS4 banner row against Minecraft
+1.11.2's actual dynamic recipe at three colors, checks native banner metadata,
+validates atomic multi-layer costs and missing-material/invalid-layer rejection,
+and checks empty, locked and full slot prompts. Bytecode verification covers
+both Forge quad coloring and the vanilla fallback for scoped item opacity.
+The earlier native crafting, trading, recipe allocation, controller, layout,
+world-policy and dedicated-server API-contract tests also pass.
+
+420 production-client render cases pass with the supplied OptiFine G5 and
+LCE Look 1.1.3. The initial 312-case matrix covers thirteen menu contexts at all
+three console UI sizes across 720p, 1080p, 1440p, 4K, 4:3, 16:10 and
+3024×1964 profiles. The final 108 cases additionally exercise the PS4 hover
+panel, description/ingredient modes, R2 description popup, inline armor icon,
+inventory effects, and measured item transparency. Both shaders OFF and an
+actually loaded LCE Look pack are checked. The measured transparency ratio is
+0.5191 versus the original 16/31 (0.5161), within framebuffer quantization.
+No OpenGL errors were reported by these render checks.
+
+The cloud desktop constrains its actual window. Larger requested resolutions
+are rendered in Minecraft's real framebuffers, with their dimensions and slot
+bounds asserted and the original framebuffer images captured. These are not
+physical 4K monitor or Apple hardware tests. Controllers and PS4 hardware were
+not exercised; original PS4 behavior is checked through the pinned scene data,
+native disassembly and the prior audited Java translations. Render fixtures
+use synchronized-field inventories; they do not claim a live server click test
+for every workstation button. Automated tests exercise the server transaction
+implementations and reject client-only common-code API calls.
+
+Machine-readable cases and limits are in `docs/validation/1.10.0/`. The optional
+integration fixture source is under `tools/integration/ps4-menu-qa/` and is not
+included in the production mod. Original reference hashes and target API
+adaptations are in `PS4-MENUS-REFERENCE.json`.
+
+The website preview relay was unavailable (`timed out waiting for relay
+readiness`). Static local link/file integrity and the hosted deployment result
+are verified; no browser layout pass is claimed for the new download page.
+
+## Previous 1.9.6 validation
+
 # Legacy Console 1.9.6 validation
 
 188 automated tests pass. New data checks cover reversed layer storage, metadata,

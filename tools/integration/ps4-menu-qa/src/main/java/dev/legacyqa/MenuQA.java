@@ -1,0 +1,104 @@
+package dev.legacyqa;
+import com.google.gson.*;
+import dev.legacyconsole.*;
+import dev.legacyconsole.client.*;
+import dev.legacyconsole.client.input.*;
+import dev.legacyconsole.client.ui.*;
+import dev.legacyconsole.crafting.*;
+import java.nio.file.*;
+import java.util.*;
+import java.lang.reflect.*;
+import javax.imageio.ImageIO;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.gui.inventory.*;
+import net.minecraft.entity.*;
+import net.minecraft.inventory.*;
+import net.minecraft.item.*;
+import net.minecraft.init.*;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.potion.Potion;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.village.*;
+import net.minecraft.world.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.*;
+import net.minecraftforge.fml.common.event.*;
+import net.minecraftforge.fml.common.eventhandler.*;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.client.event.GuiScreenEvent;
+import org.lwjgl.opengl.Display;
+import org.lwjgl.opengl.DisplayMode;
+@Mod(modid="legacyqa",name="Private menu QA",version="1",clientSideOnly=true)
+public final class MenuQA {
+ private final Path out=Paths.get(System.getProperty("legacyqa.output","ps4-menu-results"));
+ private int stage,ticks,wait,profile,menu,frames,startFrame,mx,my;private boolean done,look;
+ private boolean detailOpened;
+ private int[][] profiles={{1280,720,0},{2560,1440,1},{1440,1080,2},{3840,2160,2},{3024,1964,1},{2560,1440,1}};
+ private String[] names={"crafting-table","personal-crafting","banners","fireworks","dye-armor","enchanting","anvil","beacon","brewing","inventory","chest","double-chest","trading","crafting-description","crafting-ingredients","inventory-description","inventory-effects","opacity"};
+ private final List<Map<String,Object>> cases=new ArrayList<>();
+ @Mod.EventHandler public void init(FMLInitializationEvent e){try{Files.createDirectories(out);}catch(Exception failure){throw new RuntimeException(failure);}MinecraftForge.EVENT_BUS.register(this);}
+ private Object field(Object o,String name)throws Exception{for(Class<?> c=o.getClass();c!=null;c=c.getSuperclass())try{Field f=c.getDeclaredField(name);f.setAccessible(true);return f.get(o);}catch(NoSuchFieldException ignored){}throw new NoSuchFieldException(name);}
+ private Object call(Object o,String name)throws Exception{for(Class<?> c=o.getClass();c!=null;c=c.getSuperclass())try{Method m=c.getDeclaredMethod(name);m.setAccessible(true);return m.invoke(o);}catch(NoSuchMethodException ignored){}throw new NoSuchMethodException(name);}
+ private void check(boolean ok,String reason){if(!ok)throw new AssertionError(reason);}
+ private void next(int stage){this.stage=stage;wait=0;startFrame=frames;}
+ private void shader(boolean value)throws Exception{look=value;Class<?> c=Class.forName("net.optifine.shaders.Shaders");c.getMethod("setShaderPack",String.class).invoke(null,value?"LCE-Look-1.11.2-1.1.3.zip":"OFF");c.getMethod("uninit").invoke(null);}
+ private static class Fields extends InventoryBasic {final int[] fields;Fields(String name,int count,int... fields){super(name,false,count);this.fields=fields;}@Override public int getField(int i){return fields[i];}@Override public void setField(int i,int n){fields[i]=n;}@Override public int getFieldCount(){return fields.length;}}
+ private GuiScreen make(Minecraft mc,int menu){
+  mc.player.inventory.setItemStack(ItemStack.EMPTY);mc.player.experienceLevel=40;
+  for(int i=0;i<36;i++)mc.player.inventory.mainInventory.set(i,ItemStack.EMPTY);
+  ItemStack[] stock={new ItemStack(Items.DIAMOND,64),new ItemStack(Items.EMERALD,64),new ItemStack(Items.DYE,64,4),new ItemStack(Items.IRON_PICKAXE),new ItemStack(Blocks.PLANKS,64),new ItemStack(Items.BANNER,1,15),new ItemStack(Items.GUNPOWDER,64),new ItemStack(Items.PAPER,64),new ItemStack(Items.LEATHER_CHESTPLATE)};
+  for(int i=0;i<stock.length;i++)mc.player.inventory.mainInventory.set(i,stock[i]);
+  if(menu==13||menu==14){ConsoleCraftingScreen screen=new ConsoleCraftingScreen(new ConsoleContainer(mc.player,true,new BlockPos(mc.player)));try{java.lang.reflect.Field tab=ConsoleCraftingScreen.class.getDeclaredField("tab");tab.setAccessible(true);tab.setInt(screen,3);}catch(Exception e){throw new RuntimeException(e);}screen.controllerButton(PadState.SQUARE);if(menu==14)screen.controllerButton(PadState.SQUARE);return screen;}
+  if(menu==15||menu==16){mc.player.inventory.mainInventory.set(0,new ItemStack(Items.LEATHER_CHESTPLATE));if(menu==16){mc.player.addPotionEffect(new net.minecraft.potion.PotionEffect(MobEffects.SPEED,600,1));mc.player.addPotionEffect(new net.minecraft.potion.PotionEffect(MobEffects.RESISTANCE,1200,0));}return new ConsoleInventory(mc.player);}
+  if(menu==17)return new Ps4ChestScreen(new GuiChest(mc.player.inventory,new InventoryBasic("Opacity check",false,27)));
+  if(menu<5){ConsoleContainer c=new ConsoleContainer(mc.player,menu!=1,new BlockPos(mc.player));return menu<2?new ConsoleCraftingScreen(c):new ConsoleSpecialCrafting(c,menu-1);}
+  if(menu==5){GuiEnchantment source=new GuiEnchantment(mc.player.inventory,mc.world,new InventoryBasic("Enchantment",false,2));ContainerEnchantment c=(ContainerEnchantment)source.inventorySlots;c.getSlot(0).putStack(new ItemStack(Items.DIAMOND_PICKAXE));c.getSlot(1).putStack(new ItemStack(Items.DYE,64,4));for(int i=0;i<3;i++){c.enchantLevels[i]=(i+1)*10;c.enchantClue[i]=Enchantment.getEnchantmentID(Enchantments.EFFICIENCY);c.worldClue[i]=i+1;}return new Ps4EnchantingScreen(source);}
+  if(menu==6){GuiRepair source=new GuiRepair(mc.player.inventory,mc.world);source.inventorySlots.getSlot(0).putStack(new ItemStack(Items.IRON_PICKAXE));((ContainerRepair)source.inventorySlots).maximumCost=5;return new Ps4AnvilScreen(source);}
+  if(menu==7){Fields inv=new Fields("Beacon",1,4,Potion.getIdFromPotion(MobEffects.SPEED),0);inv.setInventorySlotContents(0,new ItemStack(Items.EMERALD));return new Ps4BeaconScreen(new GuiBeacon(mc.player.inventory,inv));}
+  if(menu==8){Fields inv=new Fields("Brewing Stand",5,260,15);inv.setInventorySlotContents(0,new ItemStack(Items.POTIONITEM));inv.setInventorySlotContents(3,new ItemStack(Items.NETHER_WART));inv.setInventorySlotContents(4,new ItemStack(Items.BLAZE_POWDER));return new ConsoleBrewingScreen(new GuiBrewingStand(mc.player.inventory,inv));}
+  if(menu==9)return new ConsoleInventory(mc.player);
+  if(menu==10||menu==11){InventoryBasic inv=new InventoryBasic(menu==10?"Chest":"Large Chest",false,menu==10?27:54);inv.setInventorySlotContents(0,new ItemStack(Items.DIAMOND,64));return new Ps4ChestScreen(new GuiChest(mc.player.inventory,inv));}
+  NpcMerchant m=new NpcMerchant(mc.player,new TextComponentString("Librarian"));MerchantRecipeList recipes=new MerchantRecipeList();for(int i=0;i<12;i++)recipes.add(new MerchantRecipe(new ItemStack(Items.EMERALD,i+1),new ItemStack(i%2==0?Items.BOOK:Items.BREAD)));m.setRecipes(recipes);return new ConsoleMerchantScreen(new GuiMerchant(mc.player.inventory,m,mc.world));
+ }
+ private void capture(Minecraft mc)throws Exception{
+  GuiScreen screen=mc.currentScreen;check(screen instanceof GuiContainer,"Missing menu");GuiContainer gui=(GuiContainer)screen;
+  int left=gui.getGuiLeft(),top=gui.getGuiTop();Map<String,Object> row=new LinkedHashMap<>();row.put("profile",profile);row.put("menu",names[menu]);row.put("framebuffer",new int[]{mc.displayWidth,mc.displayHeight});row.put("gui",new int[]{screen.width,screen.height});row.put("ui_size",ClientConfig.consoleUiSize);row.put("shader",look?"LCE Look":"OFF");
+  row.put("host_window",new int[]{Display.getWidth(),Display.getHeight()});check(mc.getFramebuffer().framebufferWidth==profiles[profile][0]&&mc.getFramebuffer().framebufferHeight==profiles[profile][1],"Unexpected framebuffer dimensions "+mc.displayWidth+"x"+mc.displayHeight);check(Class.forName("net.optifine.shaders.Shaders").getField("shaderPackLoaded").getBoolean(null)==look,"Shader state mismatch");
+  if(menu>=5&&menu<=11||menu>=15){Object art=field(screen,"art");float x=((Number)field(art,"x")).floatValue(),y=((Number)field(art,"y")).floatValue(),scale=((Number)field(art,"scale")).floatValue();row.put("art_scale",scale);Map<Integer,Object> holders=(Map<Integer,Object>)field(screen,"holders");check(holders.size()>=36,"Missing inventory holders");for(Map.Entry<Integer,Object> e:holders.entrySet()){Object rect=e.getValue();float rx=((Number)field(rect,"x")).floatValue()+left,ry=((Number)field(rect,"y")).floatValue()+top,w=((Number)field(rect,"w")).floatValue(),h=((Number)field(rect,"h")).floatValue();check(rx>=-1&&ry>=-1&&rx+w<=screen.width+1&&ry+h<=screen.height+1,"Clipped slot "+e.getKey());}
+   row.put("holders",holders.size());row.put("prompts",call(screen,"actionPrompts"));
+  }
+  if(menu==17)row.put("opacity_ratio",opacity(mc));
+  int gl=org.lwjgl.opengl.GL11.glGetError();check(gl==0,"OpenGL error "+gl);
+  // Keep representative originals; record every framebuffer/layout check.
+  if((profile==1)||(profile==5)||(menu==15)){
+   String name=names[menu]+"-"+profiles[profile][0]+"x"+profiles[profile][1]+"-"+profiles[profile][2]+(look?"-look":"")+".png";
+   ImageIO.write(net.minecraft.util.ScreenShotHelper.createScreenshot(mc.displayWidth,mc.displayHeight,mc.getFramebuffer()),"png",out.resolve(name).toFile());row.put("screenshot",name);
+  }
+  cases.add(row);System.out.println("QA1112 CASE "+profile+" "+names[menu]);
+ }
+ private float opacity(Minecraft mc)throws Exception{
+  net.minecraft.client.shader.Framebuffer target=new net.minecraft.client.shader.Framebuffer(128,64,true);target.setFramebufferColor(.2f,.2f,.2f,1);target.framebufferClear();target.bindFramebuffer(true);
+  net.minecraft.client.renderer.GlStateManager.matrixMode(org.lwjgl.opengl.GL11.GL_PROJECTION);net.minecraft.client.renderer.GlStateManager.pushMatrix();net.minecraft.client.renderer.GlStateManager.loadIdentity();net.minecraft.client.renderer.GlStateManager.ortho(0,64,32,0,1000,3000);
+  net.minecraft.client.renderer.GlStateManager.matrixMode(org.lwjgl.opengl.GL11.GL_MODELVIEW);net.minecraft.client.renderer.GlStateManager.pushMatrix();net.minecraft.client.renderer.GlStateManager.loadIdentity();net.minecraft.client.renderer.GlStateManager.translate(0,0,-2000);
+  net.minecraft.client.renderer.RenderHelper.enableGUIStandardItemLighting();net.minecraft.item.ItemStack item=new ItemStack(Items.PAPER);
+  float previous=Ps4GuiItemOpacity.push(1);mc.getRenderItem().renderItemAndEffectIntoGUI(item,4,8);Ps4GuiItemOpacity.push(16f/31);mc.getRenderItem().renderItemAndEffectIntoGUI(item,36,8);Ps4GuiItemOpacity.pop(previous);
+  java.nio.ByteBuffer pixels=org.lwjgl.BufferUtils.createByteBuffer(128*64*4);org.lwjgl.opengl.GL11.glReadPixels(0,0,128,64,org.lwjgl.opengl.GL11.GL_RGBA,org.lwjgl.opengl.GL11.GL_UNSIGNED_BYTE,pixels);
+  int a=(32*128+24)*4,b=(32*128+88)*4;float sum=0;int channels=0;for(int i=0;i<3;i++){int full=pixels.get(a+i)&255,half=pixels.get(b+i)&255;if(Math.abs(full-51)>30){sum+=(half-51f)/(full-51f);channels++;}}
+  net.minecraft.client.renderer.GlStateManager.popMatrix();net.minecraft.client.renderer.GlStateManager.matrixMode(org.lwjgl.opengl.GL11.GL_PROJECTION);net.minecraft.client.renderer.GlStateManager.popMatrix();net.minecraft.client.renderer.GlStateManager.matrixMode(org.lwjgl.opengl.GL11.GL_MODELVIEW);target.deleteFramebuffer();mc.getFramebuffer().bindFramebuffer(true);mc.entityRenderer.setupOverlayRendering();
+  check(channels>0,"Opacity pixel samples missed item");float ratio=sum/channels;check(Math.abs(ratio-16f/31)<.06f,"Unavailable icon opacity wrong: "+ratio);return ratio;
+ }
+ private void fail(Throwable e){done=true;e.printStackTrace();try{Files.write(out.resolve("failure.txt"),("profile="+profile+" menu="+menu+" stage="+stage+" "+e).getBytes("UTF-8"));}catch(Exception ignored){}}
+ @SubscribeEvent public void render(TickEvent.RenderTickEvent e){if(e.phase==TickEvent.Phase.END)frames++;}
+ @SubscribeEvent(priority=EventPriority.HIGHEST) public void draw(GuiScreenEvent.DrawScreenEvent.Pre e){if(done||stage<11)return;try{GuiScreen s=e.getGui();Minecraft game=Minecraft.getMinecraft();int[] requested=profiles[profile];
+   if(game.displayWidth!=requested[0]||game.displayHeight!=requested[1]){game.resize(requested[0],requested[1]);game.getFramebuffer().bindFramebuffer(true);game.entityRenderer.setupOverlayRendering();}
+   mx=8;my=8;if(menu>=5&&menu<=11||menu>=15){GuiContainer g=(GuiContainer)s;Slot slot=g.inventorySlots.getSlot(menu==9||menu==15||menu==16?36:0);if(slot.xPos>=0){mx=g.getGuiLeft()+slot.xPos+8;my=g.getGuiTop()+slot.yPos+8;}}e.setCanceled(true);s.drawScreen(mx,my,e.getRenderPartialTicks());}catch(Throwable error){fail(error);}}
+ @SubscribeEvent public void tick(TickEvent.ClientTickEvent e){if(done||e.phase!=TickEvent.Phase.END)return;ticks++;wait++;Minecraft mc=Minecraft.getMinecraft();try{
+  check(ticks<15000,"Timeout");
+  if(stage==0&&ticks>100&&mc.currentScreen instanceof GuiMainMenu){dev.legacyconsole.client.loading.ConsoleStartup.finish();mc.gameSettings.pauseOnLostFocus=false;mc.gameSettings.limitFramerate=30;mc.gameSettings.renderDistanceChunks=2;mc.gameSettings.guiScale=0;mc.gameSettings.fullScreen=false;mc.gameSettings.fancyGraphics=true;if(mc.isFullScreen())mc.toggleFullscreen();shader(false);WorldSettings settings=new WorldSettings(12345,GameType.SURVIVAL,false,false,WorldType.FLAT);settings.enableCommands();mc.launchIntegratedServer("qa1112-menus2","Private menu QA",settings);next(1);}
+  if(stage==1&&mc.player!=null&&mc.world!=null&&wait>80){mc.getIntegratedServer().addScheduledTask(()->{{net.minecraft.world.WorldServer world=mc.getIntegratedServer().worldServerForDimension(0);mc.getIntegratedServer().getPlayerList().getPlayerByUUID(mc.player.getUniqueID()).setEntityInvulnerable(true);world.getWorldInfo().setDifficulty(net.minecraft.world.EnumDifficulty.PEACEFUL);world.getGameRules().setOrCreateGameRule("doMobSpawning","false");}});next(10);}
+  if(stage==10){int[] p=profiles[profile];ClientConfig.consoleUiSize=p[2];if(look!=(profile>=5))shader(profile>=5);Display.setDisplayMode(new DisplayMode(p[0],p[1]));mc.resize(p[0],p[1]);mc.displayGuiScreen(make(mc,menu));next(11);}
+  if(stage==11&&wait>8&&frames-startFrame>=3){if(menu==15&&!detailOpened){check(((ConsoleContainerScreen)mc.currentScreen).descriptionButton(PadState.R2),"R2 description did not open");detailOpened=true;next(11);return;}capture(mc);detailOpened=false;if(++menu<names.length){mc.displayGuiScreen(make(mc,menu));next(11);}else if(++profile<profiles.length){menu=0;next(10);}else{Map<String,Object> report=new LinkedHashMap<>();report.put("status","passed");report.put("forge",net.minecraftforge.common.ForgeVersion.getVersion());report.put("mod_version",LegacyConsole.VERSION);report.put("optifine",Class.forName("Config").getMethod("getVersion").invoke(null));report.put("cases",cases);Files.write(out.resolve("report.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report).getBytes("UTF-8"));done=true;mc.displayGuiScreen(make(mc,10));System.out.println("QA1112 ALL CHECKS PASSED");}}
+ }catch(Throwable error){fail(error);}}
+}

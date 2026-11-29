@@ -138,6 +138,16 @@ public final class NativeCrafting {
     return incoming.isEmpty();
   }
 
+  static void awardCustom(
+      EntityPlayer player, ItemStack output, List<RecipeCatalog.Ingredient> ingredients) {
+    InventoryCrafting grid = matrix(3);
+    int i = 0;
+    for (RecipeCatalog.Ingredient ingredient : ingredients)
+      if (i < 9 && !ingredient.alternatives.isEmpty())
+        grid.setInventorySlotContents(i++, ingredient.alternatives.get(0).copy());
+    new CraftingAwards(player, grid).award(output);
+  }
+
   private static InventoryCrafting matrix(int size) {
     return new InventoryCrafting(
         new Container() {

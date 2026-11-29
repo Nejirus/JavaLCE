@@ -45,6 +45,7 @@ public final class ClientProxy extends CommonProxy {
   public void init() {
     MinecraftForge.EVENT_BUS.register(this);
     MinecraftForge.EVENT_BUS.register(audio);
+    MinecraftForge.EVENT_BUS.register(new Ps4ItemTooltips());
     ConsoleAudio.installCodec();
     MinecraftForge.EVENT_BUS.register(new ConsoleHud());
   }
@@ -98,7 +99,7 @@ public final class ClientProxy extends CommonProxy {
                 mc.currentScreen instanceof GuiContainer ? null : mc.currentScreen));
   }
 
-  @SubscribeEvent(priority=net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+  @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
   public void render(TickEvent.RenderTickEvent event) {
     if (event.phase == TickEvent.Phase.START) ControllerInput.INSTANCE.camera();
     else {
@@ -173,8 +174,16 @@ public final class ClientProxy extends CommonProxy {
                   "field_146332_f")));
     else if (screen.getClass() == GuiContainerCreative.class)
       event.setGui(new ConsoleCreativeScreen(Minecraft.getMinecraft().player));
-    else if (screen.getClass() == GuiRepair.class || screen.getClass() == GuiEnchantment.class)
-      event.setGui(new ConsoleUtilityScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiRepair.class)
+      event.setGui(new Ps4AnvilScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiEnchantment.class)
+      event.setGui(new Ps4EnchantingScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiBeacon.class)
+      event.setGui(new Ps4BeaconScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiChest.class
+        && (((GuiContainer) screen).inventorySlots.inventorySlots.size() == 63
+            || ((GuiContainer) screen).inventorySlots.inventorySlots.size() == 90))
+      event.setGui(new Ps4ChestScreen((GuiContainer) screen));
     else if (screen.getClass() == GuiBrewingStand.class)
       event.setGui(new ConsoleBrewingScreen((GuiContainer) screen));
     else if (screen.getClass() == GuiMerchant.class)

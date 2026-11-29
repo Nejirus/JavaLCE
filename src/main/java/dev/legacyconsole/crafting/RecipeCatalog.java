@@ -124,6 +124,10 @@ public final class RecipeCatalog {
       return count;
     }
 
+    public boolean[] missingCells(List<ItemStack> inventory) {
+      return missingIngredients(cells, inventory);
+    }
+
     public int[] allocate(List<ItemStack> inventory) {
       List<Ingredient> ingredients = new ArrayList<>();
       for (Ingredient cell : cells) if (!cell.alternatives.isEmpty()) ingredients.add(cell);
@@ -136,6 +140,29 @@ public final class RecipeCatalog {
       }
       return IngredientAllocator.allocate(matches, counts);
     }
+  }
+
+  public static boolean[] missingGridItems(List<ItemStack> grid, List<ItemStack> inventory) {
+    List<Ingredient> cells = new ArrayList<>();
+    for (ItemStack item : grid) cells.add(new Ingredient(item, true));
+    return missingIngredients(cells, inventory);
+  }
+
+  static boolean[] missingIngredients(List<Ingredient> cells, List<ItemStack> inventory) {
+    List<Integer> indices = new ArrayList<>();
+    for (int i = cells.size() - 1; i >= 0; i--)
+      if (!cells.get(i).alternatives.isEmpty()) indices.add(i);
+    boolean[][] matches = new boolean[indices.size()][inventory.size()];
+    int[] counts = new int[inventory.size()];
+    for (int k = 0; k < inventory.size(); k++) {
+      counts[k] = inventory.get(k).getCount();
+      for (int i = 0; i < indices.size(); i++)
+        matches[i][k] = cells.get(indices.get(i)).matches(inventory.get(k));
+    }
+    int[] assigned = IngredientAllocator.partial(matches, counts);
+    boolean[] missing = new boolean[cells.size()];
+    for (int i = 0; i < assigned.length; i++) missing[indices.get(i)] = assigned[i] < 0;
+    return missing;
   }
 
   private static Map<Long, Entry> catalog;

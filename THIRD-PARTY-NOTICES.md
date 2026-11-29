@@ -1,5 +1,15 @@
 # Third-party notices
 
+Version 1.10.0 backports the original mcps4 FUI scene/sprite exports and the
+Java translations audited in JavaLCE Release 1.0.16 (commit
+`a122d5d0a9014db8739b7e6fd080847d217dc936`). The separate old trading scene and
+its namespaced sprites come from `Nejirus/mcps4155` revision
+`95264b474a87a9eff55b2e0674a07c307a95f4d2`. PS4-MENUS-REFERENCE.json and the
+resource manifests record the input hashes, source routines and image channel
+conversion. Original game artwork and strings retain their upstream rights;
+no original game executable or full media archive is bundled. The uploaded
+OptiFine G5 binary is a private test dependency, not a redistributed download.
+
 Version 1.9.6 reuses the original LCE keyboard face images and adds the two
 unchanged LayoutButton_Outline SD/HD bitmaps. LCE-WORLD-CUSTOMIZE.json records
 these and the LaunchMoreOptionsMenu scene/code evidence. The flat customizer

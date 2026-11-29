@@ -1,0 +1,63 @@
+{
+  "version": "1.10.0",
+  "automated_tests": 193,
+  "automated_failures": 0,
+  "game_screen_cases": 420,
+  "forge": "13.20.1.2588",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "java": "Temurin 8u514",
+  "renderer": "Mesa software OpenGL",
+  "shader_pack": "LCE-Look-1.11.2-1.1.3.zip",
+  "profiles": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1440
+    ],
+    [
+      3840,
+      2160
+    ],
+    [
+      1440,
+      1080
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      3024,
+      1964
+    ]
+  ],
+  "console_ui_sizes": [
+    0,
+    1,
+    2
+  ],
+  "shader_off_cases": 363,
+  "lce_look_cases": 57,
+  "alpha_expected": 0.5161290322580645,
+  "alpha_measured": [
+    0.5191257,
+    0.5191257,
+    0.5191257,
+    0.5191257,
+    0.5191257,
+    0.5191257
+  ],
+  "limits": [
+    "The cloud desktop constrains its physical window; requested dimensions are rendered and captured in Minecraft framebuffers.",
+    "Apple hardware/OS, physical controllers and a running PS4 console were not exercised.",
+    "Workstation rendering uses synchronized fixture inventories; native crafting, banner and trade transactions are covered by automated tests.",
+    "The website preview relay failed to start; static files/links and the Sites deployment are checked separately."
+  ]
+}

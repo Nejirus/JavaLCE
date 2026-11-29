@@ -9,7 +9,7 @@ buildscript {
 }
 apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = '1.9.6'
+version = '1.10.0'
 group = 'dev.legacyconsole'
 archivesBaseName = 'legacy-console-1.11.2'
 sourceCompatibility = targetCompatibility = '1.8'
@@ -43,6 +43,7 @@ jar {
     from('MENUS-REFERENCE.json')
     from('SCENES-REFERENCE.json')
     from('BREWING-REFERENCE.json')
+    from('PS4-MENUS-REFERENCE.json')
     from('STARTUP-BOAT-REFERENCE.json')
     from('CONTROLS-REFERENCE.json')
     from('LCE-DISPLAY-CONTROLLERS.json')

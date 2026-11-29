@@ -1,15 +1,16 @@
-# Legacy Console 1.9.6 — Minecraft 1.11.2
+# Legacy Console 1.10.0 — Minecraft 1.11.2
 
-A single-player focused console interface and controller mod. This build uses
-original LCE interface artwork, PS4 glyphs and translated C++ menu/recipe
-behavior. Legacy4J **1.20.1** supplies newer item ordering, dynamic crafting
-editors and pointer artwork. LCE supplies the Play Game and launch-setup scenes. All active UI sound recordings now come from LCE.
+A console interface and controller mod for Forge. Version 1.10.0 backports the
+PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
+scene extracted separately. Minecraft 1.11.2 still supplies the actual recipes,
+containers, item metadata and server transactions. Original LCE menus, HUD,
+audio and controller glyphs continue to serve the rest of the interface.
 
 ## Install or update
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.9.6.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.10.0.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -18,6 +19,35 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.10.0
+
+- PS4 personal/table crafting, banner, firework and dye-armor screens replace the
+  Legacy4J layouts. The inventory/description/ingredient-name cycle, twelve-cell
+  family bar, variant selector, missing-material marks and contextual prompts use
+  the PS4 translations. The dye-item page is omitted, and the catalogue uses
+  registered 1.11.2 recipes rather than newer item names.
+- Banner designs use Triangle to stage each layer and Cross to create the
+  result. Server validation preserves native metadata, checks every material,
+  and rejects missing ingredients, excess layers and a full inventory atomically.
+  The PS4 behavior still has no banner-on-shield page.
+- Enchanting, anvil, beacon, brewing, inventory and single/double chests use the
+  PS4 scenes and original artwork. Native 1.11 slots and synchronized progress,
+  payment, rename, enchantment and brewing state remain authoritative.
+- Trading uses mcps4155's seven-column offer row and original smaller inventory
+  cells, with the original required-item labels. It has no newer villager XP bar.
+- Container action prompts depend on the hovered item, carried stack, slot
+  validity and available room. R2 opens the PS4 description panel; X is its
+  keyboard shortcut. Crafting uses Square to cycle description/ingredients.
+  Creative prompts and Take/Take All/Clear Quick Select controls now agree.
+- User Interface settings include **Console UI Size** with three stops, separate
+  from HUD Size and the game's GUI Scale. PS4 item viewports also apply to carried
+  items; player-inventory coordinates are restored when that screen closes.
+
+Source revisions, native routine addresses, asset hashes and explicit Java host
+adaptations are recorded in [PS4-MENUS-REFERENCE.json](PS4-MENUS-REFERENCE.json).
+See [TESTING.md](TESTING.md) for verification and its limits. This release is the
+UI backport stage; it does not port the 1.17 world generator or its newer blocks.
 
 ## What changed in 1.9.6
 

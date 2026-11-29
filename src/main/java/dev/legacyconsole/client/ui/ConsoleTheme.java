@@ -89,10 +89,15 @@ public final class ConsoleTheme extends Gui {
     drawSprite(path, x, y, w, h, 1);
   }
 
-  static void widgetAt(String path,float x,float y,float w,float h) {
-    drawSprite(path,x,y,w,h,path.contains("highlighted") ? 1
-        : dev.legacyconsole.client.ClientConfig.buttonBrightness);
-    GlStateManager.color(1,1,1,1);
+  static void widgetAt(String path, float x, float y, float w, float h) {
+    drawSprite(
+        path,
+        x,
+        y,
+        w,
+        h,
+        path.contains("highlighted") ? 1 : dev.legacyconsole.client.ClientConfig.buttonBrightness);
+    GlStateManager.color(1, 1, 1, 1);
   }
 
   /** Normalized source crop with an unchanged texture-to-screen scale. */
@@ -120,11 +125,19 @@ public final class ConsoleTheme extends Gui {
   /** Draw a normalized texture region into the complete destination rectangle. */
   public static void regionSprite(
       String path, float x, float y, float w, float h, float u0, float v0, float u1, float v1) {
-    regionSprite(path,x,y,w,h,u0,v0,u1,v1,1);
+    regionSprite(path, x, y, w, h, u0, v0, u1, v1, 1);
   }
 
   public static void regionSprite(
-      String path, float x, float y, float w, float h, float u0, float v0, float u1, float v1,
+      String path,
+      float x,
+      float y,
+      float w,
+      float h,
+      float u0,
+      float v0,
+      float u1,
+      float v1,
       float alpha) {
     Sprite sprite = SPRITES.computeIfAbsent(path, Sprite::new);
     GlStateManager.disableLighting();
@@ -132,8 +145,17 @@ public final class ConsoleTheme extends Gui {
     GlStateManager.color(1, 1, 1, alpha);
     GlStateManager.enableBlend();
     Minecraft.getMinecraft().getTextureManager().bindTexture(sprite.location);
-    quad(x, y, w, h, sprite.width * u0, sprite.height * v0,
-        sprite.width * (u1 - u0), sprite.height * (v1 - v0), sprite.width, sprite.height);
+    quad(
+        x,
+        y,
+        w,
+        h,
+        sprite.width * u0,
+        sprite.height * v0,
+        sprite.width * (u1 - u0),
+        sprite.height * (v1 - v0),
+        sprite.width,
+        sprite.height);
   }
 
   /** Retain the source borders; only the flat face can shorten to meet the panel's join. */
@@ -172,6 +194,19 @@ public final class ConsoleTheme extends Gui {
   /** Reveal the fixed-size image without changing its texture-to-screen scale. */
   public static void clippedSprite(
       String path, int x, int y, int w, int h, float horizontal, float vertical, boolean flipY) {
+    clippedSprite(path, x, y, w, h, horizontal, vertical, flipY, true);
+  }
+
+  public static void clippedSprite(
+      String path,
+      int x,
+      int y,
+      int w,
+      int h,
+      float horizontal,
+      float vertical,
+      boolean flipY,
+      boolean bottom) {
     Sprite sprite = SPRITES.computeIfAbsent(path, Sprite::new);
     horizontal = Math.max(0, Math.min(1, horizontal));
     vertical = Math.max(0, Math.min(1, vertical));
@@ -182,11 +217,11 @@ public final class ConsoleTheme extends Gui {
     Minecraft.getMinecraft().getTextureManager().bindTexture(sprite.location);
     quad(
         x,
-        y + h * (1 - vertical),
+        y + (bottom ? h * (1 - vertical) : 0),
         w * horizontal,
         h * vertical,
         0,
-        sprite.height * (flipY ? vertical : 1 - vertical),
+        sprite.height * (flipY ? (bottom ? vertical : 1) : (bottom ? 1 - vertical : 0)),
         sprite.width * horizontal,
         sprite.height * vertical * (flipY ? -1 : 1),
         sprite.width,
@@ -422,16 +457,21 @@ public final class ConsoleTheme extends Gui {
   private static void glyph(LceGlyphLayout.Family family, String name, float x, float y) {
     GlStateManager.disableDepth();
     for (LceGlyphLayout.Layer layer : family.glyph(name).layers)
-      drawSprite(layer.path, x + layer.x / family.units, y + layer.y / family.units,
-          layer.width / family.units, layer.height / family.units, 1);
+      drawSprite(
+          layer.path,
+          x + layer.x / family.units,
+          y + layer.y / family.units,
+          layer.width / family.units,
+          layer.height / family.units,
+          1);
   }
 
   /** LCE ToolTips.UpdateLayout: 5% safe zone, common baseline, source widths and two spaces. */
   public static void footer(int width, int height, String... actions) {
     LceGlyphLayout.Family family = glyphFamily();
     LcePromptFont font = LcePromptFont.INSTANCE;
-    for (LceGlyphLayout.Prompt prompt : LceGlyphLayout.footer(
-        family, width, height, font::width, actions)) {
+    for (LceGlyphLayout.Prompt prompt :
+        LceGlyphLayout.footer(family, width, height, font::width, actions)) {
       glyph(family, prompt.glyph, prompt.x, prompt.y);
       promptLabel(prompt.label, prompt.textX, prompt.textY, TEXT, true);
     }
@@ -440,8 +480,10 @@ public final class ConsoleTheme extends Gui {
   /** Runtime CFontData alpha masks retain their cell bearings and exact advances. */
   public static void promptLabel(String text, float x, float y, int colour, boolean shadow) {
     LcePromptFont font = LcePromptFont.INSTANCE;
-    net.minecraft.client.renderer.texture.TextureManager textures = Minecraft.getMinecraft().getTextureManager();
-    ResourceLocation atlas = new ResourceLocation("legacyconsole", "textures/" + font.atlas + ".png");
+    net.minecraft.client.renderer.texture.TextureManager textures =
+        Minecraft.getMinecraft().getTextureManager();
+    ResourceLocation atlas =
+        new ResourceLocation("legacyconsole", "textures/" + font.atlas + ".png");
     if (!(textures.getTexture(atlas) instanceof LceFontTexture))
       textures.loadTexture(atlas, new LceFontTexture(atlas));
     textures.bindTexture(atlas);
@@ -457,13 +499,25 @@ public final class ConsoleTheme extends Gui {
 
   private static void drawPromptMask(String text, float x, float y, int colour) {
     LcePromptFont font = LcePromptFont.INSTANCE;
-    GlStateManager.color((colour >> 16 & 255) / 255f, (colour >> 8 & 255) / 255f,
-        (colour & 255) / 255f, (colour >>> 24) / 255f);
+    GlStateManager.color(
+        (colour >> 16 & 255) / 255f,
+        (colour >> 8 & 255) / 255f,
+        (colour & 255) / 255f,
+        (colour >>> 24) / 255f);
     for (int cp : text.codePoints().toArray()) {
       LcePromptFont.Glyph glyph = font.glyph(cp);
       if (glyph.ink != null)
-        quad(x, y, font.cellWidth, font.cellHeight, glyph.x, glyph.y,
-            font.cellWidth, font.cellHeight, font.width, font.height);
+        quad(
+            x,
+            y,
+            font.cellWidth,
+            font.cellHeight,
+            glyph.x,
+            glyph.y,
+            font.cellWidth,
+            font.cellHeight,
+            font.width,
+            font.height);
       x += glyph.advance;
     }
   }
@@ -476,28 +530,36 @@ public final class ConsoleTheme extends Gui {
   public static int[] buttonBounds(net.minecraft.client.gui.GuiButton b) {
     if (b instanceof ButtonBounds) return ((ButtonBounds) b).buttonBounds();
     float scale = dev.legacyconsole.client.ClientConfig.buttonScale;
-    int minHeight=b instanceof ConsoleButton && ((ConsoleButton)b).allowCheckbox
-        && LceWidgets.toggle(b.displayString)!=null ? ConsoleOptionLayout.CHECKBOX_HEIGHT : 14;
+    int minHeight =
+        b instanceof ConsoleButton
+                && ((ConsoleButton) b).allowCheckbox
+                && LceWidgets.toggle(b.displayString) != null
+            ? ConsoleOptionLayout.CHECKBOX_HEIGHT
+            : 14;
     int w = Math.max(14, Math.round(b.width * scale)),
         h = Math.max(minHeight, Math.round(b.height * scale));
     return new int[] {b.xPosition + (b.width - w) / 2, b.yPosition + (b.height - h) / 2, w, h};
   }
 
   public static boolean buttonHover(net.minecraft.client.gui.GuiButton b, int mx, int my) {
-    float[] exact=LceWidgets.exact(b);
-    if (exact!=null) return b.visible && mx>=exact[0] && my>=exact[1]
-        && mx<exact[0]+exact[2] && my<exact[1]+exact[3];
+    float[] exact = LceWidgets.exact(b);
+    if (exact != null)
+      return b.visible
+          && mx >= exact[0]
+          && my >= exact[1]
+          && mx < exact[0] + exact[2]
+          && my < exact[1] + exact[3];
     int[] r = buttonBounds(b);
     return b.visible && mx >= r[0] && my >= r[1] && mx < r[0] + r[2] && my < r[1] + r[3];
   }
 
   public static void nativeButton(net.minecraft.client.gui.GuiButton b, int mx, int my) {
     if (!b.visible) return;
-    LceWidgets.button(b,LceWidgets.bounds(b),MenuFocus.focused(b,buttonHover(b,mx,my)));
+    LceWidgets.button(b, LceWidgets.bounds(b), MenuFocus.focused(b, buttonHover(b, mx, my)));
   }
 
   public static void buttonPressed(net.minecraft.client.gui.GuiButton button) {
-    if(button instanceof ConsoleButton && button.enabled) LceMenuButton.press(button);
+    if (button instanceof ConsoleButton && button.enabled) LceMenuButton.press(button);
   }
 
   public static void tab(int x, int y, int w, int h, boolean selected, String icon) {
