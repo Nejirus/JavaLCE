@@ -180,6 +180,10 @@ public final class ClientProxy extends CommonProxy {
       event.setGui(new Ps4EnchantingScreen((GuiContainer) screen));
     else if (screen.getClass() == GuiBeacon.class)
       event.setGui(new Ps4BeaconScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiFurnace.class)
+      event.setGui(new Ps4FurnaceScreen((GuiContainer) screen));
+    else if (screen.getClass() == GuiShulkerBox.class)
+      event.setGui(new Ps4ChestScreen((GuiContainer) screen));
     else if (screen.getClass() == GuiChest.class
         && (((GuiContainer) screen).inventorySlots.inventorySlots.size() == 63
             || ((GuiContainer) screen).inventorySlots.inventorySlots.size() == 90))
@@ -189,10 +193,8 @@ public final class ClientProxy extends CommonProxy {
     else if (screen.getClass() == GuiMerchant.class)
       event.setGui(new ConsoleMerchantScreen((GuiMerchant) screen));
     else if (screen.getClass() == GuiChest.class
-        || screen.getClass() == GuiShulkerBox.class
         || screen.getClass() == GuiDispenser.class
-        || screen.getClass() == GuiHopper.class
-        || screen.getClass() == GuiFurnace.class)
+        || screen.getClass() == GuiHopper.class)
       event.setGui(new ConsoleStorageScreen((GuiContainer) screen));
     else if (screen.getClass() == GuiInventory.class)
       event.setGui(new ConsoleInventory(Minecraft.getMinecraft().player));

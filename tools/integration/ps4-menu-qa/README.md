@@ -15,3 +15,7 @@ transaction tests cover different paths; this is not a multiplayer interaction
 fixture. The test JAR is not a release download or included in the production
 mod JAR. The separately recorded full resolution matrix uses the same rendering
 approach with the profile set listed in its JSON report.
+
+Use `-Dlegacyqa.only=12` to focus on trading or `-Dlegacyqa.only=18` for the
+furnace. Trading checks put the pointer over an inventory item, count tooltip
+events, and verify the native selector position at either end of the offer row.

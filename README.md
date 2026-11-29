@@ -1,4 +1,4 @@
-# Legacy Console 1.10.0 — Minecraft 1.11.2
+# Legacy Console 1.10.1 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.10.0.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.10.1.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,32 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.10.1
+
+- Crafting ingredients with Forge wildcard metadata now display a valid block
+  variant, including ingredients the player does not own.
+- Trading's Inventory label clears the recessed panel bevel. Offer details use
+  white text and the original 1.55 selector-relative placement on either side.
+  The selector keeps its original width and height and uses PS4 runtime centering. Trading has no free
+  inventory cursor or inventory-hover information cards; only the selected
+  offer displays its description.
+- Crafting categories, families and variant ordering now use the pinned 1.55
+  recipe registrations, result matrices and native item/block family fields.
+  Banners and fireworks stay in their dedicated special pages. Registered
+  1.11.2 recipes remain authoritative; later colored beds and blocks are omitted.
+- The furnace uses the PS4 layout, progress artwork, slot sizes and navigation.
+  Shulker boxes use 1.55's shared ChestMenu scene with the native Java Shulker
+  container and its restrictions, including rejection of nested Shulker boxes.
+- Creative ordering uses 1.55's original TabSpec group arrays and ItemBuilder
+  order, including Transportation preceding Redstone in their shared tab.
+  Java-only items and generated NBT variants remain available. Where the
+  executable computes subtype metadata dynamically, the adapter uses the
+  registered 1.11.2 variants rather than inventing a PS4 value. This improves
+  ordering without claiming complete creative-catalog parity.
+
+The native data, scene hashes and extraction script are included in the source.
+See `PS4-MENUS-REFERENCE.json` and `docs/reference-tools/ps4/read_catalog_155.py`.
 
 ## What changed in 1.10.0
 

@@ -12,7 +12,11 @@ public final class Ps4ChestScreen extends Ps4ContainerScreen {
   public Ps4ChestScreen(GuiContainer source) {
     super(
         source,
-        source.inventorySlots.inventorySlots.size() - 36 == 54 ? "ChestLargeMenu" : "ChestMenu");
+        source instanceof net.minecraft.client.gui.inventory.GuiShulkerBox
+            ? "ChestMenu155"
+            : source.inventorySlots.inventorySlots.size() - 36 == 54
+                ? "ChestLargeMenu"
+                : "ChestMenu");
     int count = inventorySlots.inventorySlots.size() - 36;
     rows = count / 9;
     if (rows != 3 && rows != 6)

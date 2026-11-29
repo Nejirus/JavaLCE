@@ -34,5 +34,22 @@ for n in nodes(root['header'][3]):
    child=nodes(idx)[0];objects[n['name']]=[dict(symbol=prefix+f.imports[child['header'][3]],matrix=child['matrix'])]
  elif kind==4:bg.append(dict(symbol=prefix+f.imports[idx],matrix=n['matrix']))
 data['scenes']['TradingMenu155']=dict(root=root['matrix'][4:],controls=controls,static=bg,objects=objects,sha256=sha(f.b),repository='Nejirus/mcps4155',revision='95264b474a87a9eff55b2e0674a07c307a95f4d2',graphics_sha256=sha(g.b),labels_sha256=sha(l.b))
+# The 1.55 Shulker path (0x8f5600, container type 0x15) opens the shared
+# ChestMenu scene; the ShulkerBoxMenu backend supplies the 27 restricted slots.
+definition=g.defs[g.exports['FJ_Label_Black_Small'][1]]
+node=g.geometry[g.frames[definition[1]]['start']]
+data['typography'][prefix+'FJ_Label_Black_Small']=dict(g.textfields[node['header'][3]],matrix=node['matrix'])
+for name in ['ChestMenu']:
+ f=Fui(p/(name+'1080.fui'))
+ root=next(n for n in f.geometry if n['name']=='MainPanel');controls={};bg=[]
+ for n in nodes(root['header'][3]):
+  kind,idx=n['header'][1]&255,n['header'][3]
+  if n['name']=='BackgroundPanel':
+   for child in nodes(idx):
+    assert child['header'][1]&255==4
+    bg.append(dict(symbol=prefix+f.imports[child['header'][3]],matrix=child['matrix']))
+  elif n['name']:controls[n['name']]=dict(matrix=n['matrix'],symbol=f.imports[idx]if kind==4 else 'local:'+str(idx))
+  elif kind==4:bg.append(dict(symbol=prefix+f.imports[idx],matrix=n['matrix']))
+ data['scenes'][name+'155']=dict(root=root['matrix'][4:],controls=controls,static=bg,sha256=sha(f.b),repository='Nejirus/mcps4155',revision='95264b474a87a9eff55b2e0674a07c307a95f4d2')
 (assets/'ps4_workstations.json').write_text(json.dumps(data,indent=2)+'\n')
-print('Exported original PS4 1.55 trading scene,',len(bg),'background display lists; typography:',{n:round(data['typography'][prefix+n]['font_size'],2)for n in ['FJ_LabelBlack','FJ_Label_SmallBlack','FJ_Label_Black_Centered']})
+print('Exported original PS4 1.55 trading and shared chest scenes')

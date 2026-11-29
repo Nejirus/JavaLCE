@@ -1,5 +1,10 @@
 # Third-party notices
 
+Version 1.10.1 adds the original mcps4155 shared chest scene used by Shulker
+boxes and statically recovered recipe, family and creative ordering data from
+the same pinned executable. The new common furnace screen uses the already
+audited mcps4 assets and translation. No executable or media archive is bundled.
+
 Version 1.10.0 backports the original mcps4 FUI scene/sprite exports and the
 Java translations audited in JavaLCE Release 1.0.16 (commit
 `a122d5d0a9014db8739b7e6fd080847d217dc936`). The separate old trading scene and

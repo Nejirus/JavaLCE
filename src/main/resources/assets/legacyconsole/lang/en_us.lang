@@ -1,3 +1,7 @@
 key.categories.legacyconsole=Legacy Console
 key.legacyconsole.crafting=Console Crafting
 key.legacyconsole.settings=Console Settings
+
+# PS4 FurnaceMenu labels
+legacyconsole.ps4.ingredient=Ingredient
+legacyconsole.ps4.fuel=Fuel

@@ -1,0 +1,190 @@
+{
+  "status": "passed",
+  "forge": "13.20.1.2588",
+  "mod_version": "1.10.1",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "cases": [
+    {
+      "profile": 0,
+      "menu": "furnace",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 1,
+      "menu": "furnace",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "furnace-2560x1440-1.png"
+    },
+    {
+      "profile": 2,
+      "menu": "furnace",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.5,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 3,
+      "menu": "furnace",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.44444448,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 4,
+      "menu": "furnace",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.39375,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    },
+    {
+      "profile": 5,
+      "menu": "furnace",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.33333334,
+      "holders": 39,
+      "prompts": [
+        "cross",
+        "Take",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ],
+      "screenshot": "furnace-2560x1440-1-look.png"
+    }
+  ]
+}

@@ -80,10 +80,14 @@ abstract class Ps4ContainerScreen extends ConsoleContainerScreen implements Cont
       case "AnvilMenu":
         hotbar = 0x31;
         break;
+      case "FurnaceMenu":
+        hotbar = 4;
+        break;
       case "InventoryMenu":
         hotbar = 10;
         break;
       case "ChestMenu":
+      case "ChestMenu155":
       case "ChestLargeMenu":
         hotbar = 0;
         break;
@@ -189,7 +193,12 @@ abstract class Ps4ContainerScreen extends ConsoleContainerScreen implements Cont
 
   @Override
   protected void highlightSprite(float w, float h) {
-    ConsoleTheme.spriteAt("ps4/workstations/slothighlight", 0, 0, w, h);
+    ConsoleTheme.spriteAt(
+        "ps4/workstations/" + (sceneName.endsWith("155") ? "v155/" : "") + "slothighlight",
+        0,
+        0,
+        w,
+        h);
   }
 
   @Override
@@ -203,7 +212,8 @@ abstract class Ps4ContainerScreen extends ConsoleContainerScreen implements Cont
   protected void drawHolders(int mx, int my) {
     for (Ps4UiArt.Rect r : holders.values())
       art.image(
-          "IconHolder_1x1border", new Ps4UiArt.Rect(guiLeft + r.x(), guiTop + r.y(), r.w(), r.h()));
+          (sceneName.endsWith("155") ? "v155:" : "") + "IconHolder_1x1border",
+          new Ps4UiArt.Rect(guiLeft + r.x(), guiTop + r.y(), r.w(), r.h()));
     drawInventoryHighlight(mx, my);
   }
 
@@ -280,10 +290,14 @@ abstract class Ps4ContainerScreen extends ConsoleContainerScreen implements Cont
         case "AnvilMenu":
           route = Ps4MenuNavigation.anvil(current, d, x, false);
           break;
+        case "FurnaceMenu":
+          route = Ps4MenuNavigation.furnace(current, d, x, false);
+          break;
         case "InventoryMenu":
           route = Ps4ContainerLogic.inventory(current, d, x, y, false);
           break;
         case "ChestMenu":
+        case "ChestMenu155":
         case "ChestLargeMenu":
           route = Ps4ContainerLogic.chest(current, d, false);
           break;

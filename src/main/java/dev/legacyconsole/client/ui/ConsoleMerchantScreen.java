@@ -85,6 +85,13 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
     return art.cell("TradingBar", column, 0, COLUMNS, 1);
   }
 
+  private float[] selectorPosition() {
+    float[] row = art.matrix("TradingBar");
+    Ps4UiArt.Sprite frame = Ps4UiArt.DATA.sprites.get("v155:Craft_Highlight_L_Small");
+    return Ps4TradingLayout.selection(
+        row[4], row[5], Math.round(50 * row[3]), frame.size[0], frame.size[1], column);
+  }
+
   private Ps4UiArt.Rect inventory(int index) {
     return art.cell(
         index < 9 ? "HotBar" : "Inventory",
@@ -153,10 +160,13 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
   private void label(String text, String control, String style) {
     Ps4UiArt.Label l = Ps4UiArt.DATA.typography.get("v155:" + style);
     float[] m = art.matrix(control);
+    // Java's font has no FUI text-field gutter. Match the authored inventory
+    // slot inset so the label clears the recessed panel's left bevel.
+    float textX = control.equals("InventoryLabel") ? art.matrix("Inventory")[4] : m[4];
     art.text(
         text,
         art.rect(
-            m[4] + l.matrix[4] + l.bounds[0],
+            textX + l.matrix[4] + l.bounds[0],
             m[5] + l.matrix[5] + l.bounds[2],
             (l.bounds[1] - l.bounds[0]) * m[0],
             l.bounds[3] - l.bounds[2]),
@@ -183,11 +193,11 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
           cell(i),
           value != null && !NativeTrading.canTrade(mc.player, value));
     }
-    Ps4UiArt.Rect selected = cell(column);
     Ps4UiArt.Sprite highlight = Ps4UiArt.DATA.sprites.get("v155:Craft_Highlight_L_Small");
+    float[] selector = selectorPosition();
     art.image(
         "v155:Craft_Highlight_L_Small",
-        selected.inset(-(highlight.size[0] * art.scale - selected.w()) / 2));
+        art.rect(selector[0], selector[1], highlight.size[0], highlight.size[1]));
     for (int i = 0; i < 36; i++)
       slot(mc.player.inventory.mainInventory.get(i), inventory(i), false);
     boolean[] missing =
@@ -221,28 +231,52 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
   @Override
   protected void handleMouseClick(Slot slot, int id, int button, ClickType type) {}
 
+  @Override
+  protected void renderToolTip(ItemStack stack, int x, int y) {
+    // Trading is an offer selector. Its read-only inventory has no item cursor
+    // or hover cards; only the selected offer owns an information panel.
+  }
+
   private void description() {
     MerchantRecipe offer = offer();
     if (offer == null) return;
     List<String> lines = new ArrayList<>();
-    // The native HTML control uses FJ_Label_SmallBlack and a pointer-panel background.
-    Ps4UiArt.Label style = Ps4UiArt.DATA.typography.get("v155:FJ_Label_SmallBlack");
+    // FJ_HtmlTextPanel imports the graphics-file small label. Runtime item
+    // description HTML supplies the foreground color; the black template is not used.
+    Ps4UiArt.Label style = Ps4UiArt.DATA.typography.get("v155:FJ_Label_Black_Small");
     float textWidth = style.bounds[1] - style.bounds[0];
     for (String text : TradeDescription.details(offer.getItemToSell(), mc.player))
       lines.addAll(fontRendererObj.listFormattedStringToWidth(text, (int) (textWidth / 2)));
     if (lines.isEmpty()) return;
-    float[] m = art.matrix("OfferDescription");
-    // FJ_HtmlTextPanel's authored text-container offset is (3,5).
-    float w = textWidth + 6, h = lines.size() * style.font_size + 10;
+    float[] selector = selectorPosition();
+    Ps4UiArt.Sprite highlight = Ps4UiArt.DATA.sprites.get("v155:Craft_Highlight_L_Small");
+    // Original FJ_HtmlTextPanel::setText, 0x6b5270: grow by 0.8 glyph heights
+    // horizontally / one glyph vertically, then inset by 0.35 / 0.5 glyph heights.
+    // 1.11 FontRenderer draws an eight-unit character quad, including Unicode.
+    Ps4PointerPanelLayout.Panel layout =
+        Ps4PointerPanelLayout.layout(
+            textWidth, lines.size() * style.font_size, 8 * style.font_size / 10, true);
+    float w = layout.width, h = layout.height;
+    float[] position =
+        Ps4TradingLayout.description(
+            selector[0], selector[1], highlight.size[0], highlight.size[1], column, COLUMNS, w, h);
     Ps4UiArt.Panel panel = Ps4UiArt.DATA.panels.get("v155:FJ_PointerTextPanel");
     float[] last = panel.pieces.get(8).rect;
     art.panel(
-        "v155:FJ_PointerTextPanel", m[4], m[5], w / (last[0] + last[2]), h / (last[1] + last[3]));
+        "v155:FJ_PointerTextPanel",
+        position[0],
+        position[1],
+        w / (last[0] + last[2]),
+        h / (last[1] + last[3]));
     for (int i = 0; i < lines.size(); i++)
       art.text(
           lines.get(i),
-          art.rect(m[4] + 3, m[5] + 5 + i * style.font_size, textWidth, style.font_size),
-          Integer.rotateRight((int) style.color, 8),
+          art.rect(
+              position[0] + layout.textX,
+              position[1] + layout.textY + i * style.font_size,
+              textWidth,
+              style.font_size),
+          0xffffffff,
           false,
           style.font_size / 10);
   }
@@ -260,9 +294,6 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
     GlStateManager.translate(0, 0, 400);
     description();
     GlStateManager.popMatrix();
-    for (int i = 0; i < 36; i++)
-      if (inventory(i).contains(mx, my) && !mc.player.inventory.mainInventory.get(i).isEmpty())
-        renderToolTip(mc.player.inventory.mainInventory.get(i), mx, my);
   }
 
   @Override

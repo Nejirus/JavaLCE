@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "version": "1.10.1",
+  "minecraft": "1.11.2",
+  "forge": "13.20.1.2588",
+  "java": 8,
+  "automated_tests": 201,
+  "base_render_cases": 132,
+  "final_furnace_cases": 6,
+  "final_trading_cases": 6,
+  "optifine": "1.11.2_HD_U_G5",
+  "lce_look": "1.1.3",
+  "wildcard_ingredients_resolved_per_scan": 258,
+  "missing_ingredient_models": 0,
+  "trading_inventory_tooltip_events": 0,
+  "native_selector_positions": [
+    [
+      134,
+      96
+    ],
+    [
+      614,
+      96
+    ]
+  ],
+  "validation_limits": [
+    "Software OpenGL and actual Minecraft framebuffers; the cloud desktop constrains its physical window.",
+    "No physical PS4, controller or Apple hardware test.",
+    "Menu fixtures use synchronized-field inventories; no claim of live server clicks for every workstation.",
+    "Creative order uses recovered native lists with existing Java variants for computed subtype/NBT entries."
+  ]
+}

@@ -6,3 +6,5 @@ run/
 *.log
 
 logs/
+
+__pycache__/

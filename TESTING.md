@@ -1,4 +1,44 @@
-# Legacy Console 1.10.0 validation
+# Legacy Console 1.10.1 validation
+
+201 automated tests pass on Java 8 and Forge 13.20.1.2588. New checks compare
+1.55 crafting families, the original diamond-before-gold tool matrix, special-page
+exclusion, creative TabSpec ordering, all seven offer-frame centers, glyph-relative
+HTML padding and synchronized furnace progress. Existing native transactions,
+controller behavior and dedicated-server API-contract checks remain covered.
+
+The 132-case production-client matrix exercises 22 menu contexts at six framebuffer
+profiles with OptiFine 1.11.2 HD U G5, both shaders OFF and LCE Look 1.1.3. All 258
+wildcard ingredient alternatives resolve to concrete models, and the complete
+ingredient scan reports no missing models. Slot bounds, framebuffer dimensions,
+shader state, transparency and OpenGL errors are checked.
+
+Visual review found untranslated furnace captions after the matrix; the original
+Ingredient/Fuel labels were added and six focused furnace cases rerun. Six final
+trading cases exercise both ends of the row, with the pointer deliberately over
+inventory items: no tooltip events occur, no free controller cursor is exposed,
+and the selector is at source position (134,96) or (614,96). The original 108x108
+frame stays centered on its 80x80 cell. Trading HTML uses the recovered 0.8/1.0
+panel growth and 0.35/0.5 glyph-relative insets, with Java's eight-unit glyph quad.
+
+The final tested production JAR is byte-for-byte identical to the packaged release;
+the private QA mod is excluded. Machine-readable results are in
+`docs/validation/1.10.1/`. The native catalogue extractor reproduces its checked-in
+JSON byte-for-byte from the pinned executable. This does not claim complete
+creative-catalog parity: computed subtype/NBT entries retain registered Java
+variants, and Java-only items remain available.
+
+These are software OpenGL framebuffer tests, not physical PS4, controller, 4K-monitor
+or Apple hardware tests. The desktop limits its actual window. Menu fixtures use
+synchronized-field inventories rather than live server clicks for every control.
+The earlier seven-resolution/three-stop matrix is retained below. The optional
+fixture accepts `-Dlegacyqa.only=12` for trading or `18` for furnace and
+`-Dlegacyqa.output=...` for its report directory.
+
+The website preview relay remains unavailable; local link/file integrity and the
+native hosting deployment result verify publication, without claiming browser QA.
+
+## Previous 1.10.0 validation
+
 
 193 automated tests pass on Java 8 and Forge 13.20.1.2588. The additional
 coverage compares every supported original PS4 banner row against Minecraft

@@ -5,7 +5,7 @@
   "media_sha256": "f7ffd17d0631c003cb1e205d72200f46e1d58a1e491e2ef9ca20acf9244d35de",
   "branch_base": "39448d68b9df4001b2d925373726890e80eedac8",
   "port_source_commit": "a122d5d0a9014db8739b7e6fd080847d217dc936",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "target": {
     "minecraft": "1.11.2",
     "forge": "13.20.1.2588",
@@ -36,7 +36,34 @@
     "source_format": "The supplied mcps4155 revision contains the native SELF executable and FUI assets, not C++ source files. The narrow routines were statically decompiled from its reconstructed ELF.",
     "sha256": "e8c2c086f0d278cb99a33e24cf18fd81231ace746d371b99c1cd6c25606250cd",
     "graphics_sha256": "a37ae031d0365a679cac3b598d33acd87fef79c95c1b216f1c1f081722e1960e",
-    "labels_sha256": "b941342ac606641ff4d5ff2723063bc495025fc9f5613916249377d9c8a3b3d1"
+    "labels_sha256": "b941342ac606641ff4d5ff2723063bc495025fc9f5613916249377d9c8a3b3d1",
+    "description_position_routine": "0x67cb40",
+    "description_html_routine": "0x2e5ce0",
+    "description_control_routine": "0x67d0f0",
+    "description_text_style": "skinHDGraphicsInGame.FJ_Label_Black_Small; runtime item HTML supplies foreground colors",
+    "inventory_gutter_adapter": "Java font label aligned with the authored inventoryList x=380, clearing the x=362 panel bevel",
+    "inventory_hover_cards": false,
+    "controller_free_cursor": false,
+    "selector_bind_routine": "0x67bf70",
+    "selector_move_routine": "0x67c790",
+    "selector_round_routine": "0x32a2e0",
+    "selector_source_size": [
+      108,
+      108
+    ],
+    "offer_cell_size": 80,
+    "selector_runtime_position": [
+      134,
+      96
+    ],
+    "html_padding_routine": "0x6b5270",
+    "html_padding": {
+      "width": "round(text_width + glyph_height * 0.8)",
+      "height": "text_height + glyph_height",
+      "left": "round(glyph_height * 0.35)",
+      "top": "integer_glyph_height / 2",
+      "java_111_glyph_extent": 8
+    }
   },
   "common_native_routines": {
     "item_viewport": "0x83b9b0",
@@ -48,7 +75,8 @@
     "crafting_information": "0x9ac698 / 0x9b7930",
     "creative_prompts": "0xa36bb0",
     "creative_quick_select": "0xa36890",
-    "pointer_panel_padding": "0x7d57c0 / 0x7d5920 / 0x864f80"
+    "pointer_panel_padding": "0x7d57c0 / 0x7d5920 / 0x864f80",
+    "furnace": "0xa02ed0 / 0xa406b0 / 0xa40e10 (audited common mcps4 translation)"
   },
   "target_adapters": [
     "Java 8 syntax and Forge 1.11.2 mappings; original scene floats and arithmetic retained.",
@@ -69,7 +97,8 @@
     "ps4_enchantment_names.json",
     "ps4_block_descriptions.json",
     "ps4_item_descriptions.json",
-    "ps4_stone_descriptions.json"
+    "ps4_stone_descriptions.json",
+    "ps4_155_catalog.json"
   ],
   "artwork": "Original exported PNG pixels with only required BGRA-to-RGBA channel conversion. Per-file source and output SHA-256 hashes are in the resource JSON manifests.",
   "not_shipped": [
@@ -77,5 +106,70 @@
     "PS4 full media archive",
     "OptiFine test binary",
     "private test-driver mod"
-  ]
+  ],
+  "catalog_155": {
+    "named_item_globals": "0x1626f0",
+    "named_block_globals": "0x484a0",
+    "block_registration": "0x55ee20",
+    "item_registration": "0x2fc2e0",
+    "block_family_field": "0x5c material / 0x60 base_type",
+    "item_family_field": "0x28 base_type / 0x2c material",
+    "recipe_constructor": "0x49f610",
+    "recipe_apis": [
+      "0x4a4e50",
+      "0x4a4f00",
+      "0x4a4fb0",
+      "0x4a6170"
+    ],
+    "tool_result_matrix": "0x587d30 / 0x588d60",
+    "sword_result_matrix": "0x5d0020 / 0x5d0620",
+    "armour_result_matrix": "0xb1460 / 0xb2180",
+    "creative_registration": "0x86d550",
+    "creative_group_arrays": "0x129f380 / 0x129f390",
+    "creative_tab_groups": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        11
+      ]
+    ],
+    "literal_recipe_results": 278,
+    "block_family_records": 250,
+    "item_family_records": 208,
+    "creative_builder_records": 736,
+    "sha256": "1369af19d47e63f2ecf27a96d5f209c847e76b7cdfb56cba494188dd1d58fbe2",
+    "dynamic_metadata_policy": "Native computed default-state/subtype values are marked explicitly. The client maps those entries to existing 1.11.2 variants; unavailable later items are not created."
+  },
+  "shulker_155": {
+    "container_scene_constructor": "0x8f5600",
+    "container_type": "0x15",
+    "native_container_constructor": "0x37eab0",
+    "scene": "ChestMenu1080.fui",
+    "scene_data_key": "ChestMenu155",
+    "separate_shulker_movie": false,
+    "backend": "Unmodified synchronized Java ContainerShulkerBox, SlotShulkerBox validity checks, original window/slot IDs"
+  }
 }

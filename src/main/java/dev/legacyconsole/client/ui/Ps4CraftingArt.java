@@ -225,9 +225,10 @@ final class Ps4CraftingArt {
     for (int i = 0; i < Math.min(5, lines.size()); i++) {
       dev.legacyconsole.crafting.Ps4CraftingInformation.Line line = lines.get(i);
       String key = "Ingredient" + (i + 1);
-      slot(line.icon(), control(key), false, line.missing());
+      net.minecraft.item.ItemStack icon = Ps4IngredientDisplay.concrete(line.icon());
+      slot(icon, control(key), false, line.missing());
       float[] m = DATA.controls.get(key + "Desc");
-      String name = line.icon().getDisplayName();
+      String name = icon.getDisplayName();
       if (line.alternatives().size() > 1) {
         String[] groups = {
           "wool",

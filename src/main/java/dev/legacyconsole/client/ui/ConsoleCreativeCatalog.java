@@ -14,7 +14,7 @@ import net.minecraft.item.*;
 import net.minecraft.potion.*;
 import net.minecraft.util.*;
 
-/** Eight LCE tabs, ordered by Legacy4J's extended catalog after flattening-name conversion. */
+/** Eight console tabs, ordered by the original mcps4155 CreativeMenu catalog. */
 public final class ConsoleCreativeCatalog {
   public static final class Tab {
     public final String title, icon;
@@ -83,38 +83,7 @@ public final class ConsoleCreativeCatalog {
       for (ItemStack stack : extra)
         if (!stack.isEmpty() && present.add(key(stack))) tabs.get(target).items.add(stack.copy());
     }
-    // Use the reference's complete extended array. Newer blocks occupy their
-    // actual material/wood/color positions rather than a second list at the end.
-    Set<String> ordered = new HashSet<>();
-    List<List<ItemStack>> fallbacks = new ArrayList<>();
-    try (Reader reader =
-        new InputStreamReader(
-            Minecraft.getMinecraft()
-                .getResourceManager()
-                .getResource(new ResourceLocation(LegacyConsole.ID, "creative_legacy4j.json"))
-                .getInputStream(),
-            StandardCharsets.UTF_8)) {
-      int index = 0;
-      for (Map.Entry<String, JsonElement> group :
-          new JsonParser().parse(reader).getAsJsonObject().entrySet()) {
-        Tab target = tabs.get(index++);
-        fallbacks.add(new ArrayList<>(target.items));
-        target.items.clear();
-        Set<String> inTab = new HashSet<>();
-        for (JsonElement element : group.getValue().getAsJsonObject().getAsJsonArray("listing"))
-          add(target, ConsoleItemNames.resolve(element), inTab, ordered);
-      }
-    } catch (IOException e) {
-      throw new IllegalStateException("Cannot load Legacy4J extended catalog", e);
-    }
-    // Finish all reference tabs before adding Java-only entries. Otherwise an
-    // early fallback duplicates items explicitly assigned to a later tab (hay,
-    // bone blocks and end crystals), instead of respecting the reference category.
-    for (int i = 0; i < fallbacks.size(); i++) {
-      Set<String> inTab = new HashSet<>();
-      for (ItemStack stack : fallbacks.get(i))
-        if (!ordered.contains(key(stack))) add(tabs.get(i), stack, inTab, ordered);
-    }
+    Ps4CreativeOrder.apply(tabs);
     // The user groups flight equipment with tools/weapons/armour. Legacy4J's
     // newer array places elytra in transport; keep this requested exception explicit.
     for (Tab t : tabs) t.items.removeIf(s -> s.getItem() == Items.ELYTRA);

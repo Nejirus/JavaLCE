@@ -7949,6 +7949,96 @@
       "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
       "graphics_sha256": "a37ae031d0365a679cac3b598d33acd87fef79c95c1b216f1c1f081722e1960e",
       "labels_sha256": "b941342ac606641ff4d5ff2723063bc495025fc9f5613916249377d9c8a3b3d1"
+    },
+    "ChestMenu155": {
+      "root": [
+        637.0,
+        229.0
+      ],
+      "controls": {
+        "chestLabel": {
+          "matrix": [
+            2.4494476318359375,
+            0.0,
+            0.0,
+            1.0,
+            37.0,
+            25.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "inventoryLabel": {
+          "matrix": [
+            2.4494476318359375,
+            0.0,
+            0.0,
+            1.0,
+            37.0,
+            273.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "containerList": {
+          "matrix": [
+            11.339889526367188,
+            0.0,
+            0.0,
+            3.7800140380859375,
+            37.0,
+            75.0
+          ],
+          "symbol": "fourj.listClasses.FJ_SlotList"
+        },
+        "inventoryList": {
+          "matrix": [
+            11.339935302734375,
+            0.0,
+            0.0,
+            3.77996826171875,
+            37.0,
+            318.0
+          ],
+          "symbol": "fourj.listClasses.FJ_SlotList"
+        },
+        "hotbarList": {
+          "matrix": [
+            11.339935302734375,
+            0.0,
+            0.0,
+            1.2599945068359375,
+            37.0,
+            528.0
+          ],
+          "symbol": "fourj.listClasses.FJ_SlotList"
+        },
+        "cursor": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            36.0,
+            36.0
+          ],
+          "symbol": "fourj.Cursor.FJ_Cursor_Normal"
+        }
+      },
+      "static": [
+        {
+          "symbol": "v155:FJ_Panel9Grid",
+          "matrix": [
+            4.0565185546875,
+            0.0,
+            0.0,
+            3.9119110107421875,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "fb3b378628d5f9241c7121553085f4f4be63efc836e56b81c84d5224d6c591a7",
+      "repository": "Nejirus/mcps4155",
+      "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2"
     }
   },
   "widgets": {
@@ -8933,6 +9023,26 @@
       "color": 858993663,
       "alignment": 2,
       "markup": "<p align=\"center\"><font face=\"Mojangles7\" size=\"30\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">FJ_LabelBlackCentered</font></p>",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    "v155:FJ_Label_Black_Small": {
+      "bounds": [
+        -2.0,
+        177.64999389648438,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 858993663,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">FJ_HtmlTextSmall</font></p>",
       "matrix": [
         1.0,
         0.0,

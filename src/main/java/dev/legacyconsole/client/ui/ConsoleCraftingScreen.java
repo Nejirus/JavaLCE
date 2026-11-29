@@ -304,7 +304,7 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen
                 .orElse(ingredient.alternatives.get(0))
                 .copy();
         display.setCount(1);
-        cells.set(target, display);
+        cells.set(target, Ps4IngredientDisplay.concrete(display));
         missing[target] = absent[i];
       }
     }
