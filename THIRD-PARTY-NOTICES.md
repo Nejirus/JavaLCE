@@ -224,3 +224,9 @@ The 1.8.2 navigation stop ramp is adapted from DEFAULT_DLRS=32 and
 SAMPLE.fade_to_stop in the same pinned repository’s
 Minecraft.Client/Orbis/Miles/include/mss.h; its hash is in LCE-AUDIO.json.
 The original sound asset remains unchanged.
+
+Version 1.11.0 additionally uses mcps4155's original day/night panorama JPEGs
+and FUI timeline positions. The images are copied byte for byte. The PS4 map
+marker atlases and host/player behavior are backported from the audited 1.17.1
+build. Source revisions, hashes and target adapters are recorded in
+PS4-FEATURES-1110-REFERENCE.json.

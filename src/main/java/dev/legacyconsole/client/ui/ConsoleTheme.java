@@ -283,7 +283,7 @@ public final class ConsoleTheme extends Gui {
             s.height);
   }
 
-  private static void quad(
+  static void quad(
       float x,
       float y,
       float w,

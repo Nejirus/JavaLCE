@@ -297,6 +297,35 @@ public class MapCraftingTest {
   }
 
   @Test
+  public void copyingFromTheMapsTabSupportsAllBlankMapCountsInBothGridSizes() {
+    for (boolean table : new boolean[] {false, true})
+      for (int blanks = 1; blanks < (table ? 9 : 4); blanks++) {
+        Player p = new Player();
+        ItemStack source = map(p, 2);
+        MapData data = Items.FILLED_MAP.getMapData(source, p.world);
+        p.inventory.mainInventory.set(0, source.copy());
+        p.inventory.mainInventory.set(1, new ItemStack(Items.MAP, blanks));
+        List<ItemStack> grid = new ArrayList<>(Collections.nCopies(table ? 9 : 4, ItemStack.EMPTY));
+        grid.set(0, source.copy());
+        for (int i = 1; i <= blanks; i++) grid.set(i, new ItemStack(Items.MAP));
+        RecipeCatalog.Entry recipe = DynamicRecipes.entry(grid, p.world, table);
+        assertNotNull(recipe);
+        ConsoleContainer c = new ConsoleContainer(p, table, BlockPos.ORIGIN);
+        NativeCrafting.craft(p, c, recipe, 1);
+        assertEquals(NativeCrafting.OK, c.status);
+        assertEquals(blanks + 1, count(p, Items.FILLED_MAP));
+        assertEquals(0, count(p, Items.MAP));
+        assertEquals(1, ((MapWorld) p.world).nextId);
+        for (ItemStack map : p.inventory.mainInventory)
+          if (map.getItem() == Items.FILLED_MAP) {
+            assertEquals(source.getMetadata(), map.getMetadata());
+            assertEquals("Survey", map.getDisplayName());
+            assertSame(data, Items.FILLED_MAP.getMapData(map, p.world));
+          }
+      }
+  }
+
+  @Test
   public void aFullInventoryDoesNotAllocateAnIdOrConsumeIngredients() {
     Player p = new Player();
     ItemStack source = map(p, 0);

@@ -54,7 +54,7 @@ public final class ConsoleMainMenu extends GuiMainMenu {
 
   @Override
   public void drawScreen(int mx, int my, float partial) {
-    ConsoleTheme.background(width, height);
+    Ps4Panorama.render(width, height);
     ConsoleMenuLayout.logo(width, height);
     splash.draw(width, height);
     for (GuiButton b : buttonList) b.drawButton(mc, mx, my);

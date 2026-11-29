@@ -49,7 +49,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
     this.container = container;
     this.type = type;
     seenRevision = container.revision;
-    if (type < 1 || type > 3) throw new IllegalArgumentException("Unsupported PS4 crafting type");
+    if (type < 1 || type > 4) throw new IllegalArgumentException("Unsupported PS4 crafting type");
   }
 
   private static String text(String id) {
@@ -146,7 +146,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
   }
 
   private int groups() {
-    return banners() ? (craftingTable() || type == 5 ? 6 : 3) : type == 2 ? 3 : 1;
+    return banners() ? (craftingTable() || type == 5 ? 6 : 3) : type == 2 ? 3 : type == 4 ? 2 : 1;
   }
 
   private int patternGroup() {
@@ -209,6 +209,9 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
         fixed(text("3a0766fb"), new ItemStack(Items.GUNPOWDER));
         owned(text("80ac0ce1"), s -> s.getItem() == Items.FIREWORK_CHARGE);
       }
+    } else if (type == 4) {
+      owned("Select Map", stack -> stack.getItem() == Items.FILLED_MAP);
+      if (mode == 1) fixed("Blank Maps", new ItemStack(Items.MAP));
     } else {
       owned(
           text("6ca19582"),
@@ -292,6 +295,17 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
         grid.set(1, new ItemStack(value(selected).getItem(), 1, value(selected).getMetadata()));
       } else if (selectingBanner()) grid.set(0, unit(value(selected)));
       if (!selectingBanner()) recipe = DynamicRecipes.entry(grid, mc.world, container.table);
+    } else if (type == 4) {
+      if (mode == 0 && container.table) {
+        for (int i = 0; i < 9; i++)
+          grid.set(i, i == 4 ? unit(value(0)) : new ItemStack(Items.PAPER));
+      } else if (mode == 1) {
+        grid.set(0, unit(value(0)));
+        grid.set(1, new ItemStack(Items.MAP));
+        for (int i = 0; i < added.size() && i + 2 < grid.size(); i++)
+          grid.set(i + 2, new ItemStack(Items.MAP));
+      }
+      if (!value(0).isEmpty()) recipe = DynamicRecipes.entry(grid, mc.world, container.table);
     } else {
       if (type == 2 && mode == 0) {
         grid.set(1, unit(value(0)));
@@ -361,6 +375,12 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
       return (selectingBanner() || selected == copyBannerColumn())
           && !value(selected).isEmpty()
           && Ps4BannerPatterns.count(value(selected)) < 6;
+    if (type == 4)
+      return mode == 1
+          && selected == 1
+          && !value(0).isEmpty()
+          && added.size() + 2 < grid.size()
+          && count(new ItemStack(Items.MAP)) > added.size() + 1;
     if (type == 2 && mode == 1 && selected == 0 || type == 3 && selected == 0) return false;
     if (type == 3 && mode == 1) return false;
     ItemStack current = value(selected);
@@ -439,7 +459,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
       ConsoleAudio.play("fail");
       return;
     }
-    next = Math.floorMod(next, 4);
+    next = Math.floorMod(next, 5);
     mc.displayGuiScreen(
         next == 0
             ? new ConsoleCraftingScreen(container)
@@ -496,6 +516,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
 
   private Ps4CraftingArt.Rect selectorRect(int column) {
     if (editingBanner()) return art.rect(30 + (column - offset) * 82, 215, 82, 82);
+    if (type == 4 && selectors.size() == 1) return art.control("Slot2_1");
     String prefix = selectors.size() == 3 ? "Slot3_" : "Slot2_";
     return art.control(prefix + (column + 1));
   }
@@ -512,7 +533,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
     if (art == null) return;
     buttonList.clear();
     if (type != 5)
-      for (int i = 0; i < 4; i++)
+      for (int i = 0; i < 5; i++)
         buttonList.add(hit(900 + i, art.rect(-113, 119 + i * 120, 135, 120)));
     for (int i = 0; i < groups(); i++)
       buttonList.add(hit(200 + i, art.rect(6 + i * 147, 0, 147, 104)));
@@ -568,6 +589,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
   }
 
   private ItemStack tabIcon(int group) {
+    if (type == 4) return new ItemStack(group == 0 ? Items.PAPER : Items.MAP, group == 0 ? 1 : 2);
     if (banners()) {
       ItemStack result = new ItemStack(Items.BANNER, 1, 15);
       if (group > 0) {
@@ -601,7 +623,9 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
         ? new ItemStack(Blocks.CRAFTING_TABLE)
         : index == 1
             ? new ItemStack(Items.BANNER, 1, 15)
-            : index == 2 ? new ItemStack(Items.FIREWORKS) : tabIconForDye();
+            : index == 2
+                ? new ItemStack(Items.FIREWORKS)
+                : index == 4 ? new ItemStack(Items.FILLED_MAP) : tabIconForDye();
   }
 
   private ItemStack tabIconForDye() {
@@ -611,6 +635,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
   }
 
   private String heading() {
+    if (type == 4) return mode == 0 ? "Zoom Out" : "Copy Map";
     if (editingBanner())
       return text(
           new String[] {"", "133e5cd4", "b35ee68b", "dd9417ba", "f8e4117f", "8078384b"}
@@ -630,7 +655,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
         art.item(tabIcon(i), art.rect(46 + i * 147, active ? 18 : 28, 72, 72), 72);
       }
     if (type != 5)
-      for (int i = 0; i < 4; i++)
+      for (int i = 0; i < 5; i++)
         if ((i == type) == active) {
           art.verticalTab(i, active, typeIcon(i));
         }
@@ -741,7 +766,8 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
           text(banners() && mode == 0 && selected == copyBannerColumn() ? "fe4f3a12" : "5f116e91"));
     if (focus && banners() && mode == 0 && canAdd())
       Collections.addAll(prompts, "triangle", text("8d6323ed"));
-    else if (focus && canAdd()) Collections.addAll(prompts, "triangle", text("91d18454"));
+    else if (focus && canAdd())
+      Collections.addAll(prompts, "triangle", type == 4 ? "Add Blank Map" : text("91d18454"));
     if (focus && (!added.isEmpty() || !layers.isEmpty()))
       Collections.addAll(prompts, "square", text("9219698b"));
     Collections.addAll(prompts, "circle", text("ded2ef45"));
@@ -768,7 +794,7 @@ public final class ConsoleSpecialCrafting extends ConsoleContainerScreen
       }
       compose();
       if (container.status != NativeCrafting.OK) repeater.cancel();
-    } else if (inventoryHash() != inventoryHash) compose();
+    } else if (inventoryHash() != inventoryHash || type == 4 && ticks % 5 == 0) compose();
     boolean held =
         repeatSource == 1
             ? ControllerInput.INSTANCE.state.held(PadState.CROSS)

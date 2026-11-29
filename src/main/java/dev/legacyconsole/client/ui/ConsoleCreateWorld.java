@@ -20,10 +20,11 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
       ReflectionHelper.findMethod(GuiCreateWorld.class, "calcSaveDirName", "func_146314_g");
   private ConsolePacks.Selection packs;
   private ConsolePackSelector packSelector;
+  private boolean onlineGame;
   private int edit = 100;
-  private final Map<Integer,String> terrainSettings=new HashMap<>();
+  private final Map<Integer, String> terrainSettings = new HashMap<>();
   private int nonFlatIndex;
-  boolean fireSpreads=true;
+  boolean fireSpreads = true;
   private ConsoleLaunchLayout layout;
 
   public ConsoleCreateWorld(GuiScreen parent) {
@@ -67,80 +68,132 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
             GuiCreateWorld.class, this, "inMoreWorldOptionsDisplay", "field_146344_y");
     if (!more) nativeAction(3);
     layout = new ConsoleLaunchLayout(width, height, true);
-    if(packs==null)packs=new ConsolePacks.Selection();
+    if (packs == null) packs = new ConsolePacks.Selection();
     rebuild();
   }
 
   private void rebuild() {
     buttonList.clear();
-    buttonList.add(layout.place(new ConsoleTextInput(100,0,0,220,18,name().getText()),"name"));
-    buttonList.add(layout.place(new ConsoleButton(2,0,0,220,20,models.get(2).displayString),"mode"));
-    buttonList.add(layout.place(new ConsoleSlider(102,0,0,220,
-        ()->difficultyChoice()/4.0,
-        value->difficultyChoice((int)Math.round(value*4)),
-        ()->"Difficulty: "+(hardcore()?net.minecraft.client.resources.I18n.format("gameMode.hardcore"):
-            net.minecraft.client.resources.I18n.format(mc.gameSettings.difficulty.getDifficultyResourceKey()))),"difficulty"));
-    packSelector=layout.place(new ConsolePackSelector(103,packs),"packs");
+    buttonList.add(
+        layout.place(new ConsoleTextInput(100, 0, 0, 220, 18, name().getText()), "name"));
+    buttonList.add(
+        layout.place(new ConsoleButton(2, 0, 0, 220, 20, models.get(2).displayString), "mode"));
+    buttonList.add(
+        layout.place(
+            new ConsoleSlider(
+                102,
+                0,
+                0,
+                220,
+                () -> difficultyChoice() / 4.0,
+                value -> difficultyChoice((int) Math.round(value * 4)),
+                () ->
+                    "Difficulty: "
+                        + (hardcore()
+                            ? net.minecraft.client.resources.I18n.format("gameMode.hardcore")
+                            : net.minecraft.client.resources.I18n.format(
+                                mc.gameSettings.difficulty.getDifficultyResourceKey()))),
+            "difficulty"));
+    packSelector = layout.place(new ConsolePackSelector(103, packs), "packs");
     buttonList.add(packSelector);
-    ConsoleButton online=layout.place(new ConsoleButton(104,0,0,220,12,"Online Game: Off"),"online");
-    online.enabled=false;online.allowCheckbox=true;buttonList.add(online);
-    buttonList.add(layout.place(new ConsoleButton(3,0,0,220,20,"More World Options..."),"more"));
-    ConsoleButton create=layout.place(new ConsoleButton(0,0,0,220,20,"Create New World"),"launch");
-    create.enabled=!name().getText().trim().isEmpty();buttonList.add(create);
+    ConsoleButton online =
+        layout.place(
+            new ConsoleButton(104, 0, 0, 220, 12, "Online Game: " + (onlineGame ? "On" : "Off")),
+            "online");
+    online.allowCheckbox = true;
+    buttonList.add(online);
+    buttonList.add(
+        layout.place(new ConsoleButton(3, 0, 0, 220, 20, "More World Options..."), "more"));
+    ConsoleButton create =
+        layout.place(new ConsoleButton(0, 0, 0, 220, 20, "Create New World"), "launch");
+    create.enabled = !name().getText().trim().isEmpty();
+    buttonList.add(create);
   }
 
   private void setMode(String target) {
-    for(int i=0;i<3 && !mode().equals(target);i++)nativeAction(2);
+    for (int i = 0; i < 3 && !mode().equals(target); i++) nativeAction(2);
   }
 
   private void cycleMode() {
-    setMode("creative".equals(mode())?"survival":"creative");
+    setMode("creative".equals(mode()) ? "survival" : "creative");
     rebuild();
   }
 
-  boolean hardcore() {return "hardcore".equals(mode());}
-  int difficultyChoice() {return hardcore()?4:mc.gameSettings.difficulty.getDifficultyId();}
+  boolean hardcore() {
+    return "hardcore".equals(mode());
+  }
+
+  int difficultyChoice() {
+    return hardcore() ? 4 : mc.gameSettings.difficulty.getDifficultyId();
+  }
+
   void difficultyChoice(int value) {
-    value=Math.max(0,Math.min(4,value));
-    if(value==4)setMode("hardcore");
-    else if(hardcore())setMode("survival");
-    mc.gameSettings.difficulty=value==4?EnumDifficulty.HARD:EnumDifficulty.getDifficultyEnum(value);
+    value = Math.max(0, Math.min(4, value));
+    if (value == 4) setMode("hardcore");
+    else if (hardcore()) setMode("survival");
+    mc.gameSettings.difficulty =
+        value == 4 ? EnumDifficulty.HARD : EnumDifficulty.getDifficultyEnum(value);
     mc.gameSettings.saveOptions();
   }
 
-  String seedText() {return seed().getText();}
+  String seedText() {
+    return seed().getText();
+  }
+
   private int terrainIndex() {
-    return ReflectionHelper.getPrivateValue(GuiCreateWorld.class,this,"selectedIndex","field_146331_K");
+    return ReflectionHelper.getPrivateValue(
+        GuiCreateWorld.class, this, "selectedIndex", "field_146331_K");
   }
-  boolean flatWorld() {return net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()]==net.minecraft.world.WorldType.FLAT;}
+
+  boolean flatWorld() {
+    return net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()]
+        == net.minecraft.world.WorldType.FLAT;
+  }
+
   String terrainLabel() {
-    return net.minecraft.client.resources.I18n.format(net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()].getTranslateName());
+    return net.minecraft.client.resources.I18n.format(
+        net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()].getTranslateName());
   }
+
   void cycleTerrainType() {
-    terrainSettings.put(terrainIndex(),chunkProviderSettingsJson);
-    do {nativeAction(5);}while(flatWorld());
-    nonFlatIndex=terrainIndex();
-    chunkProviderSettingsJson=terrainSettings.getOrDefault(terrainIndex(),"");
+    terrainSettings.put(terrainIndex(), chunkProviderSettingsJson);
+    do {
+      nativeAction(5);
+    } while (flatWorld());
+    nonFlatIndex = terrainIndex();
+    chunkProviderSettingsJson = terrainSettings.getOrDefault(terrainIndex(), "");
   }
+
   void toggleFlat() {
-    terrainSettings.put(terrainIndex(),chunkProviderSettingsJson);
-    int target=flatWorld()?nonFlatIndex:net.minecraft.world.WorldType.FLAT.getWorldTypeID();
-    if(!flatWorld())nonFlatIndex=terrainIndex();
-    for(int i=0;i<32 && terrainIndex()!=target;i++)nativeAction(5);
-    chunkProviderSettingsJson=terrainSettings.getOrDefault(terrainIndex(),"");
+    terrainSettings.put(terrainIndex(), chunkProviderSettingsJson);
+    int target = flatWorld() ? nonFlatIndex : net.minecraft.world.WorldType.FLAT.getWorldTypeID();
+    if (!flatWorld()) nonFlatIndex = terrainIndex();
+    for (int i = 0; i < 32 && terrainIndex() != target; i++) nativeAction(5);
+    chunkProviderSettingsJson = terrainSettings.getOrDefault(terrainIndex(), "");
   }
+
   void customize(GuiScreen returnScreen) {
-    if(flatWorld())mc.displayGuiScreen(new ConsoleFlatWorld(returnScreen,chunkProviderSettingsJson,
-        value->{chunkProviderSettingsJson=value;terrainSettings.put(terrainIndex(),value);}));
+    if (flatWorld())
+      mc.displayGuiScreen(
+          new ConsoleFlatWorld(
+              returnScreen,
+              chunkProviderSettingsJson,
+              value -> {
+                chunkProviderSettingsJson = value;
+                terrainSettings.put(terrainIndex(), value);
+              }));
     else nativeAction(8);
   }
 
-  void editSeed(GuiScreen returnScreen) {edit(101,returnScreen);}
+  void editSeed(GuiScreen returnScreen) {
+    edit(101, returnScreen);
+  }
 
+  private void edit(int id) {
+    edit(id, this);
+  }
 
-  private void edit(int id) {edit(id,this);}
-
-  private void edit(int id,GuiScreen returnScreen) {
+  private void edit(int id, GuiScreen returnScreen) {
     edit = id;
     GuiTextField field = id == 100 ? name() : seed();
     mc.displayGuiScreen(
@@ -169,7 +222,10 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
   protected void actionPerformed(GuiButton b) {
     if (b.id == 100 || b.id == 101) edit(b.id);
     else if (b.id == 2) cycleMode();
-    else if (b.id == 103) packs.activate(this);
+    else if (b.id == 104) {
+      onlineGame = !onlineGame;
+      rebuild();
+    } else if (b.id == 103) packs.activate(this);
     else if (b.id == 3) mc.displayGuiScreen(new ConsoleWorldSettings(this));
     else if (b.id == 0) {
       if (name().getText().trim().isEmpty()) return;
@@ -184,11 +240,19 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
       ConsoleWorldLaunch.prepare(
           folder,
           "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
-          "hardcore".equals(mode()) ? EnumDifficulty.HARD : mc.gameSettings.difficulty,fireSpreads);
-      boolean privileges=ReflectionHelper.getPrivateValue(GuiCreateWorld.class,this,"allowCheats","field_146340_t");
-      dev.legacyconsole.world.WorldPolicy.prepareCreation(folder,
-          "creative".equals(mode())?GameType.CREATIVE:GameType.SURVIVAL,
-          !hardcore() && privileges,hardcore(),hardcore()?EnumDifficulty.HARD:mc.gameSettings.difficulty,fireSpreads);
+          "hardcore".equals(mode()) ? EnumDifficulty.HARD : mc.gameSettings.difficulty,
+          fireSpreads,
+          onlineGame);
+      boolean privileges =
+          ReflectionHelper.getPrivateValue(
+              GuiCreateWorld.class, this, "allowCheats", "field_146340_t");
+      dev.legacyconsole.world.WorldPolicy.prepareCreation(
+          folder,
+          "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
+          !hardcore() && privileges,
+          hardcore(),
+          hardcore() ? EnumDifficulty.HARD : mc.gameSettings.difficulty,
+          fireSpreads);
       nativeAction(0);
     }
   }
@@ -211,26 +275,28 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
   @Override
   public void drawScreen(int mx, int my, float partial) {
     ConsoleTheme.background(width, height);
-    packs.focus(packSelector.focused(mx,my));
+    packs.focus(packSelector.focused(mx, my));
     layout.render(packs);
-    LceWidgets.label("World Name",layout.x+35.05f/3,layout.y+31f/3,ConsoleTheme.DARK);
-    for(GuiButton b:buttonList)if(b.id==2)b.displayString=hardcore()?"Game Mode: Survival":models.get(2).displayString;
+    LceWidgets.label("World Name", layout.x + 35.05f / 3, layout.y + 31f / 3, ConsoleTheme.DARK);
+    for (GuiButton b : buttonList)
+      if (b.id == 2)
+        b.displayString = hardcore() ? "Game Mode: Survival" : models.get(2).displayString;
     for (GuiButton b : buttonList) b.drawButton(mc, mx, my);
-    ConsoleTheme.footer(
-        width, height, "cross", "Select", "square", "Enter Text", "circle", "Back");
+    ConsoleTheme.footer(width, height, "cross", "Select", "square", "Enter Text", "circle", "Back");
   }
 
   @Override
   public boolean controllerDirection(int d) {
-    if(MenuFocus.id(this)==103 && (d==PadState.LEFT || d==PadState.RIGHT)) {
-      packs.move(d==PadState.LEFT?-1:1,packs.visibleSlots(220));return true;
+    if (MenuFocus.id(this) == 103 && (d == PadState.LEFT || d == PadState.RIGHT)) {
+      packs.move(d == PadState.LEFT ? -1 : 1, packs.visibleSlots(220));
+      return true;
     }
     if (MenuFocus.id(this) == 2 && (d == PadState.LEFT || d == PadState.RIGHT)) {
       cycleMode();
       return true;
     }
     if (MenuFocus.id(this) == 102 && (d == PadState.LEFT || d == PadState.RIGHT)) {
-      difficultyChoice(difficultyChoice()+(d==PadState.LEFT?-1:1));
+      difficultyChoice(difficultyChoice() + (d == PadState.LEFT ? -1 : 1));
       return true;
     }
     return false;
@@ -241,7 +307,7 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     if (b == PadState.CROSS && MenuFocus.id(this) == 102) return true;
     if (b == PadState.SQUARE) {
       int focus = MenuFocus.id(this);
-      if(focus==100)edit(100);
+      if (focus == 100) edit(100);
       return true;
     }
     return false;

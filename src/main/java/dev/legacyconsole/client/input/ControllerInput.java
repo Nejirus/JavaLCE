@@ -119,6 +119,13 @@ public final class ControllerInput {
       if (!ControllerCursor.active()) ControllerCursor.navigation();
     }
     ControllerCursor.update();
+    if (mc.player != null
+        && pressed(PadState.SHARE)
+        && (mc.currentScreen == null
+            || mc.currentScreen instanceof dev.legacyconsole.client.ui.ConsolePauseMenu)) {
+      dev.legacyconsole.client.ui.ConsoleHostOptions.requestOpen(mc.currentScreen);
+      return;
+    }
     if (mc.currentScreen != null) {
       sprint = false;
       if (ControllerCursor.active()) ControllerMenus.tick(state, previous);
@@ -156,7 +163,7 @@ public final class ControllerInput {
     if (pressed(PadState.TRIANGLE)) tap(mc.gameSettings.keyBindInventory);
     if (pressed(PadState.CIRCLE)) tap(mc.gameSettings.keyBindDrop);
     if (pressed(PadState.DOWN)) tap(mc.gameSettings.keyBindSwapHands);
-    if (pressed(PadState.SHARE) || pressed(PadState.UP) || pressed(PadState.TOUCHPAD))
+    if (pressed(PadState.UP) || pressed(PadState.TOUCHPAD))
       tap(mc.gameSettings.keyBindTogglePerspective);
     if (pressed(PadState.LEFT))
       mc.player.inventory.currentItem = (mc.player.inventory.currentItem + 8) % 9;

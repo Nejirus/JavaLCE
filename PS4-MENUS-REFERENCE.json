@@ -5,7 +5,7 @@
   "media_sha256": "f7ffd17d0631c003cb1e205d72200f46e1d58a1e491e2ef9ca20acf9244d35de",
   "branch_base": "39448d68b9df4001b2d925373726890e80eedac8",
   "port_source_commit": "a122d5d0a9014db8739b7e6fd080847d217dc936",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "target": {
     "minecraft": "1.11.2",
     "forge": "13.20.1.2588",
@@ -87,7 +87,8 @@
     "The dye-item page and loom-only/reusable pattern items are omitted.",
     "Original PS4 four crafting types replace the old Legacy4J screen layouts; banner-on-shield remains absent.",
     "The existing LCE menus/HUD/gameplay context probes outside this UI backport remain in use.",
-    "1.11 FontRenderer eight-unit glyph extent and original nine-unit inline bitmap icons bridge the pointer-panel typography. Scoped quad-alpha hooks cover Forge and vanilla render paths."
+    "1.11 FontRenderer eight-unit glyph extent and original nine-unit inline bitmap icons bridge the pointer-panel typography. Scoped quad-alpha hooks cover Forge and vanilla render paths.",
+    "1.11.0 restores the mod's fifth Maps tab using the existing PS4 skins; see PS4-FEATURES-1110-REFERENCE.json."
   ],
   "resources": [
     "ps4_workstations.json",

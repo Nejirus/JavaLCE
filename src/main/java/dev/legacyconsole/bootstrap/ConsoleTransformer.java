@@ -18,6 +18,11 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean minecraft = transformedName.equals("net.minecraft.client.Minecraft");
     boolean soundManager = transformedName.equals("net.minecraft.client.audio.SoundManager");
     boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
+    boolean mapData = transformedName.equals("net.minecraft.world.storage.MapData");
+    boolean mapInstance =
+        transformedName.equals("net.minecraft.client.gui.MapItemRenderer$Instance");
+    boolean labelRender = transformedName.equals("net.minecraft.client.renderer.entity.Render");
+    boolean player = transformedName.equals("net.minecraft.entity.player.EntityPlayer");
     boolean boat = transformedName.equals("net.minecraft.entity.item.EntityBoat");
     boolean scale = transformedName.equals("net.minecraft.client.gui.ScaledResolution");
     boolean shaderMacros = transformedName.equals("net.optifine.shaders.config.ShaderMacros");
@@ -32,6 +37,10 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         && !minecraft
         && !soundManager
         && !soundHandler
+        && !mapData
+        && !mapInstance
+        && !labelRender
+        && !player
         && !boat
         && !scale
         && !shaderMacros
@@ -42,6 +51,91 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     new ClassReader(bytes).accept(node, 0);
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
+      if (mapData && matches(method, "getMapPacket", "func_176052_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == ARETURN) {
+            InsnList sync = new InsnList();
+            sync.add(new VarInsnNode(ALOAD, 0));
+            sync.add(new VarInsnNode(ALOAD, 1));
+            sync.add(new VarInsnNode(ALOAD, 3));
+            sync.add(
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/world/MapPlayerColors",
+                    "packet",
+                    "(Lnet/minecraft/network/Packet;Lnet/minecraft/world/storage/MapData;Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/network/Packet;",
+                    false));
+            method.instructions.insertBefore(insn, sync);
+          }
+        changed = true;
+      }
+      if (mapInstance && matches(method, "render", "func_148237_a") && method.desc.equals("(Z)V")) {
+        boolean srg = method.name.startsWith("func_");
+        method.instructions.clear();
+        method.tryCatchBlocks.clear();
+        if (method.localVariables != null) method.localVariables.clear();
+        method.instructions.add(new VarInsnNode(ALOAD, 0));
+        method.instructions.add(
+            new FieldInsnNode(
+                GETFIELD,
+                node.name,
+                srg ? "field_148242_b" : "mapData",
+                "Lnet/minecraft/world/storage/MapData;"));
+        method.instructions.add(new VarInsnNode(ALOAD, 0));
+        method.instructions.add(
+            new FieldInsnNode(
+                GETFIELD,
+                node.name,
+                srg ? "field_148240_d" : "location",
+                "Lnet/minecraft/util/ResourceLocation;"));
+        method.instructions.add(new VarInsnNode(ILOAD, 1));
+        method.instructions.add(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/client/Ps4MapDraw",
+                "render",
+                "(Lnet/minecraft/world/storage/MapData;Lnet/minecraft/util/ResourceLocation;Z)V",
+                false));
+        method.instructions.add(new InsnNode(RETURN));
+        changed = true;
+      }
+      if (labelRender)
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode invoke = (MethodInsnNode) insn;
+            if (invoke.owner.equals("net/minecraft/client/renderer/EntityRenderer")
+                && (invoke.name.equals("drawNameplate") || invoke.name.equals("func_189692_a"))
+                && invoke.desc.equals(
+                    "(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;FFFIFFZZ)V")) {
+              method.instructions.insertBefore(invoke, new VarInsnNode(ALOAD, 1));
+              invoke.owner = "dev/legacyconsole/client/Ps4NameTagBorder";
+              invoke.name = "drawNameplate";
+              invoke.desc =
+                  "(Lnet/minecraft/client/gui/FontRenderer;Ljava/lang/String;FFFIFFZZLnet/minecraft/entity/Entity;)V";
+              changed = true;
+            }
+          }
+      if (player
+          && matches(method, "addExhaustion", "func_71020_j")
+          && method.desc.equals("(F)V")) {
+        InsnList gate = new InsnList();
+        LabelNode vanilla = new LabelNode();
+        gate.add(new VarInsnNode(ALOAD, 0));
+        gate.add(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/world/HostOptions",
+                "noExhaustion",
+                "(Lnet/minecraft/entity/player/EntityPlayer;)Z",
+                false));
+        gate.add(new JumpInsnNode(IFEQ, vanilla));
+        gate.add(new InsnNode(RETURN));
+        gate.add(vanilla);
+        method.instructions.insert(gate);
+        changed = true;
+        frames = true;
+      }
+
       if (quadColor && method.name.equals("putQuadColor") && method.desc.endsWith(";I)V")) {
         InsnList tint = new InsnList();
         tint.add(new VarInsnNode(ILOAD, 2));

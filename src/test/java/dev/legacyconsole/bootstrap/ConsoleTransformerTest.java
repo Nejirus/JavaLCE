@@ -10,6 +10,38 @@ import org.objectweb.asm.tree.analysis.*;
 
 public class ConsoleTransformerTest {
   @Test
+  public void multiplayerAndExhaustionHooksVerifyOnNativeBytecode() throws Exception {
+    String[][] hooks = {
+      {"net.minecraft.world.storage.MapData", "dev/legacyconsole/world/MapPlayerColors", "packet"},
+      {
+        "net.minecraft.client.gui.MapItemRenderer$Instance",
+        "dev/legacyconsole/client/Ps4MapDraw",
+        "render"
+      },
+      {
+        "net.minecraft.client.renderer.entity.Render",
+        "dev/legacyconsole/client/Ps4NameTagBorder",
+        "drawNameplate"
+      },
+      {
+        "net.minecraft.entity.player.EntityPlayer",
+        "dev/legacyconsole/world/HostOptions",
+        "noExhaustion"
+      }
+    };
+    for (String[] hook : hooks) {
+      ClassNode node = transformed(hook[0]);
+      int count = 0;
+      for (MethodNode method : node.methods)
+        if (calls(method, hook[1], hook[2]) > 0) {
+          new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+          count += calls(method, hook[1], hook[2]);
+        }
+      assertTrue(hook[0] + " missing hook", count > 0);
+    }
+  }
+
+  @Test
   public void itemOpacityHooksVerifyBothForgeQuadsAndTheVanillaFallback() throws Exception {
     for (String name :
         new String[] {

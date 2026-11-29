@@ -12,8 +12,14 @@ final class ConsoleOptionLayout {
     this(width, height, new boolean[Math.max(1, count)], messageHeight, 0, 0, CHECKBOX_PITCH);
   }
 
-  ConsoleOptionLayout(int width, int height, boolean[] checkboxes, int messageHeight,
-      int requestedFirst, int selected, int checkboxPitch) {
+  ConsoleOptionLayout(
+      int width,
+      int height,
+      boolean[] checkboxes,
+      int messageHeight,
+      int requestedFirst,
+      int selected,
+      int checkboxPitch) {
     this.checkboxes = checkboxes;
     this.checkboxPitch = checkboxPitch;
     w = Math.min(WIDTH + MARGIN * 2, width - 16);
@@ -48,11 +54,17 @@ final class ConsoleOptionLayout {
   }
 
   private int gap(int index) {
-    if (checkboxes[index] && checkboxes[index + 1]) return checkboxPitch - CHECKBOX_HEIGHT;
-    return checkboxes[index] ? 6 : PITCH - HEIGHT;
+    return gap(checkboxes[index], checkboxes[index + 1], checkboxPitch);
   }
 
-  int rowHeight(int index) { return checkboxes[index] ? CHECKBOX_HEIGHT : HEIGHT; }
+  static int gap(boolean checkbox, boolean nextCheckbox, int checkboxPitch) {
+    if (checkbox && nextCheckbox) return checkboxPitch - CHECKBOX_HEIGHT;
+    return checkbox ? 6 : PITCH - HEIGHT;
+  }
+
+  int rowHeight(int index) {
+    return checkboxes[index] ? CHECKBOX_HEIGHT : HEIGHT;
+  }
 
   int rowY(int index) {
     int result = firstRow;

@@ -1,0 +1,111 @@
+{
+  "version": "1.11.0",
+  "minecraft": "1.11.2",
+  "java_bytecode": 8,
+  "forge": "13.20.1.2588",
+  "old_ps4_repository": "Nejirus/mcps4155",
+  "old_ps4_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "port_repository": "Nejirus/JavaLCE",
+  "port_revision": "a122d5d0a9014db8739b7e6fd080847d217dc936",
+  "modern_native_repository": "Nejirus/mcps4",
+  "modern_native_revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "panorama": {
+    "scenes": {
+      "Panorama1080.fui": "07bf526cfb403e207e67edbc9ad9754d616990e5008cf1e4db3c82426118d2f4",
+      "skinHD.fui": "e55288cbbcb51f360453acf7b5e49559ddc86c1a93c860fd92078693c52114a2",
+      "skinHDOrbis.fui": "a406d28537d86bacd3199af99223b1cb53d04ecdbd2b29bf2dac0c986c1a1794"
+    },
+    "frames": 4100,
+    "fps": 30,
+    "source_image_size": [
+      1230,
+      216
+    ],
+    "source_transform_scale": 5,
+    "period_source_width": 6150,
+    "exporter": "docs/reference-tools/ps4/export_panorama155.py",
+    "images": {
+      "day": {
+        "texture": "day.jpg",
+        "size": [
+          1230,
+          216
+        ],
+        "sha256": "a2d6ff0829c92f9d581ac1c5f07b19ca9ea713a284425516c7f6fd5d5c41cbd7"
+      },
+      "night": {
+        "texture": "night.jpg",
+        "size": [
+          1230,
+          216
+        ],
+        "sha256": "b50af8e9858efdf1f2607f191f43bc34bf7687ef23d0bdc78ac5f377121b5f68"
+      }
+    }
+  },
+  "host_options": {
+    "scenes": [
+      "InGameInfoMenu",
+      "InGameHostOptions",
+      "InGamePlayerOptions",
+      "InGameTeleportMenu"
+    ],
+    "native_option_ids": "0xa57c30 / 0xa5d010",
+    "native_input_apply": "0xa58cd0 / 0xa5e260",
+    "port_source_files": [
+      "world/HostOptions.java",
+      "client/ui/ConsoleHostOptions.java",
+      "client/ui/HostOptionsLayout.java",
+      "world/WorldOnlineGame.java",
+      "client/ui/ConsoleWorldLaunch.java"
+    ],
+    "authority": "All requests re-check enabled privileges, owner/moderator status, target, and explicit per-player grants on the server. OPEN returns the read-only list even without privileges.",
+    "java_adapters": [
+      "Select/Back/Share opens the menu; no Square pause shortcut.",
+      "Existing Java LAN publishing replaces console platform matchmaking. Online Game is stored per save in data/legacyconsole_online.dat.",
+      "1.11 has no immediate-respawn gamerule. The original option is stored in WorldSavedData and uses the native server respawn path.",
+      "1.11 difficulty changes send the native difficulty packet to keep the integrated client mirror synchronized.",
+      "Button/slider skins and mixed-row gaps use the existing settings widgets, as in the final 1.17 implementation."
+    ]
+  },
+  "multiplayer_colors": {
+    "native_slot_allocation": "0xcc3a66..0xcc3b7f",
+    "native_name_tag_palette": "0xcd1a00",
+    "native_name_tag_rectangle": "0xc098b0",
+    "off_map_marker_selection": "0x44a751",
+    "player_atlas_cells": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "assets": {
+      "additionalmapicons.png": "099bfedb02e25f808fc5c851b64425ec264a2d859adbc6ee1160fc00df4f1bdd",
+      "mapicons.png": "ddbcebb3896c3c74032cee4e099571ec298a24194eacf9836cada16f536b0cdb"
+    },
+    "java_adapters": [
+      "Server session color slots are synchronized by UUID. The same slots drive map arrows, off-map dots, host-list icons and name-tag outlines.",
+      "Map slot packets precede their vanilla map packet and follow its decoration iteration order. No position or rotation is recomputed.",
+      "Native 1.11 map image transform retained; colored marker cells and stable float layer arithmetic come from the audited 1.17 implementation.",
+      "Native 1.11 text/background passes retained; integer half-width bounds prevent odd-width background bleed.",
+      "OptiFine G5 uses its balanced beginLeash/endLeash basic untextured pass; newer beginLines/endLines supported when available."
+    ]
+  },
+  "maps_tab": {
+    "source_commit": "39448d68b9df4001b2d925373726890e80eedac8",
+    "source_version": "1.9.6",
+    "source_file": "client/ui/ConsoleSpecialCrafting.java",
+    "adaptation": "The restored fifth Maps tab is the requested mod extension, not a new PS4 native tab. Reuses original PS4 tab artwork, selector and recipe layout. Native 1.11 zoom/copy recipes and atomic server transactions remain authoritative; 2x2/3x3 copying supports one through three/eight blank maps."
+  },
+  "gameplay_glyphs": {
+    "port_source": "client/LceActionPrompts.java",
+    "adapters": [
+      "Context-specific flint/TNT/creeper use, spawn-egg block/liquid/offspring use, readable books, existing placement/entity contexts.",
+      "Availability is checked with read-only native 1.11 item predicates. Probing never calls onItemUse, spawns an entity, consumes a stack, or damages a tool."
+    ]
+  }
+}

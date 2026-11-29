@@ -1,0 +1,849 @@
+{
+  "status": "passed",
+  "mod_version": "1.11.0",
+  "forge": "13.20.1.2588",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "checks": {
+    "online_game": "native LAN published; save-specific setting persisted",
+    "native_server_actions": "day, night, world/player spawn, 3 weather stops, difficulty, game modes, build restriction, fly grant/self toggle, exhaustion, invisibility, teleports, read-only state, rejected guest promotion/rule changes",
+    "network_colors": "server slots received for both players and matching vanilla map packet",
+    "immediate_respawn": "native death and respawn completed; connection points to the living replacement player",
+    "world_name_tag_frames": 38
+  },
+  "cases": [
+    {
+      "menu": "host-player-list",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "visible_rows": 3
+    },
+    {
+      "menu": "host-options",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "wrap_navigation": true,
+      "visible_rows": 10
+    },
+    {
+      "menu": "player-options",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "visible_rows": 11
+    },
+    {
+      "menu": "teleport-list",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "visible_rows": 1
+    },
+    {
+      "menu": "read-only-players",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "visible_rows": 2
+    },
+    {
+      "menu": "maps-copy-table",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "maps-zoom",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "recipe": "1xitem.map@3"
+    },
+    {
+      "menu": "maps-copy-personal",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF"
+    },
+    {
+      "menu": "title-panorama",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF"
+    },
+    {
+      "menu": "host-player-list",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 3
+    },
+    {
+      "menu": "host-options",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "wrap_navigation": true,
+      "visible_rows": 10
+    },
+    {
+      "menu": "player-options",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 11
+    },
+    {
+      "menu": "teleport-list",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 1
+    },
+    {
+      "menu": "read-only-players",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 2
+    },
+    {
+      "menu": "maps-copy-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "maps-zoom",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "recipe": "1xitem.map@3"
+    },
+    {
+      "menu": "maps-copy-personal",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF"
+    },
+    {
+      "menu": "title-panorama",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF"
+    },
+    {
+      "menu": "host-player-list",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 3
+    },
+    {
+      "menu": "host-options",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "wrap_navigation": true,
+      "visible_rows": 10
+    },
+    {
+      "menu": "player-options",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 11
+    },
+    {
+      "menu": "teleport-list",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 1
+    },
+    {
+      "menu": "read-only-players",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 2
+    },
+    {
+      "menu": "maps-copy-table",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "maps-zoom",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "recipe": "1xitem.map@3"
+    },
+    {
+      "menu": "maps-copy-personal",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF"
+    },
+    {
+      "menu": "title-panorama",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "gui": [
+        720,
+        540
+      ],
+      "ui_size": 2,
+      "shader": "OFF"
+    },
+    {
+      "menu": "host-player-list",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 3
+    },
+    {
+      "menu": "host-options",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "wrap_navigation": true,
+      "visible_rows": 10
+    },
+    {
+      "menu": "player-options",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 11
+    },
+    {
+      "menu": "teleport-list",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 1
+    },
+    {
+      "menu": "read-only-players",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "visible_rows": 2
+    },
+    {
+      "menu": "maps-copy-table",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "maps-zoom",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "recipe": "1xitem.map@3"
+    },
+    {
+      "menu": "maps-copy-personal",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF"
+    },
+    {
+      "menu": "title-panorama",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 2,
+      "shader": "OFF"
+    },
+    {
+      "menu": "host-player-list",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 3
+    },
+    {
+      "menu": "host-options",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "wrap_navigation": true,
+      "visible_rows": 10
+    },
+    {
+      "menu": "player-options",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 11
+    },
+    {
+      "menu": "teleport-list",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 1
+    },
+    {
+      "menu": "read-only-players",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "visible_rows": 2
+    },
+    {
+      "menu": "maps-copy-table",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "maps-zoom",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "recipe": "1xitem.map@3"
+    },
+    {
+      "menu": "maps-copy-personal",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF"
+    },
+    {
+      "menu": "title-panorama",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "gui": [
+        756,
+        491
+      ],
+      "ui_size": 1,
+      "shader": "OFF"
+    },
+    {
+      "menu": "host-player-list",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "visible_rows": 3
+    },
+    {
+      "menu": "host-options",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "wrap_navigation": true,
+      "visible_rows": 10
+    },
+    {
+      "menu": "player-options",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "visible_rows": 11
+    },
+    {
+      "menu": "teleport-list",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "visible_rows": 1
+    },
+    {
+      "menu": "read-only-players",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "visible_rows": 2
+    },
+    {
+      "menu": "maps-copy-table",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "maps-zoom",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "recipe": "1xitem.map@3"
+    },
+    {
+      "menu": "maps-copy-personal",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look",
+      "recipe": "2xitem.map@3"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look"
+    },
+    {
+      "menu": "title-panorama",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look"
+    }
+  ]
+}

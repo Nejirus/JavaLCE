@@ -1,0 +1,65 @@
+{
+  "version": "1.11.0",
+  "automated_tests": 227,
+  "automated_failures": 0,
+  "client_cases": 62,
+  "forge": "13.20.1.2588",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "shader": "LCE-Look-1.11.2-1.1.3.zip",
+  "java": "Temurin 8u514",
+  "renderer": "Mesa software OpenGL",
+  "production_jar_sha256": "c70c83ad4e2842bb3c221b5e560b543ec81b623d123b392afe388815c088c1cd",
+  "profiles": [
+    [
+      1280,
+      720,
+      0
+    ],
+    [
+      2560,
+      1440,
+      1
+    ],
+    [
+      1440,
+      1080,
+      2
+    ],
+    [
+      3840,
+      2160,
+      2
+    ],
+    [
+      3024,
+      1964,
+      1
+    ],
+    [
+      2560,
+      1440,
+      1
+    ]
+  ],
+  "native_server_checks": {
+    "online_game": "native LAN published; save-specific setting persisted",
+    "native_server_actions": "day, night, world/player spawn, 3 weather stops, difficulty, game modes, build restriction, fly grant/self toggle, exhaustion, invisibility, teleports, read-only state, rejected guest promotion/rule changes",
+    "network_colors": "server slots received for both players and matching vanilla map packet",
+    "immediate_respawn": "native death and respawn completed; connection points to the living replacement player",
+    "world_name_tag_frames": 38
+  },
+  "world_render_checks": {
+    "online_game": "native LAN published; save-specific setting persisted",
+    "native_server_actions": "day, night, world/player spawn, 3 weather stops, difficulty, game modes, build restriction, fly grant/self toggle, exhaustion, invisibility, teleports, read-only state, rejected guest promotion/rule changes",
+    "network_colors": "server slots received for both players and matching vanilla map packet",
+    "immediate_respawn": "native death and respawn completed; connection points to the living replacement player",
+    "world_name_tag_frames": 7,
+    "native_label_calls": 8
+  },
+  "limits": [
+    "Framebuffer dimensions are real, but the cloud desktop constrains the physical host window.",
+    "The second server identity is a Forge FakePlayer; this is not a test of two independently connected physical clients.",
+    "Host actions use the same validated server apply method as the network handler. Player-color/map packets and menu polling cross the native client connection.",
+    "Physical controllers, PS4 hardware and Apple hardware/OS were not tested."
+  ]
+}

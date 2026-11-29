@@ -5,3 +5,8 @@ key.legacyconsole.settings=Console Settings
 # PS4 FurnaceMenu labels
 legacyconsole.ps4.ingredient=Ingredient
 legacyconsole.ps4.fuel=Fuel
+
+# PS4 Host Options weather slider
+legacyconsole.ps4.clear=Clear
+legacyconsole.ps4.rain=Rain
+legacyconsole.ps4.thunder=Thunder

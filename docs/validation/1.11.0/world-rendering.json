@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "mod_version": "1.11.0",
+  "forge": "13.20.1.2588",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "checks": {
+    "online_game": "native LAN published; save-specific setting persisted",
+    "native_server_actions": "day, night, world/player spawn, 3 weather stops, difficulty, game modes, build restriction, fly grant/self toggle, exhaustion, invisibility, teleports, read-only state, rejected guest promotion/rule changes",
+    "network_colors": "server slots received for both players and matching vanilla map packet",
+    "immediate_respawn": "native death and respawn completed; connection points to the living replacement player",
+    "world_name_tag_frames": 7,
+    "native_label_calls": 8
+  },
+  "cases": [
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "OFF"
+    },
+    {
+      "menu": "map-colors-name-tags",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 1,
+      "shader": "LCE Look"
+    }
+  ]
+}

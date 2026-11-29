@@ -35,6 +35,21 @@ public final class ClientProxy extends CommonProxy {
   private boolean hoverInput;
 
   @Override
+  public void receiveHostState(net.minecraft.nbt.NBTTagCompound data) {
+    Minecraft.getMinecraft().addScheduledTask(() -> ConsoleHostOptions.receive(data));
+  }
+
+  @Override
+  public void receivePlayerColorState(net.minecraft.nbt.NBTTagCompound data) {
+    Minecraft.getMinecraft().addScheduledTask(() -> ClientPlayerColors.receive(data));
+  }
+
+  @Override
+  public void receiveMapPlayers(int id, byte[] slots) {
+    Minecraft.getMinecraft().addScheduledTask(() -> ClientMapPlayers.receive(id, slots));
+  }
+
+  @Override
   public void preInit(FMLPreInitializationEvent event) {
     ClientConfig.load(event.getModConfigurationDirectory());
     ClientRegistry.registerKeyBinding(crafting);
@@ -48,6 +63,26 @@ public final class ClientProxy extends CommonProxy {
     MinecraftForge.EVENT_BUS.register(new Ps4ItemTooltips());
     ConsoleAudio.installCodec();
     MinecraftForge.EVENT_BUS.register(new ConsoleHud());
+  }
+
+  @SubscribeEvent
+  public void connect(
+      net.minecraftforge.fml.common.network.FMLNetworkEvent.ClientConnectedToServerEvent e) {
+    ClientPlayerColors.clear();
+    ClientMapPlayers.clear();
+    ConsoleHostOptions.clear();
+  }
+
+  @SubscribeEvent
+  public void disconnect(
+      net.minecraftforge.fml.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent e) {
+    Minecraft.getMinecraft()
+        .addScheduledTask(
+            () -> {
+              ClientPlayerColors.clear();
+              ClientMapPlayers.clear();
+              ConsoleHostOptions.clear();
+            });
   }
 
   @Override
@@ -136,8 +171,10 @@ public final class ClientProxy extends CommonProxy {
               ReflectionHelper.getPrivateValue(
                   GuiGameOver.class, (GuiGameOver) screen, "causeOfDeath", "field_184871_f")));
     else if (screen.getClass() == GuiIngameMenu.class) event.setGui(new ConsolePauseMenu());
-    else if (screen.getClass() == GuiShareToLan.class) event.setGui(new ConsoleHostOptions(null));
-    else if (screen.getClass() == GuiWorldSelection.class)
+    else if (screen.getClass() == GuiShareToLan.class) {
+      event.setGui(null);
+      ConsoleHostOptions.requestOpen(null);
+    } else if (screen.getClass() == GuiWorldSelection.class)
       event.setGui(
           new ConsolePlayScreen(
               ReflectionHelper.getPrivateValue(

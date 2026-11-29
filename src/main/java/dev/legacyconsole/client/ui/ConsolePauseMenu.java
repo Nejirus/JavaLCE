@@ -75,7 +75,7 @@ public final class ConsolePauseMenu extends GuiIngameMenu implements ControllerS
     for (int i = 0; i < entries.size(); i++) if (entries.get(i).id == b.id) selected = i;
     MenuFocus.set(this, b.id);
     if (b.id == 246) mc.displayGuiScreen(new ConsoleHelpOptions(this));
-    else if (b.id == 7) mc.displayGuiScreen(new ConsoleHostOptions(this));
+    else if (b.id == 7) ConsoleHostOptions.requestOpen(this);
     else if (b.id == 247) {
       status = "Saving…";
       mc.getIntegratedServer()
@@ -121,12 +121,7 @@ public final class ConsolePauseMenu extends GuiIngameMenu implements ControllerS
           5);
     if (!status.isEmpty() && !buttonList.isEmpty())
       ConsoleTheme.centered(status, width / 2, buttonList.get(0).yPosition - 14, ConsoleTheme.TEXT);
-    ConsoleTheme.footer(
-        width,
-        height,
-        mc.isSingleplayer()
-            ? new String[] {"cross", "Select", "circle", "Resume", "square", "Host Options"}
-            : new String[] {"cross", "Select", "circle", "Resume"});
+    ConsoleTheme.footer(width, height, new String[] {"cross", "Select", "circle", "Resume"});
   }
 
   @Override
@@ -147,8 +142,7 @@ public final class ConsolePauseMenu extends GuiIngameMenu implements ControllerS
   }
 
   private void openHostOptions() {
-    if (mc.isSingleplayer() && !mc.getIntegratedServer().getPublic())
-      mc.displayGuiScreen(new ConsoleHostOptions(this));
+    ConsoleHostOptions.requestOpen(this);
   }
 
   @Override
@@ -169,10 +163,6 @@ public final class ConsolePauseMenu extends GuiIngameMenu implements ControllerS
   public boolean controllerButton(int button) {
     if (button == PadState.L2 || button == PadState.R2) {
       move(button == PadState.L2 ? -1 : 1);
-      return true;
-    }
-    if (button == PadState.SQUARE) {
-      openHostOptions();
       return true;
     }
     return false;

@@ -1,3 +1,40 @@
+# Legacy Console 1.11.0 validation
+
+227 automated tests pass on Java 8 and Forge 13.20.1.2588. New coverage checks
+host permission boundaries, rejected self-promotion and unknown actions,
+per-world Online Game persistence, native map copying with every supported
+blank-map count in both crafting grids, stable color slots, off-map colors,
+packet snapshot ownership, name-tag bounds, original panorama timing, and
+read-only spawn-egg/flint availability. Bytecode verification covers the map,
+name-tag and exhaustion hooks. The dedicated-server API-contract scan passes.
+
+The production JAR passes 60 menu/world-render cases at six framebuffer/UI-size
+profiles, plus two focused 1440p world-render cases with shaders OFF and the
+supplied LCE Look 1.1.3 actually loaded. Forge 13.20.1.2588 and OptiFine G5 are
+used throughout. The native server checks exercise day/night, world/player
+spawn, weather, difficulty, game modes, build restrictions, flight grants and
+self-toggle, exhaustion, invisibility, teleport directions, rejected guest
+changes, and read-only snapshots. Actual death/immediate respawn leaves the
+connection attached to the living replacement player. Native player-color and
+map packets reach the client with matching decoration order. The focused world
+checks exercise the production name-label hook and OptiFine's untextured pass;
+the green off-map marker and green name-tag border were visually reviewed.
+No OpenGL errors were reported by these checks.
+
+The packaged production JAR is byte-for-byte identical to the tested JAR.
+Results, its SHA-256, and representative original captures are recorded in
+`docs/validation/1.11.0/`. The optional private fixture is included under
+`tools/integration/ps4-features-qa/`; it is excluded from the production JAR.
+
+These are software OpenGL framebuffer tests. The desktop constrains its actual
+window; this is not physical PS4, controller, 4K-monitor or Apple hardware testing.
+A Forge FakePlayer supplies the second server identity, rather than a second
+independent client. Host action fixtures invoke the same validated server service
+as the network handler; menu polling and map/player-color packets traverse the
+native connection. Native crafting transactions also have separate automated tests.
+
+The 1.10.1 validation below remains applicable to the previously ported menus.
+
 # Legacy Console 1.10.1 validation
 
 201 automated tests pass on Java 8 and Forge 13.20.1.2588. New checks compare

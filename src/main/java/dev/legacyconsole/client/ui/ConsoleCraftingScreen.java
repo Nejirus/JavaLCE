@@ -142,7 +142,7 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen
     if (!stone()) {
       for (int i = 0; i < tabs().length; i++)
         buttonList.add(hit(200 + i, art.rect(6 + i * 147, 0, 147, 104)));
-      for (int i = 0; i < 4; i++)
+      for (int i = 0; i < 5; i++)
         buttonList.add(hit(900 + i, art.rect(-113, 119 + i * 120, 135, 120)));
     }
     for (int i = offset; i < Math.min(groups.size(), offset + 12); i++)
@@ -183,7 +183,7 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen
 
   private void type(int type) {
     if (stone()) return;
-    type = Math.floorMod(type, 4);
+    type = Math.floorMod(type, 5);
     if (type > 0) mc.displayGuiScreen(new ConsoleSpecialCrafting(container, type));
   }
 
@@ -237,14 +237,16 @@ public final class ConsoleCraftingScreen extends ConsoleContainerScreen
             r.w(),
             r.h());
       }
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 5; i++)
       if ((i == 0) == active) {
         ItemStack icon =
             i == 0
                 ? new ItemStack(Blocks.CRAFTING_TABLE)
                 : i == 1
                     ? new ItemStack(Items.BANNER, 1, 15)
-                    : i == 2 ? new ItemStack(Items.FIREWORKS) : dyedArmor();
+                    : i == 2
+                        ? new ItemStack(Items.FIREWORKS)
+                        : i == 4 ? new ItemStack(Items.FILLED_MAP) : dyedArmor();
         art.verticalTab(i, active, icon);
       }
   }

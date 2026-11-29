@@ -1,0 +1,5 @@
+allprojects { afterEvaluate { project ->
+ sourceSets { qa { java.srcDirs=['tools/integration/ps4-features-qa/src/main/java']; compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath } }
+ task qaJar(type: Jar) { baseName='legacy-qa-private'; from sourceSets.qa.output; finalizedBy 'reobfQaJar' }
+ reobf { qaJar {} }
+} }

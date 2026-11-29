@@ -31,7 +31,7 @@ import org.apache.logging.log4j.Logger;
     dependencies = "required-after:forge@[13.20.1.2588,)")
 public final class LegacyConsole {
   public static final String ID = "legacyconsole";
-  public static final String VERSION = "1.10.1";
+  public static final String VERSION = "1.11.0";
 
   @Mod.Instance(ID)
   public static LegacyConsole instance;
@@ -63,6 +63,26 @@ public final class LegacyConsole {
         dev.legacyconsole.network.Ps4BannerCraftRequest.class,
         4,
         Side.SERVER);
+    NETWORK.registerMessage(
+        dev.legacyconsole.network.HostRequest.Handler.class,
+        dev.legacyconsole.network.HostRequest.class,
+        5,
+        Side.SERVER);
+    NETWORK.registerMessage(
+        dev.legacyconsole.network.HostState.Handler.class,
+        dev.legacyconsole.network.HostState.class,
+        6,
+        Side.CLIENT);
+    NETWORK.registerMessage(
+        dev.legacyconsole.network.PlayerColorState.Handler.class,
+        dev.legacyconsole.network.PlayerColorState.class,
+        7,
+        Side.CLIENT);
+    NETWORK.registerMessage(
+        dev.legacyconsole.network.MapPlayerState.Handler.class,
+        dev.legacyconsole.network.MapPlayerState.class,
+        8,
+        Side.CLIENT);
     proxy.preInit(event);
   }
 
@@ -73,6 +93,8 @@ public final class LegacyConsole {
     MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.WorldPolicy.Enforcer());
     MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.crafting.MapTracking());
     MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.SignInteraction());
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.HostOptions.Events());
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.Ps4PlayerColors.Events());
     proxy.init();
   }
 

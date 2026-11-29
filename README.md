@@ -1,4 +1,4 @@
-# Legacy Console 1.10.1 — Minecraft 1.11.2
+# Legacy Console 1.11.0 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.10.1.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.11.0.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,24 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.11.0
+
+- The title screen uses mcps4155's original panorama images and animation timeline.
+- Select/Back/Share opens the PS4 player list. Worlds without host privileges show
+  the list only; privileged hosts and granted players get the same host/player
+  controls as the 1.17.1 build. Square no longer opens host options from pause.
+- Online Game opens the world to LAN and remembers its setting separately for
+  each save, including after restarting Minecraft.
+- Gameplay glyphs now cover valid spawn-egg and flint-and-steel targets,
+  igniting creepers, and reading books, while keeping the existing item contexts.
+- The Maps side tab from 1.9.6 returns in the updated PS4 layout. Copy a filled
+  map with blank maps, or zoom out with paper at a crafting table.
+- Multiplayer map arrows and off-map indicators retain assigned player colors.
+  Player name-tag borders and host-list icons use the same server color slots.
+
+See [PS4-FEATURES-1110-REFERENCE.json](PS4-FEATURES-1110-REFERENCE.json) for
+source revisions, original asset hashes and Java 1.11 adaptations.
 
 ## What changed in 1.10.1
 

@@ -12,6 +12,12 @@ public class CommonProxy implements IGuiHandler {
 
   public void init() {}
 
+  public void receiveHostState(net.minecraft.nbt.NBTTagCompound data) {}
+
+  public void receivePlayerColorState(net.minecraft.nbt.NBTTagCompound data) {}
+
+  public void receiveMapPlayers(int id, byte[] slots) {}
+
   @Override
   public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
     if (id != ConsoleContainer.PERSONAL && id != ConsoleContainer.TABLE) return null;
