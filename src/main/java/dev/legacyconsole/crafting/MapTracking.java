@@ -46,7 +46,10 @@ public final class MapTracking {
       ItemStack stack = event.player.inventory.getStackInSlot(i);
       if (stack.getItem() != Items.FILLED_MAP || !seen.add(stack.getMetadata())) continue;
       MapData map = Items.FILLED_MAP.getMapData(stack, event.player.world);
-      if (map != null) correctEdges(map);
+      if (map != null) {
+        LegacyMaps.observed(event.player);
+        correctEdges(map);
+      }
     }
   }
 }

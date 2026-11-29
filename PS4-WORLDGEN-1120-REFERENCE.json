@@ -1,0 +1,477 @@
+{
+  "version": "1.12.0",
+  "minecraft": "1.11.2",
+  "forge": "13.20.1.2588",
+  "java_bytecode": 8,
+  "port_repository": "Nejirus/JavaLCE",
+  "port_revision": "a122d5d0a9014db8739b7e6fd080847d217dc936",
+  "native_repository": "Nejirus/mcps4",
+  "native_revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "older_native_repository": "Nejirus/mcps4155",
+  "older_native_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "older_eboot_sha256": "4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224",
+  "mcps4155_cross_checks": {
+    "0x1aa050": "OverworldLevelSource constructor: low/high/blend/surface/discard/depth/discard octave counts 16/16/8/4/10/16/8",
+    "0x1ab930": "provideChunk: 0x8000-byte (16x16x128) terrain buffer; block-biome rectangles are 16x16",
+    "0x1ab740": "surface replacement retains the packed/transposed column traversal",
+    "0x335180": "Layer factory: pre-aquatic land/river graph and biome-scale-dependent mushroom insertion; no bamboo or ocean-temperature branch",
+    "0x1abde0": "postProcess uses six pre-aquatic structure passes, water/lava lakes, dungeons, biome decoration and snow/ice",
+    "0x412470": "postProcess animal helper is a single RET; no generation RNG draws"
+  },
+  "world_sizes_blocks": {
+    "classic": 864,
+    "small": 1024,
+    "medium": 3072,
+    "large": 5120
+  },
+  "default_world_size": "large",
+  "biome_scales": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "default_biome_scale": "small",
+  "bounds": "origin centered; minimum inclusive and maximum exclusive; independent of seed and spawn",
+  "adaptations": [
+    "Java 8 immutable value classes replace Java 17 records/switch expressions.",
+    "Forge WorldType, 1.11.2 BiomeProvider, ChunkPrimer, block metadata, native light and block entities bridge the translated kernels.",
+    "WorldInfo generatorOptions persists legacyVersion=1, worldSize and biomeScale.",
+    "Bamboo injection, ocean-temperature/mix graph, underwater carvers, aquatic decoration and berry/bamboo random draws are excluded.",
+    "Only registered 1.11.2 biome and block IDs can enter generated chunks. No later ocean biomes, structures, deepslate, geodes, copper or beehives.",
+    "Pre-1.12 native structure pieces, native fossil templates and native bonus chest are compatibility adapters. Village spacing and single-stronghold selection use the PS4 port; other structure placement/pieces remain native 1.11.2. Structure writes are clipped to finite bounds.",
+    "Legacy maps alone use the PS4 center grid, first-map scale 3, later scale 0, blank outside-world sampling and Classic 10-pixel inset at scale 3.",
+    "Nether/End generators retain native 1.11.2 behavior.",
+    "No new artwork or sound assets were generated. Existing console world-option widgets are reused."
+  ],
+  "limits": [
+    "Full PS4 1.55 seed parity is not established. The inherited kernel oracles were captured from the newer pinned PS4 executable, not recaptured from mcps4155.",
+    "Structure piece graphs, native lighting/update physics and old-version biome/feature differences still need independent 1.55 comparisons."
+  ],
+  "ported_files": [
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/LegacyChunkGenerator.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/LegacyChunkGenerator.java",
+      "port_source_sha256": "92ec2214c367640dbc9f2844db8b340c7fc6990074563709c1a7e12d19d48db5"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/LegacyPopulation.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/LegacyPopulation.java",
+      "port_source_sha256": "a21f7dd458827adfb5bb9ab1b1ca036f21cdc416d832dd04642ee19b966feb2c"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/Ps4BiomeScale.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/Ps4BiomeScale.java",
+      "port_source_sha256": "b1acad370b49664f2d689af5c70f00dbfbf3f09fc86b7bd557cedb2475bed3b2"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/Ps4WorldSize.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/Ps4WorldSize.java",
+      "port_source_sha256": "8cafcc5d293fbe2b97e9111f704b2d0607d9fc5adb8f6b9583d123852cd4df06"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BalancedSeed.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BalancedSeed.java",
+      "port_source_sha256": "6d7bc4bfa294e175050bab3ea37d57f88cee589fa9e46aacd65ca9daf5cd308e"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BigTreeFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BigTreeFeature.java",
+      "port_source_sha256": "25399356f1ee26799c4b0c79ed3242cc371eedcae75511d1421eba320ed77d78"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeData.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeData.java",
+      "port_source_sha256": "b34bc1486ce594a522590be7be6e3c02bcf4fa9133d9e9ca74c419becf0eca83"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeDecorations.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeDecorations.java",
+      "port_source_sha256": "5d5a739411b2ea94461064c4efc3843b5704478318fc3e71b374c34b1c18e99e"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeDecorator.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeDecorator.java",
+      "port_source_sha256": "6cf9fa214ad20264a7ad3699d5cdfcbca50d741e07eebefc251b6a0f8a406ad0"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomePlants.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomePlants.java",
+      "port_source_sha256": "cd5721bcddaf772b40b60a7cf10a2c33dfbee0e0bd8c3d778e5916af43741f4a"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeSettings.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeSettings.java",
+      "port_source_sha256": "ad59359f7b814905c2c46c568ffc95207ee9928eab7a553644d14ec0ded51457"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeSurfaces.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeSurfaces.java",
+      "port_source_sha256": "4b8e600ae8478581b49aada4f8a9e609e7ec8a28f4d4cee1c3fb6908f8a77174"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeTemperature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeTemperature.java",
+      "port_source_sha256": "ed8c3896583e190267f619cf7b5ce1c7029b712cd9fa8c8d3a0863e004184a60"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeTrees.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BiomeTrees.java",
+      "port_source_sha256": "3db47956072decfbfe38353ed5c58cee8fa6b5a6ac9141d6c1d4d9ab12fbca35"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BirchFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BirchFeature.java",
+      "port_source_sha256": "916c19317562f6a4c2f0f90fc5df9be154568907af0424c83519dc3de3060e3c"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BlockBlobFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BlockBlobFeature.java",
+      "port_source_sha256": "0369ccf0bdfcc39250f9eaa26bf8f727ff330497230cb3c1e16f13eecb4c826c"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BlockMaterials.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4BlockMaterials.java",
+      "port_source_sha256": "9ce0a15f5f18070f48d6f27c83783405beb2ad7da0bd5bef4295d7f757743578"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Carvers.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Carvers.java",
+      "port_source_sha256": "868d3383fbfdfff80a27554fb752d9c15b5a6b7852c65866b3c27ee34469ea40"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4ChunkRandom.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4ChunkRandom.java",
+      "port_source_sha256": "99c3b929a29e2649745790d3ccce83e5b55e5215926b3b822b7b99112123eba8"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DepositFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DepositFeature.java",
+      "port_source_sha256": "7b8197916f84bb310385d2d605319a07fe6f7f035cd69c1a36d0edf2ca2243ad"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DesertWellFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DesertWellFeature.java",
+      "port_source_sha256": "840cd38a4edac06a9fc70c609c2a29e36da641c979f48e4b221f02be9d8cfbfb"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DirectionPlane.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DirectionPlane.java",
+      "port_source_sha256": "e2aa928f3b343fed28eab116b2b872a3ac050acd376ace0f6351f7d20395e31b"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DungeonFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4DungeonFeature.java",
+      "port_source_sha256": "9033f066e36a9bb35ad9bff6b2123615263c7feeafe109eafa18aaee17d4dd7e"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4GroundBushFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4GroundBushFeature.java",
+      "port_source_sha256": "5f0ca5f1bde71554372baf8de81f4199a8ec703ba62d4f88324a80d4195d00ac"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4HugeMushroomFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4HugeMushroomFeature.java",
+      "port_source_sha256": "40a61127e5ae07ea61175620b6744dc0094bf503c99b2fdcd1b589ce1c4310e6"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4IceFeatures.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4IceFeatures.java",
+      "port_source_sha256": "2d1957b5d62ae7666c3164e627d575af70247bda0bf3b825d42be2c46fe331a7"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4ImprovedNoise.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4ImprovedNoise.java",
+      "port_source_sha256": "6471aa9f238012843c68d08fa208e0d3141094b98f6e046a702c796fd9b12be1"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4LakeFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4LakeFeature.java",
+      "port_source_sha256": "73f8c4602854cd9239eb683105e0645359291d16094c7742865ae70870cd9ff0"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4LavaFireTick.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4LavaFireTick.java",
+      "port_source_sha256": "e1aa874b948ac70fa144b51f9b532d548b843e822f3ab2894966fd4dcf98e0ae"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4LiquidFlow.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4LiquidFlow.java",
+      "port_source_sha256": "66ba63d2067f04815d593144c4c00119efa8683fa02f42a1fb748b5ae2f6b125"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Material.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Material.java",
+      "port_source_sha256": "79d9c02439a2fb28a8f8714599dd644c2de4376afe8cf5067a85c3078d4d2548"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Materials.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Materials.java",
+      "port_source_sha256": "fb992f6632dcad41e1fb97c6754d6884458ea20f6aba81c7ccae2abe98bf84cf"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Math.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Math.java",
+      "port_source_sha256": "8e50a78265da96d05b6ebbfc7e9481c8c91969ebaae35261c6b1b9473b6fc7be"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MegaJungleFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MegaJungleFeature.java",
+      "port_source_sha256": "99f0d50001a4ba71524f253bb931060985c6f47f18d97b3771a13de768af31bd"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MegaPineFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MegaPineFeature.java",
+      "port_source_sha256": "bd629a2b69995219ac50432fa423bbd20c19b9d120103dbb714fa69a32e2dae1"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MegaTreeRules.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MegaTreeRules.java",
+      "port_source_sha256": "ecac9f82cfb329c4dced1759b35c126f4ea8b808d489811c685cb1104176bb29"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MelonFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4MelonFeature.java",
+      "port_source_sha256": "eb4fe408318544748cee9070fff904f9180fc4de7d8e8b3cd7f5215d3aedeef5"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4OreDecorator.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4OreDecorator.java",
+      "port_source_sha256": "38ec5a38fd3a6e2cd97a7e8e8f663fea4522fd45b082f051c3fe2fb17b26a368"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4OreFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4OreFeature.java",
+      "port_source_sha256": "b642338265a82a6e0afc52ec2ce9a841801f1baf8b889d0e847b278ad594576a"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PerlinNoise.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PerlinNoise.java",
+      "port_source_sha256": "1d3b7b04d6c2b40b2f1b35af91ee603d930845a5dd241d2473ce8af3fec67c12"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PineFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PineFeature.java",
+      "port_source_sha256": "464b5cd47dfa8824953f5def7afb15e059141f8650fb320d20e56d6cd7a16fd5"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PlantRules.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PlantRules.java",
+      "port_source_sha256": "97da50c44b2bebb695c036829f3c0e2397b7aaf69ab76f25c02ba4794fed0356"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PodzolFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PodzolFeature.java",
+      "port_source_sha256": "e42d9897c4589ec44ef1705a666a85c908bcbbe47a4ac10ae6c22bc124c261ec"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Population.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Population.java",
+      "port_source_sha256": "ca3b55feaec95214c6f324e9ac898059e656a1febbd6b8338317868085cf7b26"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PopulationProfiles.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PopulationProfiles.java",
+      "port_source_sha256": "9fc83ad7ab067c8bd38b61035987dc93dbac48f1b762129775c444b64d50473e"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PrecipitationHeight.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PrecipitationHeight.java",
+      "port_source_sha256": "21795c3fc18c86755aa47e14de1b4ddc907dbab843614f12907a057cc52a4765"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PumpkinFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4PumpkinFeature.java",
+      "port_source_sha256": "fab42b56e2fc5f428c20dca7eb6ec981c0737c9a071aa1b38134ddc76f7ce70b"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Random.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Random.java",
+      "port_source_sha256": "06e974a1846cfbd3fe35c51ec4314a01ea964b8a2c8eba4fdeec2ef8430ce075"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4RoofTreeFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4RoofTreeFeature.java",
+      "port_source_sha256": "0c1aef29c591f8a7eb97c39754f6267b7b908be66f4baac8515fb63d08eeb093"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SavannaTreeFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SavannaTreeFeature.java",
+      "port_source_sha256": "454734797ac02b38537790cfdbd0475cc789ad0d7e6b0a8020299dc1caf596fb"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4ScatterFeatures.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4ScatterFeatures.java",
+      "port_source_sha256": "9f5941dde4ff2c292e2dd24ddba4c2901813082d081a2ddf3f96b9fa2945d2ff"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SimplexNoise.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SimplexNoise.java",
+      "port_source_sha256": "1e53359fcbcc88733056e649323f125388509605505afc74446e5a1172dbb637"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SnowAndIce.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SnowAndIce.java",
+      "port_source_sha256": "33182dcfa64a0d5ee0e89fbbbb192b85a4475f89196883fb57e335a2238d0b73"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Spawn.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Spawn.java",
+      "port_source_sha256": "fa9821aa52814b478679e96dd1f8174f241da36cd91a8a2d753246f0d04699ec"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SpringFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SpringFeature.java",
+      "port_source_sha256": "59c340cbe6a6ad8ca68408bdf02a3c2b44545ada1a6d80621592d27305349ae9"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SpruceFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SpruceFeature.java",
+      "port_source_sha256": "d36c7a8425b76b584f94df3ded0ec8293cf223cd314165d70caa76dfd99b92e0"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Stronghold.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Stronghold.java",
+      "port_source_sha256": "c25ebee2f47c1bd1571ed7f78b557cc84166be90242c23a3edf75660e4d592aa"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Surface.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Surface.java",
+      "port_source_sha256": "1c594414365bf33721b4e4217e308b4733b919fdd61373eb4e1e4f0b97bca59e"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SurfaceNoise.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SurfaceNoise.java",
+      "port_source_sha256": "16780e9b425e44578c0be450d65368adc4fb6a5c073b68f7726d5bab039e1a79"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SwampTreeFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4SwampTreeFeature.java",
+      "port_source_sha256": "c24ac0d2ff91ebe40fa9dc9a240758bd01834b04ec6eda75491f553a490a881f"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TemplateRandom.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TemplateRandom.java",
+      "port_source_sha256": "09e2e74528e0c2abacf878761aa783b9030e63138e71e273b9921a1f9ba9a46f"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Terrain.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4Terrain.java",
+      "port_source_sha256": "0d156f358637adb92efc850cee3f21a0fc60d247d86791dcf6f5503f8d0cc6d8"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TreeFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TreeFeature.java",
+      "port_source_sha256": "6b1317672a0128410834fa145d5aea74a92c55eedcdfb4065df6dd54399bbab2"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TreeRules.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TreeRules.java",
+      "port_source_sha256": "bebaee3606d2cc3c108c7b291e038120a5679c7750bea3ed277fe4d97c585c9b"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TreeTrunk.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4TreeTrunk.java",
+      "port_source_sha256": "2531a704ec019b5ca3889582e40738e1210a0a0f995f153ed12879b526b5fce4"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4VineRules.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4VineRules.java",
+      "port_source_sha256": "53dd3013eb70ce081e7a659f2ca5299fd9da960287261a91dcf62e71985432c8"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4VinesFeature.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/Ps4VinesFeature.java",
+      "port_source_sha256": "2d73d6ca15b2e7cc7582c24edf498f35324481b7baa73053a67cd9b8841d1e2f"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayer.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayer.java",
+      "port_source_sha256": "891e6ddc71c1905dc1507959c38de0bfc84a265988185fb74308719edaf914c4"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerAddIsland.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerAddIsland.java",
+      "port_source_sha256": "8f041fe5e66c0b26d9948bbc22d0e28d8f27d446fda2d095f08da146a9cb9648"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerAddMushroomIsland.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerAddMushroomIsland.java",
+      "port_source_sha256": "be92c01f629459fd9e4b7c4916f295f5b81fd8d6a7e5afda10d04d44c612a5c2"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerAddSnow.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerAddSnow.java",
+      "port_source_sha256": "e72636bbd157251d2d9c8560d63d6e7ed7c974eaca4031d0ab30251ebe139fb1"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerBiomeEdge.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerBiomeEdge.java",
+      "port_source_sha256": "5a276babf2e2b5195ad960fe9a26551c7094aab12e9d66c8063a147a91fd54c1"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerEdge.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerEdge.java",
+      "port_source_sha256": "5e8606f7bf4bad496898396d00b3b21f42e34e147e73a72b17dac72f61eeb533"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerFuzzyZoom.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerFuzzyZoom.java",
+      "port_source_sha256": "68698388c97c1e20117f728627e4bbf62cab045270e8c51c78933bdab377ed2a"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerHills.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerHills.java",
+      "port_source_sha256": "7d45068c326af1de8d2c6606c0c750230a694636a316b0151ec66f3dbb14e9d3"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerIsland.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerIsland.java",
+      "port_source_sha256": "05beec299d47b060e355d1759a4fd945a66f3159ef76f8219ed8151465490630"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRemoveTooMuchOcean.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRemoveTooMuchOcean.java",
+      "port_source_sha256": "90c0ce2f6b9141f35a7e30cb67eaef2bb0c38b6ebca4b5274f5788410553a64c"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRiver.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRiver.java",
+      "port_source_sha256": "dfc76db1d71d95f0492e11fc8f956af398c6a0f745eb6795b62490e3349ec029"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRiverInit.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRiverInit.java",
+      "port_source_sha256": "fe474f3e88bcdd9dea3cb215b506ca7b8a4d33a9aa2140f64e9f0e0e92d74bde"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRiverMix.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerRiverMix.java",
+      "port_source_sha256": "6eb19edc9f5c2a1e27195390df004a47a9b7a6edb413a117653e1094f974ac1d"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerShore.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerShore.java",
+      "port_source_sha256": "ab96de5e6ad28cd899518fd1672b22202e5b8d7055a7c5bd0f4d24129c64209a"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerSmooth.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerSmooth.java",
+      "port_source_sha256": "da546a00bfe85c713950ff70472a77b91969dfa8b858b3373f12701db72a3372"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerVoronoiZoom.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerVoronoiZoom.java",
+      "port_source_sha256": "6b6d177a41983dcfc7c5a8104c386e4844a3c4ecbf12b20385f55b1d39a94b8c"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerZoom.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/GenLayerZoom.java",
+      "port_source_sha256": "ae9e9952e6191c1236211efcc226b31ee03f51058011c7fc14ebdbbd7330cdbd"
+    },
+    {
+      "destination": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/Ps4Layers.java",
+      "port_source": "src/main/java/dev/legacyconsole/worldgen/ps4/layers/Ps4Layers.java",
+      "port_source_sha256": "af3fbce571d58a361536fca6c94e1e337b032184fdb4df569fa171e9fcf2d79b"
+    }
+  ]
+}

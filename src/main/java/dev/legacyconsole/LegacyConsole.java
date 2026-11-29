@@ -31,7 +31,7 @@ import org.apache.logging.log4j.Logger;
     dependencies = "required-after:forge@[13.20.1.2588,)")
 public final class LegacyConsole {
   public static final String ID = "legacyconsole";
-  public static final String VERSION = "1.11.0";
+  public static final String VERSION = "1.12.0";
 
   @Mod.Instance(ID)
   public static LegacyConsole instance;
@@ -52,6 +52,7 @@ public final class LegacyConsole {
   @Mod.EventHandler
   public void preInit(FMLPreInitializationEvent event) {
     log = event.getModLog();
+    dev.legacyconsole.worldgen.LegacyWorldType.INSTANCE.getWorldTypeID();
     NETWORK.registerMessage(
         OpenCraftingRequest.Handler.class, OpenCraftingRequest.class, 0, Side.SERVER);
     NETWORK.registerMessage(CraftRequest.Handler.class, CraftRequest.class, 1, Side.SERVER);
@@ -90,6 +91,7 @@ public final class LegacyConsole {
   public void init(FMLInitializationEvent event) {
     NetworkRegistry.INSTANCE.registerGuiHandler(this, proxy);
     MinecraftForge.EVENT_BUS.register(this);
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.worldgen.LegacyWorldEvents());
     MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.WorldPolicy.Enforcer());
     MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.crafting.MapTracking());
     MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.world.SignInteraction());

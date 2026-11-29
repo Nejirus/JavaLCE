@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "mod_version": "1.12.0",
+  "forge": "13.20.1.2588",
+  "optifine": "1.11.2 HD U G5",
+  "checks": {
+    "non_legacy_options": true,
+    "initial_spawn_aligned": true,
+    "spawn": [
+      -96,
+      64,
+      240
+    ],
+    "logs_near_spawn": 6,
+    "ores_near_spawn": 2973,
+    "stronghold": [
+      -40,
+      32,
+      8
+    ],
+    "finite_village_lookup": true,
+    "classic_map_inset": true,
+    "native_map_creation": true,
+    "reload": true,
+    "map_history_reloaded": true,
+    "nether_client_border": true,
+    "overworld_client_border": true
+  },
+  "cases": [
+    {
+      "view": "world-options",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "game-options",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "world-options",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "game-options",
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "world-options",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "game-options",
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "world-options",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "game-options",
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "world-options",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "game-options",
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "world-options",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "game-options",
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "legacy-world",
+      "framebuffer": [
+        1180,
+        812
+      ],
+      "shader": "OFF"
+    },
+    {
+      "view": "legacy-world",
+      "framebuffer": [
+        1180,
+        812
+      ],
+      "shader": "LCE Look"
+    }
+  ],
+  "automated_tests": 264,
+  "automated_failures": 0,
+  "production_jar_sha256": "b213b22e23eaac1fb0d19d2d15a5cbcc602062a0ad75729089d30f4200ce5c97",
+  "java": "Temurin 8u514",
+  "renderer": "Mesa software OpenGL",
+  "native_client_case_count": 14,
+  "notes": [
+    "Six framebuffer profiles for both options tabs; actual desktop window constrained.",
+    "Dimension transfer uses a fixture teleporter; portal entry/search/construction is not tested.",
+    "Full PS4 1.55 seed parity and physical PS4/Apple/controller hardware are not verified."
+  ]
+}

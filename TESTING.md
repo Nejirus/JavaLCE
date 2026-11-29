@@ -1,4 +1,44 @@
-# Legacy Console 1.11.0 validation
+# Legacy Console 1.12.0 validation
+
+**264 automated tests pass** on Java 8 and Forge 13.20.1.2588. New coverage
+checks native Legacy biome/chunk generation, supported pre-aquatic biomes at
+all world sizes/scales, ocean continuation, fixed bounds, native level.dat
+reading, seed zero, structure clipping and finite village locating, map grid
+rounding, and verified map/border bytecode hooks. The common-code API-contract
+scan excludes client-only Minecraft APIs. Inherited native PS4 fixtures compare
+noise/math, surface, ores, trees, plant rules, lakes, dungeons, fluids and snow,
+including ordered block probes/writes and subsequent RNG state.
+
+The production JAR passes **14 native client cases** with Forge 13.20.1.2588,
+OptiFine 1.11.2 HD U G5, and Java 8. Both options tabs render at 1280×720,
+1920×1080, 2560×1440, 3840×2160, 1440×1080 (4:3), and 3024×1964 (16:10-like
+MacBook framebuffer). Native world captures use shaders OFF and the supplied
+LCE Look 1.1.3 loaded. No OpenGL errors were reported.
+
+Native checks create a Classic seed-0 world, verify the console-selected
+initial spawn, terrain/ores/trees, finite stronghold/village lookup and borders,
+first-map scale and Classic blank margins, save/reload settings and map history,
+and client border packets on travel to the Nether and back. Existing Java-world
+options retain Superflat. Dimension transfers use a fixture teleporter rather
+than testing portal collision, search or construction.
+
+The packaged production JAR is byte-for-byte identical to the tested JAR;
+`docs/validation/1.12.0/report.json` records its SHA-256 and checks. The optional
+fixture is in `tools/integration/legacy-world-qa/` and is excluded from production.
+These are software OpenGL framebuffer checks on a constrained Linux desktop;
+physical 4K/Retina displays, PS4/Apple hardware and physical controllers remain
+unverified. There is one native client, not an independent remote multiplayer
+pair. Dedicated-server compatibility has an API-contract scan, not a new
+standalone server-process smoke test.
+
+The carried-over oracle data is from the newer pinned PS4 executable. The
+mcps4155 inspection is recorded separately in `mcps4155-audit.md`. Native 1.11.2
+structure pieces/templates, lighting and update physics remain adapters, and
+**full PS4 1.55 seed parity is not established**.
+
+## Earlier release validation
+
+## Legacy Console 1.11.0 validation
 
 227 automated tests pass on Java 8 and Forge 13.20.1.2588. New coverage checks
 host permission boundaries, rejected self-promotion and unknown actions,

@@ -1,12 +1,15 @@
 package dev.legacyconsole.client.ui;
 
 import dev.legacyconsole.client.input.*;
+import dev.legacyconsole.worldgen.*;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.GameType;
+import net.minecraft.world.WorldSettings;
+import net.minecraft.world.storage.WorldInfo;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.lwjgl.input.Keyboard;
 
@@ -24,11 +27,79 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
   private int edit = 100;
   private final Map<Integer, String> terrainSettings = new HashMap<>();
   private int nonFlatIndex;
+  private LegacyWorldSettings legacySettings = LegacyWorldSettings.defaults();
+  private boolean balanced = true;
+  private boolean launched;
+
   boolean fireSpreads = true;
   private ConsoleLaunchLayout layout;
 
   public ConsoleCreateWorld(GuiScreen parent) {
     super(parent);
+    ReflectionHelper.setPrivateValue(
+        GuiCreateWorld.class,
+        this,
+        LegacyWorldType.INSTANCE.getWorldTypeID(),
+        "selectedIndex",
+        "field_146331_K");
+    nonFlatIndex = LegacyWorldType.INSTANCE.getWorldTypeID();
+    chunkProviderSettingsJson = legacySettings.toJson();
+  }
+
+  @Override
+  public void recreateFromExistingWorld(WorldInfo info) {
+    super.recreateFromExistingWorld(info);
+    if (info.getTerrainType() == LegacyWorldType.INSTANCE)
+      legacySettings = LegacyWorldSettings.parse(info.getGeneratorOptions());
+  }
+
+  boolean legacyWorld() {
+    return net.minecraft.world.WorldType.WORLD_TYPES[terrainIndex()] == LegacyWorldType.INSTANCE;
+  }
+
+  Ps4WorldSize legacyWorldSize() {
+    return legacySettings.size;
+  }
+
+  Ps4BiomeScale legacyBiomeScale() {
+    return legacySettings.scale;
+  }
+
+  void legacyWorldSize(int index) {
+    legacySettings =
+        new LegacyWorldSettings(
+            Ps4WorldSize.values()[Math.max(0, Math.min(3, index))], legacySettings.scale);
+    saveLegacySettings();
+  }
+
+  void legacyBiomeScale(int index) {
+    legacySettings =
+        new LegacyWorldSettings(
+            legacySettings.size, Ps4BiomeScale.values()[Math.max(0, Math.min(2, index))]);
+    saveLegacySettings();
+  }
+
+  private void saveLegacySettings() {
+    if (legacyWorld()) chunkProviderSettingsJson = legacySettings.toJson();
+  }
+
+  boolean balancedSeedAvailable() {
+    return seedText().isEmpty();
+  }
+
+  boolean findBalancedSeed() {
+    return dev.legacyconsole.worldgen.ps4.Ps4BalancedSeed.shouldSearch(
+        legacyWorld(), balanced, seedText());
+  }
+
+  void toggleBalancedSeed() {
+    balanced = !balanced;
+  }
+
+  void balancedSeed(String value) {
+    seed().setText(value);
+    ReflectionHelper.setPrivateValue(
+        GuiCreateWorld.class, this, value, "worldSeed", "field_146329_I");
   }
 
   private GuiTextField name() {
@@ -162,9 +233,11 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     } while (flatWorld());
     nonFlatIndex = terrainIndex();
     chunkProviderSettingsJson = terrainSettings.getOrDefault(terrainIndex(), "");
+    saveLegacySettings();
   }
 
   void toggleFlat() {
+    if (legacyWorld()) return;
     terrainSettings.put(terrainIndex(), chunkProviderSettingsJson);
     int target = flatWorld() ? nonFlatIndex : net.minecraft.world.WorldType.FLAT.getWorldTypeID();
     if (!flatWorld()) nonFlatIndex = terrainIndex();
@@ -229,32 +302,65 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     else if (b.id == 3) mc.displayGuiScreen(new ConsoleWorldSettings(this));
     else if (b.id == 0) {
       if (name().getText().trim().isEmpty()) return;
-      try {
-        SAVE_NAME.invoke(this);
-      } catch (ReflectiveOperationException e) {
-        throw new IllegalStateException(e);
+      if (findBalancedSeed()) {
+        mc.displayGuiScreen(new ConsoleBalancedSeed(this, this));
+        return;
       }
-      String folder =
-          ReflectionHelper.getPrivateValue(
-              GuiCreateWorld.class, this, "saveDirName", "field_146336_i");
-      ConsoleWorldLaunch.prepare(
-          folder,
-          "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
-          "hardcore".equals(mode()) ? EnumDifficulty.HARD : mc.gameSettings.difficulty,
-          fireSpreads,
-          onlineGame);
-      boolean privileges =
-          ReflectionHelper.getPrivateValue(
-              GuiCreateWorld.class, this, "allowCheats", "field_146340_t");
-      dev.legacyconsole.world.WorldPolicy.prepareCreation(
-          folder,
-          "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
-          !hardcore() && privileges,
-          hardcore(),
-          hardcore() ? EnumDifficulty.HARD : mc.gameSettings.difficulty,
-          fireSpreads);
-      nativeAction(0);
+      launchWorld();
     }
+  }
+
+  void launchWorld() {
+    if (launched) return;
+    try {
+      SAVE_NAME.invoke(this);
+    } catch (ReflectiveOperationException e) {
+      throw new IllegalStateException(e);
+    }
+    String folder =
+        ReflectionHelper.getPrivateValue(
+            GuiCreateWorld.class, this, "saveDirName", "field_146336_i");
+    ConsoleWorldLaunch.prepare(
+        folder,
+        "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
+        "hardcore".equals(mode()) ? EnumDifficulty.HARD : mc.gameSettings.difficulty,
+        fireSpreads,
+        onlineGame);
+    boolean privileges =
+        ReflectionHelper.getPrivateValue(
+            GuiCreateWorld.class, this, "allowCheats", "field_146340_t");
+    dev.legacyconsole.world.WorldPolicy.prepareCreation(
+        folder,
+        "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
+        !hardcore() && privileges,
+        hardcore(),
+        hardcore() ? EnumDifficulty.HARD : mc.gameSettings.difficulty,
+        fireSpreads);
+    launched = true;
+    if (legacyWorld()) {
+      long seedValue =
+          seedText().isEmpty()
+              ? new Random().nextLong()
+              : LegacyWorldSettings.explicitSeed(seedText());
+      boolean structures =
+          ReflectionHelper.getPrivateValue(
+              GuiCreateWorld.class, this, "generateStructuresEnabled", "field_146341_s");
+      boolean bonus =
+          ReflectionHelper.getPrivateValue(
+              GuiCreateWorld.class, this, "bonusChestEnabled", "field_146338_v");
+      WorldSettings settings =
+          new WorldSettings(
+                  seedValue,
+                  "creative".equals(mode()) ? GameType.CREATIVE : GameType.SURVIVAL,
+                  structures,
+                  hardcore(),
+                  LegacyWorldType.INSTANCE)
+              .setGeneratorOptions(legacySettings.toJson());
+      if (privileges && !hardcore()) settings.enableCommands();
+      if (bonus && !hardcore()) settings.enableBonusChest();
+      mc.displayGuiScreen(null);
+      mc.launchIntegratedServer(folder, name().getText().trim(), settings);
+    } else nativeAction(0);
   }
 
   @Override

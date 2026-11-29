@@ -36,7 +36,10 @@ public final class MapCrafting {
     if (source == null) return;
     MapData data = Items.FILLED_MAP.getMapData(output, player.world);
     if (data == null) return;
-    data.calculateMapCenter(player.posX, player.posZ, data.scale);
+    if (dev.legacyconsole.worldgen.LegacyWorldType.isOverworld(player.world)) {
+      data.xCenter = LegacyMaps.center(source.xCenter, data.scale);
+      data.zCenter = LegacyMaps.center(source.zCenter, data.scale);
+    } else data.calculateMapCenter(player.posX, player.posZ, data.scale);
     // ItemMap.scaleMap in 1.11 copies trackingPosition but drops unlimitedTracking.
     data.unlimitedTracking = source.unlimitedTracking;
     data.markDirty();

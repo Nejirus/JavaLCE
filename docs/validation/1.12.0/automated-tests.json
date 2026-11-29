@@ -1,0 +1,346 @@
+{
+  "tests": 264,
+  "failures": 0,
+  "suites": [
+    {
+      "name": "dev.legacyconsole.client.input.MenuRepeaterTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ItemActionContextsTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.Ps4CatalogTest",
+      "tests": 8,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.CreativePageTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.loading.StartupSequenceTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4TreeFeatureOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.crafting.NativeCraftingTest",
+      "tests": 21,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LceUiSoundsTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LceGammaTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LceGlyphLayoutTest",
+      "tests": 8,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4BigTreeFeatureOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.TradeDescriptionTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4FloraOracleTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.BrewingProgressTextureTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.CraftRepeaterTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4BlockBlobOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.crafting.IngredientAllocatorTest",
+      "tests": 5,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4SnowOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.world.HostOptionsTest",
+      "tests": 5,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LceAudioClockTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LceHudLayoutTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.bootstrap.DisplayGammaHookTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.ConsoleLaunchLayoutTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.MapCoordinatesTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.ConsoleOptionLayoutTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LcePaperDollStateTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4LiquidFlowOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4DirectionLiquidsOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.InputMathTest",
+      "tests": 6,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.MenuHoverSoundTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.ControllerGlyphsTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4SurfaceOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LcePlayNavigationTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LcePromptTextTest",
+      "tests": 8,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4NoiseOracleTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.MenuInputBufferTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.HotbarRepeaterTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.ControllerCursorTransitionTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.FlatWorldModelTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.crafting.ServerApiContractTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.world.WorldOnlineGameTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4MathOracleTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ConsoleAudioEventTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LceWidgetsTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.UiSoundCodecTest",
+      "tests": 10,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ConsoleMusicPauseTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.crafting.MapCraftingTest",
+      "tests": 15,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.CreativeFireworksTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.BoatUseControlTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LceSplashTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.Ps4PanoramaTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.bootstrap.LegacyWorldHooksTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.world.WorldPolicyTest",
+      "tests": 6,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.LegacyWorldgenTest",
+      "tests": 9,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.HostOptionsLayoutTest",
+      "tests": 8,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LceActionPromptsTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.PlayerColorsTest",
+      "tests": 6,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.LceMusicPlaylistTest",
+      "tests": 5,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.PadStateTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.bootstrap.ConsoleTransformerTest",
+      "tests": 12,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4LakeFeatureOracleTest",
+      "tests": 1,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.NativeOptionStepTest",
+      "tests": 6,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4DungeonFeatureOracleTest",
+      "tests": 2,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LcePlayLayoutTest",
+      "tests": 3,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.input.UseActionBufferTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.MenuFocusTest",
+      "tests": 4,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.worldgen.ps4.Ps4OreFeatureOracleTest",
+      "tests": 5,
+      "failures": 0
+    },
+    {
+      "name": "dev.legacyconsole.client.ui.LceCraftingOrderTest",
+      "tests": 3,
+      "failures": 0
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+package dev.legacyconsole.bootstrap;
+
+import static org.junit.Assert.*;
+
+import java.io.InputStream;
+import org.junit.Test;
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.analysis.*;
+
+public class LegacyWorldHooksTest {
+  @Test
+  public void nativeMapCreationFallbackScalingAndEmptyItemAllUseLegacyHooks() throws Exception {
+    ClassNode map = transformed("net.minecraft.item.ItemMap");
+    int centers = 0, samplers = 0;
+    for (MethodNode m : map.methods)
+      for (AbstractInsnNode n : m.instructions.toArray())
+        if (n instanceof MethodInsnNode) {
+          MethodInsnNode call = (MethodInsnNode) n;
+          if (call.owner.equals("dev/legacyconsole/crafting/LegacyMaps")) {
+            if (call.name.equals("calculateCenter")) centers++;
+            if (call.name.equals("sample")) samplers++;
+          }
+        }
+    assertEquals("fresh maps, creative fallback and map enlargement", 3, centers);
+    assertEquals(1, samplers);
+    ClassNode empty = transformed("net.minecraft.item.ItemEmptyMap");
+    int open = 0;
+    for (MethodNode m : empty.methods)
+      for (AbstractInsnNode n : m.instructions.toArray())
+        if (n instanceof MethodInsnNode
+            && ((MethodInsnNode) n).owner.equals("dev/legacyconsole/crafting/LegacyMaps")
+            && ((MethodInsnNode) n).name.equals("open")) open++;
+    assertEquals(1, open);
+  }
+
+  @Test
+  public void nativeDimensionPacketsUseTheDestinationBorder() throws Exception {
+    ClassNode list = transformed("net.minecraft.server.management.PlayerList");
+    int hooks = 0;
+    for (MethodNode m : list.methods)
+      for (AbstractInsnNode n : m.instructions.toArray())
+        if (n instanceof MethodInsnNode
+            && ((MethodInsnNode) n).owner.equals("dev/legacyconsole/worldgen/LegacyWorldEvents")
+            && ((MethodInsnNode) n).name.equals("playerBorder")) hooks++;
+    assertEquals(1, hooks);
+  }
+
+  @Test
+  public void nativeWorldBorderHookPreservesVerifiableFrames() throws Exception {
+    ClassNode render = transformed("net.minecraft.client.renderer.RenderGlobal");
+    int hooks = 0;
+    for (MethodNode m : render.methods)
+      if (m.name.equals("renderWorldBorder") || m.name.equals("func_180449_a")) {
+        new Analyzer<BasicValue>(new BasicVerifier()).analyze(render.name, m);
+        for (AbstractInsnNode n : m.instructions.toArray())
+          if (n instanceof MethodInsnNode
+              && ((MethodInsnNode) n)
+                  .owner.equals("dev/legacyconsole/client/LegacyWorldPresentation")) hooks++;
+      }
+    assertEquals(1, hooks);
+  }
+
+  private ClassNode transformed(String name) throws Exception {
+    byte[] original;
+    try (InputStream in =
+        getClass().getClassLoader().getResourceAsStream(name.replace('.', '/') + ".class")) {
+      assertNotNull(in);
+      original = com.google.common.io.ByteStreams.toByteArray(in);
+    }
+    byte[] result = new ConsoleTransformer().transform(name, name, original);
+    ClassNode node = new ClassNode();
+    new ClassReader(result).accept(node, 0);
+    for (MethodNode m : node.methods)
+      if (m.instructions.size() > 0)
+        new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, m);
+    return node;
+  }
+}

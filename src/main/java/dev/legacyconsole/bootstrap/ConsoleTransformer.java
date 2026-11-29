@@ -18,6 +18,10 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean minecraft = transformedName.equals("net.minecraft.client.Minecraft");
     boolean soundManager = transformedName.equals("net.minecraft.client.audio.SoundManager");
     boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
+    boolean playerList = transformedName.equals("net.minecraft.server.management.PlayerList");
+    boolean itemMap = transformedName.equals("net.minecraft.item.ItemMap");
+    boolean emptyMap = transformedName.equals("net.minecraft.item.ItemEmptyMap");
+    boolean worldRender = transformedName.equals("net.minecraft.client.renderer.RenderGlobal");
     boolean mapData = transformedName.equals("net.minecraft.world.storage.MapData");
     boolean mapInstance =
         transformedName.equals("net.minecraft.client.gui.MapItemRenderer$Instance");
@@ -37,6 +41,10 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         && !minecraft
         && !soundManager
         && !soundHandler
+        && !playerList
+        && !itemMap
+        && !emptyMap
+        && !worldRender
         && !mapData
         && !mapInstance
         && !labelRender
@@ -51,6 +59,99 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     new ClassReader(bytes).accept(node, 0);
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
+      if (playerList && matches(method, "updateTimeAndWeatherForPlayer", "func_72354_b")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode call = (MethodInsnNode) insn;
+            if (call.owner.equals("net/minecraft/world/WorldServer")
+                && call.desc.equals("()Lnet/minecraft/world/border/WorldBorder;")) {
+              InsnList hook = new InsnList();
+              hook.add(new VarInsnNode(ALOAD, 2));
+              hook.add(
+                  new MethodInsnNode(
+                      INVOKESTATIC,
+                      "dev/legacyconsole/worldgen/LegacyWorldEvents",
+                      "playerBorder",
+                      "(Lnet/minecraft/world/border/WorldBorder;Lnet/minecraft/world/WorldServer;)Lnet/minecraft/world/border/WorldBorder;",
+                      false));
+              method.instructions.insert(call, hook);
+              changed = true;
+            }
+          }
+      }
+      if (itemMap) {
+        int worldLocal =
+            matches(method, "setupNewMap", "func_190906_a")
+                ? 0
+                : matches(method, "getMapData", "func_77873_a")
+                    ? 2
+                    : matches(method, "scaleMap", "func_185063_a") ? 1 : -1;
+        if (worldLocal >= 0)
+          for (AbstractInsnNode insn : method.instructions.toArray())
+            if (insn instanceof MethodInsnNode) {
+              MethodInsnNode call = (MethodInsnNode) insn;
+              if (call.owner.equals("net/minecraft/world/storage/MapData")
+                  && call.desc.equals("(DDI)V")) {
+                method.instructions.insertBefore(call, new VarInsnNode(ALOAD, worldLocal));
+                call.setOpcode(INVOKESTATIC);
+                call.owner = "dev/legacyconsole/crafting/LegacyMaps";
+                call.name = "calculateCenter";
+                call.desc =
+                    "(Lnet/minecraft/world/storage/MapData;DDILnet/minecraft/world/World;)V";
+                changed = true;
+              }
+            }
+      }
+      if (emptyMap && matches(method, "onItemRightClick", "func_77659_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode call = (MethodInsnNode) insn;
+            if (call.owner.equals("net/minecraft/item/ItemMap")
+                && call.desc.equals(
+                    "(Lnet/minecraft/world/World;DDBZZ)Lnet/minecraft/item/ItemStack;")) {
+              method.instructions.insertBefore(call, new VarInsnNode(ALOAD, 2));
+              call.setOpcode(INVOKESTATIC);
+              call.owner = "dev/legacyconsole/crafting/LegacyMaps";
+              call.name = "open";
+              call.desc =
+                  "(Lnet/minecraft/world/World;DDBZZLnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/item/ItemStack;";
+              changed = true;
+            }
+          }
+      }
+      if (itemMap && matches(method, "updateMapData", "func_77872_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode call = (MethodInsnNode) insn;
+            if (call.owner.equals("net/minecraft/world/World")
+                && (call.name.equals("getChunkFromBlockCoords")
+                    || call.name.equals("func_175726_f"))) {
+              call.setOpcode(INVOKESTATIC);
+              call.owner = "dev/legacyconsole/crafting/LegacyMaps";
+              call.name = "sample";
+              call.desc =
+                  "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/world/chunk/Chunk;";
+              changed = true;
+            }
+          }
+      }
+      if (worldRender && matches(method, "renderWorldBorder", "func_180449_a")) {
+        LabelNode original = new LabelNode();
+        InsnList hook = new InsnList();
+        hook.add(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/client/LegacyWorldPresentation",
+                "finiteOverworld",
+                "()Z",
+                false));
+        hook.add(new JumpInsnNode(IFEQ, original));
+        hook.add(new InsnNode(RETURN));
+        hook.add(original);
+        hook.add(new FrameNode(F_SAME, 0, null, 0, null));
+        method.instructions.insert(hook);
+        changed = true;
+      }
       if (mapData && matches(method, "getMapPacket", "func_176052_a")) {
         for (AbstractInsnNode insn : method.instructions.toArray())
           if (insn.getOpcode() == ARETURN) {

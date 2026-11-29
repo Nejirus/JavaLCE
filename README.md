@@ -1,4 +1,4 @@
-# Legacy Console 1.11.0 — Minecraft 1.11.2
+# Legacy Console 1.12.0 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.11.0.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.12.0.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,30 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.12.0
+
+- Legacy is now a selectable finite Overworld generator, backported from the
+  PS4 generation work in the 1.17.1 version. Choose Classic (864), Small (1024),
+  Medium (3072), or Large (5120 blocks), and Small/Medium/Large biome scale.
+- More World Options has the console size/biome sliders, balanced-seed search,
+  seed entry, structures and bonus chest. Superflat is hidden for Legacy.
+- Seed, size, scale and generator version are saved in each world. Explicit
+  seed `0` is preserved. Existing normal worlds retain their native generator.
+- Legacy maps use the console grid and first-map scale, with blank margins
+  outside the finite world, including Classic's inset.
+- The Overworld uses only 1.11.2 content. Nether and End generation remain native.
+
+The terrain and population kernels are translated PS4 code carried over from
+our audited 1.17.1 port. Pre-aquatic mcps4155 routines were cross-checked for the
+layer graph, terrain layout and population sequence. Native 1.11.2 structure
+pieces/templates remain compatibility adapters; **full PS4 1.55 seed parity is
+not established**. See [the generation reference](PS4-WORLDGEN-1120-REFERENCE.json)
+and [release notes](RELEASE-1.12.0.md) for the exact scope.
+
+For a new dedicated-server world, set `level-type=legacy`. Optional
+`generator-settings={"legacyVersion":1,"worldSize":"classic","biomeScale":"small"}`
+selects its finite settings; an empty generator-settings value uses Large/Small.
 
 ## What changed in 1.11.0
 

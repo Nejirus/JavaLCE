@@ -43,15 +43,18 @@ public final class ConsoleMapRenderer extends MapItemRenderer {
       return;
     }
     GlStateManager.pushMatrix();
-    GlStateManager.translate(INSET, INSET, 0);
-    GlStateManager.scale(CONTENT_SCALE, CONTENT_SCALE, 1);
+    boolean legacy = LegacyWorldPresentation.finiteOverworld();
+    if (!legacy) {
+      GlStateManager.translate(INSET, INSET, 0);
+      GlStateManager.scale(CONTENT_SCALE, CONTENT_SCALE, 1);
+    }
     super.renderMap(data, inFrame);
     GlStateManager.popMatrix();
     Minecraft mc = Minecraft.getMinecraft();
     if (mc.player == null) return;
     String text = coordinates(mc.player.posX, mc.player.posY, mc.player.posZ);
     GlStateManager.pushMatrix();
-    GlStateManager.translate(0, 4, -.06f);
+    GlStateManager.translate(0, legacy ? 0 : 4, -.06f);
     float scale = Math.min(1f, 128f / Math.max(1, mc.fontRendererObj.getStringWidth(text)));
     GlStateManager.scale(scale, scale, 1);
     GlStateManager.color(1, 1, 1, 1);
