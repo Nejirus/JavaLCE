@@ -1,0 +1,218 @@
+{
+  "status": "passed",
+  "mod_version": "1.12.1",
+  "forge": "13.20.1.2588",
+  "optifine": "1.11.2 HD U G5",
+  "worlds": [
+    {
+      "scenario": 0,
+      "input": "TNT",
+      "seed": 83226,
+      "reload": false,
+      "world_ticks": 327,
+      "size": "CLASSIC",
+      "biomes": "SMALL",
+      "spawn": [
+        216,
+        64,
+        228
+      ],
+      "populated_chunks_checked": [
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          13,
+          15
+        ]
+      ],
+      "pumpkins": 0,
+      "pumpkin_facings": []
+    },
+    {
+      "scenario": 0,
+      "input": "TNT",
+      "seed": 83226,
+      "reload": true,
+      "world_ticks": 740,
+      "size": "CLASSIC",
+      "biomes": "SMALL",
+      "spawn": [
+        216,
+        64,
+        228
+      ],
+      "populated_chunks_checked": [
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          13,
+          15
+        ]
+      ],
+      "pumpkins": 0,
+      "pumpkin_facings": []
+    },
+    {
+      "scenario": 1,
+      "input": "-8428197595225861141",
+      "seed": -8428197595225861141,
+      "reload": false,
+      "world_ticks": 202,
+      "size": "LARGE",
+      "biomes": "MEDIUM",
+      "spawn": [
+        183,
+        64,
+        170
+      ],
+      "populated_chunks_checked": [
+        [
+          -2,
+          -4
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          -3,
+          -4
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          9
+        ]
+      ],
+      "pumpkins": 0,
+      "pumpkin_facings": []
+    },
+    {
+      "scenario": 2,
+      "input": "",
+      "seed": -640790644516808769,
+      "reload": false,
+      "world_ticks": 213,
+      "size": "CLASSIC",
+      "biomes": "SMALL",
+      "spawn": [
+        56,
+        64,
+        252
+      ],
+      "populated_chunks_checked": [
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          3,
+          16
+        ]
+      ],
+      "pumpkins": 0,
+      "pumpkin_facings": []
+    },
+    {
+      "scenario": 2,
+      "input": "",
+      "seed": -640790644516808769,
+      "reload": true,
+      "world_ticks": 422,
+      "size": "CLASSIC",
+      "biomes": "SMALL",
+      "spawn": [
+        56,
+        64,
+        252
+      ],
+      "populated_chunks_checked": [
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          3,
+          16
+        ]
+      ],
+      "pumpkins": 0,
+      "pumpkin_facings": []
+    }
+  ],
+  "checks": {
+    "native_spawn_progress": 17,
+    "resource_reload_completed": true,
+    "native_join_cancel": true,
+    "native_working_completion": true,
+    "balanced_seed_screen": true,
+    "native_progress_kinds": [
+      "ENTERING",
+      "RELOADING",
+      "LEAVING"
+    ]
+  },
+  "captures": [
+    "menu-title",
+    "menu-help-options",
+    "menu-settings",
+    "menu-graphics-settings",
+    "menu-create",
+    "menu-world-options",
+    "menu-play",
+    "menu-join",
+    "native-progress-entering",
+    "world-0",
+    "native-progress-reloading",
+    "world-tnt-look",
+    "menu-pause-day",
+    "menu-pause-night",
+    "native-progress-leaving",
+    "menu-load",
+    "world-1",
+    "balanced-seed-search",
+    "world-2",
+    "native-joining",
+    "loading-1280x720",
+    "loading-2560x1440",
+    "loading-1920x1080",
+    "loading-1440x1080",
+    "loading-3840x2160",
+    "loading-3024x1964"
+  ],
+  "resolution_note": "Framebuffer render tests on Linux software GL; not physical Retina or 4K hardware tests.",
+  "automated_tests": 286,
+  "automated_failures": 0,
+  "production_jar_sha256": "eafb7dc4acbd0db16d1677071516e28d28f2799000fd53bb95b4bd84fde62fc4",
+  "java": "Temurin 8u514",
+  "renderer": "Mesa software OpenGL",
+  "native_client_capture_count": 26,
+  "native_saved_world_checks": 5
+}

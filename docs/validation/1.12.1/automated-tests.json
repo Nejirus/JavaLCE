@@ -1,0 +1,9 @@
+{
+  "tests": 286,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "java": "Temurin 8u514",
+  "forge": "13.20.1.2588",
+  "production_jar_sha256": "eafb7dc4acbd0db16d1677071516e28d28f2799000fd53bb95b4bd84fde62fc4"
+}

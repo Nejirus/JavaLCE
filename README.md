@@ -1,4 +1,4 @@
-# Legacy Console 1.12.0 — Minecraft 1.11.2
+# Legacy Console 1.12.1 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.12.0.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.12.1.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,21 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.12.1
+
+- Loading screens from the 1.17.1 build now use this build's PS4 panorama,
+  progress assets, connection animation and tip panel. Tip shuffling, the shared
+  cursor across loads and the seven-second timer use the 1.17.1 implementation.
+- Main-menu Help & Options/settings, create, play/join and load menus share the
+  PS4 panorama. The pause menu keeps the game visible behind its dark overlay.
+- Fixes the Legacy generation crash when a translated PS4 feature places a
+  natural pumpkin. The adapter preserves facing on 1.11.2's native pumpkin.
+- Supports both Forge and OptiFine G5 loading-renderer paths; native saving,
+  connection cancellation and completion remain in charge.
+
+See [release notes](RELEASE-1.12.1.md), [the loading reference](LOADING-1121-REFERENCE.json)
+and [validation](TESTING.md) for details.
 
 ## What changed in 1.12.0
 

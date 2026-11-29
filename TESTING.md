@@ -1,3 +1,46 @@
+# Legacy Console 1.12.1 validation
+
+**286 automated tests pass** on Java 8 and Forge 13.20.1.2588. New regression
+coverage decodes the supplied log's packed pumpkin value, runs the actual
+translated pumpkin feature through the native block adapter for all four
+facings, and retains rejection of unsupported later block IDs. Loading tests
+were carried over from the 1.17.1 build: original asset hashes, connection
+frames/opacity, uniform layout, startup random-key sorting, shared tip cursor,
+seven-second timing, scene changes and wraparound. The native Forge progress,
+OptiFine G5 reflective call shape, world-transition and resource-reload hooks
+also pass bytecode stack verification. Existing world-generation tests remain
+in the suite.
+
+Production-client verification uses Forge 13.20.1.2588, Java 8, OptiFine
+1.11.2 HD U G5, shaders OFF and the supplied LCE Look 1.1.3 pack. It covers:
+
+- Classic / Small Biomes / text seed `TNT`, including seed conversion to 83226,
+  populated-world play and save/reload with the same generator settings.
+- The supplied crash log's seed -8428197595225861141 with Large / Medium,
+  including the reported extra chunk coordinates. Forced pumpkin placements
+  are covered separately by the native-registry unit regression.
+- Classic / Small / blank seed through the actual Create button and balanced
+  seed search, then saving/reloading the chosen seed.
+- PS4 panorama on main-menu Help & Options, Settings, Graphics, Create,
+  World Options, Play, Join and Load; live game behind day/night pause menus.
+- Real entering/saving/resource-reload callbacks and native spawn-area progress.
+  An accepted loopback TCP connection tests native Cancel Join and return to
+  its original parent. A native GuiScreenWorking completion retires normally.
+- Loading layouts at 1280x720, 1920x1080, 2560x1440, 3840x2160, 1440x1080
+  (4:3), and 3024x1964, with OpenGL errors checked at capture.
+
+The final report, production-JAR SHA-256 and representative captures are in
+`docs/validation/1.12.1`. The optional fixture in
+`tools/integration/regression-1121-qa` is excluded from the released mod.
+These are software OpenGL framebuffer checks on a constrained Linux desktop,
+not physical 4K/Retina, PS4, Mac or controller hardware tests. The join fixture
+uses one client and a local pending-login socket, not independent remote
+multiplayer clients. FoamFix from the supplied log was not part of this runtime
+matrix; its separate parallel model-baking exception remains outside these
+checks. Full PS4 1.55 seed parity remains unverified.
+
+## Earlier release validation
+
 # Legacy Console 1.12.0 validation
 
 **264 automated tests pass** on Java 8 and Forge 13.20.1.2588. New coverage

@@ -59,6 +59,7 @@ public final class ClientProxy extends CommonProxy {
   @Override
   public void init() {
     MinecraftForge.EVENT_BUS.register(this);
+    MinecraftForge.EVENT_BUS.register(new dev.legacyconsole.client.loading.ConsoleLoading.Events());
     MinecraftForge.EVENT_BUS.register(audio);
     MinecraftForge.EVENT_BUS.register(new Ps4ItemTooltips());
     ConsoleAudio.installCodec();

@@ -19,6 +19,7 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean soundManager = transformedName.equals("net.minecraft.client.audio.SoundManager");
     boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
     boolean playerList = transformedName.equals("net.minecraft.server.management.PlayerList");
+    boolean loadingRenderer = transformedName.equals("net.minecraft.client.LoadingScreenRenderer");
     boolean itemMap = transformedName.equals("net.minecraft.item.ItemMap");
     boolean emptyMap = transformedName.equals("net.minecraft.item.ItemEmptyMap");
     boolean worldRender = transformedName.equals("net.minecraft.client.renderer.RenderGlobal");
@@ -42,6 +43,7 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         && !soundManager
         && !soundHandler
         && !playerList
+        && !loadingRenderer
         && !itemMap
         && !emptyMap
         && !worldRender
@@ -59,6 +61,78 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     new ClassReader(bytes).accept(node, 0);
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
+      if (loadingRenderer && matches(method, "setLoadingProgress", "func_73718_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode invoke = (MethodInsnNode) insn;
+            if (invoke.owner.equals("net/minecraftforge/fml/client/FMLClientHandler")
+                && invoke.name.equals("handleLoadingScreen")) {
+              InsnList state = new InsnList();
+              state.add(new VarInsnNode(ALOAD, 0));
+              state.add(new VarInsnNode(ILOAD, 1));
+              method.instructions.insertBefore(invoke, state);
+              invoke.setOpcode(INVOKESTATIC);
+              invoke.owner = "dev/legacyconsole/client/loading/ConsoleLoading";
+              invoke.name = "loadingFrame";
+              invoke.desc =
+                  "(Lnet/minecraftforge/fml/client/FMLClientHandler;Lnet/minecraft/client/gui/ScaledResolution;Lnet/minecraft/client/LoadingScreenRenderer;I)Z";
+              changed = true;
+            } else if (invoke.owner.equals("net/optifine/reflect/Reflector")
+                && invoke.name.equals("callBoolean")
+                && invoke.desc.equals(
+                    "(Ljava/lang/Object;Lnet/optifine/reflect/ReflectorMethod;[Ljava/lang/Object;)Z")
+                && loadingHandlerOperand(invoke)) {
+              InsnList state = new InsnList();
+              state.add(new VarInsnNode(ALOAD, 0));
+              state.add(new VarInsnNode(ILOAD, 1));
+              state.add(
+                  new MethodInsnNode(
+                      INVOKESTATIC,
+                      "dev/legacyconsole/client/loading/ConsoleLoading",
+                      "optifineFrame",
+                      "(ZLnet/minecraft/client/LoadingScreenRenderer;I)Z",
+                      false));
+              method.instructions.insert(invoke, state);
+              changed = true;
+            }
+          }
+      }
+      if (minecraft
+          && matches(method, "loadWorld", "func_71353_a")
+          && method.desc.equals(
+              "(Lnet/minecraft/client/multiplayer/WorldClient;Ljava/lang/String;)V")) {
+        InsnList marker = new InsnList();
+        marker.add(new VarInsnNode(ALOAD, 1));
+        marker.add(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/client/loading/ConsoleLoading",
+                "worldChanging",
+                "(Lnet/minecraft/client/multiplayer/WorldClient;)V",
+                false));
+        method.instructions.insert(marker);
+        changed = true;
+      }
+      if (minecraft && matches(method, "refreshResources", "func_110436_a")) {
+        method.instructions.insert(
+            new MethodInsnNode(
+                INVOKESTATIC,
+                "dev/legacyconsole/client/loading/ConsoleLoading",
+                "beginRefresh",
+                "()V",
+                false));
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == RETURN)
+            method.instructions.insertBefore(
+                insn,
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/client/loading/ConsoleLoading",
+                    "endRefresh",
+                    "()V",
+                    false));
+        changed = true;
+      }
       if (playerList && matches(method, "updateTimeAndWeatherForPlayer", "func_72354_b")) {
         for (AbstractInsnNode insn : method.instructions.toArray())
           if (insn instanceof MethodInsnNode) {
@@ -515,6 +589,18 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         };
     node.accept(writer);
     return writer.toByteArray();
+  }
+
+  private static boolean loadingHandlerOperand(AbstractInsnNode invoke) {
+    AbstractInsnNode previous = invoke.getPrevious();
+    for (int i = 0; previous != null && i < 10; i++, previous = previous.getPrevious()) {
+      if (previous instanceof FieldInsnNode) {
+        FieldInsnNode field = (FieldInsnNode) previous;
+        return field.owner.equals("net/optifine/reflect/Reflector")
+            && field.name.equals("FMLClientHandler_handleLoadingScreen");
+      }
+    }
+    return false;
   }
 
   private static boolean matches(MethodNode method, String mcp, String srg) {

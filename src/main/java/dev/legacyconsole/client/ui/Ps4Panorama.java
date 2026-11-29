@@ -43,12 +43,20 @@ public final class Ps4Panorama {
   }
 
   public static void render(int width, int height) {
-    render(width, height, (System.nanoTime() - START) / 1_000_000_000.0, false);
+    Minecraft mc = Minecraft.getMinecraft();
+    boolean night =
+        mc.world != null && night(mc.world.provider.getDimension(), mc.world.getWorldTime());
+    render(width, height, (System.nanoTime() - START) / 1_000_000_000.0, night);
+  }
+
+  static boolean night(int dimension, long time) {
+    return dimension == 0 && Math.floorMod(time, 24000L) > 14000L;
   }
 
   static void render(int width, int height, double seconds, boolean night) {
     float scale = Math.max(width / 1920f, height / 1080f), x = (width - 1920 * scale) / 2;
     Image image = DATA.images.get(night ? "night" : "day");
+    GlStateManager.disableLighting();
     GlStateManager.disableDepth();
     GlStateManager.enableTexture2D();
     GlStateManager.disableBlend();

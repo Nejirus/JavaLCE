@@ -28,6 +28,10 @@ public final class ConsoleStartup {
 
   private ConsoleStartup() {}
 
+  public static boolean complete() {
+    return finished;
+  }
+
   public static boolean active() {
     return started != 0 && !finished;
   }
@@ -120,6 +124,10 @@ public final class ConsoleStartup {
   }
 
   public static void progressTick() {
+    if (finished) {
+      ConsoleLoading.reloadProgress();
+      return;
+    }
     dev.legacyconsole.client.ConsoleAudio.startupTick();
     if (!fallback || finished || Thread.currentThread() != fallbackThread || !Display.isCreated())
       return;

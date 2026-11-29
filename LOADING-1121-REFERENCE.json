@@ -1,0 +1,124 @@
+{
+  "release": "1.12.1",
+  "minecraft": "1.11.2",
+  "source_build": "1.17.1",
+  "source_repository": "https://github.com/Nejirus/JavaLCE",
+  "source_revision": "a122d5d0a9014db8739b7e6fd080847d217dc936",
+  "files": [
+    {
+      "path": "src/main/java/dev/legacyconsole/client/loading/ConsoleLoading.java",
+      "source_sha256": "bc62f1d861417ef092e4dda57f9cb5e7d36b0484071b184b9fa44300e679ae83",
+      "destination_sha256": "125eeeafae6f481e09b05dfe5d8a33d0db4bede1f7a53678003f316b0961b3a1",
+      "kind": "Java 8 / Minecraft 1.11.2 adapter"
+    },
+    {
+      "path": "src/main/java/dev/legacyconsole/client/loading/LceLoadingLayout.java",
+      "source_sha256": "de42ed7500f51d2e4727df00cf1d317a48f8bf6bb421c99be68b6307445c33e2",
+      "destination_sha256": "5a8e43b8b42aea030d8b8fd9a6558e4d449a64e5957162f74d0dd82fc1f59942",
+      "kind": "Java 8 / Minecraft 1.11.2 adapter"
+    },
+    {
+      "path": "src/main/java/dev/legacyconsole/client/loading/LceLoadingTips.java",
+      "source_sha256": "6e607cfec382a22b63e5cf42d8d1ce83317a4f025d5e7085f0cf31bda3e55463",
+      "destination_sha256": "187380fd3ffeefd2a135598f5d1d115d81a812e9a41a97246a8643bfd0e281fd",
+      "kind": "Java 8 / Minecraft 1.11.2 adapter"
+    },
+    {
+      "path": "src/main/java/dev/legacyconsole/client/loading/LceConnectionTimer.java",
+      "source_sha256": "7965d38ef99c98ce2b94cc455e249e1e1381367fc7b172be9e1decfcc57ed576",
+      "destination_sha256": "c249fa3541ce7d4452a3dfef627fb0bcb9014df7d56ca63229cb4210bc193a9b",
+      "kind": "Java 8 / Minecraft 1.11.2 adapter"
+    },
+    {
+      "path": "src/main/java/dev/legacyconsole/client/ui/ConsoleLoadingView.java",
+      "source_sha256": "2706d76a4494c144f0f78ac9c898dcaea02d8e29d2aff933c0a1fa14c2a4b4ff",
+      "destination_sha256": "82a2301f934ce3f5482d2ded23621a2bee28282f52d6eb6171e821f88c710d8e",
+      "kind": "Java 8 / Minecraft 1.11.2 adapter"
+    },
+    {
+      "path": "src/main/java/dev/legacyconsole/client/ui/LceViewport.java",
+      "source_sha256": "b49e820d4b6932a009aed07e9462b06357322b7a8d475d40a92e5100b1e7137c",
+      "destination_sha256": "e9d12fc4e67ab8eb6cb2b434e3ea443daf501fff274587456b19e149374d9593",
+      "kind": "Java 8 / Minecraft 1.11.2 adapter"
+    },
+    {
+      "path": "src/main/resources/assets/legacyconsole/connecting_timer.json",
+      "source_sha256": "e3cbbd19b293923bc5ef5f0819f86fa867a290a2dd0facaf92fa84f052a2ca55",
+      "destination_sha256": "e3cbbd19b293923bc5ef5f0819f86fa867a290a2dd0facaf92fa84f052a2ca55",
+      "kind": "verbatim"
+    },
+    {
+      "path": "src/main/resources/assets/legacyconsole/startup_tips.txt",
+      "source_sha256": "224b3d9fe23fc66c3176d820652c69c036c551a2a8f0db6e849014eee61afe5e",
+      "destination_sha256": "224b3d9fe23fc66c3176d820652c69c036c551a2a8f0db6e849014eee61afe5e",
+      "kind": "verbatim"
+    },
+    {
+      "path": "src/main/resources/assets/legacyconsole/textures/startup/progress_background.png",
+      "source_sha256": "4b702f14ea9352be448367ee407771b0c9771e8cac220cfe4e5b911ccbdd8a70",
+      "destination_sha256": "4b702f14ea9352be448367ee407771b0c9771e8cac220cfe4e5b911ccbdd8a70",
+      "kind": "verbatim"
+    },
+    {
+      "path": "src/main/resources/assets/legacyconsole/textures/startup/progress_fill.png",
+      "source_sha256": "6567fcaf2e2566083239e1a601f043162d27f005f4d186d7a39269276024ec69",
+      "destination_sha256": "6567fcaf2e2566083239e1a601f043162d27f005f4d186d7a39269276024ec69",
+      "kind": "verbatim"
+    },
+    {
+      "path": "src/main/resources/assets/legacyconsole/textures/startup/tip_panel.png",
+      "source_sha256": "c61433850d50353411ed12e30dd6f550fb6da108b082fd8bbeb3c8508c3d8c73",
+      "destination_sha256": "c61433850d50353411ed12e30dd6f550fb6da108b082fd8bbeb3c8508c3d8c73",
+      "kind": "verbatim"
+    },
+    {
+      "path": "src/main/resources/assets/legacyconsole/textures/startup/tip_panel.png.mcmeta",
+      "source_sha256": "b66cb30a77b9fca8657180192e9f41db8e426157cc2c2ee91c0745c415980619",
+      "destination_sha256": "b66cb30a77b9fca8657180192e9f41db8e426157cc2c2ee91c0745c415980619",
+      "kind": "verbatim"
+    }
+  ],
+  "panorama": "Existing mcps4155 PS4 day/night assets and timeline from PS4-FEATURES-1110-REFERENCE.json; shared across title, main-menu Help & Options/settings, create, play/join/load and loading views. Pause retains the live game with the original dark overlay.",
+  "loading": {
+    "canvas": [
+      1280,
+      720
+    ],
+    "bar": [
+      320,
+      390,
+      640,
+      20
+    ],
+    "fill": [
+      322,
+      392,
+      636,
+      16
+    ],
+    "tips": [
+      240,
+      510,
+      800,
+      110
+    ],
+    "tip_interval_ms": 7000,
+    "connection_frames": 80,
+    "connection_fps": 30
+  },
+  "adapters": [
+    "Java 17 records converted to Java 8 value classes; native 1.11.2 rendering, fonts, progress callbacks and completion remain in use.",
+    "The Forge progress renderer retains its framebuffer, display swap, original 100ms throttle and exception handler. OptiFine G5's Reflector call retains its original result and branch.",
+    "Native GuiConnecting cancellation is called for the footer, Escape and controller Back. Connection/network ownership remains with Minecraft.",
+    "Resource-reload progress comes from Forge's outer ProgressBar; rendering is restricted to the client thread and restores upload texture, framebuffer and projection.",
+    "Early startup retains the existing 4J hold; in-game loading screens activate only after startup completes.",
+    "The 1.11.2 integrated-server loop sends an indeterminate -1 to its loading renderer. During spawn preparation the bar instead reads the native public currentTask/percentDone fields; no time-based progress is fabricated."
+  ],
+  "worldgen_fix": {
+    "packed_crash_value": 131329,
+    "ps4_block_id": 257,
+    "native_1_11_2_block_id": 86,
+    "metadata": "Facing preserved through native pumpkin state decoder",
+    "scope": "Registry compatibility correction; no claimed change to PS4 seed parity."
+  }
+}

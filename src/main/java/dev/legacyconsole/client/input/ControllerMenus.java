@@ -128,6 +128,8 @@ public final class ControllerMenus {
       if (!(button == PadState.CROSS && ControllerCursor.pointerMode())
           && screen instanceof ControllerScreen
           && ((ControllerScreen) screen).controllerButton(button)) continue;
+      if ((button == PadState.CIRCLE || button == PadState.OPTIONS)
+          && dev.legacyconsole.client.loading.ConsoleLoading.cancelConnection()) continue;
       if (button == PadState.CIRCLE || button == PadState.OPTIONS) {
         ConsoleAudio.play("back");
         invoke(KEY, screen, '\0', Keyboard.KEY_ESCAPE);

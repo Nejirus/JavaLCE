@@ -305,42 +305,8 @@ public final class ConsoleTheme extends Gui {
     tess.draw();
   }
 
-  private static final long PANORAMA_START = Minecraft.getSystemTime();
-
   public static void background(int width, int height) {
-    Minecraft mc = Minecraft.getMinecraft();
-    // UIComponent_Panorama::tick: Nether/menus use day; Overworld after 14000 uses night.
-    boolean night =
-        mc.world != null
-            && mc.world.provider.getDimension() == 0
-            && Math.floorMod(mc.world.getWorldTime(), 24000L) > 14000L;
-    Sprite s =
-        SPRITES.computeIfAbsent(night ? "lce/panorama_night" : "lce/panorama_day", Sprite::new);
-    GlStateManager.disableLighting();
-    GlStateManager.disableDepth();
-    GlStateManager.color(1, 1, 1, 1);
-    GlStateManager.enableTexture2D();
-    Minecraft.getMinecraft().getTextureManager().bindTexture(s.location);
-    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10242, 10497);
-    // Repeat the panorama horizontally, but do not blend the opposite vertical edge.
-    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10243, 33071);
-    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10241, 9729);
-    org.lwjgl.opengl.GL11.glTexParameteri(3553, 10240, 9729);
-    // skin.swf: 4100-frame cycle, 30 fps, each 820x144 bitmap scaled 5x,
-    // moving left one 720p pixel per frame (six source pixels per second).
-    float scroll = (float) (((Minecraft.getSystemTime() - PANORAMA_START) * .006) % s.width);
-    quad(
-        0,
-        0,
-        width,
-        height,
-        scroll,
-        0,
-        width * s.height / (float) height,
-        s.height,
-        s.width,
-        s.height);
-    drawRect(0, 0, width, height, 0x3f000000);
+    Ps4Panorama.render(width, height);
   }
 
   public static void progress(
