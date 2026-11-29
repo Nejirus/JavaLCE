@@ -1,0 +1,61 @@
+{
+  "release": "1.13.1",
+  "minecraft": "1.11.2",
+  "java": 8,
+  "source_repository": "https://github.com/Nejirus/JavaLCE",
+  "source_revision": "a122d5d0a9014db8739b7e6fd080847d217dc936",
+  "source_build": "Minecraft 1.17.1",
+  "files": [
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ui/LceChatBackground.java",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/LceChatBackground.java",
+      "source_sha256": "98188748f01d8726d9aefa667890069349049ff4c5b749ca9e7317f68d7a1df2",
+      "destination_sha256": "2de062741cb8d5cbb7058a9b4a437153033abac3c494ebac57b6a8633d84c691"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/mixin/ChatComponentMixin.java",
+      "destination": "src/main/java/dev/legacyconsole/client/ui/ConsoleChat.java",
+      "source_sha256": "abc4e62744c6d65b3d7d71a865b7855a79e15d2ba7807f95911c9a0ed4e0df50",
+      "destination_sha256": "e81ad8567bc1245910fc38bba8cf64c243ea08c3d131819742d0b26b3c0b9332"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/world/LceSleepAnnouncements.java",
+      "destination": "src/main/java/dev/legacyconsole/world/LceSleepAnnouncements.java",
+      "source_sha256": "f7c14e0ed2abcd66b7da2aa35202021cd67d14b3514aedc819f14462b50638ba",
+      "destination_sha256": "8b330e53a81fd68b978984c1b86b2a968dca37b55afb09842190a9324c61983e"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/mixin/SleepAnnouncementsMixin.java",
+      "destination": "src/main/java/dev/legacyconsole/bootstrap/ConsoleTransformer.java",
+      "source_sha256": "e862c15313f0ff14e39ac322ae13c38c6d55fb28668f913b7ab14dd3812d7285",
+      "destination_sha256": "a99b3a59f0ff9e6072ced804bbf99716ef52fda80b79f789940d7c98e02339c7"
+    },
+    {
+      "source": "src/main/resources/assets/legacyconsole/sleep_messages.json",
+      "destination": "src/main/resources/assets/legacyconsole/sleep_messages.json",
+      "source_sha256": "868be1910c7247b5b50819533e333ea4b1feff79fb763cebc422ee5ff23d0677",
+      "destination_sha256": "868be1910c7247b5b50819533e333ea4b1feff79fb763cebc422ee5ff23d0677"
+    },
+    {
+      "source": "src/main/java/dev/legacyconsole/client/ConsoleDisplayGamma.java",
+      "destination": "src/main/java/dev/legacyconsole/client/ConsoleDisplayGamma.java",
+      "source_sha256": "944b6dfbc058befc7612a7279b409dbf53d5a9c4e39d74436600a74990c07f3f",
+      "destination_sha256": "1137bd65ac03a04a469436c029ebd8914b710046525761ca892dd93954cf6920"
+    }
+  ],
+  "adaptations": [
+    "Java 17 record/collection syntax translated to Java 8; chat pose inversion reads the fixed-function modelview matrix instead of PoseStack. Source span rounding and RGB 51 are unchanged; native opacity, fade, wrapping and rich text remain.",
+    "1.11 has no announceSleepStatus method or sleeping-percentage rule. The source announcement update runs after native WorldServer sleeping-flag updates; native all-player night skipping is not replaced. Surface-world eligibility and unpublished integrated-server suppression are preserved via the side proxy.",
+    "EntityPlayerMP.sendMessage is the 1.11 chat-packet equivalent of ServerPlayer.displayClientMessage(...,false). Display names use unformatted text as in the source string conversion.",
+    "Native LoadingScreenRenderer performs its own framebuffer blit/window swap outside RenderTick.END. Its final raw loading image now receives the existing gamma curve immediately before that swap. GUI loading allows the same curve before shader delegation; world shader double-curve protection remains.",
+    "The native NetHandlerPlayClient passenger-packet keyboard hint alone is filtered for AbstractHorse mounts when consoleHud is enabled. The PS4 riding glyphs and all other overlay call sites are retained.",
+    "The progress fill is preloaded before Forge clears resource-pack domains, avoiding an initial missing-texture cache entry during resource reload."
+  ],
+  "scope": "The requested multiplayer sleep announcements are ported. The existing sleep controls/UI are retained; no new failed-sleep message translation is introduced.",
+  "native_adapter_sha256": {
+    "src/main/java/dev/legacyconsole/client/loading/ConsoleLoading.java": "eaf3bbd979fb1cc0e79f7ad875b59f375a23adba45a95d6faa46ef97799f1e67",
+    "src/main/java/dev/legacyconsole/client/ConsoleMountHints.java": "7e4edb010640ccc26cd197a7acb237dcd2e7db61db1b91680847f21a7166b08d",
+    "src/main/java/dev/legacyconsole/CommonProxy.java": "b7e1e2bbc62f81949bf50a0f14bf76566721ed85868af450f329b1130db50843",
+    "src/main/java/dev/legacyconsole/client/ClientProxy.java": "88003ffe10fb00a61f5b12dcfd2b98dd6bf4c904ee90ee0ded83278eaedbd786"
+  }
+}

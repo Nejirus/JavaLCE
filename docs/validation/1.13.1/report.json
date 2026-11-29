@@ -1,0 +1,298 @@
+{
+  "status": "passed",
+  "mod_version": "1.13.1",
+  "forge": "13.20.1.2588",
+  "optifine": "1.11.2 HD U G5",
+  "checks": {
+    "actual_entering_frames_matched": 29,
+    "horse_donkey_mule_mount_hints_hidden": true,
+    "unrelated_overlay_preserved": true,
+    "native_self_other_and_spectator_announcements": true,
+    "unchanged_sleepers_do_not_repeat": true,
+    "guest_self_and_host_named_messages": true,
+    "all_asleep_silent_and_native_flag_retained": true
+  },
+  "gamma_cases": [
+    {
+      "path": "native-without-world",
+      "gamma": 0,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "native-without-world",
+      "gamma": 50,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "native-without-world",
+      "gamma": 100,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "gui-with-world-before-shader-delegation",
+      "gamma": 0,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "native-with-world-before-shader-delegation",
+      "gamma": 0,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "gui-with-world-before-shader-delegation",
+      "gamma": 50,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "native-with-world-before-shader-delegation",
+      "gamma": 50,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "gui-with-world-before-shader-delegation",
+      "gamma": 100,
+      "mismatched_bytes": 0
+    },
+    {
+      "path": "native-with-world-before-shader-delegation",
+      "gamma": 100,
+      "mismatched_bytes": 0
+    }
+  ],
+  "chat_cases": [
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        1920,
+        1080
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        2560,
+        1440
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        3840,
+        2160
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        1440,
+        1080
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 1.0
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "chat_scale": 1.0,
+      "chat_width": 0.5
+    },
+    {
+      "framebuffer": [
+        3024,
+        1964
+      ],
+      "chat_scale": 0.5,
+      "chat_width": 0.5
+    }
+  ],
+  "host_messages": [
+    "You are sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time.",
+    "QA_Guest is sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time.",
+    "You are sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time."
+  ],
+  "guest_messages": [
+    "LegacyQA is sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time.",
+    "You are sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time.",
+    "LegacyQA is sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time."
+  ],
+  "spectator_messages": [
+    "LegacyQA is sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time.",
+    "QA_Guest is sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time.",
+    "LegacyQA is sleeping in a bed. To skip to dawn, all players need to sleep in beds at the same time."
+  ],
+  "captures": [
+    "menu-gamma-0",
+    "native-gamma-0",
+    "menu-gamma-50",
+    "native-gamma-50",
+    "menu-gamma-100",
+    "native-gamma-100",
+    "gui-loading-gamma-0",
+    "native-world-gamma-0",
+    "gui-loading-gamma-50",
+    "native-world-gamma-50",
+    "gui-loading-gamma-100",
+    "native-world-gamma-100"
+  ],
+  "limits": "Software GL; one native client and two server-side player identities with captured native chat packets, not independent remote clients. Private panorama clock is fixed for pixel comparison; production rendering and gamma run unchanged. Chat-edge checks repeat a captured native message to hold normal opacity and use a flat underlay before the real chat render; no physical display/controller testing.",
+  "production_jar_sha256": "c45e12f6376a2a42c188741f99087990742cf554b23b503dc576049965476638",
+  "automated_tests": 311,
+  "automated_failures": 0,
+  "java": "Temurin 8u514",
+  "renderer": "Mesa software OpenGL",
+  "retained_captures": [
+    "menu-gamma-50",
+    "native-gamma-50",
+    "gui-loading-gamma-50",
+    "native-world-gamma-50",
+    "sleep-world-messages"
+  ]
+}

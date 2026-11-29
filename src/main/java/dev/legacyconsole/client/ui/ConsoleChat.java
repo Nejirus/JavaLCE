@@ -1,6 +1,7 @@
 package dev.legacyconsole.client.ui;
 
 import dev.legacyconsole.client.ClientConfig;
+import java.nio.FloatBuffer;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
@@ -8,12 +9,15 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.text.*;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.opengl.GL11;
 
 /**
  * UIComponent_Chat's ten lines and Gui::getOpacity, retaining Java's history and rich components.
  */
 public final class ConsoleChat extends GuiNewChat {
   private final Minecraft game;
+  private final FloatBuffer pose = BufferUtils.createFloatBuffer(16);
 
   public ConsoleChat(Minecraft mc, GuiNewChat previous) {
     super(mc);
@@ -79,12 +83,16 @@ public final class ConsoleChat extends GuiNewChat {
       super.drawChat(tick);
       return;
     }
-    if (game.gameSettings.chatVisibility == EntityPlayer.EnumChatVisibility.HIDDEN
-        || game.currentScreen != null && !getChatOpen()) return;
+    if (game.gameSettings.chatVisibility == EntityPlayer.EnumChatVisibility.HIDDEN) return;
     List<ChatLine> lines = lines();
     int offset = scroll(), width = (int) (getChatWidth() / getChatScale());
     GlStateManager.pushMatrix();
     GlStateManager.scale(getChatScale(), getChatScale(), 1);
+    pose.clear();
+    GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, pose);
+    LceChatBackground.Span background =
+        LceChatBackground.span(
+            new ScaledResolution(game).getScaledWidth(), pose.get(12), pose.get(0));
     for (int i = 0; i < getLineCount() && i + offset < lines.size(); i++) {
       ChatLine line = lines.get(i + offset);
       double fade = Math.max(0, Math.min(1, (1 - (tick - line.getUpdatedCounter()) / 200.0) * 10));
@@ -95,7 +103,12 @@ public final class ConsoleChat extends GuiNewChat {
                   * (game.gameSettings.chatOpacity * .9f + .1f));
       if (alpha <= 3) continue;
       int y = -i * 10;
-      drawRect(-4, y - 10, width + 4, y, (alpha / 2 << 24) | 0x323232);
+      drawRect(
+          background.left(),
+          y - 10,
+          background.right(),
+          y,
+          LceChatBackground.color(alpha / 2 << 24));
       GlStateManager.enableBlend();
       game.fontRendererObj.drawStringWithShadow(
           line.getChatComponent().getFormattedText(), 0, y - 9, (alpha << 24) | 0xFFFFFF);

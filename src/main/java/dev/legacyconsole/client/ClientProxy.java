@@ -26,6 +26,13 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.lwjgl.input.Keyboard;
 
 public final class ClientProxy extends CommonProxy {
+  @Override
+  public boolean isPublished(net.minecraft.server.MinecraftServer server) {
+    return server.isDedicatedServer()
+        || server instanceof net.minecraft.server.integrated.IntegratedServer
+            && ((net.minecraft.server.integrated.IntegratedServer) server).getPublic();
+  }
+
   private final KeyBinding crafting =
       new KeyBinding("key.legacyconsole.crafting", Keyboard.KEY_C, "key.categories.legacyconsole");
   private final KeyBinding settings =

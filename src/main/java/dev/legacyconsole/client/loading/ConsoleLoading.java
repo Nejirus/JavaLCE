@@ -88,6 +88,17 @@ public final class ConsoleLoading {
     if (canvas != null) canvas.close();
   }
 
+  /** GUI loading frames also contain raw UI even while a world/shader pack is changing. */
+  public static boolean isLoadingScreen() {
+    return ready() && screenState(Minecraft.getMinecraft().currentScreen) != null;
+  }
+
+  /** Native LoadingScreenRenderer owns its own window swap, outside the normal render event. */
+  public static void presentFrame() {
+    if (!canvases.empty() && canvases.peek() != null)
+      dev.legacyconsole.client.ConsoleDisplayGamma.presentLoading();
+  }
+
   private static long lastReloadFrame;
 
   private static boolean ready() {
@@ -182,6 +193,17 @@ public final class ConsoleLoading {
     reloading = true;
     lastReloadFrame = Minecraft.getSystemTime();
     Minecraft mc = Minecraft.getMinecraft();
+    // Forge pumps progress while resource-pack domains are temporarily cleared. Keep the
+    // fill texture available before its first nonzero progress draw during that window.
+    int active = GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);
+    GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+    int texture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+    mc.getTextureManager()
+        .bindTexture(
+            new net.minecraft.util.ResourceLocation(
+                "legacyconsole", "textures/startup/progress_fill.png"));
+    GlStateManager.bindTexture(texture);
+    GlStateManager.setActiveTexture(active);
     if (mc.loadingScreen != null) mc.loadingScreen.displayLoadingString("Please wait");
   }
 

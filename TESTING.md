@@ -1,3 +1,46 @@
+# Legacy Console 1.13.1 validation
+
+**311 automated tests pass** on Java 8 and Forge 13.20.1.2588. New checks port
+the 1.17.1 full-width chat-strip math and sleep-announcement rules/strings.
+Native bytecode checks verify that the mount-hint redirect is confined to the
+passenger packet, sleeping flags still update before announcements, and the
+native loader corrects its final image immediately before its window swap.
+Existing HUD, controller, menu, loading and world tests remain in the suite.
+
+The focused production-client fixture uses Forge 13.20.1.2588, OptiFine G5 and
+the supplied LCE Look 1.1.3. Its final-presentation probe reproduces the gamma
+mismatch in the published 1.13.0 JAR. In 1.13.1 it compares normal menus with
+native loading at gamma 0, 50 and 100, then native and GUI loading while a
+world exists but shader delegation is pending. It also samples actual
+entering-level window presentations. This extends 1.13.0's raw-canvas color
+test to include the display-gamma pass and actual window-swap boundary.
+
+Native passenger packets test horse, donkey and mule hint suppression while
+unrelated overlays remain intact. Native bed entry, wake requests and world
+sleeping-flag updates exercise the exact self/other-player messages, spectators,
+duplicate suppression and silent all-asleep transitions without replacing the
+native sleeping flag. Message strips are checked at both framebuffer edges
+across six resolutions, two chat scales and two chat widths with the sleeping
+screen open. The report records measured comparisons and packet contents.
+
+Source hashes/adaptations are in `MESSAGE-PRESENTATION-1131-REFERENCE.json`;
+final results, original captures and production-JAR hashes are in
+`docs/validation/1.13.1`. The optional private fixture is in
+`tools/integration/presentation-qa` and is excluded from the production JAR.
+Its panorama clock/day selection is fixed for reproducible pixel comparisons,
+and it stages the pending-delegation state explicitly. Chat-edge measurements
+repeat a captured server message to keep its normal opacity and use a flat
+underlay before the real chat render. A final fresh native bed entry supplies
+the actual-world capture. Large framebuffers are read
+from Minecraft's FBO rather than the smaller desktop window.
+
+These are software OpenGL tests with one actual client and two server-side
+player identities whose native chat packets are captured. They do not verify
+independent remote clients or physical PS4, controller, 4K or Retina hardware.
+The earlier 1.13.0 HUD/riding and 1.12.1 world/loading checks remain below.
+
+## Earlier release validation
+
 # Legacy Console 1.13.0 validation
 
 **302 automated tests pass** on Java 8 and Forge 13.20.1.2588. New coverage

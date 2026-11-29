@@ -1,0 +1,11 @@
+{
+  "mod_version": "1.13.0",
+  "jar_sha256": "65c78f0e98c45cb5efe9ba4b0d6e1ad9f917cafdcf8ccd82639fbfb4c3080e98",
+  "failure": "Native loading presentation bypassed display gamma",
+  "note": "The original fixture inlined its compile-time VERSION in the directory name; the tested production JAR was 1.13.0. The final fixture reads VERSION reflectively.",
+  "status": "expected regression reproduced",
+  "gamma": 0,
+  "comparison": "Normal-menu versus native-loading panorama pixels immediately before the window swap",
+  "mismatched_channel_bytes": 12288,
+  "sampled_rgb_bytes": 12288
+}

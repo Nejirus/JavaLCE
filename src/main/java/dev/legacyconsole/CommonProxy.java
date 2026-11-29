@@ -12,6 +12,11 @@ public class CommonProxy implements IGuiHandler {
 
   public void init() {}
 
+  /** The physical client supplies its integrated-server publication state. */
+  public boolean isPublished(net.minecraft.server.MinecraftServer server) {
+    return server.isDedicatedServer();
+  }
+
   public void receiveHostState(net.minecraft.nbt.NBTTagCompound data) {}
 
   public void receivePlayerColorState(net.minecraft.nbt.NBTTagCompound data) {}

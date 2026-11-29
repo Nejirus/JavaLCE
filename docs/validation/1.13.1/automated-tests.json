@@ -1,0 +1,7 @@
+{
+  "tests": 311,
+  "failures": 0,
+  "suites": 80,
+  "build_log": "port1131-build2.log",
+  "production_jar_sha256": "c45e12f6376a2a42c188741f99087990742cf554b23b503dc576049965476638"
+}

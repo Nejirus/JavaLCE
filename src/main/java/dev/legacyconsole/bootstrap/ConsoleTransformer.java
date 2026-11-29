@@ -20,6 +20,9 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
     boolean playerList = transformedName.equals("net.minecraft.server.management.PlayerList");
     boolean loadingRenderer = transformedName.equals("net.minecraft.client.LoadingScreenRenderer");
+    boolean clientNetwork =
+        transformedName.equals("net.minecraft.client.network.NetHandlerPlayClient");
+    boolean worldServer = transformedName.equals("net.minecraft.world.WorldServer");
     boolean itemMap = transformedName.equals("net.minecraft.item.ItemMap");
     boolean emptyMap = transformedName.equals("net.minecraft.item.ItemEmptyMap");
     boolean worldRender = transformedName.equals("net.minecraft.client.renderer.RenderGlobal");
@@ -44,6 +47,8 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         && !soundHandler
         && !playerList
         && !loadingRenderer
+        && !clientNetwork
+        && !worldServer
         && !itemMap
         && !emptyMap
         && !worldRender
@@ -95,7 +100,21 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         for (AbstractInsnNode insn : method.instructions.toArray())
           if (insn instanceof MethodInsnNode) {
             MethodInsnNode invoke = (MethodInsnNode) insn;
-            if (invoke.owner.equals("net/minecraftforge/fml/client/FMLClientHandler")
+            if (invoke.owner.equals("net/minecraft/client/Minecraft")
+                && (invoke.name.equals("updateDisplay") || invoke.name.equals("func_175601_h"))
+                && invoke.desc.equals("()V")) {
+              // The native loader swaps outside RenderTick.END. Correct its final window image
+              // after the loading framebuffer blit, before that swap, exactly once.
+              method.instructions.insertBefore(
+                  invoke,
+                  new MethodInsnNode(
+                      INVOKESTATIC,
+                      "dev/legacyconsole/client/loading/ConsoleLoading",
+                      "presentFrame",
+                      "()V",
+                      false));
+              changed = true;
+            } else if (invoke.owner.equals("net/minecraftforge/fml/client/FMLClientHandler")
                 && invoke.name.equals("handleLoadingScreen")) {
               InsnList state = new InsnList();
               state.add(new VarInsnNode(ALOAD, 0));
@@ -125,6 +144,37 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
               method.instructions.insert(invoke, state);
               changed = true;
             }
+          }
+      }
+      if (clientNetwork && matches(method, "handleSetPassengers", "func_184328_a")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode) {
+            MethodInsnNode call = (MethodInsnNode) insn;
+            if (call.owner.equals("net/minecraft/client/gui/GuiIngame")
+                && (call.name.equals("setOverlayMessage") || call.name.equals("func_110326_a"))
+                && call.desc.equals("(Ljava/lang/String;Z)V")) {
+              call.setOpcode(INVOKESTATIC);
+              call.owner = "dev/legacyconsole/client/ConsoleMountHints";
+              call.name = "overlay";
+              call.desc = "(Lnet/minecraft/client/gui/GuiIngame;Ljava/lang/String;Z)V";
+              changed = true;
+            }
+          }
+      }
+      if (worldServer && matches(method, "updateAllPlayersSleepingFlag", "func_72854_c")) {
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == RETURN) {
+            InsnList announcement = new InsnList();
+            announcement.add(new VarInsnNode(ALOAD, 0));
+            announcement.add(
+                new MethodInsnNode(
+                    INVOKESTATIC,
+                    "dev/legacyconsole/world/LceSleepAnnouncements",
+                    "update",
+                    "(Lnet/minecraft/world/WorldServer;)V",
+                    false));
+            method.instructions.insertBefore(insn, announcement);
+            changed = true;
           }
       }
       if (minecraft

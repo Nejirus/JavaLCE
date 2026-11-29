@@ -76,7 +76,7 @@ public class LoadingHooksTest {
   @Test
   public void nativeProgressKeepsItsFramebufferSwapAndExceptionHandler() throws Exception {
     ClassNode node = transformed("net.minecraft.client.LoadingScreenRenderer");
-    int hooks = 0, swaps = 0, handlers = 0;
+    int hooks = 0, swaps = 0, handlers = 0, presentations = 0;
     for (MethodNode method : node.methods) {
       if (!method.name.equals("setLoadingProgress") && !method.name.equals("func_73718_a"))
         continue;
@@ -90,12 +90,21 @@ public class LoadingHooksTest {
             hooks++;
           }
           if (call.owner.equals("net/minecraft/client/Minecraft")
-              && (call.name.equals("updateDisplay") || call.name.equals("func_175601_h"))) swaps++;
+              && (call.name.equals("updateDisplay") || call.name.equals("func_175601_h"))) {
+            swaps++;
+            assertTrue(call.getPrevious() instanceof MethodInsnNode);
+            MethodInsnNode presentation = (MethodInsnNode) call.getPrevious();
+            assertEquals(OWNER, presentation.owner);
+            assertEquals("presentFrame", presentation.name);
+            assertEquals("()V", presentation.desc);
+          }
+          if (call.owner.equals(OWNER) && call.name.equals("presentFrame")) presentations++;
         }
     }
     assertEquals(1, hooks);
     assertEquals(1, swaps);
     assertEquals(1, handlers);
+    assertEquals(1, presentations);
   }
 
   @Test
