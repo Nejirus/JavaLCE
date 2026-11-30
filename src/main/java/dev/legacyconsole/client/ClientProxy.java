@@ -14,6 +14,7 @@ import net.minecraft.client.gui.inventory.*;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.ITextComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.client.event.GuiOpenEvent;
@@ -76,13 +77,11 @@ public final class ClientProxy extends CommonProxy {
   }
 
   @SubscribeEvent(priority = EventPriority.LOWEST)
-  public void daytimeBedNotice(ClientChatReceivedEvent event) {
-    if (!LceHudMessages.isDaytimeBedNotice(event.getType(), event.getMessage())) return;
+  public void bedNotice(ClientChatReceivedEvent event) {
+    ITextComponent notice = LceHudMessages.bedNoticeInChat(event.getType(), event.getMessage());
+    if (notice == null) return;
 
-    Minecraft.getMinecraft()
-        .ingameGUI
-        .getChatGUI()
-        .printChatMessage(LceHudMessages.daytimeBedMessage());
+    Minecraft.getMinecraft().ingameGUI.getChatGUI().printChatMessage(notice);
     event.setCanceled(true);
   }
 

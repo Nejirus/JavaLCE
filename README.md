@@ -1,4 +1,4 @@
-# Legacy Console 1.13.2 — Minecraft 1.11.2
+# Legacy Console 1.13.3 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.13.2.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.13.3.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,13 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.13.3
+
+- When nearby monsters block sleep, the game's localized warning appears once
+  in chat with either HUD setting.
+- Use **Legacy Join Compatibility 1.3.8** with this release on dedicated servers
+  and LAN hosts. See [the add-on instructions](join-compat/README.md).
 
 ## What changed in 1.13.2
 

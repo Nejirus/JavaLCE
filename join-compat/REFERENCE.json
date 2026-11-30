@@ -1,6 +1,6 @@
 {
   "name": "Legacy Join Compatibility",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "minecraft": "1.11.2",
   "forge": "13.20.1.2588",
   "inspiration": {
@@ -33,7 +33,8 @@
     "1.9.4",
     "1.9.5",
     "1.9.6",
-    "1.13.2"
+    "1.13.2",
+    "1.13.3"
   ],
   "legacy_console_jars": {
     "1.6.15": "ad04e6aa89d4296598997e9500d0fefb719615a6083ba6a6f13564060e972fe9",

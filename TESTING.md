@@ -1,3 +1,14 @@
+# Legacy Console 1.13.3 validation
+
+Java 8 and Forge 13.20.1.2588 pass 314 mod tests and 22 add-on tests.
+On a dedicated server at night, a nearby zombie caused one localized bed
+warning in chat per interaction with either HUD setting. The existing action-bar
+message stayed in place. The daytime warning also went to chat. A vanilla 1.11.2
+connection and a matching Legacy Console 1.13.3 client joined with the 1.3.8
+add-on on the server and opened their respective crafting menus.
+
+## Earlier release validation
+
 # Legacy Console 1.13.2 validation
 
 Java 8 and Forge 13.20.1.2588 pass 313 main mod tests and 21 compatibility
