@@ -1,6 +1,7 @@
 package dev.legacyconsole.world;
 
 import dev.legacyconsole.LegacyConsole;
+import dev.legacyconsole.network.ConsoleConnections;
 import dev.legacyconsole.network.PlayerColorState;
 import java.util.*;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -88,8 +89,11 @@ public final class Ps4PlayerColors {
 
   private static void broadcast(MinecraftServer server, UUID excluded) {
     PlayerColorState packet = new PlayerColorState(snapshot(server));
-    for (EntityPlayerMP p : server.getPlayerList().getPlayers())
-      if (!p.getUniqueID().equals(excluded)) LegacyConsole.NETWORK.sendTo(packet, p);
+    for (EntityPlayerMP p : server.getPlayerList().getPlayers()) {
+      if (!p.getUniqueID().equals(excluded) && ConsoleConnections.hasConsole(p)) {
+        LegacyConsole.NETWORK.sendTo(packet, p);
+      }
+    }
   }
 
   public static final class Events {
@@ -117,7 +121,9 @@ public final class Ps4PlayerColors {
       if (e.player instanceof EntityPlayerMP) {
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         index(p);
-        LegacyConsole.NETWORK.sendTo(new PlayerColorState(snapshot(p.getServer())), p);
+        if (ConsoleConnections.hasConsole(p)) {
+          LegacyConsole.NETWORK.sendTo(new PlayerColorState(snapshot(p.getServer())), p);
+        }
       }
     }
   }

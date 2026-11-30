@@ -15,11 +15,13 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
@@ -71,6 +73,17 @@ public final class ClientProxy extends CommonProxy {
     MinecraftForge.EVENT_BUS.register(new Ps4ItemTooltips());
     ConsoleAudio.installCodec();
     MinecraftForge.EVENT_BUS.register(new ConsoleHud());
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public void daytimeBedNotice(ClientChatReceivedEvent event) {
+    if (!LceHudMessages.isDaytimeBedNotice(event.getType(), event.getMessage())) return;
+
+    Minecraft.getMinecraft()
+        .ingameGUI
+        .getChatGUI()
+        .printChatMessage(LceHudMessages.daytimeBedMessage());
+    event.setCanceled(true);
   }
 
   @SubscribeEvent

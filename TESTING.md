@@ -1,3 +1,21 @@
+# Legacy Console 1.13.2 validation
+
+Java 8 and Forge 13.20.1.2588 pass 313 main mod tests and 21 compatibility
+add-on tests. The new cases cover the 1.11.2 daytime bed translation key and
+action-bar packet type, plus the add-on's handshake for 1.13.2.
+
+On a local dedicated Forge server, two real daytime bed interactions each
+produced one localized chat entry with the Console HUD on and off. The
+previous action-bar text remained visible. Sleeping at night entered the
+sleep screen without adding a daytime warning.
+
+The server ran Legacy Console 1.13.2 and Legacy Join Compatibility 1.3.7.
+A client using the vanilla 1.11.2 protocol joined and opened a native crafting
+table. A matching Legacy Console client joined with no add-on installed on the
+client and opened the console crafting menu.
+
+## Earlier release validation
+
 # Legacy Console 1.13.1 validation
 
 **311 automated tests pass** on Java 8 and Forge 13.20.1.2588. New checks port

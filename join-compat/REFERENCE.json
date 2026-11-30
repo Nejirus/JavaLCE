@@ -1,0 +1,62 @@
+{
+  "name": "Legacy Join Compatibility",
+  "version": "1.3.7",
+  "minecraft": "1.11.2",
+  "forge": "13.20.1.2588",
+  "inspiration": {
+    "repository": "https://github.com/ILikeFood971/RegSyncFix",
+    "revision": "db46c760d35ac81d61290c7de6b9efd4fefceacf",
+    "note": "Concept only: RegSyncFix targets Fabric. This implementation does not copy its registry-sync suppression."
+  },
+  "patched_class": "dev.legacyconsole.LegacyConsole",
+  "patched_methods": [
+    "compatible(Ljava/util/Map;Lnet/minecraftforge/fml/relauncher/Side;)Z",
+    "openTable(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickBlock;)V"
+  ],
+  "global_forge_registry_sync_changed": false,
+  "original_legacy_jar_modified": false,
+  "legacy_console_versions": [
+    "1.6.15",
+    "1.7.0",
+    "1.7.1",
+    "1.7.2",
+    "1.7.3",
+    "1.8.0",
+    "1.8.1",
+    "1.8.2",
+    "1.8.3",
+    "1.8.4",
+    "1.9.0",
+    "1.9.1",
+    "1.9.2",
+    "1.9.3",
+    "1.9.4",
+    "1.9.5",
+    "1.9.6",
+    "1.13.2"
+  ],
+  "legacy_console_jars": {
+    "1.6.15": "ad04e6aa89d4296598997e9500d0fefb719615a6083ba6a6f13564060e972fe9",
+    "1.7.0": "35a666fb1c5bbfcc1c007acdee0b4a20f510428f509515831752fc81278e2271",
+    "1.7.1": "6bb16894ba5c7a1f7971f48c93141c24c3096a2239bfb48f49a990f16f6f7af6",
+    "1.7.2": "572d08d896e3758baf9ba12a323d170cf465faeee52e75d679bc91036a4c1a17",
+    "1.7.3": "ca74629bac31a755595ed8682cc72ae6377f9991e5454a947bff9cec36737368",
+    "1.8.0": "b7f50253fdb7d6acb34d593e1398e8bc34fd4eca250c22fd3851de7e696cfd27",
+    "1.8.1": "28a90d2d512a745f50167661a2725a5242ebf0c30e931a279651ff22de7dafc1",
+    "1.8.2": "6206d523aa454cf0854ecb005e958e61e00fd2a48c48fa5173d3956d73ac764f",
+    "1.8.3": "c0511600c1ba823d5fe91332b13d29d25e71b198b510ccf3882da58cf04ec42c",
+    "1.8.4": "4f7f105244bb0fe66550be9380b4c794e7c5b33b172756a6ede6d070debb85f7",
+    "1.9.0": "5f3465677577648ee5d4bd756b29dce537728607a5010ecb84893912d6665176",
+    "1.9.1": "827d78d2e2a5871f729a450a75555e883439c672b83d52a5da0bbf05ddb15462",
+    "1.9.2": "e9272d530de36c38acf77c3facb90ee2a49ae91ebeb2062978a94f16910d93da",
+    "1.9.3": "18d3871ab1105417c2c0228cb9e8d77f55a19840a0e26ff7c134fc3269ecbe15",
+    "1.9.4": "350a22cbd013bf8fdd7a643c7e4d95ce651e015b47c54751de163d9997a16093",
+    "1.9.5": "076de9505e7d0c1d7223634493a03b22d2ada3981c7c42d31ba0b40c21b5a70a",
+    "1.9.6": "ab878b25f5da390c2caa4be23ceda233b134b5cb9e9b2322f669c2951ebaadcd"
+  },
+  "baseline": {
+    "version": "1.3.6",
+    "jar_sha256": "d374a9750ae12433a7cdeb09a23de5e4749873bbd2ebca7bcf7f46aade08f79e",
+    "source": "Legacy Console 1.11.2 download site"
+  }
+}
