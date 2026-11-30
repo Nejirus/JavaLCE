@@ -7,10 +7,12 @@ import net.minecraft.world.biome.*;
 
 /** Native 1.11.2 biome IDs retain the original pre-aquatic PS4 numeric IDs. */
 public final class LegacyBiomeProvider extends BiomeProvider {
+  final Ps4WorldSize size;
   private final Ps4Layers layers;
   private final List<Biome> spawnBiomes;
 
   public LegacyBiomeProvider(long seed, LegacyWorldSettings options) {
+    size = options.size;
     layers = new Ps4Layers(seed, options.size.blocks, options.scale.ordinal());
     List<Biome> allowed = new ArrayList<>();
     for (int id : new int[] {4, 5, 1, 19, 18, 21, 22}) allowed.add(resolve(id));

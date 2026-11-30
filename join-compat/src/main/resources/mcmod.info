@@ -2,7 +2,7 @@
   {
     "modid": "legacyjoincompat",
     "name": "Legacy Join Compatibility",
-    "description": "Lets Minecraft 1.11.2 clients without Legacy Console join supported servers, including Legacy Console 1.13.4. These clients use native crafting tables.",
+    "description": "Lets Minecraft 1.11.2 clients without Legacy Console join supported servers, including Legacy Console 1.13.5. These clients use native crafting tables.",
     "version": "${version}",
     "mcversion": "1.11.2",
     "authorList": ["Custom build"],

@@ -2,6 +2,9 @@ package dev.legacyconsole.worldgen;
 
 import dev.legacyconsole.worldgen.ps4.*;
 import java.util.*;
+import dev.legacyconsole.worldgen.ps4.Ps4Population.Structure;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.gen.MapGenBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.*;
@@ -16,6 +19,10 @@ import net.minecraft.world.gen.structure.*;
  * Older native structure pieces are retained; this is not a claim of complete PS4 seed parity.
  */
 public final class LegacyChunkGenerator extends ChunkProviderOverworld {
+  static {
+    MapGenStructureIO.registerStructure(LegacyMonumentStart.class, "legacyconsole:monument155");
+  }
+
   final World world;
   private final LegacyWorldSettings settings;
   private final LegacyBiomeProvider source;
@@ -23,6 +30,7 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
   private final Ps4BiomeSurfaces surfaces;
   private final EnumMap<Ps4Population.Structure, MapGenStructure> features =
       new EnumMap<>(Ps4Population.Structure.class);
+  private final Ps4StructurePlacement placement;
   private final int[] stronghold;
 
   public LegacyChunkGenerator(World world, LegacyWorldSettings settings) {
@@ -32,6 +40,7 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
     source = (LegacyBiomeProvider) world.getBiomeProvider();
     terrain = new Ps4Terrain(seed(), size().blocks, source.layers());
     surfaces = new Ps4BiomeSurfaces(seed());
+    placement = new Ps4StructurePlacement(seed(), size(), source.layers());
     stronghold = Ps4Stronghold.position(seed(), size().blocks, source.layers());
     features.put(
         Ps4Population.Structure.MINESHAFT,
@@ -46,45 +55,14 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
         new MapGenVillage() {
           @Override
           protected boolean canSpawnStructureAtCoords(int x, int z) {
-            int spacing = size().blocks / 16 < 128 ? 16 : 22;
-            Random r =
-                new Random(
-                    (long) Math.floorDiv(x, spacing) * 341873128712L
-                        + (long) Math.floorDiv(z, spacing) * 132897987541L
-                        + seed()
-                        + 10387312L);
-            return size().containsChunk(x, z)
-                && x == Math.floorDiv(x, spacing) * spacing + r.nextInt(spacing - 7)
-                && z == Math.floorDiv(z, spacing) * spacing + r.nextInt(spacing - 7)
-                && source.areBiomesViable(
-                    x * 16 + 8, z * 16 + 8, settings.scale.ordinal(), VILLAGE_SPAWN_BIOMES);
+            return placement.matches(Structure.VILLAGE, x, z);
           }
 
           @Override
-          public BlockPos getClosestStrongholdPos(World w, BlockPos origin, boolean unexplored) {
-            this.world = w;
-            int half = size().blocks / 32, spacing = size().blocks / 16 < 128 ? 16 : 22;
-            BlockPos nearest = null;
-            double distance = Double.MAX_VALUE;
-            for (int a = Math.floorDiv(-half, spacing); a <= Math.floorDiv(half - 1, spacing); a++)
-              for (int b = Math.floorDiv(-half, spacing);
-                  b <= Math.floorDiv(half - 1, spacing);
-                  b++) {
-                Random r =
-                    new Random(
-                        (long) a * 341873128712L + (long) b * 132897987541L + seed() + 10387312L);
-                int x = a * spacing + r.nextInt(spacing - 7),
-                    z = b * spacing + r.nextInt(spacing - 7);
-                if (!canSpawnStructureAtCoords(x, z) || unexplored && w.isChunkGeneratedAt(x, z))
-                  continue;
-                BlockPos candidate = new BlockPos(x * 16 + 8, 64, z * 16 + 8);
-                double d = candidate.distanceSq(origin);
-                if (d < distance) {
-                  distance = d;
-                  nearest = candidate;
-                }
-              }
-            return nearest;
+          protected StructureStart getStructureStart(int x, int z) {
+            StructureStart start = super.getStructureStart(x, z);
+            if (!villageFits(start)) start.readFromNBT(new NBTTagCompound());
+            return start;
           }
         });
     features.put(
@@ -94,19 +72,13 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
           protected boolean canSpawnStructureAtCoords(int x, int z) {
             return x == stronghold[0] && z == stronghold[1];
           }
-
-          @Override
-          public BlockPos getClosestStrongholdPos(World w, BlockPos pos, boolean unexplored) {
-            this.world = w;
-            return new BlockPos(stronghold[0] * 16 + 8, 32, stronghold[1] * 16 + 8);
-          }
         });
     features.put(
         Ps4Population.Structure.SCATTERED,
         new MapGenScatteredFeature() {
           @Override
           protected boolean canSpawnStructureAtCoords(int x, int z) {
-            return size().containsChunk(x, z) && super.canSpawnStructureAtCoords(x, z);
+            return placement.matches(Structure.SCATTERED, x, z);
           }
         });
     features.put(
@@ -114,7 +86,13 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
         new StructureOceanMonument() {
           @Override
           protected boolean canSpawnStructureAtCoords(int x, int z) {
-            return size().containsChunk(x, z) && super.canSpawnStructureAtCoords(x, z);
+            return placement.matches(Structure.MONUMENT, x, z);
+          }
+
+          @Override
+          protected StructureStart getStructureStart(int x, int z) {
+            return LegacyStructureHooks.withMonumentRandom(rand,
+                () -> new LegacyMonumentStart(world, rand, x, z));
           }
         });
     features.put(
@@ -122,7 +100,15 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
         new WoodlandMansion(this) {
           @Override
           protected boolean canSpawnStructureAtCoords(int x, int z) {
-            return size().containsChunk(x, z) && super.canSpawnStructureAtCoords(x, z);
+            return placement.matches(Structure.MANSION, x, z);
+          }
+
+          @Override
+          protected StructureStart getStructureStart(int x, int z) {
+            Random seedRandom = new Random(seed());
+            long chunkSeed = seedRandom.nextLong() * x ^ seedRandom.nextLong() * z ^ seed();
+            return new WoodlandMansion.Start(world, LegacyChunkGenerator.this,
+                new LegacyStructureHooks.MansionRandom(chunkSeed), x, z);
           }
         });
   }
@@ -245,9 +231,87 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
   @Override
   public BlockPos getStrongholdGen(World w, String name, BlockPos pos, boolean unexplored) {
     if (!structures()) return null;
-    for (MapGenStructure structure : features.values())
-      if (structure.getStructureName().equals(name))
-        return structure.getClosestStrongholdPos(w, pos, unexplored);
+    for (Map.Entry<Structure, MapGenStructure> entry : features.entrySet())
+      if (entry.getValue().getStructureName().equals(name))
+        return locate(entry.getKey(), name, pos, unexplored);
+    return null;
+  }
+
+  private boolean villageFits(StructureStart start) {
+    StructureBoundingBox box = start.getBoundingBox();
+    int half = size().blocks / 2;
+    return box.minX >= -half && box.maxX <= half && box.minZ >= -half && box.maxZ <= half;
+  }
+
+  private BlockPos locate(Structure type, String name, BlockPos origin, boolean unexplored) {
+    // Include starts persisted under earlier release rules. Never regenerate a saved piece graph.
+    MapGenStructureData saved = world.getPerWorldStorage() == null ? null :
+        (MapGenStructureData) world.getPerWorldStorage().getOrLoadData(MapGenStructureData.class, name);
+    int y = type == Structure.STRONGHOLD ? 32 : 64;
+    Set<ChunkPos> candidates = new HashSet<>();
+    Set<ChunkPos> existing = new HashSet<>();
+    if (saved != null) {
+      NBTTagCompound data = saved.getTagCompound();
+      for (String key : data.getKeySet()) {
+        NBTTagCompound start = data.getCompoundTag(key);
+        if (!start.hasKey("ChunkX") || !start.hasKey("ChunkZ")) continue;
+        int x = start.getInteger("ChunkX"), z = start.getInteger("ChunkZ");
+        if (size().containsChunk(x, z)) existing.add(new ChunkPos(x, z));
+      }
+      candidates.addAll(existing);
+    }
+    int half = size().blocks / 32;
+    if (type == Structure.STRONGHOLD) {
+      if (existing.isEmpty()) candidates.add(new ChunkPos(stronghold[0], stronghold[1]));
+    } else if (type == Structure.MINESHAFT) {
+      Random random = new Random(seed());
+      long xSeed = random.nextLong(), zSeed = random.nextLong();
+      for (int x = -half; x < half; x++)
+        for (int z = -half; z < half; z++) {
+          random.setSeed(xSeed * x ^ zSeed * z ^ seed());
+          random.nextInt();
+          if (random.nextDouble() < .004 && random.nextInt(80) < Math.max(Math.abs(x), Math.abs(z)))
+            candidates.add(new ChunkPos(x, z));
+        }
+    } else {
+      int spacing = placement.spacing(type);
+      int min = Math.floorDiv(-half, spacing), max = Math.floorDiv(half - 1, spacing);
+      for (int x = min; x <= max; x++)
+        for (int z = min; z <= max; z++) {
+          ChunkPos candidate = placement.cell(type, x, z);
+          if (candidate != null) candidates.add(candidate);
+        }
+    }
+    List<ChunkPos> ordered = new ArrayList<>(candidates);
+    ordered.sort(Comparator.comparingDouble((ChunkPos c) -> c.getBlock(8, y, 8).distanceSq(origin))
+        .thenComparingInt(c -> c.chunkXPos).thenComparingInt(c -> c.chunkZPos));
+    for (ChunkPos candidate : ordered) {
+      int x = candidate.chunkXPos, z = candidate.chunkZPos;
+      if (unexplored && world.isChunkGeneratedAt(x, z)) continue;
+      if (!existing.contains(candidate)) {
+        // Already generated chunks from an older release may have no start at the new position.
+        if (world.getChunkProvider() != null && world.isChunkGeneratedAt(x, z)) continue;
+        if (type == Structure.VILLAGE || type == Structure.MANSION) {
+          Random random = new Random();
+          MapGenBase.setupChunkSeed(seed(), random, x, z);
+          random.nextInt();
+          if (type == Structure.VILLAGE) {
+            StructureStart start = new MapGenVillage.Start(world, random, x, z, 0);
+            if (!start.isSizeableStructure() || !villageFits(start)) continue;
+          } else {
+            int rotation = LegacyStructureHooks.mansionRotation(random, 4, world, x, z);
+            int dx = rotation == 1 || rotation == 2 ? -5 : 5;
+            int dz = rotation == 2 || rotation == 3 ? -5 : 5;
+            ChunkPrimer primer = new ChunkPrimer();
+            setBlocksInChunk(x, z, primer);
+            if (Math.min(Math.min(primer.findGroundBlockIdx(7, 7), primer.findGroundBlockIdx(7 + dx, 7)),
+                Math.min(primer.findGroundBlockIdx(7, 7 + dz), primer.findGroundBlockIdx(7 + dx, 7 + dz))) < 60)
+              continue;
+          }
+        }
+      }
+      return candidate.getBlock(8, y, 8);
+    }
     return null;
   }
 
