@@ -25,12 +25,14 @@ public final class PadState {
   public final boolean connected;
   public final int buttons;
   public final float lx, ly, rx, ry;
+  public final float movementX, movementY;
   public final String name;
 
   private PadState() {
     connected = false;
     buttons = 0;
     lx = ly = rx = ry = 0;
+    movementX = movementY = 0;
     name = "No controller";
   }
 
@@ -39,6 +41,7 @@ public final class PadState {
     name = controllerName;
     buttons = 0;
     lx = ly = rx = ry = 0;
+    movementX = movementY = 0;
   }
 
   public PadState neutral() {
@@ -50,6 +53,9 @@ public final class PadState {
     name = state.controllerType;
     float[] left = InputMath.sdlStick(state.leftStickX, state.leftStickY, ClientConfig.deadzone);
     float[] right = InputMath.sdlStick(state.rightStickX, state.rightStickY, ClientConfig.deadzone);
+    float[] movement = InputMath.lceMovementStick(state.leftStickX, state.leftStickY);
+    movementX = movement[0];
+    movementY = movement[1];
     lx = left[0];
     ly = left[1];
     rx = right[0];

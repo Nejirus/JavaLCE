@@ -8,6 +8,14 @@ import org.objectweb.asm.*;
 import static org.junit.Assert.*;
 
 public class JoinTransformerTest implements Opcodes {
+    @Test public void movementReleaseSupportsMixedClientsAndRequiresExactModMatches() throws Exception {
+        assertTrue(check("1.13.4", Collections.emptyMap(), Side.CLIENT));
+        assertTrue(check("1.13.4", Collections.singletonMap("forge", "13.20.1.2588"), Side.CLIENT));
+        assertTrue(check("1.13.4", Collections.singletonMap("legacyconsole", "1.13.4"), Side.CLIENT));
+        assertFalse(check("1.13.4", Collections.singletonMap("legacyconsole", "1.13.3"), Side.CLIENT));
+        assertFalse(check("1.13.4", Collections.emptyMap(), Side.SERVER));
+    }
+
     @Test public void monsterBedReleaseSupportsMixedClientsAndRequiresExactModMatches() throws Exception {
         assertTrue(check("1.13.3", Collections.emptyMap(), Side.CLIENT));
         assertTrue(check("1.13.3", Collections.singletonMap("forge", "13.20.1.2588"), Side.CLIENT));

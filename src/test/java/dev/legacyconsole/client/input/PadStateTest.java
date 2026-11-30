@@ -48,6 +48,22 @@ public class PadStateTest {
     assertEquals("PS3 Controller", pad.name);
     assertEquals(0, pad.buttons);
     assertEquals(0, pad.lx + pad.ly + pad.rx + pad.ry, 0);
+    assertEquals(0, pad.movementX, 0);
+    assertEquals(0, pad.movementY, 0);
     assertSame(PadState.EMPTY, PadState.EMPTY.neutral());
+  }
+
+  @Test public void legacyMovementUsesRawAxesAlongsideRadialMenuAndLookAxes() throws Exception {
+    ControllerState state = raw("DualSense");
+    for (String name : new String[] {"leftStickX", "rightStickX"}) {
+      Field field = ControllerState.class.getField(name);
+      field.setAccessible(true);
+      field.setFloat(state, .2f);
+    }
+    PadState pad = new PadState(state);
+    assertEquals(0, pad.movementX, 0);
+    assertEquals(1, pad.movementY, 0);
+    assertTrue(pad.lx > 0);
+    assertTrue(pad.rx > 0);
   }
 }

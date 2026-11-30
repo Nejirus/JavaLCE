@@ -84,7 +84,7 @@ public final class ClientConfig {
             "noSprintStrafe",
             "movement",
             true,
-            "Suppress sideways input while sprinting, including keyboard input.");
+            "Use the LCE stick dead zone on each movement axis, including boat steering.");
     menuSounds =
         config.getBoolean("menuSounds", "audio", true, "Original LCE console interface sounds.");
     menuMusic =

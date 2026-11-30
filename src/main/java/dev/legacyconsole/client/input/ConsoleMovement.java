@@ -1,16 +1,10 @@
 package dev.legacyconsole.client.input;
 
 import dev.legacyconsole.client.ClientConfig;
-import java.lang.reflect.Field;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.EntityPlayerSP;
-import net.minecraft.init.MobEffects;
 import net.minecraft.util.MovementInput;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 public final class ConsoleMovement extends MovementInput {
-  private static final Field DOUBLE_TAP =
-      ReflectionHelper.findField(EntityPlayerSP.class, "sprintToggleTimer", "field_71156_d");
   private final MovementInput keyboard;
 
   public ConsoleMovement(MovementInput keyboard) {
@@ -20,7 +14,6 @@ public final class ConsoleMovement extends MovementInput {
   @Override
   public void updatePlayerMoveState() {
     Minecraft mc = Minecraft.getMinecraft();
-    float previousForward = moveForward;
     keyboard.updatePlayerMoveState();
     moveStrafe = keyboard.moveStrafe;
     moveForward = keyboard.moveForward;
@@ -42,30 +35,17 @@ public final class ConsoleMovement extends MovementInput {
     PadState pad = ControllerInput.INSTANCE.state;
     if (pad.connected) {
       float multiplier = sneak ? .3f : 1;
-      moveStrafe = InputMath.clamp(moveStrafe - pad.lx * multiplier, -1, 1);
-      moveForward = InputMath.clamp(moveForward + pad.ly * multiplier, -1, 1);
-      forwardKeyDown |= pad.ly > .3f;
-      backKeyDown |= pad.ly < -.3f;
-      leftKeyDown |= pad.lx < -.3f;
-      rightKeyDown |= pad.lx > .3f;
+      boolean legacyMovement = ClientConfig.noSprintStrafe;
+      float stickX = legacyMovement ? pad.movementX : pad.lx;
+      float stickY = legacyMovement ? pad.movementY : pad.ly;
+      // EntityPlayerSP already uses 0.8 forward input to start and stop sprinting.
+      // ConsoleBoat uses these same signed axes for steering and thrust.
+      moveStrafe = InputMath.clamp(moveStrafe - stickX * multiplier, -1, 1);
+      moveForward = InputMath.clamp(moveForward + stickY * multiplier, -1, 1);
+      forwardKeyDown |= stickY > .3f;
+      backKeyDown |= stickY < -.3f;
+      leftKeyDown |= stickX < -.3f;
+      rightKeyDown |= stickX > .3f;
     }
-    boolean sprintIntent = mc.gameSettings.keyBindSprint.isKeyDown();
-    try {
-      sprintIntent |=
-          previousForward < .8f && moveForward >= .8f && DOUBLE_TAP.getInt(mc.player) > 0;
-    } catch (IllegalAccessException ignored) {
-    }
-    boolean canSprint =
-        (mc.player.getFoodStats().getFoodLevel() > 6 || mc.player.capabilities.allowFlying)
-            && !sneak
-            && !mc.player.isHandActive()
-            && !mc.player.isPotionActive(MobEffects.BLINDNESS);
-    boolean sprinting =
-        mc.player.isSprinting() || (sprintIntent && canSprint && moveForward >= .8f);
-    moveStrafe =
-        InputMath.strafe(
-            moveStrafe, sprinting && !mc.player.isRiding(), ClientConfig.noSprintStrafe);
-    if (ClientConfig.noSprintStrafe && sprinting && !mc.player.isRiding())
-      leftKeyDown = rightKeyDown = false;
   }
 }

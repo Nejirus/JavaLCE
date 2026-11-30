@@ -1,3 +1,23 @@
+# Legacy Console 1.13.4 validation
+
+Java 8 and Forge 13.20.1.2588 pass 317 mod tests and 23 compatibility add-on
+tests. The movement tests cover the PS4 dead zone at the first signed integer
+step, the 0.8 sprint threshold, independent boat steering and thrust, and the
+separate radial inputs used by menus and the camera.
+
+On a dedicated Forge server, simulated raw stick input started a sprint with a
+forward double tap and kept the player straight through slight sideways drift.
+A full-travel 30° tilt sustained sprinting. At 32° the player walked with lateral
+input. Turning Legacy Movement off restored radial movement. The same client
+rowed a boat forward and back without turning through small sideways
+deflections, then steered to each side with one paddle. These checks exercise
+the release JAR with simulated controller data.
+
+The matching client joined with Legacy Join Compatibility 1.3.9 on the
+server. A separate vanilla 1.11.2 protocol connection reached the play state.
+
+## Earlier release validation
+
 # Legacy Console 1.13.3 validation
 
 Java 8 and Forge 13.20.1.2588 pass 314 mod tests and 22 add-on tests.

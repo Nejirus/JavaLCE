@@ -6,15 +6,41 @@ import org.junit.Test;
 
 public class InputMathTest {
   @Test
-  public void sprintBlocksKeyboardAndAnalogStrafing() {
-    assertEquals(0, InputMath.strafe(1, true, true), 0);
-    assertEquals(0, InputMath.strafe(-.67f, true, true), 0);
-    assertEquals(.7f, InputMath.strafe(.7f, false, true), 0);
+  public void forwardTravelIgnoresSmallSidewaysDeflections() {
+    for (float side : new float[] {-.3f, -.2f, 0, .2f, .3f}) {
+      assertArrayEquals(new float[] {0, 1}, InputMath.lceMovementStick(side, -1), 0);
+    }
   }
 
   @Test
-  public void movementOptionCanBeDisabled() {
-    assertEquals(-1, InputMath.strafe(-1, true, false), 0);
+  public void legacyDeadZoneMatchesTheFirstSignedIntegerStep() {
+    float boundary = 10000f / 32767f;
+    float firstStep = 10001f / 32767f;
+    assertEquals(0, InputMath.lceMovementAxis(boundary), 0);
+    assertEquals(0, InputMath.lceMovementAxis(-boundary), 0);
+    assertEquals(1f / 22767f, InputMath.lceMovementAxis(firstStep), 0);
+    assertEquals(-1f / 22767f, InputMath.lceMovementAxis(-firstStep), 0);
+  }
+
+  @Test
+  public void boatThrustDoesNotChangeWhenTheSidewaysAxisChanges() {
+    assertEquals(
+        InputMath.lceMovementStick(.1f, -.5f)[1],
+        InputMath.lceMovementStick(.8f, -.5f)[1],
+        0);
+    assertArrayEquals(new float[] {0, -1}, InputMath.lceMovementStick(0, 1), 0);
+    assertArrayEquals(new float[] {1, 0}, InputMath.lceMovementStick(1, 0), 0);
+    assertArrayEquals(new float[] {-1, 0}, InputMath.lceMovementStick(-1, 0), 0);
+  }
+
+  @Test
+  public void widerStickAnglesFallBelowNativeSprintThresholdAndKeepSidewaysInput() {
+    float[] at30 = InputMath.lceMovementStick(.5f, -(float) Math.cos(Math.toRadians(30)));
+    float[] at32 = InputMath.lceMovementStick(
+        (float) Math.sin(Math.toRadians(32)), -(float) Math.cos(Math.toRadians(32)));
+    assertTrue(at30[1] >= .8f);
+    assertTrue(at32[1] < .8f);
+    assertTrue(at32[0] > 0);
   }
 
   @Test

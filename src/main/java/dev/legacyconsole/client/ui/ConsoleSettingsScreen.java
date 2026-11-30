@@ -154,8 +154,8 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
       nativeOption(GameSettings.Options.VIEW_BOBBING);
       nativeOption(GameSettings.Options.AUTO_JUMP);
       toggle(
-          "Sprint Strafing",
-          () -> !ClientConfig.noSprintStrafe,
+          "Legacy Movement",
+          () -> ClientConfig.noSprintStrafe,
           () -> ClientConfig.noSprintStrafe = !ClientConfig.noSprintStrafe);
       nativeOption(GameSettings.Options.MAIN_HAND);
       action("Keyboard Bindings", () -> mc.displayGuiScreen(new ConsoleKeyBindings(this)));

@@ -1,4 +1,4 @@
-# Legacy Console 1.13.3 — Minecraft 1.11.2
+# Legacy Console 1.13.4 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.13.3.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.13.4.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,15 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.13.4
+
+- **Settings → Options → Legacy Movement** uses the 1.17.1 left-stick filter
+  for walking, sprinting and boats. Small sideways drift is filtered out.
+  Pushing the stick far enough sideways drops a sprint to a walk while
+  retaining the sideways input. [1.17.1 movement reference](https://github.com/Nejirus/JavaLCE/blob/ac3c414c0f6950e6314ebfa258b9cb004631937a/LCE-MOVEMENT-REFERENCE.json)
+- Use **Legacy Join Compatibility 1.3.9** on servers and LAN hosts running
+  this release. [Add-on instructions](join-compat/README.md)
 
 ## What changed in 1.13.3
 
@@ -1127,9 +1136,10 @@ Changes are retained when the keyboard closes and saved through servers.dat.
 
 ## Movement and audio
 
-Double-tap forward to sprint. Sprint movement blocks sideways input, including keyboard strafe input.
-Walking can still strafe. Inverting the camera is an explicit setting; movement
-and menu axes stay correctly oriented.
+Double-tap forward to sprint. Legacy Movement filters each left-stick axis
+independently. Sprinting ends when forward movement drops below 0.8. Boats
+use the filtered axes to steer and accelerate. Turn Legacy Movement off to
+use the adjustable radial dead zone for gameplay.
 
 The seven UI events use original reference Ogg files. Main menu music references
 Minecraft's installed **Moog City 2** (`music/menu/menu2`) and **Beginning 2**
