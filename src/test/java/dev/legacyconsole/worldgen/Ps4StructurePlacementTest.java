@@ -27,6 +27,39 @@ public class Ps4StructurePlacementTest {
     shuffle(-12345, 11, 8, 6, 2, 9, 1, 5, 10, 0, 7, 3, 4);
   }
 
+  @Test public void mansionGridRetainsPs4ShuffleAndIndependentState() {
+    LegacyStructureHooks.MansionRandom placer = new LegacyStructureHooks.MansionRandom(12345);
+    placer.nextInt(4);
+    Random grid = LegacyStructureHooks.mansionGridRandom(placer);
+    assertNotSame(placer, grid);
+    assertTrue(grid instanceof LegacyStructureHooks.MansionRandom);
+    for (int i = 0; i < 12; i++) assertEquals(placer.nextInt(), grid.nextInt());
+    Random original = new Random(0);
+    assertSame(original, LegacyStructureHooks.mansionGridRandom(original));
+  }
+
+  @Test public void nativeIglooRotationBasementAndFootprintSurviveNbt() {
+    net.minecraft.init.Bootstrap.register();
+    for (long seed : new long[] {0, 12345, -23456}) {
+      Random random = new Random(seed);
+      net.minecraft.util.EnumFacing facing = net.minecraft.util.EnumFacing.Plane.HORIZONTAL.random(random);
+      LegacyIgloo piece = new LegacyIgloo(random, facing, 64, -32);
+      net.minecraft.nbt.NBTTagCompound saved = new net.minecraft.nbt.NBTTagCompound();
+      piece.writeStructureToNBT(saved);
+      assertEquals(2, saved.getInteger("Ps4Rotation"));
+      assertEquals(seed != 12345, saved.getBoolean("Ps4Basement"));
+      assertEquals(56, piece.getBoundingBox().minX);
+      assertEquals(71, piece.getBoundingBox().maxX);
+      assertEquals(-40, piece.getBoundingBox().minZ);
+      assertEquals(-25, piece.getBoundingBox().maxZ);
+      LegacyIgloo restored = new LegacyIgloo();
+      restored.readStructureFromNBT(saved, null);
+      net.minecraft.nbt.NBTTagCompound copy = new net.minecraft.nbt.NBTTagCompound();
+      restored.writeStructureToNBT(copy);
+      assertEquals(saved, copy);
+    }
+  }
+
   private static void shuffle(long seed, Integer... expected) {
     List<Integer> rooms = new ArrayList<>();
     for (int i = 0; i < expected.length; i++) rooms.add(i);

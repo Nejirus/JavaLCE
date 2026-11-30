@@ -170,6 +170,39 @@ public class ConsoleTransformerTest {
     assertEquals(1, calls(init, "dev/legacyconsole/client/ui/ConsoleDisplayScale", "apply"));
   }
 
+  @Test
+  public void structureRulesTransformTheNativeClassesOnBothServerTypes() throws Exception {
+    String[] names = {
+      "net.minecraft.world.gen.structure.StructureVillagePieces",
+      "net.minecraft.world.gen.structure.WoodlandMansion$Start",
+      "net.minecraft.world.gen.structure.WoodlandMansionPieces$Grid",
+      "net.minecraft.world.gen.structure.StructureOceanMonumentPieces$MonumentBuilding"
+    };
+    for (String name : names) {
+      byte[] bytes;
+      try (InputStream in = getClass().getClassLoader().getResourceAsStream(name.replace('.', '/') + ".class")) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int read;
+        while ((read = in.read(buffer)) >= 0) out.write(buffer, 0, read);
+        bytes = out.toByteArray();
+      }
+      byte[] result = new LegacyStructureTransformer().transform(name, name, bytes);
+      ClassNode node = new ClassNode();
+      new ClassReader(result).accept(node, 0);
+      int hooks = 0;
+      for (MethodNode method : node.methods) {
+        if ((method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) == 0)
+          new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode
+              && ((MethodInsnNode) insn).owner.equals("dev/legacyconsole/worldgen/LegacyStructureHooks"))
+            hooks++;
+      }
+      assertEquals(name, name.endsWith("$MonumentBuilding") || name.endsWith("$Start") ? 1 : 2, hooks);
+    }
+  }
+
   private ClassNode transformed(String name) throws Exception {
     byte[] source;
     try (InputStream in =

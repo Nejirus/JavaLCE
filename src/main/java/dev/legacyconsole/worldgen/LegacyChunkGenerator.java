@@ -21,6 +21,8 @@ import net.minecraft.world.gen.structure.*;
 public final class LegacyChunkGenerator extends ChunkProviderOverworld {
   static {
     MapGenStructureIO.registerStructure(LegacyMonumentStart.class, "legacyconsole:monument155");
+    MapGenStructureIO.registerStructure(LegacyIglooStart.class, "legacyconsole:igloo155");
+    MapGenStructureIO.registerStructureComponent(LegacyIgloo.class, "legacyconsole:igloo155");
   }
 
   final World world;
@@ -79,6 +81,13 @@ public final class LegacyChunkGenerator extends ChunkProviderOverworld {
           @Override
           protected boolean canSpawnStructureAtCoords(int x, int z) {
             return placement.matches(Structure.SCATTERED, x, z);
+          }
+
+          @Override
+          protected StructureStart getStructureStart(int x, int z) {
+            int biome = source.layers().blockBiome(x * 16 + 8, z * 16 + 8);
+            return biome == 12 || biome == 30
+                ? new LegacyIglooStart(world, rand, x, z) : super.getStructureStart(x, z);
           }
         });
     features.put(

@@ -22,7 +22,7 @@ same controller into keyboard/mouse input to avoid duplicate input.
 
 ## What changed in 1.13.5
 
-Legacy Overworld villages, temples, monuments and mansions use structure placement rules recovered from PS4 1.55. Changes include village road and house eligibility, mansion orientation near the edge, and monument and mansion room order. Use Legacy Join Compatibility 1.3.10 with this release. [Reference and verification scope](docs/PS4-155-STRUCTURES.md)
+Legacy Overworld villages, temples, monuments and mansions use structure placement rules recovered from PS4 1.55. Witch huts and igloos share the recovered scattered-feature grid. Changes also include village road and house eligibility, mansion orientation near the edge, monument and mansion room order, and saved PS4 igloo orientation and basement choice. Fossil placement has been checked against 1.55. Use Legacy Join Compatibility 1.3.10 with this release. [Reference and verification scope](docs/PS4-155-STRUCTURES.md)
 
 ## What changed in 1.13.4
 

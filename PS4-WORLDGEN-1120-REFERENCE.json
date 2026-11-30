@@ -16,7 +16,12 @@
     "0x1ab740": "surface replacement retains the packed/transposed column traversal",
     "0x335180": "Layer factory: pre-aquatic land/river graph and biome-scale-dependent mushroom insertion; no bamboo or ocean-temperature branch",
     "0x1abde0": "postProcess uses six pre-aquatic structure passes, water/lava lakes, dungeons, biome decoration and snow/ice",
-    "0x412470": "postProcess animal helper is a single RET; no generation RNG draws"
+    "0x412470": "postProcess animal helper is a single RET; no generation RNG draws",
+    "0x49c740": "Scattered-feature grid for desert and jungle pyramids, swamp huts and snowy igloos. Spacing 16 compact or 32 otherwise, separation 8, salt 14357617.",
+    "0x59efe0": "Village grids use spacing 16 compact or 32 otherwise, separation 8, salt 10387312.",
+    "0xa4070": "Monument and mansion cells sample distinct candidates and accept the first with viable biomes, inside a three-chunk boundary margin.",
+    "0x4cd070/0x4cd280": "Igloos store template rotation and basement choice. Sample average ground in the centered 16-by-16 footprint and write templates within the population clip.",
+    "0x14ec40": "The native 1.11.2 fossil adapter agrees with 1.55 seed salt, template choices, height sampling, burial depths and bone/coal integrity."
   },
   "world_sizes_blocks": {
     "classic": 864,
@@ -38,7 +43,7 @@
     "WorldInfo generatorOptions persists legacyVersion=1, worldSize and biomeScale.",
     "Bamboo injection, ocean-temperature/mix graph, underwater carvers, aquatic decoration and berry/bamboo random draws are excluded.",
     "Only registered 1.11.2 biome and block IDs can enter generated chunks. No later ocean biomes, structures, deepslate, geodes, copper or beehives.",
-    "Pre-1.12 native structure pieces, native fossil templates and native bonus chest are compatibility adapters. Village spacing and single-stronghold selection use the PS4 port; other structure placement/pieces remain native 1.11.2. Structure writes are clipped to finite bounds.",
+    "Pre-1.12 native structure pieces, native fossil templates and native bonus chest are compatibility adapters. Release 1.13.5 uses recovered 1.55 structure placement, village piece eligibility, mansion and monument room ordering, and igloo state and ground sampling. Most block-placement pieces remain native 1.11.2. Structure writes are clipped to finite bounds.",
     "Legacy maps alone use the PS4 center grid, first-map scale 3, later scale 0, blank outside-world sampling and Classic 10-pixel inset at scale 3.",
     "Nether/End generators retain native 1.11.2 behavior.",
     "No new artwork or sound assets were generated. Existing console world-option widgets are reused."

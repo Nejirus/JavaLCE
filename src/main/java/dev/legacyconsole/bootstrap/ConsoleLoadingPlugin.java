@@ -12,8 +12,9 @@ public final class ConsoleLoadingPlugin implements IFMLLoadingPlugin {
   @Override
   public String[] getASMTransformerClass() {
     return FMLLaunchHandler.side().isClient()
-        ? new String[] {"dev.legacyconsole.bootstrap.ConsoleTransformer"}
-        : new String[0];
+        ? new String[] {"dev.legacyconsole.bootstrap.ConsoleTransformer",
+            "dev.legacyconsole.bootstrap.LegacyStructureTransformer"}
+        : new String[] {"dev.legacyconsole.bootstrap.LegacyStructureTransformer"};
   }
 
   @Override

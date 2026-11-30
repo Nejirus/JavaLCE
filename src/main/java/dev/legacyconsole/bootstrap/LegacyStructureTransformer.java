@@ -1,0 +1,116 @@
+package dev.legacyconsole.bootstrap;
+
+import net.minecraft.launchwrapper.IClassTransformer;
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+
+/** PS4 structure rules shared by integrated and dedicated servers. */
+public final class LegacyStructureTransformer implements IClassTransformer, Opcodes {
+  @Override
+  public byte[] transform(String name, String transformedName, byte[] bytes) {
+    if (bytes == null) return null;
+    if (transformedName.equals("net.minecraft.world.gen.structure.WoodlandMansionPieces$Grid")
+        || transformedName.equals("net.minecraft.world.gen.structure.StructureOceanMonumentPieces$MonumentBuilding"))
+      return transformRoomOrder(bytes, transformedName.endsWith("$Grid"));
+    if (transformedName.equals("net.minecraft.world.gen.structure.StructureVillagePieces")
+        || transformedName.equals("net.minecraft.world.gen.structure.WoodlandMansion$Start"))
+      return transformStructurePieces(transformedName, bytes);
+    return bytes;
+  }
+
+  private static byte[] transformRoomOrder(byte[] bytes, boolean mansion) {
+    ClassNode node = new ClassNode();
+    new ClassReader(bytes).accept(node, 0);
+    String hooks = "dev/legacyconsole/worldgen/LegacyStructureHooks";
+    int edits = 0;
+    for (MethodNode method : node.methods) {
+      if (mansion && method.name.equals("<init>") && method.desc.equals("(Ljava/util/Random;)V")) {
+        InsnList copy = new InsnList();
+        copy.add(new VarInsnNode(ALOAD, 1));
+        copy.add(new MethodInsnNode(INVOKESTATIC, hooks, "mansionGridRandom",
+            "(Ljava/util/Random;)Ljava/util/Random;", false));
+        copy.add(new VarInsnNode(ASTORE, 1));
+        method.instructions.insert(copy);
+        edits++;
+      }
+      for (AbstractInsnNode insn : method.instructions.toArray())
+        if (insn instanceof MethodInsnNode) {
+          MethodInsnNode call = (MethodInsnNode) insn;
+          if (call.owner.equals("java/util/Collections") && call.name.equals("shuffle")
+              && call.desc.equals("(Ljava/util/List;Ljava/util/Random;)V")) {
+            method.instructions.set(call,
+                new MethodInsnNode(INVOKESTATIC, hooks, "shuffleRooms", call.desc, false));
+            edits++;
+          }
+        }
+    }
+    if (edits != (mansion ? 2 : 1)) throw new IllegalStateException("Missing room layout hooks in " + node.name);
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+    node.accept(writer);
+    return writer.toByteArray();
+  }
+
+  private static byte[] transformStructurePieces(String className, byte[] bytes) {
+    ClassNode node = new ClassNode();
+    new ClassReader(bytes).accept(node, 0);
+    String hooks = "dev/legacyconsole/worldgen/LegacyStructureHooks";
+    int edits = 0;
+    boolean village = className.endsWith("StructureVillagePieces");
+    for (MethodNode method : node.methods) {
+      if (village && (matches(method, "generateAndAddComponent", "func_176066_d")
+          || matches(method, "generateAndAddRoadPiece", "func_176069_e"))) {
+        // Branch to the method's existing no-piece return before either list is changed.
+        LabelNode reject = null;
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == ACONST_NULL && insn.getNext().getOpcode() == ARETURN) {
+            AbstractInsnNode label = insn.getPrevious();
+            while (label != null && label.getOpcode() < 0 && !(label instanceof LabelNode))
+              label = label.getPrevious();
+            if (label instanceof LabelNode) reject = (LabelNode) label;
+          }
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode call = (MethodInsnNode) insn;
+          if (!call.owner.equals("java/util/List") || !call.name.equals("add")) continue;
+          AbstractInsnNode piece = insn.getPrevious(), list = piece.getPrevious();
+          if (reject == null || !(piece instanceof VarInsnNode) || list.getOpcode() != ALOAD
+              || ((VarInsnNode) list).var != 1) break;
+          InsnList check = new InsnList();
+          check.add(new VarInsnNode(ALOAD, 0));
+          check.add(new VarInsnNode(ALOAD, ((VarInsnNode) piece).var));
+          check.add(new MethodInsnNode(INVOKESTATIC, hooks, "allowVillagePiece",
+              "(Ljava/lang/Object;Ljava/lang/Object;)Z", false));
+          check.add(new JumpInsnNode(IFEQ, reject));
+          method.instructions.insertBefore(list, check);
+          edits++;
+          break;
+        }
+      } else if (!village && method.desc.endsWith("Ljava/util/Random;II)V")
+          && !method.name.equals("<init>")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) {
+          if (!(insn instanceof MethodInsnNode)) continue;
+          MethodInsnNode call = (MethodInsnNode) insn;
+          if (!call.owner.equals("java/util/Random") || !call.name.equals("nextInt")) continue;
+          InsnList args = new InsnList();
+          args.add(new VarInsnNode(ALOAD, 1));
+          args.add(new VarInsnNode(ILOAD, 4));
+          args.add(new VarInsnNode(ILOAD, 5));
+          method.instructions.insertBefore(insn, args);
+          method.instructions.set(insn, new MethodInsnNode(INVOKESTATIC, hooks, "mansionRotation",
+              "(Ljava/util/Random;ILjava/lang/Object;II)I", false));
+          edits++;
+          break;
+        }
+      }
+    }
+    if (edits != (village ? 2 : 1))
+      throw new IllegalStateException("Could not apply Legacy structure rules to " + className);
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+    node.accept(writer);
+    return writer.toByteArray();
+  }
+
+  private static boolean matches(MethodNode method, String mcp, String srg) {
+    return method.name.equals(mcp) || method.name.equals(srg);
+  }
+}

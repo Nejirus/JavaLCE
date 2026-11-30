@@ -1,3 +1,19 @@
+# Legacy Console 1.13.5 validation
+
+The Java 8 build passes 322 mod tests and 24 compatibility add-on tests. New checks cover the actual Minecraft class transformations, native PS4 feature-cell vectors and room ordering, independent mansion random states, and igloo rotation and basement serialization.
+
+A dedicated Forge 13.20.1.2588 server generated a fresh Legacy Large world with Small biomes and seed WUBZY (82944867). The located mineshaft, village, stronghold, desert pyramid, monument and mansion all generated structure blocks. Three snowy igloos sampled terrain at Y 63, 70 and 63. All 39 floor blocks in each had solid support underneath. The mansion had 2,330 foundation columns extending to ground. The monument's base was Y 39 and its room graph matched after serialization and reconstruction. A fossil sample contained 24 bone blocks at Y 44–47.
+
+A Small-world smoke test also generated all six structure families and rebuilt the monument graph after reload. The server generated a random seed because Minecraft treats a numeric zero in server.properties as a request for a random seed. The saved test seed was 125357752685706514.
+
+A Classic world with seed 9 generated the swamp hut at chunk (3, 7). Its stilts followed the native downward air/water fill rule. The same world generated a mineshaft, village and stronghold, and correctly reported no eligible monument or mansion.
+
+A vanilla Minecraft 1.11.2 protocol connection joined a server with Legacy Console 1.13.5 and Legacy Join Compatibility 1.3.10, opened a native crafting table and received no Legacy Console packets. The add-on tests require exact version matches for modded clients.
+
+The source and native harness are described in [the PS4 1.55 reference notes](docs/PS4-155-STRUCTURES.md). Sampled placement, vertical support and serialization checks pass. Complete PS4 seed and block-for-block structure parity remain unverified.
+
+## Earlier release validation
+
 # Legacy Console 1.13.4 validation
 
 Java 8 and Forge 13.20.1.2588 pass 317 mod tests and 23 compatibility add-on

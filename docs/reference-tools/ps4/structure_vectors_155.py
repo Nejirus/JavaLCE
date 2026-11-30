@@ -51,3 +51,56 @@ for seed in (0, -12345):
     set_seed(rng, seed)
     shuffle(vector, rng)
     print('rooms', seed, list(rooms), flush=True)
+
+# Run the original scattered-feature placement test, including its compact-world branch.
+# World services supply an explicit seed, width and uniform biome. All placement math stays native.
+def callback_ptr(ret, args, fn):
+    cb = C.CFUNCTYPE(ret, *args)(fn)
+    module.callbacks.append(cb)
+    return C.cast(cb, P).value
+
+def write_at(obj, offset, value):
+    C.c_uint64.from_address(C.addressof(obj) + offset).value = value
+
+world = C.create_string_buffer(0x230)
+data = C.create_string_buffer(0x10)
+source = C.create_string_buffer(0x10)
+world_vtable = (U * 80)()
+data_vtable = (U * 80)()
+source_vtable = (U * 8)()
+write_at(world, 0, C.addressof(world_vtable))
+write_at(data, 0, C.addressof(data_vtable))
+write_at(source, 0, C.addressof(source_vtable))
+write_at(world, 0x218, C.addressof(data))
+write_at(world, 0x1c8, C.addressof(data))
+write_at(world, 0x1b8, C.addressof(rng))
+world_vtable[0x58 // 8] = callback_ptr(P, [P], lambda self: C.addressof(source))
+data_vtable[0x28 // 8] = callback_ptr(U, [P], lambda self: seed)
+data_vtable[0xc8 // 8] = callback_ptr(I, [P], lambda self: width)
+source_vtable[0x10 // 8] = callback_ptr(P, [P, P], lambda self, pos: 0x1000 + biome)
+module.patch(0x7eabc0, C.CFUNCTYPE(P, P)(lambda self: None))
+allowed = (U * 7)(*[0x1000 + id for id in (2, 17, 21, 22, 6, 12, 30)])
+module.w(0x1267748, 'Q', C.addressof(allowed))
+module.w(0x1267750, 'Q', C.addressof(allowed) + C.sizeof(allowed))
+scattered = module.function(0x49c740, C.c_bool, [P, I, I, C.c_bool])
+for seed, width, biome in [(0, 54, 6), (12345, 64, 12), (-23456, 192, 30), (82705198, 320, 6)]:
+    generator = C.create_string_buffer(0xc0)
+    write_at(generator, 0x28, C.addressof(world))
+    C.c_int.from_address(C.addressof(generator) + 0xb8).value = 32
+    C.c_int.from_address(C.addressof(generator) + 0xbc).value = 8
+    half = width // 2
+    hits = [(x, z) for x in range(-half, half) for z in range(-half, half)
+            if scattered(generator, x, z, False)]
+    print('scattered', seed, width, biome, hits, flush=True)
+
+next_int = module.function(0x49a830, I, [P, I])
+next_double = module.function(0x49a650, C.c_double, [P])
+for seed in (0, 12345, -23456):
+    set_seed(rng, seed)
+    facing = next_int(rng, 4)
+    rotation_seed = next_int(rng, 4)
+    other = C.create_string_buffer(128)
+    set_seed(other, rotation_seed)
+    rotation = next_int(other, 4)
+    basement = next_double(rng) < .5
+    print('igloo', seed, facing, rotation, basement, flush=True)
