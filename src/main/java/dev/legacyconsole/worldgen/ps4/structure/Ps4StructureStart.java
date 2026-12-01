@@ -54,7 +54,7 @@ public final class Ps4StructureStart extends StructureStart<NoneFeatureConfigura
    case MANSION -> {
     int initial=rng.nextInt(4);Rotation rotation=Rotation.values()[Ps4StructurePlacement.mansionRotation(initial,generator.size().blocks/32,pos.x,pos.z)];
     int dx=rotation==Rotation.CLOCKWISE_90||rotation==Rotation.CLOCKWISE_180?2:12,dz=rotation==Rotation.NONE||rotation==Rotation.CLOCKWISE_90?12:2;
-    int ground=Integer.MAX_VALUE;for(int bx:new int[]{7,dx})for(int bz:new int[]{7,dz})ground=Math.min(ground,generator.getBaseHeight(x+bx,z+bz,Heightmap.Types.OCEAN_FLOOR_WG,Ps4Structures.HEIGHT));
+    int ground=Integer.MAX_VALUE;for(int bx:new int[]{7,dx})for(int bz:new int[]{7,dz})ground=Math.min(ground,generator.structurePreviewHeight(x+bx,z+bz,Heightmap.Types.WORLD_SURFACE_WG));
     if(ground<60)return;
     List<Ps4WoodlandMansionPieces.WoodlandMansionPiece> generated=new ArrayList<>();Ps4WoodlandMansionPieces.generateMansion(null,new BlockPos(x+8,ground+1,z+8),rotation,generated,rng);pieces.addAll(generated);
    }

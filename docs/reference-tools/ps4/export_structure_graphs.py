@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Reproduce structure graph fixtures from the pinned mcps4 executable (Linux x86-64)."""
-import argparse,gzip,hashlib,json,platform
+import argparse,hashlib,json,platform,subprocess,sys
 from pathlib import Path
 from native_structure_graphs import Graphs
-from native_structure_villages import Villages
 from native_structure_scattered import Scattered
 from native_structure_igloo import Igloos
 from native_structure_grid import Grid
@@ -22,19 +21,5 @@ o=Scattered(a.eboot,a.libc);write('ps4-scattered-start-vectors.json',[o.construc
 write('ps4-scattered-ground-vectors.json',[o.ground(k,s,profile,partial) for s in seeds+[2048] for k in ['jungle','hut'] for profile in [0,1,2] for partial in [False,True]])
 o=Igloos(a.eboot,a.libc);write('ps4-igloo-placement-vectors.json',[o.capture_igloo(s,h) for s in seeds+[2048] for h in [50,63,70]])
 o=Grid(a.eboot,a.libc);write('ps4-village-grid-vectors.json',[o.capture_grid(s,size) for s in [0,123456789,-23456,82944867] for size in [54,64,192,320]])
-villages=[]
-for profile in json.loads(gzip.decompress(Path(__file__).with_name('structure-village-inputs.json.gz').read_bytes())):
- lookup={(k,x,z):v for k,x,z,v in profile['queries']}
- def query(k,x,z):return lookup[k,x,z]
- o=Villages(a.eboot,a.libc,query)
- for c in profile['cases']:villages.append(o.capture(c['seed'],*c['chunk'],c['category']))
-write('ps4-village-graph-vectors.json',villages)
-from native_structure_eligibility import Eligibility
-profile=json.loads(gzip.decompress(Path(__file__).with_name('structure-tung-inputs.json.gz').read_bytes()));lookup={(k,x,z):v for k,x,z,v in profile['queries']}
-o=Eligibility(a.eboot,a.libc,lambda k,x,z:lookup[k,x,z]);categories={b['id']:b['category'] for b in json.loads(gzip.decompress((Path(__file__).resolve().parents[3]/'src/test/resources/worldgen/ps4-biome-settings.json.gz').read_bytes()))['biomes']};cases=[]
-for cx,cz in profile['grid']:
- eligible=o.can_start(profile['seed'],54,cx,cz);c=dict(chunk=[cx,cz],eligible=eligible,valid=False,pieces=[])
- if eligible:
-  c.update(o.capture(profile['seed'],cx,cz,categories[lookup['biome',cx*16+8,cz*16+8]]));c['valid']=o.valid(c['pieces'],864)
- cases.append(c)
-write('ps4-tung-village-vectors.json',cases)
+subprocess.run([sys.executable, Path(__file__).with_name('export_village_worlds.py'),
+ '--eboot', a.eboot, '--libc', a.libc, '--output-dir', a.output_dir], check=True)

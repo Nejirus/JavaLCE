@@ -1,0 +1,87 @@
+{
+  "version": "1.0.18",
+  "minecraft": "1.17.1",
+  "branch": "main",
+  "reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "automated": {
+    "tests": 491,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "villages": {
+    "world_configurations": 9,
+    "playable_chunks": 361004,
+    "grid_candidates": 774,
+    "eligible_starts": 230,
+    "accepted_starts": 212,
+    "matching_java_versions": [
+      "1.0.17",
+      "1.0.18"
+    ],
+    "native_repeat_runs_identical": 9,
+    "exact_start_coordinates": "src/test/resources/worldgen/ps4-village-world-vectors.json",
+    "ordered_village_graphs": 15,
+    "ordered_pieces": 971,
+    "changed_piece_elevations_since_1_0_17": 218,
+    "native_height_samples": 13824
+  },
+  "runtime": {
+    "forge": "37.1.1",
+    "java": 17,
+    "classic": {
+      "saved_chunks": 799,
+      "forced_candidates": 14,
+      "saved_villages": 7,
+      "matched_saved_pieces": 418,
+      "chunk_xz": [
+        [
+          -15,
+          0
+        ],
+        [
+          -11,
+          -8
+        ],
+        [
+          -11,
+          17
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          -16
+        ]
+      ]
+    },
+    "vanilla_join": {
+      "protocol": 756,
+      "mods": [],
+      "login_success": true,
+      "join_game": true,
+      "plugin_requests": []
+    }
+  },
+  "files": {
+    "legacy-console-1.17.1-1.0.18.jar": {
+      "sha256": "a6ecb9c7cc4e425a9f8934024a629dc084048976b911012a58a1b97333144d5a",
+      "bytes": 26204440
+    },
+    "legacy-join-compat-1.17.1-1.0.18.jar": {
+      "sha256": "713e03ab2115ec93ff83c65f1fd6324ac242e6117fa73860ae06f96598dca380",
+      "bytes": 9699
+    }
+  },
+  "scope": "Native game code executed on Linux with PS4 template data and host storage adapters. Saved Forge pieces are compared before final blocks and decoration."
+}

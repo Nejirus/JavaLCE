@@ -11,12 +11,12 @@ import net.minecraft.world.level.levelgen.structure.*;
 /** PS4 0x754540 / 0x5579a0 / 0x558130. Depth-first expansion and 2D occupancy. */
 public final class Ps4Village {
  private static final Set<Integer> EXCLUDED=Set.of(3,34,131,162,48,49,0,24,44,45,42,43,46,47,13);
- private final LegacyChunkGenerator generator;private final LevelHeightAccessor height;private final Random random;
+ private final LegacyChunkGenerator generator;private final Random random;
  private final List<Ps4TemplatePiece> pieces=new ArrayList<>();
  private final Map<Ps4TemplatePiece,Ps4Templates.Element> elements=new IdentityHashMap<>();
- private Ps4Village(LegacyChunkGenerator generator,LevelHeightAccessor height,Random random){this.generator=generator;this.height=height;this.random=random;}
- public static List<Ps4TemplatePiece> generate(LegacyChunkGenerator generator,LevelHeightAccessor height,Random random,int chunkX,int chunkZ){return new Ps4Village(generator,height,random).start(chunkX,chunkZ);}
- private int ground(int x,int z){return Math.max(63,generator.getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,height));}
+ private Ps4Village(LegacyChunkGenerator generator,Random random){this.generator=generator;this.random=random;}
+ public static List<Ps4TemplatePiece> generate(LegacyChunkGenerator generator,LevelHeightAccessor height,Random random,int chunkX,int chunkZ){return new Ps4Village(generator,random).start(chunkX,chunkZ);}
+ private int ground(int x,int z){return Math.max(63,generator.structurePreviewHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG));}
  private List<Ps4TemplatePiece> start(int cx,int cz){
   int biome=generator.source().layers().blockBiome(cx*16+8,cz*16+8);int family=dev.legacyconsole.worldgen.ps4.Ps4BiomeData.getBiome(biome).family;
   // 0x754540 switches on the stored biome category, including hill/mutated
@@ -25,8 +25,11 @@ public final class Ps4Village {
   Rotation rotation=Rotation.values()[random.nextInt(4)];var pool=Ps4Templates.pool("minecraft:village/"+style+"/town_centers");if(pool==null||pool.weighted().isEmpty())return pieces;
   var element=pool.weighted().get(random.nextInt(pool.weighted().size()));BlockPos origin=new BlockPos(cx*16+8,0,cz*16+8);BoundingBox box=Ps4Templates.box(element,origin,rotation);
   int centerX=box.getCenter().getX(),centerZ=box.getCenter().getZ();long sum=0;int count=0;
-  int minX=Math.max(0,(centerX&15)-1),maxX=Math.min(14,(centerX&15)+1),minZ=Math.max(0,(centerZ&15)-1),maxZ=Math.min(14,(centerZ&15)+1);
-  for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){int value=generator.getBaseHeight((centerX&~15)+x,(centerZ&~15)+z,Heightmap.Types.WORLD_SURFACE_WG,height);if(value>0){sum+=value;count++;}}
+  int localX=centerX&15,localZ=centerZ&15;
+  // A center at 14 includes column 15. A center at 15 samples only column 14.
+  int minX=Math.max(0,localX-1),maxX=localX==15?14:localX+1;
+  int minZ=Math.max(0,localZ-1),maxZ=localZ==15?14:localZ+1;
+  for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){int value=generator.structurePreviewHeight((centerX&~15)+x,(centerZ&~15)+z,Heightmap.Types.OCEAN_FLOOR_WG);if(value>0){sum+=value;count++;}}
   int y=Math.max(63,count==0?63:(int)(sum/count))-box.minY()-1;origin=origin.offset(0,y,0);
   Ps4TemplatePiece first=piece(element,origin,rotation);pieces.add(first);elements.put(first,element);expand(first,0,6);
   if(pieces.size()<2)return List.of(); // VillageStart 0x7544dc requires a child.

@@ -1,3 +1,11 @@
+# 1.0.18 Legacy village checks
+
+All 491 automated tests passed. The comparison visited all 361,004 playable chunks across nine configurations. JavaLCE 1.0.17 and 1.0.18 both matched the native sets of 774 grid candidates, 230 biome-qualified starts and 212 saved villages. The PS4 seed-driven captures reproduced byte for byte in a second run.
+
+The corrected generator matched 13,824 original preview heights. The ordered graphs matched template, X/Y/Z origin, rotation and bounds for 971 pieces in 15 villages. A dedicated Forge 37.1.1 server on Java 17 generated a fresh Classic `tung` world with Small biomes using both release JARs. After all 14 candidate chunks were loaded, the saved region files contained exactly the seven expected villages and all 418 expected pieces. An unmodded protocol-756 client joined the server.
+
+[Per-world results](docs/RELEASE-1.0.18.md) · [Machine-readable verification](docs/RELEASE-1.0.18-RESULTS.json)
+
 # 1.0.17 structure checks
 
 All **489 automated tests pass**, with zero failures, errors or skips. Production Forge 37.1.1 / Java 17 dedicated-server checks include fresh `tung` Classic / Small generation, exact saved village graphs, a saved Large-world reload, and a vanilla protocol-756 client joining with the matching compatibility add-on.

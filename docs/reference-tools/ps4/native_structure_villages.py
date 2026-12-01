@@ -37,7 +37,7 @@ class Villages(Graphs):
   self.put(gvt,0,C.cast(self.cb(None,[P,I,I,P],preview),P).value)
   m.patch(0x180010,self.cb(None,[P,I,P,I],lambda *a:None));m.patch(0x180050,self.cb(None,[P],lambda p:None))
   m.patch(0x180290,self.cb(I,[P,I,I],lambda p,x,z:self.query('height',self.preview[0]*16+x,self.preview[1]*16+z)))
-  self.settings=self.buf(0x20);svt=self.buf(0x200);self.put(self.settings,0,svt);self.put(svt,0x1c8,C.cast(self.cb(P,[P],lambda p:1),P).value)
+  self.settings=self.buf(0x20);svt=self.buf(0x300);self.put(self.settings,0,svt);self.put(svt,0x1c8,C.cast(self.cb(P,[P],lambda p:1),P).value)
   m.patch(0x3ed370,self.cb(P,[P],lambda p:self.settings));m.patch(0x3df280,self.cb(I,[P],lambda p:63))
   # Original 0x558ba0 executes against explicit biome identities/excluded vector.
   self.biomes={i:self.buf(16) for i in range(256)};self.world=self.buf(0x300);worldvt=self.buf(0x200);self.put(self.world,0,worldvt)

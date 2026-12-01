@@ -54,8 +54,9 @@ final class Ps4TemplateStructures {
   int[][] probes={{x,z},{x+dx,z},{x,z+dz},{x-dx,z},{x,z-dz}};
   int[] heights=new int[5];boolean wet=false;
   for(int i=0;i<probes.length;i++){
-   int px=probes[i][0],pz=probes[i][1];heights[i]=generator.getBaseHeight(px,pz,Heightmap.Types.WORLD_SURFACE_WG,Ps4Structures.HEIGHT);
-   if(accessory&&!generator.getBaseColumn(px,pz,Ps4Structures.HEIGHT).getBlockState(new BlockPos(px,heights[i]-1,pz)).getFluidState().isEmpty())wet=true;
+   int px=probes[i][0],pz=probes[i][1];heights[i]=generator.structurePreviewHeight(px,pz,Heightmap.Types.OCEAN_FLOOR_WG);
+   // 0x532c10 sets the initial minimum Y to sea level. 0x532d70 tests the block below it.
+   if(accessory&&!generator.getBaseColumn(px,pz,Ps4Structures.HEIGHT).getBlockState(new BlockPos(px,generator.getSeaLevel()-1,pz)).getFluidState().isEmpty())wet=true;
   }
   return outpostHeight(heights,accessory,wet);
  }

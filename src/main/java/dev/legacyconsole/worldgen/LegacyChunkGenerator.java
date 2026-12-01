@@ -39,6 +39,7 @@ public final class LegacyChunkGenerator extends ChunkGenerator {
  public dev.legacyconsole.worldgen.ps4.structure.Ps4Structures ps4Structures(){return ps4Structures;}
  // Height/column queries from structure generation often repeat within the same chunk.
  private final ThreadLocal<BaseChunk> lastBase=new ThreadLocal<>();
+ private final ThreadLocal<BaseChunk> lastPreview=new ThreadLocal<>();
  private record BaseChunk(int x,int z,byte[] blocks){}
  public LegacyChunkGenerator(Registry<Biome> registry,long seed,Ps4WorldSize size,boolean structures){this(registry,seed,size,structures,Ps4BiomeScale.SMALL);}
  public LegacyChunkGenerator(Registry<Biome> registry,long seed,Ps4WorldSize size,boolean structures,Ps4BiomeScale scale){this(new LegacyBiomeSource(registry,seed,size,scale),seed,size,structures);}
@@ -79,6 +80,20 @@ public final class LegacyChunkGenerator extends ChunkGenerator {
    byte id=data[(x*16+z)*128+y];if(id==0)continue;BlockState state=block(id);
    chunk.setBlockState(pos.set(x,y,z),state,false);floor.update(x,y,z,state);surface.update(x,y,z,state);
   }return CompletableFuture.completedFuture(chunk);
+ }
+ /** mcps4 ChunkPrimer scans a 128-entry window beginning at packed column offset +254.
+  * The upper half of the 65,536-entry preview is initialized to air. */
+ public int structurePreviewHeight(int x,int z,Heightmap.Types type){
+  int cx=x>>4,cz=z>>4;
+  BaseChunk preview=lastPreview.get();
+  if(preview==null||preview.x!=cx||preview.z!=cz){
+   preview=new BaseChunk(cx,cz,terrain.structurePreviewChunk(cx,cz));lastPreview.set(preview);
+  }
+  int index=(((x&15)<<11)|((z&15)<<7))+254;
+  for(int height=127;height>0;height--,index--){
+   if(index<preview.blocks.length&&type.isOpaque().test(block(preview.blocks[index])))return height;
+  }
+  return 0;
  }
  @Override public int getBaseHeight(int x,int z,Heightmap.Types type,LevelHeightAccessor level){
   byte[] data=base(x>>4,z>>4);int offset=((x&15)*16+(z&15))*128;

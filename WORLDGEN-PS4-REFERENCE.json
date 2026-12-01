@@ -1135,5 +1135,23 @@
       "input_scope": "Original candidate, biome viability and final validity; explicit target biome/height query context."
     },
     "tung_context_sha256": "785ab52ef01ca2360f1578125ac0922c5fabee9311c2e96ac6c02547061b26ca"
+  },
+  "village_audit_1_0_18": {
+    "notes": "docs/RELEASE-1.0.18.md",
+    "profiles": 9,
+    "playable_chunks": 361004,
+    "grid_candidates": 774,
+    "biome_eligible": 230,
+    "accepted_starts": 212,
+    "ordered_piece_graphs": 15,
+    "pieces": 971,
+    "native_height_comparisons": 13824,
+    "sha256": {
+      "ps4-village-world-vectors.json": "af6cb67bcacfdf8b816a512cf2142cb5bda87441503480e51710cd41ed0fe18a",
+      "ps4-structure-preview-vectors.json": "2ab13fea9bb8ab21cf595d97da984232cd925b1f63d44f99f6d5c61f6a0f7151",
+      "ps4-tung-village-vectors.json": "50f5ef5f462a5099557d5854776ba297c93163dab7f2a778fcc89d7d1ce98069",
+      "ps4-village-graph-vectors.json": "a8cf274ba7e36173cae53a129b58b3e982bf049f493b725e965338ab218d9f37"
+    },
+    "reference_method": "Fresh-world dispatcher and village graph on seed-driven PS4 biome layers and preview terrain; template access and save observation use host services."
   }
 }

@@ -20,7 +20,11 @@ class Outposts(Graphs):
   self.put(statevt,0,C.cast(self.cb(P,[P],lambda p:fluid),P).value)
   def is_wet(p):
    i=fluid_count[0];fluid_count[0]+=1;return bool(wet&(1<<i))
-  self.put(fvt,0x10,C.cast(self.cb(C.c_bool,[P],is_wet),P).value);self.put(worldvt,0x108,C.cast(self.cb(P,[P,P],lambda *a:state),P).value)
+  fluid_probes=[]
+  def state_at(world,pos):
+   fluid_probes.append(tuple((I*3).from_address(pos)));return state
+  self.put(fvt,0x10,C.cast(self.cb(C.c_bool,[P],is_wet),P).value);self.put(worldvt,0x108,C.cast(self.cb(P,[P,P],state_at),P).value)
   m.patch(0x6c2f50,self.cb(None,[I,P],lambda *a:None));m.patch(0x6d6d50,self.cb(I,[P,P,P,P],lambda *a:1));m.patch(0x6c3730,self.cb(U,[P],lambda p:20<<32|15))
   accepted=bool(m.function(0x532d70,I,[P,P,P,P,P])(piece,world,self.rng,0,0)&255)
+  assert fluid_probes==[(x,89,z) for x,z in samples[:len(fluid_probes)]]
   return dict(heights=heights,accessory=accessory,wet=wet,accepted=accepted,y=self.get(box,4,I),height_calls=count[0],fluid_calls=fluid_count[0])

@@ -70,13 +70,23 @@ public final class Ps4Terrain {
  /** x,z in world blocks; PS4's nearest outer edge is at -width/2 and width/2-1. */
  public int edgeDistance(int x,int z){
   int min=-width/2,max=width/2-1;
-  return Math.min(Math.min(Math.abs(x-min),Math.abs(x-max)),Math.min(Math.abs(z-min),Math.abs(z-max)));
+  int dx=Math.max(min-x,x-max),dz=Math.max(min-z,z-max);
+  if(dx<=0&&dz<=0)return -Math.max(dx,dz);
+  // 0x506af0 measures to a finite edge segment. Beyond a corner the nearest point is its endpoint.
+  dx=Math.max(0,dx);dz=Math.max(0,dz);
+  return (int)(float)Math.sqrt((double)dx*dx+(double)dz*dz);
  }
- public float edgeFalloff(int x,int z){int distance=edgeDistance(x,z);return distance<32?(32-distance)*.03125f*128f:0;}
+ private static float falloff(int distance){return distance<32?(32-distance)*.03125f*128f:0;}
+ public float edgeFalloff(int x,int z){return falloff(edgeDistance(x,z));}
  public boolean outside(int x,int z){return x< -width/2||z< -width/2||x>=width/2||z>=width/2;}
  /** 0=air, 1=stone, 2=water, ordered (localX*16+localZ)*128+Y. */
- public byte[] baseChunk(int chunkX,int chunkZ){
+ public byte[] baseChunk(int chunkX,int chunkZ){return baseChunk(chunkX,chunkZ,false);}
+ /** Preview chunks can be queried beyond the playable ocean while a structure is being assembled. */
+ public byte[] structurePreviewChunk(int chunkX,int chunkZ){return baseChunk(chunkX,chunkZ,true);}
+ private byte[] baseChunk(int chunkX,int chunkZ,boolean preview){
   double[] grid=densities(chunkX,chunkZ);byte[] out=new byte[16*16*128];
+  int[] distances=new int[256];
+  for(int lx=0;lx<16;lx++)for(int lz=0;lz<16;lz++)distances[lx*16+lz]=edgeDistance(chunkX*16+lx,chunkZ*16+lz);
   for(int cx=0;cx<4;cx++)for(int cz=0;cz<4;cz++)for(int cy=0;cy<16;cy++){
    int i=(cx*5+cz)*17+cy,j=((cx+1)*5+cz)*17+cy;
    double a=grid[i],b=grid[i+17],c=grid[j],d=grid[j+17];
@@ -87,8 +97,11 @@ public final class Ps4Terrain {
      double step=(bb-aa)*.25,value=step+(aa-step);int lx=cx*4+xx;
      for(int zz=0;zz<4;zz++){
       int lz=cz*4+zz,wx=chunkX*16+lx,wz=chunkZ*16+lz;
-      byte block=value>edgeFalloff(wx,wz)?(byte)1:y<SEA_LEVEL?(byte)2:0;
-      if(edgeDistance(wx,wz)==0||outside(wx,wz))block=y<=SEA_LEVEL-10?(byte)1:y<SEA_LEVEL?(byte)2:0;
+      int distance=distances[lx*16+lz];
+      byte block=value>falloff(distance)?(byte)1:y<SEA_LEVEL?(byte)2:0;
+      if((distance==0||(!preview&&outside(wx,wz)))&&(!preview||y<SEA_LEVEL)){
+       block=y<=SEA_LEVEL-10?(byte)1:y<SEA_LEVEL?(byte)2:0;
+      }
       out[(lx*16+lz)*128+y]=block;value+=step;
      }aa+=ax;bb+=bx;
     }a+=ay;b+=by;c+=cyy;d+=dy;

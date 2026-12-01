@@ -1,4 +1,26 @@
-# PS4 structure assembly audit — 1.0.17
+# PS4 structure generation in JavaLCE 1.17.1
+
+## Village placement recovered again for 1.0.18
+
+The test enumerates every playable chunk, including the outermost row and column at each edge. Across nine complete seed/size/biome configurations it compares the individual grid candidates, biome-qualified starts and saved starts. See the per-world counts and coordinate file in [the release notes](RELEASE-1.0.18.md).
+
+| PS4 routine | Behavior exercised |
+| --- | --- |
+| `0x753c20`, `0x7541b0`, `0x404290` | A fresh village feature, signed grid cells, two ordered random draws with salt 10387312, spacing 16 for worlds under 128 chunks wide and 22 otherwise |
+| `0x753100`, `0x3e0d20`, `0x8e050` | Original biome lists, seed-driven layer construction and area viability |
+| `0x506dd0`, `0x180290`, `0x1801c0` | Base-terrain preview, solid height and non-air height |
+| `0x3df5b0`, `0x6ba740`, `0x754370` | Per-chunk feature seeding, constructor dispatch and the successful save callback |
+| `0x754540`, `0x5579a0`, `0x558130`, `0x754c40` | Town center, recursive piece expansion, child requirement and inclusive finite bounds |
+
+Run the following from the source root on Linux x86-64 with a C compiler and the pinned PS4 files. The export checks their SHA-256 hashes. Each profile starts with an empty structure cache. The native grid pass visits every playable chunk with the biome gate open. Each hit is then passed to the original dispatcher with real PS4 biome and height queries. A radius of zero runs the dispatcher once at the specified chunk. This avoids counting the same start during neighboring visits.
+
+```sh
+python3 docs/reference-tools/ps4/export_village_worlds.py --eboot /path/to/eboot.bin --libc /path/to/libSceLibcInternal.sprx --output-dir /tmp/ps4-villages
+```
+
+The comparison runs the binary routines on a host. Original template data, pool lookup, jigsaw connector access, piece storage and save observation use the documented adapters. A retail PS4 world save would provide an additional end-to-end check on these services, decoration placement and final blocks. The older recorded Java biome/height inputs below describe the 1.0.17 procedure. The 1.0.18 exporter generates both from the PS4 seed independently.
+
+## Historical 1.0.17 comparison
 
 This audit targets `JavaLCE` **main**, Minecraft **1.17.1**, and
 `Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7`.

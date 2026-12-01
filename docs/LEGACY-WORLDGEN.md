@@ -1,4 +1,4 @@
-# Legacy world generation — 1.0.17
+# Legacy world generation — 1.0.18
 
 Create World → More World Options → **World Type: Legacy** adds the finite PS4
 Overworld. Choose a **World Size** and **Biome Scale** with left/right on the
@@ -56,6 +56,10 @@ level-seed=123456789
 stored generator rather than these creation properties. The matching server-side
 Join Compatibility add-on permits clients without the mod to join. Update the
 main mod and that optional add-on together to the same version.
+
+## Village placement in 1.0.18
+
+The whole-world village comparison covers nine configurations across all four finite sizes and all three biome scales. It checks the complete set of accepted start chunks. The structure preview also reproduces the original PS4 height scan for village pieces. [Counts, coordinates and migration notes](RELEASE-1.0.18.md)
 
 ## Structure update in 1.0.17
 
