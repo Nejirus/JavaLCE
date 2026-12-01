@@ -1,0 +1,10 @@
+{
+  "executable_sha256": "4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224",
+  "cases": 720,
+  "inputs_sha256": "386a641001df12bfa7f9d5321d70a7a6e4b5efcd8a4f036192f6cccd4bbe677b",
+  "differences": [],
+  "reference_repository": "Nejirus/mcps4155",
+  "reference_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "mod_revision": "6a22ef332861819072a7a8515d92d8ae34c5ba49",
+  "scope": "Original native village ground average and scattered-feature ground adaptation; Java Minecraft methods run without replacement; identical synthetic surface heights and clip inputs."
+}

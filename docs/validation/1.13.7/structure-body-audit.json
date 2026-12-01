@@ -1,0 +1,103 @@
+{
+  "reference_repository": "Nejirus/mcps4155",
+  "reference_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "executable_sha256": "4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224",
+  "mod_revision": "6a22ef332861819072a7a8515d92d8ae34c5ba49",
+  "scope": "One neutral-palette/default-variant instance per listed type. Local block registry names/coordinates, clear-up and foundation-down columns, door/chest/dispenser positions, and resulting bounds; not block-state property or final-world-block parity.",
+  "normalizations": [
+    "Native flowing_water and Java water compared as the same source-water material.",
+    "Per-column foundation command order is ignored."
+  ],
+  "cases": [
+    {
+      "type": "House4Garden",
+      "commands": 186,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "Church",
+      "commands": 489,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "House1",
+      "commands": 638,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "WoodHut",
+      "commands": 189,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "Hall",
+      "commands": 673,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "House3",
+      "commands": 863,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "House2",
+      "commands": 804,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "Field2",
+      "commands": 469,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "Field1",
+      "commands": 877,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "Torch",
+      "commands": 32,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "Start",
+      "commands": 276,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "desert",
+      "commands": 6924,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "swamp",
+      "commands": 150,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    },
+    {
+      "type": "jungle",
+      "commands": 2302,
+      "bounds_match": true,
+      "local_positions_and_materials_match": true
+    }
+  ],
+  "buildings_native_trace_sha256": "f55aa53bb81f3dcce2ed50b755f7e1cfb469fc2d1d825074ab349ef0308bd79c",
+  "buildings_java_trace_sha256": "a23aca635eb1a49d5c272119786f297d696d8e244922f2004079e2a95f0bfd14",
+  "temples_native_trace_sha256": "12b7380f82ab11f6a012cc867212eb1d12cba9ce33804d3847838465c0021eba",
+  "temples_java_trace_sha256": "c3e70128009a90aee97f5cb7ffffc457a31f2032171cbe3c25ab584be60be7a6",
+  "commands": 14872,
+  "differences": []
+}

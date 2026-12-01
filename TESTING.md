@@ -22,7 +22,14 @@ matched the native oracle. No test fixture is included in either release JAR.
 
 See [the source comparison, reproduction commands and limits](docs/PS4-155-VILLAGE-TEMPLE-AUDIT.md)
 and [the machine-readable results](docs/validation/1.13.7/structure-audit.json).
-Final terrain-derived Y coordinates have not been compared against a PS4 save.
+A follow-up native comparison passes 720 controlled ground-height/clip cases
+for the unchanged village-average and temple-offset routines. A local body
+trace also matches 14 default/neutral-palette building instances in local
+positions and block registry names, subject to the explicit source-water and
+foundation-order normalizations in the audit. This does not compare every
+block-state property or biome material palette. Final terrain-derived Y
+coordinates have not been compared against a PS4 save. No runtime or biome
+changes were needed for these follow-up checks.
 
 ## Earlier release validation
 

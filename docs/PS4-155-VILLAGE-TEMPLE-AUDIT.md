@@ -74,8 +74,48 @@ vectors. The Gradle fixture and its transformed test-only classes stay under
 
 These comparisons establish structure geometry and random sequencing **for the
 same biome inputs**. Their bounding-box Y values are the constructor positions,
-before terrain adaptation. Ground-averaging math was inspected, but final
-terrain-derived Y coordinates and every placed block have not been compared
+before terrain adaptation. The follow-up below independently checks the
+ground routines with controlled surface heights. Final terrain-derived Y
+coordinates and every placed block have not been compared
 against an independently generated PS4 save. The older terrain/biome kernels
 still need that separate end-to-end seed-parity check. Decoration, loot and
 villager spawning are outside this geometry comparison.
+
+## Follow-up: ground adaptation and building bodies
+
+The unchanged Minecraft ground routines were compared directly with native
+`0x5a2530` (village average) and `0x4c4d70` (scattered-feature adaptation).
+All **720 cases match**: six base heights, constant and uneven surfaces, three
+footprints, five coordinate/surface salts, and full, partial and empty clips.
+The comparison includes the returned average, acceptance result and all six
+coordinates after the temple offset. It exercises the different ground floors
+(village: dimension average minus one; temples: dimension average), inclusive
+sampling, integer averaging and the no-samples branch. It supplies surface
+heights as world-service inputs; it does not replace the averaging/offset code.
+
+```sh
+python3 docs/reference-tools/ps4/ground_height_155.py generate /path/to/eboot.bin build/ps4-ground-audit
+./gradlew ps4GroundAudit -I docs/reference-tools/ps4/geometry-audit.init.gradle
+python3 docs/reference-tools/ps4/ground_height_155.py compare build/ps4-ground-audit
+```
+
+The [ground report](validation/1.13.7/structure-ground-audit.json) records the
+reference and input hashes. This fixture is optional and absent from releases.
+
+A separate local tracer compared the native building-body routines with
+Minecraft's existing bodies. Fourteen default/neutral-palette instances match
+in **14,872 primitive commands**: seven houses/public buildings, both farms,
+the lamp, well, desert temple, jungle temple and witch hut. Checked values are
+local block coordinates and registry names, clearing/foundation columns,
+door/chest/dispenser positions and resulting bounds. The jungle temple's
+random cobblestone/mossy-cobblestone choices match with the same random seed.
+The [body report](validation/1.13.7/structure-body-audit.json) records each type
+and trace hashes. It normalizes native flowing-water source blocks to Java's
+still-water source material and ignores independent foundation-column order.
+Block-state properties, biome palettes, random building variants, entity
+spawning, loot contents and settled blocks in a complete world are not covered
+by this body trace.
+
+These follow-up checks found no ground-offset or building-coordinate change
+needed in the checked routines. They retain the existing 1.13.7 runtime and
+1.3.12 compatibility add-on; no biome or terrain generation was changed.

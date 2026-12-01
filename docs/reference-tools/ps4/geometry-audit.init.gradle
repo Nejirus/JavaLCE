@@ -15,6 +15,12 @@ allprojects {
       main = 'dev.legacyconsole.worldgen.VillageAudit'
       args 'transform', new File(audit, 'patched.jar').absolutePath
     }
+    task ps4GroundAudit(type: JavaExec, dependsOn: compilePs4GeometryAudit) {
+      def ground = project.file(project.findProperty('ps4GroundAuditDirectory') ?: new File(project.buildDir, 'ps4-ground-audit'))
+      classpath = files(new File(audit, 'classes')) + modClasspath
+      main = 'dev.legacyconsole.worldgen.GroundAudit'
+      args new File(ground, 'inputs.json').absolutePath, new File(ground, 'java.json').absolutePath
+    }
     task ps4GeometryAuditInputs(type: JavaExec, dependsOn: preparePs4GeometryAudit) {
       classpath = files(new File(audit, 'patched.jar'), new File(audit, 'classes')) + modClasspath
       main = 'dev.legacyconsole.worldgen.VillageAudit'
