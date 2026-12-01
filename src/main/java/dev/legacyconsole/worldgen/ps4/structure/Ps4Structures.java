@@ -62,7 +62,7 @@ public final class Ps4Structures {
  public static int villageReach(){return VillageReach.VALUE;}
  private static final class VillageReach {private static final int VALUE=calculate();private static int calculate(){int max=1;for(var element:Ps4Templates.elements())if(!element.template().isEmpty()){var size=Ps4Templates.asset(element.template()).template().getSize();max=Math.max(max,Math.max(size.getX(),size.getZ()));}return (8*max+31)/16;}}
  public List<StructureStart<?>> villagesNear(int x,int z){
-  List<StructureStart<?>> result=new ArrayList<>();if(!generator.structures())return result;int radius=villageReach(),spacing=generator.size().blocks/16<128?16:22;
+  List<StructureStart<?>> result=new ArrayList<>();if(!generator.structures())return result;int radius=villageReach(),spacing=Ps4StructurePlacement.villageSpacing(generator.size().blocks/16);
   for(int a=Math.floorDiv(x-radius,spacing);a<=Math.floorDiv(x+radius,spacing);a++)for(int b=Math.floorDiv(z-radius,spacing);b<=Math.floorDiv(z+radius,spacing);b++){
    ChunkPos pos=placement.grid(a*spacing,b*spacing,spacing,7,10387312);var start=plan(Kind.VILLAGE,pos.x,pos.z);if(start.isValid()&&start.getBoundingBox().intersects(x*16,z*16,x*16+15,z*16+15))result.add(start);
   }return result;

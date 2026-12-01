@@ -1,4 +1,4 @@
-# Legacy world generation — 2.3.3
+# Legacy world generation — 1.0.17
 
 Create World → More World Options → **World Type: Legacy** adds the finite PS4
 Overworld. Choose a **World Size** and **Biome Scale** with left/right on the
@@ -56,6 +56,19 @@ level-seed=123456789
 stored generator rather than these creation properties. The matching server-side
 Join Compatibility add-on permits clients without the mod to join. Update the
 main mod and that optional add-on together to the same version.
+
+## Structure update in 1.0.17
+
+Villages now use the recovered child-rotation order, category-based style,
+collision reservation and complete-graph finite-boundary rules. Eight native
+village graphs across two seeds match in all 553 ordered pieces, including
+positions, rotations, bounds and the following random value. Candidate grids
+match for all four world sizes across four seeds. Mansion stages use independent
+Random copies; outpost accessories use native ground/fluid rejection and jitter;
+huts, temples and igloos use the recovered facing and footprint rules.
+See [the structure audit](PS4-STRUCTURES-117.md) for the supplied terrain/template
+contexts, reproduction instructions and limits. These are structure comparisons;
+they do not establish whole-world terrain or every-block parity.
 
 ## Changes from 2.1.0
 

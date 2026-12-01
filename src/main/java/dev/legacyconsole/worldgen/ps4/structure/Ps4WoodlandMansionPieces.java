@@ -2,6 +2,7 @@
 // Generation, random streams, finite limits, template data and persistence are
 // controlled by this port; see WORLDGEN-PS4-REFERENCE.json for provenance.
 package dev.legacyconsole.worldgen.ps4.structure;
+import dev.legacyconsole.worldgen.ps4.Ps4Random;
 import net.minecraft.world.level.levelgen.structure.*;
 
 import com.google.common.collect.Lists;
@@ -35,9 +36,11 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 public class Ps4WoodlandMansionPieces {
-    public static void generateMansion(StructureManager structureManager, BlockPos blockPos, Rotation rotation, List<WoodlandMansionPiece> list, Random random) {
-        MansionGrid mansionGrid = new MansionGrid(random);
-        MansionPiecePlacer mansionPiecePlacer = new MansionPiecePlacer(structureManager, random);
+    public static void generateMansion(StructureManager structureManager, BlockPos blockPos, Rotation rotation, List<WoodlandMansionPiece> list, Ps4Random random) {
+        // mcps4 0x79e450 copies Random into the grid. The placer receives a
+        // separate copy of the unchanged post-rotation stream at 0x79607e.
+        MansionGrid mansionGrid = new MansionGrid(random.copy());
+        MansionPiecePlacer mansionPiecePlacer = new MansionPiecePlacer(structureManager, random.copy());
         mansionPiecePlacer.createMansion(blockPos, rotation, list, mansionGrid);
     }
 

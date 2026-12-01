@@ -18,4 +18,7 @@ public final class Ps4Random extends Random {
  /** Preview an integer draw without advancing this stream. No Gaussian draw
   * or Gaussian-cache copy is involved in the recovered by-value caller. */
  public synchronized int peekInt(int bound){Ps4Random copy=new Ps4Random(0);copy.uniformSeed=uniformSeed;return copy.nextInt(bound);}
+ /** Snapshot the uniform stream used by native structure value parameters.
+  * Structure generation never uses the Gaussian cache. */
+ public synchronized Ps4Random copy(){Ps4Random copy=new Ps4Random(0);copy.uniformSeed=uniformSeed;return copy;}
 }

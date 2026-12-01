@@ -20,9 +20,17 @@ final class Ps4TemplateStructures {
  private static Ps4TemplatePiece template(String name,BlockPos pos,Rotation rotation,String processor){return new Ps4TemplatePiece(name,pos,rotation,Mirror.NONE,0,processor,"");}
  private static BlockPos rotate(BlockPos pos,Rotation rotation){return StructureTemplate.transform(pos,Mirror.NONE,rotation,BlockPos.ZERO);}
  private static void igloo(LegacyChunkGenerator generator,ChunkPos chunk,Random random,List<StructurePiece> pieces){
-  Rotation rotation=Rotation.values()[random.nextInt(4)];boolean basement=random.nextDouble()<.5;int sections=random.nextInt(8)+4;
-  BlockPos horizontal=new BlockPos(chunk.getMinBlockX()+2,0,chunk.getMinBlockZ()+2);var box=Ps4Templates.asset("igloo/igloo_top").template().getBoundingBox(new StructurePlaceSettings().setRotation(rotation),horizontal);
-  int sum=0,count=0;for(int x=box.minX();x<=box.maxX();x++)for(int z=box.minZ();z<=box.maxZ();z++){sum+=ground(generator,x,z);count++;}BlockPos top=horizontal.atY(sum/count-1);
+  Direction direction=Ps4ScatteredFeaturePiece.getRandomHorizontalDirection(random);boolean basement=random.nextDouble()<.5;int sections=random.nextInt(8)+4;
+  var box=Ps4ScatteredFeaturePiece.consoleBox(chunk.getMinBlockX(),64,chunk.getMinBlockZ(),7,5,8,direction);
+  int sum=0,count=0;for(int x=box.minX();x<=box.maxX();x++)for(int z=box.minZ();z<=box.maxZ();z++){sum+=ground(generator,x,z);count++;}
+  iglooPieces(box,direction,sum/count,basement,sections,pieces);
+ }
+ /** Original igloo postProcess (0x5efe40), including its fixed template pivots. */
+ static void iglooPieces(BoundingBox box,Direction direction,int height,boolean basement,int sections,List<StructurePiece> pieces){
+  Rotation rotation=direction.getAxis()==Direction.Axis.X?Rotation.CLOCKWISE_90:Rotation.NONE;
+  int x=direction==Direction.WEST?box.maxX():box.minX();
+  int z=direction==Direction.NORTH?box.maxZ():box.minZ();
+  BlockPos top=new BlockPos(x+2,Math.max(63,height)-1,z+2);
   pieces.add(template("igloo/igloo_top",top,rotation,basement?"":"ps4:igloo_closed"));
   if(basement){for(int i=0;i<sections;i++)pieces.add(template("igloo/igloo_middle",top.offset(rotate(new BlockPos(2,-3-i*3,4),rotation)),rotation,""));pieces.add(template("igloo/igloo_bottom",top.offset(rotate(new BlockPos(0,-sections*3-6,-2),rotation)),rotation,""));}
  }
@@ -43,15 +51,29 @@ final class Ps4TemplateStructures {
  }
  private static int outpostGround(LegacyChunkGenerator generator,BoundingBox box,boolean accessory){
   int x=box.getCenter().getX(),z=box.getCenter().getZ(),dx=box.getXSpan()/2,dz=box.getZSpan()/2;
-  int[] heights={ground(generator,x,z),ground(generator,x+dx,z),ground(generator,x-dx,z),ground(generator,x,z+dz),ground(generator,x,z-dz)};int min=Arrays.stream(heights).min().orElse(63),max=Arrays.stream(heights).max().orElse(63);
-  return accessory&&max-min>=9?Integer.MIN_VALUE:max-min<9?(min+max)/2:max-4;
+  int[][] probes={{x,z},{x+dx,z},{x,z+dz},{x-dx,z},{x,z-dz}};
+  int[] heights=new int[5];boolean wet=false;
+  for(int i=0;i<probes.length;i++){
+   int px=probes[i][0],pz=probes[i][1];heights[i]=generator.getBaseHeight(px,pz,Heightmap.Types.WORLD_SURFACE_WG,Ps4Structures.HEIGHT);
+   if(accessory&&!generator.getBaseColumn(px,pz,Ps4Structures.HEIGHT).getBlockState(new BlockPos(px,heights[i]-1,pz)).getFluidState().isEmpty())wet=true;
+  }
+  return outpostHeight(heights,accessory,wet);
+ }
+ /** mcps4 0x532d70: tower midpoint/steep-slope rule, accessory center and fluid veto. */
+ static int outpostHeight(int[] heights,boolean accessory,boolean wet){
+  int min=Math.max(63,Arrays.stream(heights).min().orElse(0)),max=Arrays.stream(heights).max().orElse(0);
+  if(accessory)return wet||max-min>=9?Integer.MIN_VALUE:heights[0];
+  return max-min<9?(min+max)/2:max-4;
  }
  private static void outpost(LegacyChunkGenerator generator,ChunkPos chunk,Random random,List<StructurePiece> pieces){
   Rotation rotation=Rotation.values()[random.nextInt(4)];BlockPos origin=new BlockPos(chunk.getMinBlockX(),0,chunk.getMinBlockZ());var tower=template("pillageroutpost/watchtower",origin,rotation,"ps4:outpost");int y=outpostGround(generator,tower.getBoundingBox(),false);tower.move(0,y,0);pieces.add(tower);pieces.add(template("pillageroutpost/watchtower_overgrown",origin.atY(y),rotation,"ps4:integrity/0.05"));
-  int centerX=tower.getBoundingBox().minX()+8,centerZ=tower.getBoundingBox().minZ()+8;List<BlockPos> candidates=new ArrayList<>();
-  for(int[] offset:new int[][]{{16,16},{-16,16},{16,-16},{-16,-16}})candidates.add(new BlockPos(centerX+offset[0]+random.nextInt(9)-4,0,centerZ+offset[1]+random.nextInt(9)-4));
+  int centerX=tower.getBoundingBox().minX()+8,centerZ=tower.getBoundingBox().minZ()+8;List<BlockPos> candidates=outpostCandidates(random,new BlockPos(centerX,0,centerZ));
   String[] names={"feature_cage1","feature_cage2","feature_logs","feature_targets","feature_tent1","feature_tent2"};
   for(var pos:candidates)if(random.nextFloat()<.9f){var rot=Rotation.values()[random.nextInt(4)];var piece=template("pillageroutpost/"+names[random.nextInt(6)],pos,rot,"ps4:outpost");int height=outpostGround(generator,piece.getBoundingBox(),true);if(height!=Integer.MIN_VALUE){piece.move(0,height,0);pieces.add(piece);}}
+ }
+ /** Original 0x532680 accessory-candidate order and jitter. */
+ static List<BlockPos> outpostCandidates(Random random,BlockPos center){
+  List<BlockPos> result=new ArrayList<>();for(int[] offset:new int[][]{{16,16},{-16,16},{16,-16},{-16,-16}})result.add(center.offset(offset[0]+random.nextInt(8)-4,0,offset[1]+random.nextInt(8)-4));return result;
  }
  private static int between(Random random,int min,int max){return min+random.nextInt(max-min+1);}
  private static void ruin(LegacyChunkGenerator generator,ChunkPos chunk,Random random,List<StructurePiece> pieces){

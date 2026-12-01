@@ -1,0 +1,98 @@
+{
+  "version": "1.0.17",
+  "minecraft": "1.17.1",
+  "branch": "main",
+  "reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "automated": {
+    "tests": 489,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_fixtures": {
+    "files_reproduced_byte_for_byte": 11,
+    "village_graphs_large": 8,
+    "large_village_pieces": 553,
+    "candidate_grid_decisions": 132496,
+    "world_chunks": [
+      54,
+      64,
+      192,
+      320
+    ],
+    "tung": {
+      "native_villages": 7,
+      "saved_villages": 7,
+      "matching_saved_pieces": 418,
+      "rejected_extra_starts": [
+        [
+          -14,
+          -26
+        ],
+        [
+          0,
+          -27
+        ]
+      ]
+    },
+    "context_notes": "PS4-STRUCTURES-117.md"
+  },
+  "runtime": {
+    "status": "passed",
+    "forge": "37.1.1",
+    "java": "17.0.21.1.1",
+    "server": "production reobfuscated JARs",
+    "large": {
+      "seed": 0,
+      "chunks_saved": 639,
+      "village": {
+        "chunk": [
+          -120,
+          58
+        ],
+        "pieces_compared": 43
+      },
+      "other_saved_starts": [
+        "shipwreck",
+        "outpost",
+        "swamp_hut",
+        "mineshaft",
+        "buried_treasure"
+      ],
+      "reload": "startup of the saved Large world succeeded"
+    },
+    "classic": {
+      "seed_text": "tung",
+      "seed": 3571706,
+      "biome_scale": "small",
+      "chunks_saved": 799,
+      "candidate_starts_forced": 14,
+      "villages_saved": 7,
+      "saved_pieces_compared": 418,
+      "rejected_extra_starts": [
+        [
+          -14,
+          -26
+        ],
+        [
+          0,
+          -27
+        ]
+      ]
+    },
+    "vanilla_join": {
+      "protocol": 756,
+      "mods": [],
+      "login_success": true,
+      "join_game": true,
+      "plugin_requests": []
+    }
+  },
+  "main_jar_sha256": "ac313c6138e13c07571f59be722598ee10d4fee24f1b417ba607256fdab23766",
+  "compatibility_jar_sha256": "8b24b3137e2f8d2f6819328da728fb3ef8241d877ef3d372a8e4b268342ffa49",
+  "limits": [
+    "Controlled original template, biome and terrain service boundary; not an actual PS4 save comparison or all-seed/every-block proof.",
+    "Client GUI, OptiFine, physical controllers and hardware GPU rendering were not retested in this structure pass.",
+    "Normal Java generation, Nether and End retain their existing generators."
+  ]
+}

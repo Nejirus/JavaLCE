@@ -1,3 +1,9 @@
+# 1.0.17 structure checks
+
+All **489 automated tests pass**, with zero failures, errors or skips. Production Forge 37.1.1 / Java 17 dedicated-server checks include fresh `tung` Classic / Small generation, exact saved village graphs, a saved Large-world reload, and a vanilla protocol-756 client joining with the matching compatibility add-on.
+
+See [PS4-STRUCTURES-117.md](docs/PS4-STRUCTURES-117.md) for the native comparisons, input contexts and scope. Final build and runtime results are recorded in `docs/RELEASE-1.0.17-RESULTS.json`.
+
 # 2.3.8 crafting information, glyph and inventory checks
 
 The full automated suite passes **372 tests**. After the final food/armor icon

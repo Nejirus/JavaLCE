@@ -1,6 +1,7 @@
 package dev.legacyconsole.worldgen.ps4.structure;
 
 import dev.legacyconsole.worldgen.LegacyChunkGenerator;
+import dev.legacyconsole.worldgen.ps4.Ps4Random;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
@@ -24,7 +25,7 @@ public final class Ps4StructureStart extends StructureStart<NoneFeatureConfigura
   var start=new Ps4StructureStart(kind,pos,0,generator.seed());start.build(generator,Ps4StructureRandom.start(generator.seed(),pos.x,pos.z));return start;
  }
  @Override public void generatePieces(RegistryAccess registry,ChunkGenerator generator,StructureManager templates,ChunkPos pos,Biome biome,NoneFeatureConfiguration config,LevelHeightAccessor height){}
- private void build(LegacyChunkGenerator generator,Random rng){
+ private void build(LegacyChunkGenerator generator,Ps4Random rng){
   ChunkPos pos=getChunkPos();int x=pos.getMinBlockX(),z=pos.getMinBlockZ();
   switch(kind){
    case VILLAGE -> pieces.addAll(Ps4Village.generate(generator,Ps4Structures.HEIGHT,rng,pos.x,pos.z));
@@ -51,8 +52,7 @@ public final class Ps4StructureStart extends StructureStart<NoneFeatureConfigura
     addPiece(new Ps4OceanMonumentPieces.MonumentBuilding(rng,x+8-29,z+8-29,Direction.from2DDataValue(rng.nextInt(4))));
    }
    case MANSION -> {
-    int initial=rng.nextInt(4);Rotation rotation=Rotation.values()[initial];int half=generator.size().blocks/32;
-    for(int i=0;i<4;i++){Rotation trial=Rotation.values()[(initial+i)%4];boolean fits=true;for(int dx:new int[]{-7,0})for(int dz:new int[]{-3,3}){BlockPos corner=net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(dx,1,dz),Mirror.NONE,trial,BlockPos.ZERO).offset(pos.x,0,pos.z);if(corner.getX() < -half||corner.getX()>=half||corner.getZ() < -half||corner.getZ()>=half)fits=false;}if(fits){rotation=trial;break;}}
+    int initial=rng.nextInt(4);Rotation rotation=Rotation.values()[Ps4StructurePlacement.mansionRotation(initial,generator.size().blocks/32,pos.x,pos.z)];
     int dx=rotation==Rotation.CLOCKWISE_90||rotation==Rotation.CLOCKWISE_180?2:12,dz=rotation==Rotation.NONE||rotation==Rotation.CLOCKWISE_90?12:2;
     int ground=Integer.MAX_VALUE;for(int bx:new int[]{7,dx})for(int bz:new int[]{7,dz})ground=Math.min(ground,generator.getBaseHeight(x+bx,z+bz,Heightmap.Types.OCEAN_FLOOR_WG,Ps4Structures.HEIGHT));
     if(ground<60)return;

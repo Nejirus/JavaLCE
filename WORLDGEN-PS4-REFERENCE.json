@@ -1075,5 +1075,65 @@
       "Process-global feature cache lifetimes and clock-seeded coral colors not reproduced",
       "No whole-world or all-seed PS4 spawn-parity claim"
     ]
+  },
+  "structure_audit_1_0_17": {
+    "notes": "docs/PS4-STRUCTURES-117.md",
+    "reference": "mcps4@37e258085773f11599cf0ffe29119926769554b7",
+    "village_graphs": 8,
+    "village_pieces": 553,
+    "village_seeds": [
+      0,
+      123456789
+    ],
+    "village_world_grid_decisions": 132496,
+    "grid_world_chunks": [
+      54,
+      64,
+      192,
+      320
+    ],
+    "outpost_ground_contexts": 72,
+    "outpost_offset_seeds": 5,
+    "scattered_constructors": 24,
+    "scattered_ground_contexts": 72,
+    "igloo_placement_contexts": 18,
+    "mansion_grid_seeds": 5,
+    "monument_graph_seeds": 5,
+    "monument_room_graph_seeds": 5,
+    "scope": "Original isolated structure routines with controlled template, terrain/biome and registry services; whole-world and every-block parity not claimed.",
+    "fixtures_sha256": {
+      "ps4-igloo-placement-vectors.json": "867c0f65e1d990348ff32843b96be1429675cf9725c2693a2e44a19a47161d75",
+      "ps4-mansion-grid-vectors.json": "5b211abd11ea981ac8d6d6353bf81db4aa10f089aece97a8a9dd4b1c463f128f",
+      "ps4-monument-graph-vectors.json": "2b78e61785cd7a7dc22a4b35c11e2ed4dfac3ffd58339f281e9bd21b55f3d63a",
+      "ps4-monument-room-vectors.json": "46d68d9dad4a53b7ebcf580d8650c733c5ed6f57521c6df6677ea03f5e61a92f",
+      "ps4-outpost-ground-vectors.json": "3f1ad01a20837b5a68c5f0d7039039017a32a6bbfad985c580152698d2b7e8ad",
+      "ps4-outpost-offset-vectors.json": "04a6ab647d0668f171dda80cc3ae31214fddd43d74f39cb15a2f1d9411c7a79c",
+      "ps4-scattered-ground-vectors.json": "a9d3a67aeb9a02ecc1719b95fa6e99cb8981b22a89c0a08216acd5077b1d63c7",
+      "ps4-scattered-start-vectors.json": "c0945c8ac7150445b7e8e318331050dc5da6e19c82f358782c1e13e9c155123c",
+      "ps4-village-graph-vectors.json": "0e0e5d48690e28b75a349cf98141af9eae573025886495dfa3edbc53e0a4ab4d",
+      "ps4-village-grid-vectors.json": "54131cad5aeef53e7180a878081b2dfe21973a20eddc9e6a8cbabdc0080cae5e",
+      "ps4-tung-village-vectors.json": "eda906e3620a023c32798ee573b8df1f9c36476a4efb531240ae23f8688c363c"
+    },
+    "village_context_sha256": "ed7f16ec287a8e973eb6c6c2362571a35c622455edf7d9ee75c15e3f49842d1a",
+    "tung_classic_small": {
+      "seed": 3571706,
+      "chunks_checked": 2916,
+      "grid_candidates": 14,
+      "biome_eligible": 9,
+      "valid_villages": 7,
+      "pieces": 418,
+      "rejected_boundary_starts": [
+        [
+          -14,
+          -26
+        ],
+        [
+          0,
+          -27
+        ]
+      ],
+      "input_scope": "Original candidate, biome viability and final validity; explicit target biome/height query context."
+    },
+    "tung_context_sha256": "785ab52ef01ca2360f1578125ac0922c5fabee9311c2e96ac6c02547061b26ca"
   }
 }

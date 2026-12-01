@@ -25,7 +25,8 @@ public final class Ps4StructurePlacement {
   int cellX=Math.floorDiv(x,spacing),cellZ=Math.floorDiv(z,spacing);Random random=Ps4StructureRandom.region(generator.seed(),cellX,cellZ,salt);
   return new ChunkPos(cellX*spacing+random.nextInt(spacing-separation),cellZ*spacing+random.nextInt(spacing-separation));
  }
- public boolean village(int x,int z){int spacing=generator.size().blocks/16<128?16:22;return within(x,z,0)&&grid(x,z,spacing,7,10387312).equals(new ChunkPos(x,z))&&viable(x,z,generator.scale().ordinal(),VILLAGE);}
+ public static int villageSpacing(int worldChunks){return worldChunks<128?16:22;}
+ public boolean village(int x,int z){int spacing=villageSpacing(generator.size().blocks/16);return within(x,z,0)&&grid(x,z,spacing,7,10387312).equals(new ChunkPos(x,z))&&viable(x,z,generator.scale().ordinal(),VILLAGE);}
  public boolean scattered(int x,int z){int spacing=generator.size().blocks/16<128?16:32;return within(x,z,0)&&grid(x,z,spacing,8,14357617).equals(new ChunkPos(x,z));}
  /** A cell has at most one feature: the first distinct in-bounds sample whose biome filter passes. */
  public ChunkPos finite(String key,int x,int z,int attempts,int normalSpacing,int separation,long salt,BiPredicate<Integer,Integer> filter){
@@ -38,5 +39,19 @@ public final class Ps4StructurePlacement {
   Random random=Ps4StructureRandom.region(seed,originX,originZ,salt);Set<Long> seen=new HashSet<>();
   while(seen.size()<limit){int x=originX+random.nextInt(bound),z=originZ+random.nextInt(bound);if(!seen.add(ChunkPos.asLong(x,z)))continue;if(x>=min&&x<max&&z>=min&&z<max&&filter.test(x,z))return new ChunkPos(x,z);}
   return null;
+ }
+ /** mcps4 MansionStart 0x795c10 uses strict AABB containment (0x2760). */
+ public static int mansionRotation(int first,int half,int x,int z){
+  for(int turn=0;turn<4;turn++){
+   int rotation=(first+turn)%4,minX,maxX,minZ,maxZ;
+   switch(rotation){
+    case 0->{minX=-7;maxX=0;minZ=-3;maxZ=3;}
+    case 1->{minX=-3;maxX=3;minZ=-7;maxZ=0;}
+    case 2->{minX=0;maxX=7;minZ=-3;maxZ=3;}
+    default->{minX=-3;maxX=3;minZ=0;maxZ=7;}
+   }
+   if(x+minX> -half&&x+maxX<half&&z+minZ> -half&&z+maxZ<half)return rotation;
+  }
+  return first;
  }
 }
