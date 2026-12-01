@@ -1,0 +1,643 @@
+{
+  "village_cases": 347,
+  "village_pieces": 3693,
+  "village_failures": [],
+  "temple_cases": 287,
+  "temple_types": {
+    "desert": 141,
+    "jungle": 38,
+    "swamp": 108
+  },
+  "temple_directions": {
+    "2": 70,
+    "4": 66,
+    "5": 79,
+    "3": 72
+  },
+  "temple_failures": [],
+  "inputs_sha256": "3c1203907dd553b04615671f8049b4d8e09f190919c46ea42145eb787ecc5a61",
+  "temples_sha256": "c42ffea19b672224b3db6e67bd0f69f2e4f0a87568907783b2353941e1207fb6",
+  "candidate_grids": 32,
+  "reference_repository": "Nejirus/mcps4155",
+  "reference_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "executable_sha256": "4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224",
+  "candidate_vectors_sha256": "81c331c0b2574d74dfec30529bee2e082d23a64e6ea68f58372c4894221e45eb",
+  "mod_version": "1.13.7",
+  "mod_tests": 327,
+  "compatibility_version": "1.3.12",
+  "compatibility_tests": 26,
+  "previous_mod_revision": "0c5a92506ea6488efbc7858886b321914373d802",
+  "previous_differences": [
+    {
+      "worldSeed": 0,
+      "width": 54,
+      "scale": 0,
+      "x": -27,
+      "z": 18,
+      "ps4_pieces": 4,
+      "old_pieces": 6,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 82944867,
+      "width": 54,
+      "scale": 0,
+      "x": -27,
+      "z": -27,
+      "ps4_pieces": 3,
+      "old_pieces": 8,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 82944867,
+      "width": 54,
+      "scale": 0,
+      "x": -27,
+      "z": 18,
+      "ps4_pieces": 4,
+      "old_pieces": 26,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": -23456,
+      "width": 54,
+      "scale": 1,
+      "x": 4,
+      "z": -27,
+      "ps4_pieces": 1,
+      "old_pieces": 8,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": -23456,
+      "width": 54,
+      "scale": 1,
+      "x": -26,
+      "z": -9,
+      "ps4_pieces": 12,
+      "old_pieces": 18,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": -23456,
+      "width": 54,
+      "scale": 1,
+      "x": 18,
+      "z": 23,
+      "ps4_pieces": 27,
+      "old_pieces": 26,
+      "previous_village_fit": true,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": -23456,
+      "width": 54,
+      "scale": 1,
+      "x": -26,
+      "z": 16,
+      "ps4_pieces": 27,
+      "old_pieces": 24,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 82944867,
+      "width": 54,
+      "scale": 1,
+      "x": -27,
+      "z": -27,
+      "ps4_pieces": 3,
+      "old_pieces": 14,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 0,
+      "width": 54,
+      "scale": 2,
+      "x": -27,
+      "z": 18,
+      "ps4_pieces": 4,
+      "old_pieces": 15,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 12345,
+      "width": 54,
+      "scale": 2,
+      "x": -27,
+      "z": -14,
+      "ps4_pieces": 12,
+      "old_pieces": 8,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": -23456,
+      "width": 54,
+      "scale": 2,
+      "x": 4,
+      "z": -27,
+      "ps4_pieces": 15,
+      "old_pieces": 18,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": -23456,
+      "width": 192,
+      "scale": 2,
+      "x": -52,
+      "z": -96,
+      "ps4_pieces": 5,
+      "old_pieces": 6,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 9,
+      "width": 320,
+      "scale": 0,
+      "x": -16,
+      "z": -158,
+      "ps4_pieces": 28,
+      "old_pieces": 28,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 12345,
+      "width": 320,
+      "scale": 0,
+      "x": 129,
+      "z": -159,
+      "ps4_pieces": 10,
+      "old_pieces": 6,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    },
+    {
+      "worldSeed": 12345,
+      "width": 320,
+      "scale": 1,
+      "x": 129,
+      "z": -159,
+      "ps4_pieces": 17,
+      "old_pieces": 6,
+      "previous_village_fit": false,
+      "corrected_village_fit": true
+    }
+  ],
+  "restored_villages_in_sample": 11,
+  "forge_samples": [
+    {
+      "world": "forge-classic-verify",
+      "seed": "WUBZY",
+      "chunk": [
+        -27,
+        18
+      ],
+      "pieces": 4,
+      "graph": [
+        {
+          "type": "ViStart",
+          "box": [
+            -430,
+            64,
+            290,
+            -425,
+            78,
+            295
+          ],
+          "direction": 5,
+          "depth": 0
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -429,
+            74,
+            262,
+            -427,
+            76,
+            289
+          ],
+          "direction": 2,
+          "depth": 0
+        },
+        {
+          "type": "ViF",
+          "box": [
+            -426,
+            63,
+            263,
+            -418,
+            66,
+            269
+          ],
+          "direction": 5,
+          "depth": 1
+        },
+        {
+          "type": "ViS",
+          "box": [
+            -426,
+            63,
+            278,
+            -420,
+            68,
+            287
+          ],
+          "direction": 5,
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "world": "forge-large",
+      "seed": "9",
+      "chunk": [
+        -16,
+        -158
+      ],
+      "pieces": 28,
+      "graph": [
+        {
+          "type": "ViStart",
+          "box": [
+            -254,
+            55,
+            -2526,
+            -249,
+            69,
+            -2521
+          ],
+          "direction": 3,
+          "depth": 0
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -275,
+            74,
+            -2525,
+            -255,
+            76,
+            -2523
+          ],
+          "direction": 4,
+          "depth": 0
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -248,
+            74,
+            -2525,
+            -228,
+            76,
+            -2523
+          ],
+          "direction": 5,
+          "depth": 0
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -253,
+            74,
+            -2554,
+            -251,
+            76,
+            -2527
+          ],
+          "direction": 2,
+          "depth": 0
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -253,
+            74,
+            -2520,
+            -251,
+            76,
+            -2493
+          ],
+          "direction": 3,
+          "depth": 0
+        },
+        {
+          "type": "ViSmH",
+          "box": [
+            -274,
+            69,
+            -2530,
+            -271,
+            74,
+            -2526
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViS",
+          "box": [
+            -265,
+            68,
+            -2532,
+            -256,
+            73,
+            -2526
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViDF",
+          "box": [
+            -271,
+            69,
+            -2522,
+            -259,
+            72,
+            -2514
+          ],
+          "direction": 3,
+          "depth": 1
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -275,
+            74,
+            -2522,
+            -273,
+            76,
+            -2502
+          ],
+          "direction": 3,
+          "depth": 0
+        },
+        {
+          "type": "ViSmH",
+          "box": [
+            -246,
+            65,
+            -2530,
+            -243,
+            70,
+            -2526
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViPH",
+          "box": [
+            -238,
+            66,
+            -2536,
+            -230,
+            72,
+            -2526
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViTRH",
+          "box": [
+            -245,
+            67,
+            -2522,
+            -237,
+            73,
+            -2511
+          ],
+          "direction": 3,
+          "depth": 1
+        },
+        {
+          "type": "ViBH",
+          "box": [
+            -281,
+            69,
+            -2519,
+            -276,
+            77,
+            -2511
+          ],
+          "direction": 4,
+          "depth": 1
+        },
+        {
+          "type": "ViSH",
+          "box": [
+            -272,
+            68,
+            -2512,
+            -268,
+            73,
+            -2508
+          ],
+          "direction": 5,
+          "depth": 1
+        },
+        {
+          "type": "ViSmH",
+          "box": [
+            -258,
+            69,
+            -2518,
+            -254,
+            74,
+            -2515
+          ],
+          "direction": 4,
+          "depth": 1
+        },
+        {
+          "type": "ViBH",
+          "box": [
+            -259,
+            68,
+            -2508,
+            -254,
+            76,
+            -2500
+          ],
+          "direction": 4,
+          "depth": 1
+        },
+        {
+          "type": "ViSH",
+          "box": [
+            -250,
+            69,
+            -2518,
+            -246,
+            74,
+            -2514
+          ],
+          "direction": 5,
+          "depth": 1
+        },
+        {
+          "type": "ViDF",
+          "box": [
+            -250,
+            67,
+            -2510,
+            -242,
+            70,
+            -2498
+          ],
+          "direction": 5,
+          "depth": 1
+        },
+        {
+          "type": "ViF",
+          "box": [
+            -262,
+            63,
+            -2553,
+            -254,
+            66,
+            -2547
+          ],
+          "direction": 4,
+          "depth": 1
+        },
+        {
+          "type": "ViSH",
+          "box": [
+            -258,
+            63,
+            -2542,
+            -254,
+            68,
+            -2538
+          ],
+          "direction": 4,
+          "depth": 1
+        },
+        {
+          "type": "ViL",
+          "box": [
+            -255,
+            64,
+            -2535,
+            -254,
+            67,
+            -2533
+          ],
+          "direction": 4,
+          "depth": 1
+        },
+        {
+          "type": "ViF",
+          "box": [
+            -250,
+            63,
+            -2551,
+            -242,
+            66,
+            -2545
+          ],
+          "direction": 5,
+          "depth": 1
+        },
+        {
+          "type": "ViL",
+          "box": [
+            -250,
+            64,
+            -2537,
+            -249,
+            67,
+            -2535
+          ],
+          "direction": 5,
+          "depth": 1
+        },
+        {
+          "type": "ViSR",
+          "box": [
+            -250,
+            74,
+            -2554,
+            -223,
+            76,
+            -2552
+          ],
+          "direction": 5,
+          "depth": 0
+        },
+        {
+          "type": "ViL",
+          "box": [
+            -248,
+            74,
+            -2556,
+            -246,
+            77,
+            -2555
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViL",
+          "box": [
+            -240,
+            74,
+            -2556,
+            -238,
+            77,
+            -2555
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViL",
+          "box": [
+            -231,
+            74,
+            -2556,
+            -229,
+            77,
+            -2555
+          ],
+          "direction": 2,
+          "depth": 1
+        },
+        {
+          "type": "ViDF",
+          "box": [
+            -241,
+            63,
+            -2551,
+            -229,
+            66,
+            -2543
+          ],
+          "direction": 3,
+          "depth": 1
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Biomes are supplied by the Java port to isolate structure routines.",
+    "Constructor Y coordinates are compared before terrain adaptation.",
+    "No complete PS4 save/block/terrain parity comparison."
+  ]
+}

@@ -25,3 +25,8 @@ Run the [reference harness](reference-tools/ps4/structure_vectors_155.py) with t
 The shared structure transformer runs on both integrated and dedicated servers. New igloos and monuments have separate saved IDs, so previously saved structures keep their original piece types.
 
 Java 1.11.2 still supplies most structure components and block placement. Of 114 PS4 mansion and igloo templates inspected, 112 matched Java's parsed NBT, one igloo sign used a different text encoding and PS4 included an additional corridor template. Full generated structures and seed parity still need independent comparison with PS4 worlds.
+
+A [direct village/temple geometry audit](PS4-155-VILLAGE-TEMPLE-AUDIT.md) in
+1.13.7 found and corrected per-piece village boundary checks. Its native
+comparison covers complete piece graphs and temple footprints with shared
+biome inputs; the remaining full-save/terrain parity limit still applies.

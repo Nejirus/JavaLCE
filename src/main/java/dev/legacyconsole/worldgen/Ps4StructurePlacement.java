@@ -54,8 +54,9 @@ final class Ps4StructurePlacement {
   private ChunkPos select(Structure type, int gridX, int gridZ) {
     int spacing = spacing(type), originX = gridX * spacing, originZ = gridZ * spacing;
     if (type == Structure.VILLAGE || type == Structure.SCATTERED) {
-      Random random = regionRandom(gridX, gridZ, type == Structure.VILLAGE ? 10387312 : 14357617);
-      int x = originX + random.nextInt(spacing - 8), z = originZ + random.nextInt(spacing - 8);
+      ChunkPos candidate = singleCandidate(seed, gridX, gridZ, spacing,
+          type == Structure.VILLAGE ? 10387312 : 14357617);
+      int x = candidate.chunkXPos, z = candidate.chunkZPos;
       if (!size.containsChunk(x, z)) return null;
       int bx = x * 16 + 8, bz = z * 16 + 8;
       boolean valid = type == Structure.VILLAGE
@@ -80,6 +81,12 @@ final class Ps4StructurePlacement {
 
   private Random regionRandom(int x, int z, int salt) {
     return new Random(seed + x * 341873128712L + z * 132897987541L + salt);
+  }
+
+  static ChunkPos singleCandidate(long seed, int gridX, int gridZ, int spacing, int salt) {
+    Random random = new Random(seed + gridX * 341873128712L + gridZ * 132897987541L + salt);
+    return new ChunkPos(gridX * spacing + random.nextInt(spacing - 8),
+        gridZ * spacing + random.nextInt(spacing - 8));
   }
 
   interface Viable {

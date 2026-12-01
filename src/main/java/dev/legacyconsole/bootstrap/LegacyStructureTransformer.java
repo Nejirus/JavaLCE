@@ -6,6 +6,8 @@ import org.objectweb.asm.tree.*;
 
 /** PS4 structure rules shared by integrated and dedicated servers. */
 public final class LegacyStructureTransformer implements IClassTransformer, Opcodes {
+  private static final String VILLAGE = "net.minecraft.world.gen.structure.StructureVillagePieces$";
+
   @Override
   public byte[] transform(String name, String transformedName, byte[] bytes) {
     if (bytes == null) return null;
@@ -15,7 +17,42 @@ public final class LegacyStructureTransformer implements IClassTransformer, Opco
     if (transformedName.equals("net.minecraft.world.gen.structure.StructureVillagePieces")
         || transformedName.equals("net.minecraft.world.gen.structure.WoodlandMansion$Start"))
       return transformStructurePieces(transformedName, bytes);
+    if (transformedName.startsWith(VILLAGE)) {
+      String piece = transformedName.substring(VILLAGE.length());
+      if (piece.equals("House4Garden") || piece.equals("Church") || piece.equals("House1")
+          || piece.equals("WoodHut") || piece.equals("Hall") || piece.equals("Field1")
+          || piece.equals("Field2") || piece.equals("House2") || piece.equals("House3")
+          || piece.equals("Torch") || piece.equals("Path"))
+        return transformVillageBounds(bytes);
+    }
     return bytes;
+  }
+
+  private static byte[] transformVillageBounds(byte[] bytes) {
+    ClassNode node = new ClassNode();
+    new ClassReader(bytes).accept(node, 0);
+    int edits = 0;
+    for (MethodNode method : node.methods) {
+      if ((method.access & ACC_STATIC) == 0) continue;
+      for (AbstractInsnNode insn : method.instructions.toArray()) {
+        if (!(insn instanceof MethodInsnNode)) continue;
+        MethodInsnNode call = (MethodInsnNode) insn;
+        if (!call.name.equals("findIntersecting") && !call.name.equals("func_74883_a")) continue;
+        InsnList root = new InsnList();
+        root.add(new VarInsnNode(ALOAD, 0));
+        method.instructions.insertBefore(call, root);
+        method.instructions.insert(call,
+            new TypeInsnNode(CHECKCAST, Type.getReturnType(call.desc).getInternalName()));
+        method.instructions.set(call, new MethodInsnNode(INVOKESTATIC,
+            "dev/legacyconsole/worldgen/LegacyStructureHooks", "villageIntersection",
+            "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false));
+        edits++;
+      }
+    }
+    if (edits != 1) throw new IllegalStateException("Missing PS4 village bounds hook in " + node.name);
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+    node.accept(writer);
+    return writer.toByteArray();
   }
 
   private static byte[] transformRoomOrder(byte[] bytes, boolean mansion) {

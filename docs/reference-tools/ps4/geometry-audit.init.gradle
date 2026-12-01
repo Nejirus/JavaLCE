@@ -1,0 +1,25 @@
+// Optional geometry oracle fixture. No fixture classes are included in the mod JAR.
+allprojects {
+  afterEvaluate {
+    def audit = project.file(project.findProperty('ps4AuditDirectory') ?: new File(project.buildDir, 'ps4-geometry-audit'))
+    def modClasspath = project.sourceSets.main.output + project.sourceSets.main.compileClasspath
+    task compilePs4GeometryAudit(type: JavaCompile, dependsOn: classes) {
+      source = project.fileTree(new File(project.projectDir, 'docs/reference-tools/ps4/java')) { include '**/*.java' }
+      destinationDir = new File(audit, 'classes')
+      classpath = modClasspath
+      sourceCompatibility = '1.8'
+      targetCompatibility = '1.8'
+    }
+    task preparePs4GeometryAudit(type: JavaExec, dependsOn: compilePs4GeometryAudit) {
+      classpath = files(new File(audit, 'classes')) + modClasspath
+      main = 'dev.legacyconsole.worldgen.VillageAudit'
+      args 'transform', new File(audit, 'patched.jar').absolutePath
+    }
+    task ps4GeometryAuditInputs(type: JavaExec, dependsOn: preparePs4GeometryAudit) {
+      classpath = files(new File(audit, 'patched.jar'), new File(audit, 'classes')) + modClasspath
+      main = 'dev.legacyconsole.worldgen.VillageAudit'
+      maxHeapSize = '1g'
+      args 'dump', new File(audit, 'cases.json').absolutePath
+    }
+  }
+}

@@ -203,6 +203,33 @@ public class ConsoleTransformerTest {
     }
   }
 
+  @Test
+  public void everyVillageFactoryTestsFiniteBoundsBeforeAcceptingACandidate() throws Exception {
+    for (String piece : new String[] {"House4Garden", "Church", "House1", "WoodHut", "Hall",
+        "Field1", "Field2", "House2", "House3", "Torch", "Path"}) {
+      String name = "net.minecraft.world.gen.structure.StructureVillagePieces$" + piece;
+      byte[] bytes;
+      try (InputStream in = getClass().getClassLoader().getResourceAsStream(name.replace('.', '/') + ".class")) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int read;
+        while ((read = in.read(buffer)) >= 0) out.write(buffer, 0, read);
+        bytes = out.toByteArray();
+      }
+      ClassNode node = new ClassNode();
+      new ClassReader(new LegacyStructureTransformer().transform(name, name, bytes)).accept(node, 0);
+      int hooks = 0;
+      for (MethodNode method : node.methods) {
+        if ((method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) == 0)
+          new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof MethodInsnNode && ((MethodInsnNode) insn).name.equals("villageIntersection"))
+            hooks++;
+      }
+      assertEquals(piece, 1, hooks);
+    }
+  }
+
   private ClassNode transformed(String name) throws Exception {
     byte[] source;
     try (InputStream in =

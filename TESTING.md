@@ -1,3 +1,31 @@
+# Legacy Console 1.13.7 validation
+
+Java 8 and Forge 13.20.1.2588 pass **327 mod tests and 26 compatibility add-on
+tests**. The new checks cover every village factory's bytecode, both faces of
+the finite boundary, normal Java collision behavior outside console bounds,
+and candidate counts/coordinates from 32 complete native village/temple grids.
+
+The original PS4 1.55 geometry routines match the real transformed Minecraft
+classes in 347 village graphs (3,693 pieces), comparing class, full constructor
+bounding box, facing, depth and list order. The sample spans five seeds, four
+world sizes and three biome scales. All 287 desert temple, jungle temple and
+witch-hut footprints/orientations also match. The native harness receives the
+port's biome samples, so this isolates structure geometry rather than proving
+independent terrain/biome parity.
+
+The production release JAR and Join Compatibility 1.3.12 ran on a dedicated
+Forge server. WUBZY/Classic/Small generated the previously rejected village at
+chunk (-27, 18), with four pieces. Seed 9/Large/Small generated the border
+village at (-16, -158), with 28 pieces. Both populated real structure blocks;
+saved piece classes, horizontal coordinates, facings, depths and dimensions
+matched the native oracle. No test fixture is included in either release JAR.
+
+See [the source comparison, reproduction commands and limits](docs/PS4-155-VILLAGE-TEMPLE-AUDIT.md)
+and [the machine-readable results](docs/validation/1.13.7/structure-audit.json).
+Final terrain-derived Y coordinates have not been compared against a PS4 save.
+
+## Earlier release validation
+
 # Legacy Console 1.13.6 validation
 
 Java 8 and Forge 13.20.1.2588 pass 323 mod tests and 25 compatibility add-on

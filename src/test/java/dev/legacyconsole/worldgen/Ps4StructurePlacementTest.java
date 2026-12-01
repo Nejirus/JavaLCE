@@ -7,6 +7,63 @@ import org.junit.Test;
 
 /** Expected results from running structure_vectors_155.py on the original 1.55 executable. */
 public class Ps4StructurePlacementTest {
+  @Test public void nonLegacyVillageFactoriesKeepNativeCollisionBehaviorOutsideConsoleBounds() {
+    net.minecraft.init.Bootstrap.register();
+    net.minecraft.world.gen.structure.StructureVillagePieces.Start root =
+        new net.minecraft.world.gen.structure.StructureVillagePieces.Start();
+    net.minecraft.world.gen.structure.StructureVillagePieces.Well well =
+        new net.minecraft.world.gen.structure.StructureVillagePieces.Well(null,0,new Random(0),5000,5000);
+    List<net.minecraft.world.gen.structure.StructureComponent> pieces = Collections.singletonList(well);
+    assertSame(well, LegacyStructureHooks.villageIntersection(pieces,well.getBoundingBox(),root));
+    assertNull(LegacyStructureHooks.villageIntersection(pieces,
+        new net.minecraft.world.gen.structure.StructureBoundingBox(10000,64,10000,10005,78,10005),root));
+  }
+
+  @Test public void villageAndTempleCandidateCountsAndCoordinatesMatchNativeCompleteGrids() throws Exception {
+    com.google.gson.JsonObject source;
+    try (java.io.Reader reader = new java.io.InputStreamReader(getClass().getResourceAsStream(
+        "/ps4-155-structure-candidates.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+      source = new com.google.gson.JsonParser().parse(reader).getAsJsonObject();
+    }
+    for (com.google.gson.JsonElement element : source.getAsJsonArray("cases")) {
+      com.google.gson.JsonObject sample = element.getAsJsonObject();
+      long seed = sample.get("seed").getAsLong();
+      int half = sample.get("width").getAsInt() / 2, spacing = half < 64 ? 16 : 32;
+      int salt = sample.get("kind").getAsString().equals("village") ? 10387312 : 14357617;
+      List<String> actual = new ArrayList<>(), expected = new ArrayList<>();
+      for (int x = Math.floorDiv(-half, spacing); x <= Math.floorDiv(half - 1, spacing); x++)
+        for (int z = Math.floorDiv(-half, spacing); z <= Math.floorDiv(half - 1, spacing); z++) {
+          ChunkPos c = Ps4StructurePlacement.singleCandidate(seed, x, z, spacing, salt);
+          if (c.chunkXPos >= -half && c.chunkXPos < half && c.chunkZPos >= -half && c.chunkZPos < half)
+            actual.add(c.chunkXPos + "," + c.chunkZPos);
+        }
+      for (com.google.gson.JsonElement hit : sample.getAsJsonArray("hits")) {
+        com.google.gson.JsonArray pair = hit.getAsJsonArray();
+        expected.add(pair.get(0).getAsInt() + "," + pair.get(1).getAsInt());
+      }
+      Collections.sort(actual); Collections.sort(expected);
+      assertEquals(sample.toString(), expected, actual);
+    }
+  }
+
+  @Test public void villageCandidatesRespectBothFacesOfThePs4InteriorMargin() {
+    for (Ps4WorldSize size : Ps4WorldSize.values()) {
+      int half = size.blocks / 2;
+      assertTrue(LegacyStructureHooks.villageBounds(
+          new net.minecraft.world.gen.structure.StructureBoundingBox(2-half,11,2-half,half-2,80,half-2),half));
+      assertFalse(LegacyStructureHooks.villageBounds(
+          new net.minecraft.world.gen.structure.StructureBoundingBox(1-half,11,0,0,80,1),half));
+      assertFalse(LegacyStructureHooks.villageBounds(
+          new net.minecraft.world.gen.structure.StructureBoundingBox(0,11,1-half,1,80,0),half));
+      assertFalse(LegacyStructureHooks.villageBounds(
+          new net.minecraft.world.gen.structure.StructureBoundingBox(0,11,0,half-1,80,1),half));
+      assertFalse(LegacyStructureHooks.villageBounds(
+          new net.minecraft.world.gen.structure.StructureBoundingBox(0,11,0,1,80,half-1),half));
+      assertFalse(LegacyStructureHooks.villageBounds(
+          new net.minecraft.world.gen.structure.StructureBoundingBox(0,10,0,1,80,1),half));
+    }
+  }
+
   @Test public void nativeFeatureCellSamples() {
     cell(0, 54, -32, -32, 27, 10387313, 7, new ChunkPos(-17, -7));
     cell(12345, 64, 0, 0, 26, 10387319, 13, new ChunkPos(20, 18));

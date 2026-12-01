@@ -60,6 +60,24 @@ public final class LegacyStructureHooks {
         (box.minX + box.maxX) / 2, (box.minZ + box.maxZ) / 2, radius);
   }
 
+  public static Object villageIntersection(Object pieces, Object bounds, Object root) {
+    StructureVillagePieces.Start start = (StructureVillagePieces.Start) root;
+    StructureBoundingBox box = (StructureBoundingBox) bounds;
+    if (start.worldChunkMngr instanceof LegacyBiomeProvider
+        && !villageBounds(box, ((LegacyBiomeProvider) start.worldChunkMngr).size.blocks / 2))
+      return start; // A rejected candidate follows the factory's normal collision branch.
+    @SuppressWarnings("unchecked")
+    List<StructureComponent> components = (List<StructureComponent>) pieces;
+    return StructureComponent.findIntersecting(components, box);
+  }
+
+  static boolean villageBounds(StructureBoundingBox box, int half) {
+    // PS4 1.55 tests each candidate before accepting it or consuming constructor RNG.
+    // Roads retry with a shorter length when this test fails.
+    return box != null && box.minY > 10 && box.minX > 1 - half && box.minZ > 1 - half
+        && box.maxX < half - 1 && box.maxZ < half - 1;
+  }
+
   public static int mansionRotation(Random random, int rotations, Object world, int x, int z) {
     int first = random.nextInt(rotations);
     if (!(((World) world).getBiomeProvider() instanceof LegacyBiomeProvider)) return first;
