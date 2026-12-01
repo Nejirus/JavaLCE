@@ -46,7 +46,7 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
 
   @Override public void initGui() {
     layout=new LcePlayLayout(width,height,mc.displayHeight);
-    loadData();startLan();
+    loadData();startLan();syncLanServers();
     navigation.update(worlds.size(),servers.countServers()+lanServers.size());
     if(pendingJoinSelection>=0) {
       navigation.select(1,pendingJoinSelection);pendingJoinSelection=-1;
@@ -68,11 +68,22 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   }
 
   private void startLan() {
-    if(lanThread!=null)return;
-    lanList=new LanServerDetector.LanServerList();
+    if(lanThread!=null && lanThread.isAlive())return;
+    // Child menus stop discovery. Keep its results when restarting on return.
+    if(lanList==null)lanList=new LanServerDetector.LanServerList();
     try {
       lanThread=new LanServerDetector.ThreadLanServerFind(lanList);lanThread.start();
     } catch(IOException exception) {LegacyConsole.log.debug("LAN discovery unavailable",exception);}
+  }
+
+  private void syncLanServers() {
+    if(lanList==null)return;
+    synchronized(lanList) {
+      lanServers.clear();
+      for(LanServerInfo server:lanList.getLanServers())
+        lanServers.add(new ServerData(server.getServerMotd(),server.getServerIpPort(),true));
+      lanList.setWasNotUpdated();
+    }
   }
 
   private ServerData server(int index) {
@@ -166,9 +177,7 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   @Override public void updateScreen() {
     pinger.pingPendingNetworks();
     if(lanList!=null && lanList.getWasUpdated()) {
-      lanServers.clear();
-      for(LanServerInfo server:lanList.getLanServers())lanServers.add(new ServerData(server.getServerMotd(),server.getServerIpPort(),true));
-      lanList.setWasNotUpdated();rebuild();
+      syncLanServers();rebuild();
     }
     for(int i=0;i<servers.countServers();i++) {
       ServerData server=servers.getServerData(i);

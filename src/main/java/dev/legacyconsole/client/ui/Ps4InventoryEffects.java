@@ -11,6 +11,12 @@ final class Ps4InventoryEffects {
     0, 15, 12, 3, 17, 14, 8, 4, 9, 16, 19, 10, 11, 2, 1, 5, 13, 18, 20, 22, 21, 24, 25, 26, 27
   };
 
+  static String potency(int amplifier) {
+    int level = amplifier + 1;
+    String[] roman = {"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
+    return level >= 1 && level <= roman.length ? roman[level - 1] : Integer.toString(level);
+  }
+
   static int nativeId(PotionEffect e) {
     int id = Potion.getIdFromPotion(e.getPotion());
     for (int i = 1; i < JAVA_IDS.length; i++) if (JAVA_IDS[i] == id) return i;
@@ -56,7 +62,7 @@ final class Ps4InventoryEffects {
       }
       String name = I18n.format(effect.getPotion().getName());
       if (effect.getAmplifier() > 0)
-        name += " " + I18n.format("potion.potency." + effect.getAmplifier());
+        name += " " + potency(effect.getAmplifier());
       float[] n = widget.get("EffectName"), t = widget.get("EffectDuration");
       Ps4UiArt.Label
           ns =

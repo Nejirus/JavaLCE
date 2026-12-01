@@ -1,3 +1,37 @@
+# Legacy Console 1.13.6 validation
+
+Java 8 and Forge 13.20.1.2588 pass 323 mod tests and 25 compatibility add-on
+tests. The HUD tests compare all three scale stops against the PS4 1.55 FUI
+matrices at 720p, 1080p, 1440p and 2160p. Potion-label tests cover II, IV, V,
+X and higher custom levels; the add-on tests include exact matching and
+mismatched Legacy Console versions.
+
+A production Forge client received actual Minecraft-format multicast LAN
+announcements. With a saved server already in `servers.dat`, a newly opened
+Play screen discovered and rendered the LAN world directly beneath it.
+The actual Add Server editor also saved a server and returned to a list
+containing both saved and LAN rows. No LAN row was injected by the fixture.
+
+The renderer was captured at each of the twelve resolution/size combinations
+with native water detection, reduced air and sixteen absorption points.
+Separate captures covered four absorption points, a half heart, and surfacing
+with air restored to 300. The air row disappears on surfacing; there is no
+later-version air recovery animation. Diamond armour remains above the gold
+row at each size, confirmed in additional 1080p captures. An inventory capture displayed
+Regeneration IV instead of a translation key. The fixture sets player state
+for these rendering checks; it does not verify eating an apple or supply HUD
+drawing code.
+
+A matching modded client joined a dedicated server running Legacy Console
+1.13.6 and Join Compatibility 1.3.11. A separate vanilla 1.11.2 protocol
+connection joined, opened a native crafting table and received no Legacy
+Console custom packets. The private test fixture is absent from release JARs.
+
+Source provenance and remaining HUD fallbacks are documented in
+[the PS4 1.55 HUD reference](docs/PS4-155-HUD.md).
+
+## Earlier release validation
+
 # Legacy Console 1.13.5 validation
 
 The Java 8 build passes 322 mod tests and 24 compatibility add-on tests. New checks cover the actual Minecraft class transformations, native PS4 feature-cell vectors and room ordering, independent mansion random states, and igloo rotation and basement serialization.

@@ -26,7 +26,7 @@ public final class LceHudRenderer extends Gui {
     return game.player != null
         && !game.playerController.isSpectator()
         && game.player.getMaxHealth() <= 20
-        && game.player.getAbsorptionAmount() <= 0
+        && game.player.getAbsorptionAmount() <= 20
         && !game.world.getWorldInfo().isHardcoreModeEnabled()
         && (!(game.player.getRidingEntity() instanceof EntityLivingBase)
             || game.player.getRidingEntity() instanceof net.minecraft.entity.passive.AbstractHorse);
@@ -101,11 +101,11 @@ public final class LceHudRenderer extends Gui {
       if (jumping)
         dev.legacyconsole.client.ui.Ps4Riding.jump(game.player.getHorseJumpPower(), p.x, p.rootY);
       else {
-        image("experience_bar_empty", p.x, p.rootY + 30, LceHudLayout.WIDTH, 7.5f);
+        image("experience_bar_empty", p.x, p.rootY + 30.5f, LceHudLayout.WIDTH, 7.5f);
         ConsoleTheme.croppedSprite(
             "lce/hud/experience_bar_full",
             p.x,
-            p.rootY + 30,
+            p.rootY + 30.5f,
             LceHudLayout.WIDTH,
             7.5f,
             0,
@@ -187,10 +187,11 @@ public final class LceHudRenderer extends Gui {
     boolean hunger = player.isPotionActive(MobEffects.HUNGER);
     int food = player.getFoodStats().getFoodLevel(), armor = player.getTotalArmorValue();
     random.setSeed(ticks * 312871L);
+    int absorption = MathHelper.ceil(player.getAbsorptionAmount());
     int maxAir = 300;
     int fullAir = MathHelper.ceil((player.getAir() - 2) * 10.0 / maxAir);
     int allAir = MathHelper.ceil(player.getAir() * 10.0 / maxAir);
-    boolean showAir = player.isInsideOfMaterial(Material.WATER) || player.getAir() < maxAir;
+    boolean showAir = player.isInsideOfMaterial(Material.WATER);
     boolean mounted =
         player.getRidingEntity() instanceof net.minecraft.entity.passive.AbstractHorse;
     for (int i = 0; i < 10; i++) {
@@ -220,7 +221,11 @@ public final class LceHudRenderer extends Gui {
         icon(
             "HUD_Armour_" + (armor >= (i + 1) * 2 ? "Full" : armor == i * 2 + 1 ? "Half" : "Empty"),
             x,
-            p.rootY);
+            p.rootY - (absorption > 0 ? 15 : 0));
+      if (i * 2 < absorption) {
+        icon("Health_Background", x, p.rootY);
+        icon(absorption >= (i + 1) * 2 ? "Health_Full_Absorb" : "Health_Half_Absorb", x, p.rootY);
+      }
       if (showAir && i < allAir)
         icon(i < fullAir ? "HUD_Air_Bubble" : "HUD_Air_Pop", right, p.rootY);
     }

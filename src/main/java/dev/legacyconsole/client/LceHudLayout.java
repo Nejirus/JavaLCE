@@ -1,6 +1,6 @@
 package dev.legacyconsole.client;
 
-/** HUD720/HUD1080 ScaleSmall/ScaleNormal/ScaleLarge display lists and 5% safe zone. */
+/** PS4 1.55 HUD1080 ScaleSmall/ScaleNormal/ScaleLarge display lists and 5% safe zone. */
 public final class LceHudLayout {
   public static final float PIXEL = 1.5f, WIDTH = 182 * PIXEL;
   public final float x, rootY, hotbarY, factor, width;
@@ -15,10 +15,8 @@ public final class LceHudLayout {
     // A manually enlarged Java GUI can be narrower than the source HUD preset.
     // Keep the original preset when it fits, and fit its geometry inside LCE's 5% safe zone.
     factor = Math.min(factor(index), width * .9f / WIDTH);
-    float sourceHeight = displayHeight >= 1080 ? 1080 : 720;
-    float sourceY =
-        (sourceHeight == 1080 ? new float[] {851, 775, 698} : new float[] {567, 516, 476.3f})
-            [index];
+    float sourceHeight = 1080;
+    float sourceY = new float[] {864, 788, 711}[index];
     rootY =
         Math.min((sourceY / sourceHeight - .05f) * height, height * .95f - 73.5f * factor)
             - extraLift;
