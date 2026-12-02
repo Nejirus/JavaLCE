@@ -61,8 +61,7 @@ final class Ps4InventoryEffects {
             art.rect(icon[4], y + icon[5], sprite.size[0] * icon[0], sprite.size[1] * icon[3]));
       }
       String name = I18n.format(effect.getPotion().getName());
-      if (effect.getAmplifier() > 0)
-        name += " " + potency(effect.getAmplifier());
+      if (effect.getAmplifier() > 0) name += " " + potency(effect.getAmplifier());
       float[] n = widget.get("EffectName"), t = widget.get("EffectDuration");
       Ps4UiArt.Label
           ns =
@@ -74,7 +73,9 @@ final class Ps4InventoryEffects {
       art.text(
           name,
           art.rect(n[4], y + n[5], small ? 260 : 315, 24),
-          Integer.rotateRight((int) ns.color, 8),
+          ConsolePackPalette.color(
+              small ? "FJ_Label_MobEffectNameSmall" : "FJ_Label_MobEffectName",
+              Integer.rotateRight((int) ns.color, 8)),
           false,
           ns.font_size / 10);
       int seconds = Math.max(0, effect.getDuration() / 20);
@@ -83,7 +84,9 @@ final class Ps4InventoryEffects {
       art.text(
           effect.getIsPotionDurationMax() ? "**:**" : time,
           art.rect(t[4], y + t[5], 300, 24),
-          Integer.rotateRight((int) ts.color, 8),
+          ConsolePackPalette.color(
+              small ? "FJ_Label_MobEffectTimeSmall" : "FJ_Label_MobEffectTime",
+              Integer.rotateRight((int) ts.color, 8)),
           false,
           ts.font_size / 10);
     }

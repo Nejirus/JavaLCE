@@ -23,6 +23,10 @@ public final class ConsoleTheme extends Gui {
 
   private ConsoleTheme() {}
 
+  public static void invalidateSprites() {
+    SPRITES.clear();
+  }
+
   public static void lcePanel(int x, int y, int w, int h) {
     String[] rows = {"top", "mid", "bot"}, cols = {"l", "m", "r"};
     int[] widths = {8, w - 16, 8}, heights = {8, h - 16, 8};
@@ -398,11 +402,18 @@ public final class ConsoleTheme extends Gui {
   }
 
   public static void text(String value, int x, int y, int color) {
+    rawText(value, x, y, ConsolePackPalette.common(color));
+  }
+
+  /** Labels with an explicit native skin role already have their selected-pack color. */
+  static void rawText(String value, int x, int y, int color) {
     Minecraft.getMinecraft().fontRendererObj.drawString(value, x, y, color);
   }
 
   public static void centered(String value, int x, int y, int color) {
-    text(value, x - Minecraft.getMinecraft().fontRendererObj.getStringWidth(value) / 2, y, color);
+    color = ConsolePackPalette.common(color);
+    rawText(
+        value, x - Minecraft.getMinecraft().fontRendererObj.getStringWidth(value) / 2, y, color);
   }
 
   public static String fit(String value, int width) {
@@ -445,6 +456,7 @@ public final class ConsoleTheme extends Gui {
 
   /** Runtime CFontData alpha masks retain their cell bearings and exact advances. */
   public static void promptLabel(String text, float x, float y, int colour, boolean shadow) {
+    colour = ConsolePackPalette.common(colour);
     LcePromptFont font = LcePromptFont.INSTANCE;
     net.minecraft.client.renderer.texture.TextureManager textures =
         Minecraft.getMinecraft().getTextureManager();

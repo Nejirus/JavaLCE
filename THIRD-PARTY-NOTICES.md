@@ -1,5 +1,14 @@
 # Third-party notices
 
+Version 1.14.0 bundles a Minecraft 1.11.2 resource-format conversion of the
+original Plastic Texture Pack from Nejirus/mcps4155 revision
+`95264b474a87a9eff55b2e0674a07c307a95f4d2`. Original Mojang/4J artwork retains
+its upstream rights. `assets/legacyconsole/plastic_pack.json` records source
+archive hashes, native atlas registrations, bitmap exports and output hashes.
+`docs/PS4-155-PLASTIC.md` documents the compatibility adapters and omissions.
+The pack contains compatible artwork and UI only, not the original executable,
+complete media archives, unsupported newer blocks, parrots or colored beds.
+
 Version 1.10.1 adds the original mcps4155 shared chest scene used by Shulker
 boxes and statically recovered recipe, family and creative ordering data from
 the same pinned executable. The new common furnace screen uses the already

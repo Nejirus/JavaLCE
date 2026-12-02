@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "pack_reload_default_reset": true,
+  "native_selector": true,
+  "bed_models_all_directions": true,
+  "forge": "13.20.1.2588",
+  "mod_version": "1.14.0",
+  "optifine": "OptiFine_1.11.2_HD_U_G5",
+  "cases": [
+    {
+      "profile": 0,
+      "menu": "inventory",
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "gui": [
+        640,
+        360
+      ],
+      "ui_size": 0,
+      "shader": "OFF",
+      "host_window": [
+        1180,
+        812
+      ],
+      "art_scale": 0.22222224,
+      "holders": 41,
+      "prompts": [
+        "cross",
+        "Take",
+        "square",
+        "Split",
+        "triangle",
+        "Quick Move",
+        "circle",
+        "Back",
+        "right_trigger",
+        "What\u0027s This?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tests": 330,
+  "failures": 0,
+  "errors": 0,
+  "build": "build qaJar -I private/plastic.init.gradle",
+  "java": "Temurin 8u514",
+  "forge": "13.20.1.2588"
+}

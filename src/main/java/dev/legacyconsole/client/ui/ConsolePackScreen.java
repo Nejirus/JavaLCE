@@ -16,6 +16,7 @@ public final class ConsolePackScreen extends ConsoleVerticalList {
 
   @Override
   public void initGui() {
+    dev.legacyconsole.client.ConsoleBuiltinPacks.install();
     mc.getResourcePackRepository().updateRepositoryEntriesAll();
     packs = mc.getResourcePackRepository().getRepositoryEntriesAll();
     super.initGui();
@@ -28,7 +29,9 @@ public final class ConsolePackScreen extends ConsoleVerticalList {
 
   @Override
   protected String itemLabel(int index) {
-    return index == 0 ? "Default" : packs.get(index - 1).getResourcePackName();
+    return index == 0
+        ? "Default"
+        : dev.legacyconsole.client.ConsoleBuiltinPacks.name(packs.get(index - 1));
   }
 
   @Override

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "mod_version": "1.14.0",
+  "forge": "13.20.1.2588",
+  "optifine": "1.11.2_HD_U_G5",
+  "lce_look": "1.11.2-1.1.3",
+  "production_jar_sha256": "31084eb997fb12d234eb9b1ecd0c27a4425e931db1a9aba1ce3d57feef654590",
+  "automated_tests": 330,
+  "automated_failures": 0,
+  "menu_cases": 132,
+  "final_materials": {
+    "status": "passed",
+    "shulker_colors": 16,
+    "world_bed": true,
+    "shader": "OFF"
+  },
+  "restart": {
+    "status": "passed",
+    "pack_selection_survived_restart": true
+  },
+  "equivalence": {
+    "menu_jar_sha256": "ec7c8f451d838b605171f7177fc757cc366a68a94e24d96eaa95bb55de8f0a00",
+    "final_jar_sha256": "31084eb997fb12d234eb9b1ecd0c27a4425e931db1a9aba1ce3d57feef654590",
+    "identical_classes": 504,
+    "identical_selected_pack_ui_files": 558,
+    "difference": "Shulker material layers; no changes to classes, bed material/model or menu artwork."
+  },
+  "textures": 1499,
+  "console_ui_textures": 557,
+  "native_atlas_registrations": 728,
+  "renderer": "Mesa software OpenGL",
+  "limits": "Private fixtures supply menu contents and pointer positions. No physical controller/display or independent multiplayer tests. The final shulker-only material update received a native world pass and restart test; class files and selected-pack UI are byte-identical to the 132-case menu build."
+}

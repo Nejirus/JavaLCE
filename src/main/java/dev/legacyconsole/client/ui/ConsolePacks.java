@@ -23,7 +23,7 @@ final class ConsolePacks {
     if (!entries.isEmpty()) {
       ResourcePackRepository.Entry e = entries.get(entries.size() - 1);
       e.bindTexturePackIcon(mc.getTextureManager());
-      return new String[] {e.getResourcePackName(), e.getTexturePackDescription()};
+      return new String[] {dev.legacyconsole.client.ConsoleBuiltinPacks.name(e), e.getTexturePackDescription()};
     }
     try {
       if (defaultIcon == null)
@@ -95,6 +95,7 @@ final class ConsolePacks {
     int applied,preview,first;
     private boolean focused;
     Selection() {
+      dev.legacyconsole.client.ConsoleBuiltinPacks.install();
       Minecraft mc=Minecraft.getMinecraft();
       ResourcePackRepository repository=mc.getResourcePackRepository();
       repository.updateRepositoryEntriesAll();
@@ -117,7 +118,7 @@ final class ConsolePacks {
       if(preview>=first+visible)first=preview-visible+1;
       if(old!=preview)dev.legacyconsole.client.ConsoleAudio.play("focus");
     }
-    String name() {return preview==0?"Default":entries.get(preview-1).getResourcePackName();}
+    String name() {return preview==0?"Default":dev.legacyconsole.client.ConsoleBuiltinPacks.name(entries.get(preview-1));}
     String description() {return preview==0?"The classic Minecraft textures, icons and user interface!":entries.get(preview-1).getTexturePackDescription();}
     void icon(int index,float x,float y,float width,float height) {
       Minecraft mc=Minecraft.getMinecraft();
@@ -186,7 +187,7 @@ final class ConsolePacks {
     if (!entries.isEmpty()) {
       ResourcePackRepository.Entry entry = entries.get(entries.size() - 1);
       entry.bindTexturePackIcon(mc.getTextureManager());
-      name = entry.getResourcePackName();
+      name = dev.legacyconsole.client.ConsoleBuiltinPacks.name(entry);
       description = entry.getTexturePackDescription();
     } else {
       try {

@@ -74,6 +74,9 @@ public final class ClientProxy extends CommonProxy {
     MinecraftForge.EVENT_BUS.register(new Ps4ItemTooltips());
     ConsoleAudio.installCodec();
     MinecraftForge.EVENT_BUS.register(new ConsoleHud());
+    ((net.minecraft.client.resources.IReloadableResourceManager)
+        Minecraft.getMinecraft().getResourceManager())
+        .registerReloadListener(new ConsolePackPalette());
   }
 
   @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -115,6 +118,7 @@ public final class ClientProxy extends CommonProxy {
   @SubscribeEvent
   public void tick(TickEvent.ClientTickEvent event) {
     if (event.phase != TickEvent.Phase.START) return;
+    ConsoleBuiltinPacks.install();
     Minecraft mc = Minecraft.getMinecraft();
     if (ClientConfig.applyResolutionDefaults() && mc.currentScreen != null) {
       ScaledResolution resolution = new ScaledResolution(mc);

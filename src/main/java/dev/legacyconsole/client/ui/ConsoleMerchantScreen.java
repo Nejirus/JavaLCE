@@ -170,7 +170,7 @@ public final class ConsoleMerchantScreen extends GuiMerchant implements Controll
             m[5] + l.matrix[5] + l.bounds[2],
             (l.bounds[1] - l.bounds[0]) * m[0],
             l.bounds[3] - l.bounds[2]),
-        Integer.rotateRight((int) l.color, 8),
+        ConsolePackPalette.color(style, Integer.rotateRight((int) l.color, 8)),
         l.alignment == 2,
         l.font_size / 10);
   }

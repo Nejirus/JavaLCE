@@ -1,5 +1,7 @@
 package dev.legacyconsole.client.ui;
 
+import net.minecraft.client.Minecraft;
+
 import com.google.gson.Gson;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -180,8 +182,25 @@ final class Ps4UiArt {
     return DATA.labels.get(key);
   }
 
+  private static int labelColor(Label label) {
+    String role =
+        label == DATA.label
+            ? "FJ_LabelBlack"
+            : label == DATA.small_label
+                ? "FJ_Label_Black_Small"
+                : label == DATA.centered_label ? "FJ_Label_Black_Centered" : null;
+    if (role == null)
+      for (Map.Entry<String, Label> entry : DATA.typography.entrySet())
+        if (entry.getValue() == label) {
+          role = entry.getKey();
+          break;
+        }
+    return ConsolePackPalette.color(role, Integer.rotateRight((int) label.color, 8));
+  }
+
   static int textColor(String style) {
-    return Integer.rotateRight((int) DATA.typography.get(style).color, 8);
+    return ConsolePackPalette.color(
+        style, Integer.rotateRight((int) DATA.typography.get(style).color, 8));
   }
 
   void styledText(String text, String style, float px, float py) {
@@ -204,7 +223,7 @@ final class Ps4UiArt {
                     .fontRendererObj
                     .getStringWidth(fitted)
             : 0;
-    ConsoleTheme.text(fitted, x, 0, Integer.rotateRight((int) label.color, 8));
+    ConsoleTheme.rawText(fitted, x, 0, labelColor(label));
     GlStateManager.popMatrix();
   }
 
@@ -365,7 +384,7 @@ final class Ps4UiArt {
     text(
         value,
         rect(px + left, py + (54 - glyphLine) / 2, width, glyphLine),
-        Integer.rotateRight((int) label.color, 8),
+        labelColor(label),
         label.alignment == 2,
         label.font_size / 10);
   }
@@ -380,7 +399,7 @@ final class Ps4UiArt {
             m[5] + label.matrix[5] + label.bounds[2],
             (label.bounds[1] - label.bounds[0]) * m[0],
             30),
-        Integer.rotateRight((int) label.color, 8),
+        labelColor(label),
         label.alignment == 2,
         3);
   }
@@ -398,7 +417,7 @@ final class Ps4UiArt {
             m[5] + label.matrix[5] + label.bounds[2],
             (label.bounds[1] - label.bounds[0]) * m[0],
             label.bounds[3] - label.bounds[2]);
-    text(text, r, Integer.rotateRight((int) label.color, 8), true, label.font_size / 10);
+    text(text, r, labelColor(label), true, label.font_size / 10);
   }
 
   void insetLabel(String text, String control, String panel) {
@@ -418,7 +437,7 @@ final class Ps4UiArt {
             m[5] + label.matrix[5] + label.bounds[2],
             (label.bounds[1] - label.bounds[0]) * m[0] - leftInset,
             30),
-        Integer.rotateRight((int) label.color, 8),
+        labelColor(label),
         false,
         3,
         false);
@@ -436,8 +455,11 @@ final class Ps4UiArt {
     GlStateManager.scale(fontScale, fontScale, 1);
     int width = Math.max(1, (int) (bounds.w / fontScale));
     String fitted = fit ? ConsoleTheme.fit(text, width) : text;
-    if (center) ConsoleTheme.centered(fitted, width / 2, 0, color);
-    else ConsoleTheme.text(fitted, 0, 0, color);
+    ConsoleTheme.rawText(
+        fitted,
+        center ? (width - Minecraft.getMinecraft().fontRendererObj.getStringWidth(fitted)) / 2 : 0,
+        0,
+        color);
     GlStateManager.popMatrix();
   }
 

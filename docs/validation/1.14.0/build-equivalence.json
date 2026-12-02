@@ -1,0 +1,7 @@
+{
+  "menu_jar_sha256": "ec7c8f451d838b605171f7177fc757cc366a68a94e24d96eaa95bb55de8f0a00",
+  "final_jar_sha256": "31084eb997fb12d234eb9b1ecd0c27a4425e931db1a9aba1ce3d57feef654590",
+  "identical_classes": 504,
+  "identical_selected_pack_ui_files": 558,
+  "difference": "Shulker material layers; no changes to classes, bed material/model or menu artwork."
+}

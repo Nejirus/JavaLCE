@@ -1,0 +1,8010 @@
+[
+  {
+    "pc": "0xac2e79",
+    "atlas": "items",
+    "name": "helmetCloth",
+    "uv": [
+      0.0,
+      0.0,
+      0.0625,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac2f7f",
+    "atlas": "items",
+    "name": "helmetChain",
+    "uv": [
+      0.0625,
+      0.0,
+      0.125,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3095",
+    "atlas": "items",
+    "name": "helmetIron",
+    "uv": [
+      0.125,
+      0.0,
+      0.1875,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac31ba",
+    "atlas": "items",
+    "name": "helmetDiamond",
+    "uv": [
+      0.1875,
+      0.0,
+      0.25,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac32df",
+    "atlas": "items",
+    "name": "helmetGold",
+    "uv": [
+      0.25,
+      0.0,
+      0.3125,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3404",
+    "atlas": "items",
+    "name": "flintAndSteel",
+    "uv": [
+      0.3125,
+      0.0,
+      0.375,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3529",
+    "atlas": "items",
+    "name": "flint",
+    "uv": [
+      0.375,
+      0.0,
+      0.4375,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac364e",
+    "atlas": "items",
+    "name": "coal",
+    "uv": [
+      0.4375,
+      0.0,
+      0.5,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3773",
+    "atlas": "items",
+    "name": "string",
+    "uv": [
+      0.5,
+      0.0,
+      0.5625,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3898",
+    "atlas": "items",
+    "name": "seeds",
+    "uv": [
+      0.5625,
+      0.0,
+      0.625,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac39bd",
+    "atlas": "items",
+    "name": "apple",
+    "uv": [
+      0.625,
+      0.0,
+      0.6875,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3ae2",
+    "atlas": "items",
+    "name": "appleGold",
+    "uv": [
+      0.6875,
+      0.0,
+      0.75,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3c07",
+    "atlas": "items",
+    "name": "egg",
+    "uv": [
+      0.75,
+      0.0,
+      0.8125,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3d2c",
+    "atlas": "items",
+    "name": "sugar",
+    "uv": [
+      0.8125,
+      0.0,
+      0.875,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3e51",
+    "atlas": "items",
+    "name": "snowball",
+    "uv": [
+      0.875,
+      0.0,
+      0.9375,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac3f76",
+    "atlas": "items",
+    "name": "elytra",
+    "uv": [
+      0.9375,
+      0.0,
+      1.0,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xac4097",
+    "atlas": "items",
+    "name": "chestplateCloth",
+    "uv": [
+      0.0,
+      0.0625,
+      0.0625,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac41b8",
+    "atlas": "items",
+    "name": "chestplateChain",
+    "uv": [
+      0.0625,
+      0.0625,
+      0.125,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac42dd",
+    "atlas": "items",
+    "name": "chestplateIron",
+    "uv": [
+      0.125,
+      0.0625,
+      0.1875,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4406",
+    "atlas": "items",
+    "name": "chestplateDiamond",
+    "uv": [
+      0.1875,
+      0.0625,
+      0.25,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac452f",
+    "atlas": "items",
+    "name": "chestplateGold",
+    "uv": [
+      0.25,
+      0.0625,
+      0.3125,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4658",
+    "atlas": "items",
+    "name": "bow",
+    "uv": [
+      0.3125,
+      0.0625,
+      0.375,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4781",
+    "atlas": "items",
+    "name": "brick",
+    "uv": [
+      0.375,
+      0.0625,
+      0.4375,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac48aa",
+    "atlas": "items",
+    "name": "ingotIron",
+    "uv": [
+      0.4375,
+      0.0625,
+      0.5,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac49d3",
+    "atlas": "items",
+    "name": "feather",
+    "uv": [
+      0.5,
+      0.0625,
+      0.5625,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4afc",
+    "atlas": "items",
+    "name": "wheat",
+    "uv": [
+      0.5625,
+      0.0625,
+      0.625,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4c25",
+    "atlas": "items",
+    "name": "painting",
+    "uv": [
+      0.625,
+      0.0625,
+      0.6875,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4d4e",
+    "atlas": "items",
+    "name": "reeds",
+    "uv": [
+      0.6875,
+      0.0625,
+      0.75,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4e77",
+    "atlas": "items",
+    "name": "bone",
+    "uv": [
+      0.75,
+      0.0625,
+      0.8125,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac4fa0",
+    "atlas": "items",
+    "name": "cake",
+    "uv": [
+      0.8125,
+      0.0625,
+      0.875,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac50c9",
+    "atlas": "items",
+    "name": "slimeball",
+    "uv": [
+      0.875,
+      0.0625,
+      0.9375,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac51f2",
+    "atlas": "items",
+    "name": "broken_elytra",
+    "uv": [
+      0.9375,
+      0.0625,
+      1.0,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xac5317",
+    "atlas": "items",
+    "name": "leggingsCloth",
+    "uv": [
+      0.0,
+      0.125,
+      0.0625,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac543c",
+    "atlas": "items",
+    "name": "leggingsChain",
+    "uv": [
+      0.0625,
+      0.125,
+      0.125,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac555d",
+    "atlas": "items",
+    "name": "leggingsIron",
+    "uv": [
+      0.125,
+      0.125,
+      0.1875,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac5682",
+    "atlas": "items",
+    "name": "leggingsDiamond",
+    "uv": [
+      0.1875,
+      0.125,
+      0.25,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac57ab",
+    "atlas": "items",
+    "name": "leggingsGold",
+    "uv": [
+      0.25,
+      0.125,
+      0.3125,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac58d4",
+    "atlas": "items",
+    "name": "arrow",
+    "uv": [
+      0.3125,
+      0.125,
+      0.375,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac59fd",
+    "atlas": "items",
+    "name": "end_crystal",
+    "uv": [
+      0.375,
+      0.125,
+      0.4375,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac5b26",
+    "atlas": "items",
+    "name": "ingotGold",
+    "uv": [
+      0.4375,
+      0.125,
+      0.5,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac5c4f",
+    "atlas": "items",
+    "name": "sulphur",
+    "uv": [
+      0.5,
+      0.125,
+      0.5625,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac5d78",
+    "atlas": "items",
+    "name": "bread",
+    "uv": [
+      0.5625,
+      0.125,
+      0.625,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac5ea1",
+    "atlas": "items",
+    "name": "sign",
+    "uv": [
+      0.625,
+      0.125,
+      0.6875,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac5fca",
+    "atlas": "items",
+    "name": "doorWood",
+    "uv": [
+      0.6875,
+      0.125,
+      0.75,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac60f3",
+    "atlas": "items",
+    "name": "doorIron",
+    "uv": [
+      0.75,
+      0.125,
+      0.8125,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac621c",
+    "atlas": "items",
+    "name": "bed",
+    "uv": [
+      0.8125,
+      0.125,
+      0.875,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac6345",
+    "atlas": "items",
+    "name": "fireball",
+    "uv": [
+      0.875,
+      0.125,
+      0.9375,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac646e",
+    "atlas": "items",
+    "name": "chorus_fruit",
+    "uv": [
+      0.9375,
+      0.125,
+      1.0,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xac6593",
+    "atlas": "items",
+    "name": "bootsCloth",
+    "uv": [
+      0.0,
+      0.1875,
+      0.0625,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac66bc",
+    "atlas": "items",
+    "name": "bootsChain",
+    "uv": [
+      0.0625,
+      0.1875,
+      0.125,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac67e1",
+    "atlas": "items",
+    "name": "bootsIron",
+    "uv": [
+      0.125,
+      0.1875,
+      0.1875,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6902",
+    "atlas": "items",
+    "name": "bootsDiamond",
+    "uv": [
+      0.1875,
+      0.1875,
+      0.25,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6a27",
+    "atlas": "items",
+    "name": "bootsGold",
+    "uv": [
+      0.25,
+      0.1875,
+      0.3125,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6b50",
+    "atlas": "items",
+    "name": "stick",
+    "uv": [
+      0.3125,
+      0.1875,
+      0.375,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6c79",
+    "atlas": "items",
+    "name": "compass",
+    "uv": [
+      0.375,
+      0.1875,
+      0.4375,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6da2",
+    "atlas": "items",
+    "name": "diamond",
+    "uv": [
+      0.4375,
+      0.1875,
+      0.5,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6ecb",
+    "atlas": "items",
+    "name": "redstone",
+    "uv": [
+      0.5,
+      0.1875,
+      0.5625,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac6ff4",
+    "atlas": "items",
+    "name": "clay",
+    "uv": [
+      0.5625,
+      0.1875,
+      0.625,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac711d",
+    "atlas": "items",
+    "name": "paper",
+    "uv": [
+      0.625,
+      0.1875,
+      0.6875,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac7246",
+    "atlas": "items",
+    "name": "book",
+    "uv": [
+      0.6875,
+      0.1875,
+      0.75,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac736f",
+    "atlas": "items",
+    "name": "map",
+    "uv": [
+      0.75,
+      0.1875,
+      0.8125,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac7498",
+    "atlas": "items",
+    "name": "seeds_pumpkin",
+    "uv": [
+      0.8125,
+      0.1875,
+      0.875,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac75c1",
+    "atlas": "items",
+    "name": "seeds_melon",
+    "uv": [
+      0.875,
+      0.1875,
+      0.9375,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac76ea",
+    "atlas": "items",
+    "name": "chorus_fruit_popped",
+    "uv": [
+      0.9375,
+      0.1875,
+      1.0,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xac780f",
+    "atlas": "items",
+    "name": "swordWood",
+    "uv": [
+      0.0,
+      0.25,
+      0.0625,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac7938",
+    "atlas": "items",
+    "name": "swordStone",
+    "uv": [
+      0.0625,
+      0.25,
+      0.125,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac7a61",
+    "atlas": "items",
+    "name": "swordIron",
+    "uv": [
+      0.125,
+      0.25,
+      0.1875,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac7b86",
+    "atlas": "items",
+    "name": "swordDiamond",
+    "uv": [
+      0.1875,
+      0.25,
+      0.25,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac7ca7",
+    "atlas": "items",
+    "name": "swordGold",
+    "uv": [
+      0.25,
+      0.25,
+      0.3125,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac7dcc",
+    "atlas": "items",
+    "name": "fishingRod_uncast",
+    "uv": [
+      0.3125,
+      0.25,
+      0.375,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac7ef5",
+    "atlas": "items",
+    "name": "clock",
+    "uv": [
+      0.375,
+      0.25,
+      0.4375,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac801e",
+    "atlas": "items",
+    "name": "bowl",
+    "uv": [
+      0.4375,
+      0.25,
+      0.5,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac8147",
+    "atlas": "items",
+    "name": "mushroomStew",
+    "uv": [
+      0.5,
+      0.25,
+      0.5625,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac8270",
+    "atlas": "items",
+    "name": "yellowDust",
+    "uv": [
+      0.5625,
+      0.25,
+      0.625,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac8399",
+    "atlas": "items",
+    "name": "bucket",
+    "uv": [
+      0.625,
+      0.25,
+      0.6875,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac84c2",
+    "atlas": "items",
+    "name": "bucketWater",
+    "uv": [
+      0.6875,
+      0.25,
+      0.75,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac85eb",
+    "atlas": "items",
+    "name": "bucketLava",
+    "uv": [
+      0.75,
+      0.25,
+      0.8125,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac8714",
+    "atlas": "items",
+    "name": "milk",
+    "uv": [
+      0.8125,
+      0.25,
+      0.875,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac883d",
+    "atlas": "items",
+    "name": "dyePowder_black",
+    "uv": [
+      0.875,
+      0.25,
+      0.9375,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac8966",
+    "atlas": "items",
+    "name": "dyePowder_gray",
+    "uv": [
+      0.9375,
+      0.25,
+      1.0,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xac8a8b",
+    "atlas": "items",
+    "name": "shovelWood",
+    "uv": [
+      0.0,
+      0.3125,
+      0.0625,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac8bb4",
+    "atlas": "items",
+    "name": "shovelStone",
+    "uv": [
+      0.0625,
+      0.3125,
+      0.125,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac8cdd",
+    "atlas": "items",
+    "name": "shovelIron",
+    "uv": [
+      0.125,
+      0.3125,
+      0.1875,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac8e06",
+    "atlas": "items",
+    "name": "shovelDiamond",
+    "uv": [
+      0.1875,
+      0.3125,
+      0.25,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac8f2b",
+    "atlas": "items",
+    "name": "shovelGold",
+    "uv": [
+      0.25,
+      0.3125,
+      0.3125,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac904c",
+    "atlas": "items",
+    "name": "fishingRod_cast",
+    "uv": [
+      0.3125,
+      0.3125,
+      0.375,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9171",
+    "atlas": "items",
+    "name": "diode",
+    "uv": [
+      0.375,
+      0.3125,
+      0.4375,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac929a",
+    "atlas": "items",
+    "name": "porkchopRaw",
+    "uv": [
+      0.4375,
+      0.3125,
+      0.5,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac93c3",
+    "atlas": "items",
+    "name": "porkchopCooked",
+    "uv": [
+      0.5,
+      0.3125,
+      0.5625,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac94ec",
+    "atlas": "items",
+    "name": "fishRaw",
+    "uv": [
+      0.5625,
+      0.3125,
+      0.625,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9615",
+    "atlas": "items",
+    "name": "fishCooked",
+    "uv": [
+      0.625,
+      0.3125,
+      0.6875,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac973e",
+    "atlas": "items",
+    "name": "rottenFlesh",
+    "uv": [
+      0.6875,
+      0.3125,
+      0.75,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9867",
+    "atlas": "items",
+    "name": "cookie",
+    "uv": [
+      0.75,
+      0.3125,
+      0.8125,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9990",
+    "atlas": "items",
+    "name": "shears",
+    "uv": [
+      0.8125,
+      0.3125,
+      0.875,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9ab9",
+    "atlas": "items",
+    "name": "dyePowder_red",
+    "uv": [
+      0.875,
+      0.3125,
+      0.9375,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9be2",
+    "atlas": "items",
+    "name": "dyePowder_pink",
+    "uv": [
+      0.9375,
+      0.3125,
+      1.0,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xac9d07",
+    "atlas": "items",
+    "name": "pickaxeWood",
+    "uv": [
+      0.0,
+      0.375,
+      0.0625,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xac9e30",
+    "atlas": "items",
+    "name": "pickaxeStone",
+    "uv": [
+      0.0625,
+      0.375,
+      0.125,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xac9f59",
+    "atlas": "items",
+    "name": "pickaxeIron",
+    "uv": [
+      0.125,
+      0.375,
+      0.1875,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca082",
+    "atlas": "items",
+    "name": "pickaxeDiamond",
+    "uv": [
+      0.1875,
+      0.375,
+      0.25,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca1ab",
+    "atlas": "items",
+    "name": "pickaxeGold",
+    "uv": [
+      0.25,
+      0.375,
+      0.3125,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca2d0",
+    "atlas": "items",
+    "name": "bow_pull_0",
+    "uv": [
+      0.3125,
+      0.375,
+      0.375,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca3f1",
+    "atlas": "items",
+    "name": "carrotOnAStick",
+    "uv": [
+      0.375,
+      0.375,
+      0.4375,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca516",
+    "atlas": "items",
+    "name": "leather",
+    "uv": [
+      0.4375,
+      0.375,
+      0.5,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca63f",
+    "atlas": "items",
+    "name": "saddle",
+    "uv": [
+      0.5,
+      0.375,
+      0.5625,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca768",
+    "atlas": "items",
+    "name": "beefRaw",
+    "uv": [
+      0.5625,
+      0.375,
+      0.625,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca891",
+    "atlas": "items",
+    "name": "beefCooked",
+    "uv": [
+      0.625,
+      0.375,
+      0.6875,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xaca9ba",
+    "atlas": "items",
+    "name": "enderPearl",
+    "uv": [
+      0.6875,
+      0.375,
+      0.75,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xacaae3",
+    "atlas": "items",
+    "name": "blazeRod",
+    "uv": [
+      0.75,
+      0.375,
+      0.8125,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xacac0c",
+    "atlas": "items",
+    "name": "melon",
+    "uv": [
+      0.8125,
+      0.375,
+      0.875,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xacad35",
+    "atlas": "items",
+    "name": "dyePowder_green",
+    "uv": [
+      0.875,
+      0.375,
+      0.9375,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xacae5e",
+    "atlas": "items",
+    "name": "dyePowder_lime",
+    "uv": [
+      0.9375,
+      0.375,
+      1.0,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xacaf83",
+    "atlas": "items",
+    "name": "hatchetWood",
+    "uv": [
+      0.0,
+      0.4375,
+      0.0625,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb0ac",
+    "atlas": "items",
+    "name": "hatchetStone",
+    "uv": [
+      0.0625,
+      0.4375,
+      0.125,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb1d5",
+    "atlas": "items",
+    "name": "hatchetIron",
+    "uv": [
+      0.125,
+      0.4375,
+      0.1875,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb2fe",
+    "atlas": "items",
+    "name": "hatchetDiamond",
+    "uv": [
+      0.1875,
+      0.4375,
+      0.25,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb427",
+    "atlas": "items",
+    "name": "hatchetGold",
+    "uv": [
+      0.25,
+      0.4375,
+      0.3125,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb550",
+    "atlas": "items",
+    "name": "bow_pull_1",
+    "uv": [
+      0.3125,
+      0.4375,
+      0.375,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb675",
+    "atlas": "items",
+    "name": "potatoBaked",
+    "uv": [
+      0.375,
+      0.4375,
+      0.4375,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb796",
+    "atlas": "items",
+    "name": "potato",
+    "uv": [
+      0.4375,
+      0.4375,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb8bb",
+    "atlas": "items",
+    "name": "carrots",
+    "uv": [
+      0.5,
+      0.4375,
+      0.5625,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacb9e4",
+    "atlas": "items",
+    "name": "chickenRaw",
+    "uv": [
+      0.5625,
+      0.4375,
+      0.625,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacbb0d",
+    "atlas": "items",
+    "name": "chickenCooked",
+    "uv": [
+      0.625,
+      0.4375,
+      0.6875,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacbc36",
+    "atlas": "items",
+    "name": "ghastTear",
+    "uv": [
+      0.6875,
+      0.4375,
+      0.75,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacbd5f",
+    "atlas": "items",
+    "name": "goldNugget",
+    "uv": [
+      0.75,
+      0.4375,
+      0.8125,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacbe88",
+    "atlas": "items",
+    "name": "netherStalkSeeds",
+    "uv": [
+      0.8125,
+      0.4375,
+      0.875,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacbfb1",
+    "atlas": "items",
+    "name": "dyePowder_brown",
+    "uv": [
+      0.875,
+      0.4375,
+      0.9375,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacc0da",
+    "atlas": "items",
+    "name": "dyePowder_yellow",
+    "uv": [
+      0.9375,
+      0.4375,
+      1.0,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xacc1ff",
+    "atlas": "items",
+    "name": "hoeWood",
+    "uv": [
+      0.0,
+      0.5,
+      0.0625,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacc328",
+    "atlas": "items",
+    "name": "hoeStone",
+    "uv": [
+      0.0625,
+      0.5,
+      0.125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacc451",
+    "atlas": "items",
+    "name": "hoeIron",
+    "uv": [
+      0.125,
+      0.5,
+      0.1875,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacc57a",
+    "atlas": "items",
+    "name": "hoeDiamond",
+    "uv": [
+      0.1875,
+      0.5,
+      0.25,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacc6a3",
+    "atlas": "items",
+    "name": "hoeGold",
+    "uv": [
+      0.25,
+      0.5,
+      0.3125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacc7cc",
+    "atlas": "items",
+    "name": "bow_pull_2",
+    "uv": [
+      0.3125,
+      0.5,
+      0.375,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacc8f5",
+    "atlas": "items",
+    "name": "potatoPoisonous",
+    "uv": [
+      0.375,
+      0.5,
+      0.4375,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacca1a",
+    "atlas": "items",
+    "name": "minecart",
+    "uv": [
+      0.4375,
+      0.5,
+      0.5,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaccb3b",
+    "atlas": "items",
+    "name": "boat",
+    "uv": [
+      0.5,
+      0.5,
+      0.5625,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaccc60",
+    "atlas": "items",
+    "name": "speckledMelon",
+    "uv": [
+      0.5625,
+      0.5,
+      0.625,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaccd89",
+    "atlas": "items",
+    "name": "fermentedSpiderEye",
+    "uv": [
+      0.625,
+      0.5,
+      0.6875,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacceb2",
+    "atlas": "items",
+    "name": "spiderEye",
+    "uv": [
+      0.6875,
+      0.5,
+      0.75,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaccfdb",
+    "atlas": "items",
+    "name": "potion",
+    "uv": [
+      0.75,
+      0.5,
+      0.8125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacd104",
+    "atlas": "items",
+    "name": "glassBottle",
+    "uv": [
+      0.75,
+      0.5,
+      0.8125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacd22d",
+    "atlas": "items",
+    "name": "potion_contents",
+    "uv": [
+      0.8125,
+      0.5,
+      0.875,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacd356",
+    "atlas": "items",
+    "name": "dyePowder_blue",
+    "uv": [
+      0.875,
+      0.5,
+      0.9375,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacd47f",
+    "atlas": "items",
+    "name": "dyePowder_light_blue",
+    "uv": [
+      0.9375,
+      0.5,
+      1.0,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xacd5a4",
+    "atlas": "items",
+    "name": "helmetCloth_overlay",
+    "uv": [
+      0.0,
+      0.5625,
+      0.0625,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacd6cd",
+    "atlas": "items",
+    "name": "spectral_arrow",
+    "uv": [
+      0.0625,
+      0.5625,
+      0.125,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacd7f6",
+    "atlas": "items",
+    "name": "iron_horse_armor",
+    "uv": [
+      0.125,
+      0.5625,
+      0.1875,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacd91f",
+    "atlas": "items",
+    "name": "diamond_horse_armor",
+    "uv": [
+      0.1875,
+      0.5625,
+      0.25,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacda48",
+    "atlas": "items",
+    "name": "gold_horse_armor",
+    "uv": [
+      0.25,
+      0.5625,
+      0.3125,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacdb71",
+    "atlas": "items",
+    "name": "comparator",
+    "uv": [
+      0.3125,
+      0.5625,
+      0.375,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacdc9a",
+    "atlas": "items",
+    "name": "carrotGolden",
+    "uv": [
+      0.375,
+      0.5625,
+      0.4375,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacddc3",
+    "atlas": "items",
+    "name": "minecart_chest",
+    "uv": [
+      0.4375,
+      0.5625,
+      0.5,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xacdee8",
+    "atlas": "items",
+    "name": "pumpkinPie",
+    "uv": [
+      0.5,
+      0.5625,
+      0.5625,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace009",
+    "atlas": "items",
+    "name": "monsterPlacer",
+    "uv": [
+      0.5625,
+      0.5625,
+      0.625,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace12e",
+    "atlas": "items",
+    "name": "potion_splash",
+    "uv": [
+      0.625,
+      0.5625,
+      0.6875,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace257",
+    "atlas": "items",
+    "name": "eyeOfEnder",
+    "uv": [
+      0.6875,
+      0.5625,
+      0.75,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace380",
+    "atlas": "items",
+    "name": "cauldron",
+    "uv": [
+      0.75,
+      0.5625,
+      0.8125,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace4a9",
+    "atlas": "items",
+    "name": "blazePowder",
+    "uv": [
+      0.8125,
+      0.5625,
+      0.875,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace5d2",
+    "atlas": "items",
+    "name": "dyePowder_purple",
+    "uv": [
+      0.875,
+      0.5625,
+      0.9375,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace6fb",
+    "atlas": "items",
+    "name": "dyePowder_magenta",
+    "uv": [
+      0.9375,
+      0.5625,
+      1.0,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xace820",
+    "atlas": "items",
+    "name": "chestplateCloth_overlay",
+    "uv": [
+      0.0,
+      0.625,
+      0.0625,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xace949",
+    "atlas": "items",
+    "name": "tipped_arrow_base",
+    "uv": [
+      0.0625,
+      0.625,
+      0.125,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacea72",
+    "atlas": "items",
+    "name": "dragon_breath",
+    "uv": [
+      0.125,
+      0.625,
+      0.1875,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaceb9b",
+    "atlas": "items",
+    "name": "name_tag",
+    "uv": [
+      0.1875,
+      0.625,
+      0.25,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacecc4",
+    "atlas": "items",
+    "name": "lead",
+    "uv": [
+      0.25,
+      0.625,
+      0.3125,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaceded",
+    "atlas": "items",
+    "name": "netherbrick",
+    "uv": [
+      0.3125,
+      0.625,
+      0.375,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacef16",
+    "atlas": "items",
+    "name": "fish_clownfish_raw",
+    "uv": [
+      0.375,
+      0.625,
+      0.4375,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf03f",
+    "atlas": "items",
+    "name": "minecart_furnace",
+    "uv": [
+      0.4375,
+      0.625,
+      0.5,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf168",
+    "atlas": "items",
+    "name": "charcoal",
+    "uv": [
+      0.5,
+      0.625,
+      0.5625,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf28d",
+    "atlas": "items",
+    "name": "monsterPlacer_overlay",
+    "uv": [
+      0.5625,
+      0.625,
+      0.625,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf3ae",
+    "atlas": "items",
+    "name": "bed_overlay",
+    "uv": [
+      0.625,
+      0.625,
+      0.6875,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf4d3",
+    "atlas": "items",
+    "name": "expBottle",
+    "uv": [
+      0.6875,
+      0.625,
+      0.75,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf5fc",
+    "atlas": "items",
+    "name": "brewingStand",
+    "uv": [
+      0.75,
+      0.625,
+      0.8125,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf725",
+    "atlas": "items",
+    "name": "magmaCream",
+    "uv": [
+      0.8125,
+      0.625,
+      0.875,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf84e",
+    "atlas": "items",
+    "name": "dyePowder_cyan",
+    "uv": [
+      0.875,
+      0.625,
+      0.9375,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacf977",
+    "atlas": "items",
+    "name": "dyePowder_orange",
+    "uv": [
+      0.9375,
+      0.625,
+      1.0,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xacfa9c",
+    "atlas": "items",
+    "name": "leggingsCloth_overlay",
+    "uv": [
+      0.0,
+      0.6875,
+      0.0625,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xacfbc5",
+    "atlas": "items",
+    "name": "tipped_arrow_head",
+    "uv": [
+      0.0625,
+      0.6875,
+      0.125,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xacfcee",
+    "atlas": "items",
+    "name": "potion_bottle_lingering",
+    "uv": [
+      0.125,
+      0.6875,
+      0.1875,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xacfe17",
+    "atlas": "items",
+    "name": "barrier",
+    "uv": [
+      0.1875,
+      0.6875,
+      0.25,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xacff40",
+    "atlas": "items",
+    "name": "mutton_raw",
+    "uv": [
+      0.25,
+      0.6875,
+      0.3125,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0069",
+    "atlas": "items",
+    "name": "rabbit_raw",
+    "uv": [
+      0.3125,
+      0.6875,
+      0.375,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0192",
+    "atlas": "items",
+    "name": "fish_pufferfish_raw",
+    "uv": [
+      0.375,
+      0.6875,
+      0.4375,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad02bb",
+    "atlas": "items",
+    "name": "minecart_hopper",
+    "uv": [
+      0.4375,
+      0.6875,
+      0.5,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad03e4",
+    "atlas": "items",
+    "name": "hopper",
+    "uv": [
+      0.5,
+      0.6875,
+      0.5625,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad050d",
+    "atlas": "items",
+    "name": "nether_star",
+    "uv": [
+      0.5625,
+      0.6875,
+      0.625,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0632",
+    "atlas": "items",
+    "name": "emerald",
+    "uv": [
+      0.625,
+      0.6875,
+      0.6875,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0753",
+    "atlas": "items",
+    "name": "writingBook",
+    "uv": [
+      0.6875,
+      0.6875,
+      0.75,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0878",
+    "atlas": "items",
+    "name": "writtenBook",
+    "uv": [
+      0.75,
+      0.6875,
+      0.8125,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad09a1",
+    "atlas": "items",
+    "name": "flowerPot",
+    "uv": [
+      0.8125,
+      0.6875,
+      0.875,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0aca",
+    "atlas": "items",
+    "name": "dyePowder_silver",
+    "uv": [
+      0.875,
+      0.6875,
+      0.9375,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0bf3",
+    "atlas": "items",
+    "name": "dyePowder_white",
+    "uv": [
+      0.9375,
+      0.6875,
+      1.0,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xad0d18",
+    "atlas": "items",
+    "name": "bootsCloth_overlay",
+    "uv": [
+      0.0,
+      0.75,
+      0.0625,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad0e41",
+    "atlas": "items",
+    "name": "beetroot",
+    "uv": [
+      0.0625,
+      0.75,
+      0.125,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad0f6a",
+    "atlas": "items",
+    "name": "beetroot_seeds",
+    "uv": [
+      0.125,
+      0.75,
+      0.1875,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1093",
+    "atlas": "items",
+    "name": "beetroot_soup",
+    "uv": [
+      0.1875,
+      0.75,
+      0.25,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad11bc",
+    "atlas": "items",
+    "name": "mutton_cooked",
+    "uv": [
+      0.25,
+      0.75,
+      0.3125,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad12e5",
+    "atlas": "items",
+    "name": "rabbit_cooked",
+    "uv": [
+      0.3125,
+      0.75,
+      0.375,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad140e",
+    "atlas": "items",
+    "name": "fish_salmon_raw",
+    "uv": [
+      0.375,
+      0.75,
+      0.4375,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1537",
+    "atlas": "items",
+    "name": "minecart_tnt",
+    "uv": [
+      0.4375,
+      0.75,
+      0.5,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1660",
+    "atlas": "items",
+    "name": "wooden_armorstand",
+    "uv": [
+      0.5,
+      0.75,
+      0.5625,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1789",
+    "atlas": "items",
+    "name": "fireworks",
+    "uv": [
+      0.5625,
+      0.75,
+      0.625,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad18b2",
+    "atlas": "items",
+    "name": "fireworks_charge",
+    "uv": [
+      0.625,
+      0.75,
+      0.6875,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad19d7",
+    "atlas": "items",
+    "name": "fireworks_charge_overlay",
+    "uv": [
+      0.6875,
+      0.75,
+      0.75,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1af8",
+    "atlas": "items",
+    "name": "netherquartz",
+    "uv": [
+      0.75,
+      0.75,
+      0.8125,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1c1d",
+    "atlas": "items",
+    "name": "map_empty",
+    "uv": [
+      0.8125,
+      0.75,
+      0.875,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1d46",
+    "atlas": "items",
+    "name": "frame",
+    "uv": [
+      0.875,
+      0.75,
+      0.9375,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1e6f",
+    "atlas": "items",
+    "name": "enchantedBook",
+    "uv": [
+      0.9375,
+      0.75,
+      1.0,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xad1f94",
+    "atlas": "items",
+    "name": "door_acacia",
+    "uv": [
+      0.0,
+      0.8125,
+      0.0625,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad20bd",
+    "atlas": "items",
+    "name": "door_birch",
+    "uv": [
+      0.0625,
+      0.8125,
+      0.125,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad21e6",
+    "atlas": "items",
+    "name": "door_dark_oak",
+    "uv": [
+      0.125,
+      0.8125,
+      0.1875,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad230f",
+    "atlas": "items",
+    "name": "door_jungle",
+    "uv": [
+      0.1875,
+      0.8125,
+      0.25,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2438",
+    "atlas": "items",
+    "name": "door_spruce",
+    "uv": [
+      0.25,
+      0.8125,
+      0.3125,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2561",
+    "atlas": "items",
+    "name": "rabbit_stew",
+    "uv": [
+      0.3125,
+      0.8125,
+      0.375,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad268a",
+    "atlas": "items",
+    "name": "fish_salmon_cooked",
+    "uv": [
+      0.375,
+      0.8125,
+      0.4375,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad27b3",
+    "atlas": "items",
+    "name": "minecart_command_block",
+    "uv": [
+      0.4375,
+      0.8125,
+      0.5,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad28dc",
+    "atlas": "items",
+    "name": "acacia_boat",
+    "uv": [
+      0.5,
+      0.8125,
+      0.5625,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2a05",
+    "atlas": "items",
+    "name": "birch_boat",
+    "uv": [
+      0.5625,
+      0.8125,
+      0.625,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2b2e",
+    "atlas": "items",
+    "name": "dark_oak_boat",
+    "uv": [
+      0.625,
+      0.8125,
+      0.6875,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2c57",
+    "atlas": "items",
+    "name": "jungle_boat",
+    "uv": [
+      0.6875,
+      0.8125,
+      0.75,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2d7c",
+    "atlas": "items",
+    "name": "spruce_boat",
+    "uv": [
+      0.75,
+      0.8125,
+      0.8125,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2e9d",
+    "atlas": "items",
+    "name": "prismarine_shard",
+    "uv": [
+      0.8125,
+      0.8125,
+      0.875,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad2fc2",
+    "atlas": "items",
+    "name": "prismarine_crystals",
+    "uv": [
+      0.875,
+      0.8125,
+      0.9375,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad30eb",
+    "atlas": "items",
+    "name": "potion_bottle_drinkable",
+    "uv": [
+      0.9375,
+      0.8125,
+      1.0,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xad3210",
+    "atlas": "items",
+    "name": "structure_void",
+    "uv": [
+      0.0,
+      0.875,
+      0.0625,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3339",
+    "atlas": "items",
+    "name": "map_filled_markings",
+    "uv": [
+      0.0625,
+      0.875,
+      0.125,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3462",
+    "atlas": "items",
+    "name": "totem",
+    "uv": [
+      0.125,
+      0.875,
+      0.1875,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad358b",
+    "atlas": "items",
+    "name": "shulker_shell",
+    "uv": [
+      0.1875,
+      0.875,
+      0.25,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad36b4",
+    "atlas": "items",
+    "name": "iron_nugget",
+    "uv": [
+      0.25,
+      0.875,
+      0.3125,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad37dd",
+    "atlas": "items",
+    "name": "rabbit_foot",
+    "uv": [
+      0.3125,
+      0.875,
+      0.375,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3906",
+    "atlas": "items",
+    "name": "rabbit_hide",
+    "uv": [
+      0.375,
+      0.875,
+      0.4375,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3a72",
+    "atlas": "items",
+    "name": "compassP0",
+    "uv": [
+      0.4375,
+      0.875,
+      0.5,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3c13",
+    "atlas": "items",
+    "name": "compassP1",
+    "uv": [
+      0.5,
+      0.875,
+      0.5625,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3db4",
+    "atlas": "items",
+    "name": "compassP2",
+    "uv": [
+      0.5625,
+      0.875,
+      0.625,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad3f55",
+    "atlas": "items",
+    "name": "compassP3",
+    "uv": [
+      0.625,
+      0.875,
+      0.6875,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad40f6",
+    "atlas": "items",
+    "name": "clockP0",
+    "uv": [
+      0.6875,
+      0.875,
+      0.75,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad4297",
+    "atlas": "items",
+    "name": "clockP1",
+    "uv": [
+      0.75,
+      0.875,
+      0.8125,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad4434",
+    "atlas": "items",
+    "name": "clockP2",
+    "uv": [
+      0.8125,
+      0.875,
+      0.875,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad45cd",
+    "atlas": "items",
+    "name": "clockP3",
+    "uv": [
+      0.875,
+      0.875,
+      0.9375,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad4727",
+    "atlas": "items",
+    "name": "dragonFireball",
+    "uv": [
+      0.9375,
+      0.875,
+      1.0,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xad484c",
+    "atlas": "items",
+    "name": "record_13",
+    "uv": [
+      0.0,
+      0.9375,
+      0.0625,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad4975",
+    "atlas": "items",
+    "name": "record_cat",
+    "uv": [
+      0.0625,
+      0.9375,
+      0.125,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad4a9e",
+    "atlas": "items",
+    "name": "record_blocks",
+    "uv": [
+      0.125,
+      0.9375,
+      0.1875,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad4bc7",
+    "atlas": "items",
+    "name": "record_chirp",
+    "uv": [
+      0.1875,
+      0.9375,
+      0.25,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad4cf0",
+    "atlas": "items",
+    "name": "record_far",
+    "uv": [
+      0.25,
+      0.9375,
+      0.3125,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad4e19",
+    "atlas": "items",
+    "name": "record_mall",
+    "uv": [
+      0.3125,
+      0.9375,
+      0.375,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad4f42",
+    "atlas": "items",
+    "name": "record_mellohi",
+    "uv": [
+      0.375,
+      0.9375,
+      0.4375,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad506b",
+    "atlas": "items",
+    "name": "record_stal",
+    "uv": [
+      0.4375,
+      0.9375,
+      0.5,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad5194",
+    "atlas": "items",
+    "name": "record_strad",
+    "uv": [
+      0.5,
+      0.9375,
+      0.5625,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad52bd",
+    "atlas": "items",
+    "name": "record_ward",
+    "uv": [
+      0.5625,
+      0.9375,
+      0.625,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad53e6",
+    "atlas": "items",
+    "name": "record_11",
+    "uv": [
+      0.625,
+      0.9375,
+      0.6875,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad550f",
+    "atlas": "items",
+    "name": "record_where are we now",
+    "uv": [
+      0.6875,
+      0.9375,
+      0.75,
+      1.0
+    ]
+  },
+  {
+    "pc": "0xad7370",
+    "atlas": "terrain",
+    "name": "grass_top",
+    "uv": [
+      0.0,
+      0.0,
+      0.0625,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad75cb",
+    "atlas": "terrain",
+    "name": "stone",
+    "uv": [
+      0.0625,
+      0.0,
+      0.125,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad76f0",
+    "atlas": "terrain",
+    "name": "dirt",
+    "uv": [
+      0.125,
+      0.0,
+      0.1875,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad7815",
+    "atlas": "terrain",
+    "name": "grass_side",
+    "uv": [
+      0.1875,
+      0.0,
+      0.25,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad7a70",
+    "atlas": "terrain",
+    "name": "planks_oak",
+    "uv": [
+      0.25,
+      0.0,
+      0.3125,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad7b95",
+    "atlas": "terrain",
+    "name": "stoneslab_side",
+    "uv": [
+      0.3125,
+      0.0,
+      0.375,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad7cba",
+    "atlas": "terrain",
+    "name": "stoneslab_top",
+    "uv": [
+      0.375,
+      0.0,
+      0.4375,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad7ddf",
+    "atlas": "terrain",
+    "name": "brick",
+    "uv": [
+      0.4375,
+      0.0,
+      0.5,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad7f04",
+    "atlas": "terrain",
+    "name": "tnt_side",
+    "uv": [
+      0.5,
+      0.0,
+      0.5625,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad8029",
+    "atlas": "terrain",
+    "name": "tnt_top",
+    "uv": [
+      0.5625,
+      0.0,
+      0.625,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad814e",
+    "atlas": "terrain",
+    "name": "tnt_bottom",
+    "uv": [
+      0.625,
+      0.0,
+      0.6875,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad8273",
+    "atlas": "terrain",
+    "name": "web",
+    "uv": [
+      0.6875,
+      0.0,
+      0.75,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad8398",
+    "atlas": "terrain",
+    "name": "flower_rose",
+    "uv": [
+      0.75,
+      0.0,
+      0.8125,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad84bd",
+    "atlas": "terrain",
+    "name": "flower_dandelion",
+    "uv": [
+      0.8125,
+      0.0,
+      0.875,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad85e2",
+    "atlas": "terrain",
+    "name": "portal",
+    "uv": [
+      0.875,
+      0.0,
+      0.9375,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad8707",
+    "atlas": "terrain",
+    "name": "sapling",
+    "uv": [
+      0.9375,
+      0.0,
+      1.0,
+      0.03125
+    ]
+  },
+  {
+    "pc": "0xad8828",
+    "atlas": "terrain",
+    "name": "cobblestone",
+    "uv": [
+      0.0,
+      0.03125,
+      0.0625,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad894d",
+    "atlas": "terrain",
+    "name": "bedrock",
+    "uv": [
+      0.0625,
+      0.03125,
+      0.125,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad8a76",
+    "atlas": "terrain",
+    "name": "sand",
+    "uv": [
+      0.125,
+      0.03125,
+      0.1875,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad8b9f",
+    "atlas": "terrain",
+    "name": "gravel",
+    "uv": [
+      0.1875,
+      0.03125,
+      0.25,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad8cc8",
+    "atlas": "terrain",
+    "name": "log_oak",
+    "uv": [
+      0.25,
+      0.03125,
+      0.3125,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad8df1",
+    "atlas": "terrain",
+    "name": "log_oak_top",
+    "uv": [
+      0.3125,
+      0.03125,
+      0.375,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad8f1a",
+    "atlas": "terrain",
+    "name": "iron_block",
+    "uv": [
+      0.375,
+      0.03125,
+      0.4375,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad9043",
+    "atlas": "terrain",
+    "name": "gold_block",
+    "uv": [
+      0.4375,
+      0.03125,
+      0.5,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad916c",
+    "atlas": "terrain",
+    "name": "diamond_block",
+    "uv": [
+      0.5,
+      0.03125,
+      0.5625,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad9295",
+    "atlas": "terrain",
+    "name": "emerald_block",
+    "uv": [
+      0.5625,
+      0.03125,
+      0.625,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad93be",
+    "atlas": "terrain",
+    "name": "redstone_block",
+    "uv": [
+      0.625,
+      0.03125,
+      0.6875,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad94e7",
+    "atlas": "terrain",
+    "name": "dropper_front_horizontal",
+    "uv": [
+      0.6875,
+      0.03125,
+      0.75,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad9610",
+    "atlas": "terrain",
+    "name": "mushroom_red",
+    "uv": [
+      0.75,
+      0.03125,
+      0.8125,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad9739",
+    "atlas": "terrain",
+    "name": "mushroom_brown",
+    "uv": [
+      0.8125,
+      0.03125,
+      0.875,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad9862",
+    "atlas": "terrain",
+    "name": "sapling_jungle",
+    "uv": [
+      0.875,
+      0.03125,
+      0.9375,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad998b",
+    "atlas": "terrain",
+    "name": "fire_0",
+    "uv": [
+      0.9375,
+      0.03125,
+      1.0,
+      0.0625
+    ]
+  },
+  {
+    "pc": "0xad9aac",
+    "atlas": "terrain",
+    "name": "gold_ore",
+    "uv": [
+      0.0,
+      0.0625,
+      0.0625,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xad9bd1",
+    "atlas": "terrain",
+    "name": "iron_ore",
+    "uv": [
+      0.0625,
+      0.0625,
+      0.125,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xad9cfa",
+    "atlas": "terrain",
+    "name": "coal_ore",
+    "uv": [
+      0.125,
+      0.0625,
+      0.1875,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xad9e23",
+    "atlas": "terrain",
+    "name": "bookshelf",
+    "uv": [
+      0.1875,
+      0.0625,
+      0.25,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xad9f4c",
+    "atlas": "terrain",
+    "name": "cobblestone_mossy",
+    "uv": [
+      0.25,
+      0.0625,
+      0.3125,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada075",
+    "atlas": "terrain",
+    "name": "obsidian",
+    "uv": [
+      0.3125,
+      0.0625,
+      0.375,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada19e",
+    "atlas": "terrain",
+    "name": "grass_side_overlay",
+    "uv": [
+      0.375,
+      0.0625,
+      0.4375,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada2c7",
+    "atlas": "terrain",
+    "name": "tallgrass",
+    "uv": [
+      0.4375,
+      0.0625,
+      0.5,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada3f0",
+    "atlas": "terrain",
+    "name": "dispenser_front_vertical",
+    "uv": [
+      0.5,
+      0.0625,
+      0.5625,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada519",
+    "atlas": "terrain",
+    "name": "beacon",
+    "uv": [
+      0.5625,
+      0.0625,
+      0.625,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada642",
+    "atlas": "terrain",
+    "name": "dropper_front_vertical",
+    "uv": [
+      0.625,
+      0.0625,
+      0.6875,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada76b",
+    "atlas": "terrain",
+    "name": "workbench_top",
+    "uv": [
+      0.6875,
+      0.0625,
+      0.75,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada894",
+    "atlas": "terrain",
+    "name": "furnace_front",
+    "uv": [
+      0.75,
+      0.0625,
+      0.8125,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xada9bd",
+    "atlas": "terrain",
+    "name": "furnace_side",
+    "uv": [
+      0.8125,
+      0.0625,
+      0.875,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xadaae6",
+    "atlas": "terrain",
+    "name": "dispenser_front",
+    "uv": [
+      0.875,
+      0.0625,
+      0.9375,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xadac0f",
+    "atlas": "terrain",
+    "name": "fire_1",
+    "uv": [
+      0.9375,
+      0.0625,
+      1.0,
+      0.09375
+    ]
+  },
+  {
+    "pc": "0xadad34",
+    "atlas": "terrain",
+    "name": "sponge",
+    "uv": [
+      0.0,
+      0.09375,
+      0.0625,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadae59",
+    "atlas": "terrain",
+    "name": "glass",
+    "uv": [
+      0.0625,
+      0.09375,
+      0.125,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadaf7e",
+    "atlas": "terrain",
+    "name": "diamond_ore",
+    "uv": [
+      0.125,
+      0.09375,
+      0.1875,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb0a7",
+    "atlas": "terrain",
+    "name": "redstone_ore",
+    "uv": [
+      0.1875,
+      0.09375,
+      0.25,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb1d0",
+    "atlas": "terrain",
+    "name": "leaves",
+    "uv": [
+      0.25,
+      0.09375,
+      0.3125,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb2f9",
+    "atlas": "terrain",
+    "name": "leaves_opaque",
+    "uv": [
+      0.3125,
+      0.09375,
+      0.375,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb422",
+    "atlas": "terrain",
+    "name": "stonebrick",
+    "uv": [
+      0.375,
+      0.09375,
+      0.4375,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb54b",
+    "atlas": "terrain",
+    "name": "deadbush",
+    "uv": [
+      0.4375,
+      0.09375,
+      0.5,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb674",
+    "atlas": "terrain",
+    "name": "fern",
+    "uv": [
+      0.5,
+      0.09375,
+      0.5625,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb79d",
+    "atlas": "terrain",
+    "name": "daylight_detector_top",
+    "uv": [
+      0.5625,
+      0.09375,
+      0.625,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb8c6",
+    "atlas": "terrain",
+    "name": "daylight_detector_side",
+    "uv": [
+      0.625,
+      0.09375,
+      0.6875,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadb9ef",
+    "atlas": "terrain",
+    "name": "workbench_side",
+    "uv": [
+      0.6875,
+      0.09375,
+      0.75,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadbb18",
+    "atlas": "terrain",
+    "name": "workbench_front",
+    "uv": [
+      0.75,
+      0.09375,
+      0.8125,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadbc41",
+    "atlas": "terrain",
+    "name": "furnace_front_lit",
+    "uv": [
+      0.8125,
+      0.09375,
+      0.875,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadbd6a",
+    "atlas": "terrain",
+    "name": "furnace_top",
+    "uv": [
+      0.875,
+      0.09375,
+      0.9375,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadbe93",
+    "atlas": "terrain",
+    "name": "sapling_spruce",
+    "uv": [
+      0.9375,
+      0.09375,
+      1.0,
+      0.125
+    ]
+  },
+  {
+    "pc": "0xadbfb8",
+    "atlas": "terrain",
+    "name": "wool_colored_white",
+    "uv": [
+      0.0,
+      0.125,
+      0.0625,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc0dd",
+    "atlas": "terrain",
+    "name": "mob_spawner",
+    "uv": [
+      0.0625,
+      0.125,
+      0.125,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc202",
+    "atlas": "terrain",
+    "name": "snow",
+    "uv": [
+      0.125,
+      0.125,
+      0.1875,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc32b",
+    "atlas": "terrain",
+    "name": "ice",
+    "uv": [
+      0.1875,
+      0.125,
+      0.25,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc454",
+    "atlas": "terrain",
+    "name": "snow_side",
+    "uv": [
+      0.25,
+      0.125,
+      0.3125,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc57d",
+    "atlas": "terrain",
+    "name": "cactus_top",
+    "uv": [
+      0.3125,
+      0.125,
+      0.375,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc6a6",
+    "atlas": "terrain",
+    "name": "cactus_side",
+    "uv": [
+      0.375,
+      0.125,
+      0.4375,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc7cf",
+    "atlas": "terrain",
+    "name": "cactus_bottom",
+    "uv": [
+      0.4375,
+      0.125,
+      0.5,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadc8f8",
+    "atlas": "terrain",
+    "name": "clay",
+    "uv": [
+      0.5,
+      0.125,
+      0.5625,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadca21",
+    "atlas": "terrain",
+    "name": "reeds",
+    "uv": [
+      0.5625,
+      0.125,
+      0.625,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadcb4a",
+    "atlas": "terrain",
+    "name": "jukebox_side",
+    "uv": [
+      0.625,
+      0.125,
+      0.6875,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadcc73",
+    "atlas": "terrain",
+    "name": "jukebox_top",
+    "uv": [
+      0.6875,
+      0.125,
+      0.75,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadcd9c",
+    "atlas": "terrain",
+    "name": "waterlily",
+    "uv": [
+      0.75,
+      0.125,
+      0.8125,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadcec5",
+    "atlas": "terrain",
+    "name": "mycel_side",
+    "uv": [
+      0.8125,
+      0.125,
+      0.875,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadcfee",
+    "atlas": "terrain",
+    "name": "mycel_top",
+    "uv": [
+      0.875,
+      0.125,
+      0.9375,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadd117",
+    "atlas": "terrain",
+    "name": "sapling_birch",
+    "uv": [
+      0.9375,
+      0.125,
+      1.0,
+      0.15625
+    ]
+  },
+  {
+    "pc": "0xadd23c",
+    "atlas": "terrain",
+    "name": "torch_on",
+    "uv": [
+      0.0,
+      0.15625,
+      0.0625,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadd365",
+    "atlas": "terrain",
+    "name": "door_wood_upper",
+    "uv": [
+      0.0625,
+      0.15625,
+      0.125,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadd48a",
+    "atlas": "terrain",
+    "name": "door_iron_upper",
+    "uv": [
+      0.125,
+      0.15625,
+      0.1875,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadd5af",
+    "atlas": "terrain",
+    "name": "ladder",
+    "uv": [
+      0.1875,
+      0.15625,
+      0.25,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadd6d8",
+    "atlas": "terrain",
+    "name": "trapdoor",
+    "uv": [
+      0.25,
+      0.15625,
+      0.3125,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadd801",
+    "atlas": "terrain",
+    "name": "iron_bars",
+    "uv": [
+      0.3125,
+      0.15625,
+      0.375,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadd92a",
+    "atlas": "terrain",
+    "name": "farmland_wet",
+    "uv": [
+      0.375,
+      0.15625,
+      0.4375,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadda53",
+    "atlas": "terrain",
+    "name": "farmland_dry",
+    "uv": [
+      0.4375,
+      0.15625,
+      0.5,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xaddb7c",
+    "atlas": "terrain",
+    "name": "crops_0",
+    "uv": [
+      0.5,
+      0.15625,
+      0.5625,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xaddca5",
+    "atlas": "terrain",
+    "name": "crops_1",
+    "uv": [
+      0.5625,
+      0.15625,
+      0.625,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xadddce",
+    "atlas": "terrain",
+    "name": "crops_2",
+    "uv": [
+      0.625,
+      0.15625,
+      0.6875,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xaddef7",
+    "atlas": "terrain",
+    "name": "crops_3",
+    "uv": [
+      0.6875,
+      0.15625,
+      0.75,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xade020",
+    "atlas": "terrain",
+    "name": "crops_4",
+    "uv": [
+      0.75,
+      0.15625,
+      0.8125,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xade149",
+    "atlas": "terrain",
+    "name": "crops_5",
+    "uv": [
+      0.8125,
+      0.15625,
+      0.875,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xade272",
+    "atlas": "terrain",
+    "name": "crops_6",
+    "uv": [
+      0.875,
+      0.15625,
+      0.9375,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xade39b",
+    "atlas": "terrain",
+    "name": "crops_7",
+    "uv": [
+      0.9375,
+      0.15625,
+      1.0,
+      0.1875
+    ]
+  },
+  {
+    "pc": "0xade4c0",
+    "atlas": "terrain",
+    "name": "lever",
+    "uv": [
+      0.0,
+      0.1875,
+      0.0625,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xade5e9",
+    "atlas": "terrain",
+    "name": "door_wood_lower",
+    "uv": [
+      0.0625,
+      0.1875,
+      0.125,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xade70e",
+    "atlas": "terrain",
+    "name": "door_iron_lower",
+    "uv": [
+      0.125,
+      0.1875,
+      0.1875,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xade833",
+    "atlas": "terrain",
+    "name": "redstone_torch_on",
+    "uv": [
+      0.1875,
+      0.1875,
+      0.25,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xade95c",
+    "atlas": "terrain",
+    "name": "stonebrick_mossy",
+    "uv": [
+      0.25,
+      0.1875,
+      0.3125,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadea85",
+    "atlas": "terrain",
+    "name": "stonebrick_cracked",
+    "uv": [
+      0.3125,
+      0.1875,
+      0.375,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadebae",
+    "atlas": "terrain",
+    "name": "pumpkin_top",
+    "uv": [
+      0.375,
+      0.1875,
+      0.4375,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadecd7",
+    "atlas": "terrain",
+    "name": "netherrack",
+    "uv": [
+      0.4375,
+      0.1875,
+      0.5,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadee00",
+    "atlas": "terrain",
+    "name": "soul_sand",
+    "uv": [
+      0.5,
+      0.1875,
+      0.5625,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadef29",
+    "atlas": "terrain",
+    "name": "glowstone",
+    "uv": [
+      0.5625,
+      0.1875,
+      0.625,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf052",
+    "atlas": "terrain",
+    "name": "piston_top_sticky",
+    "uv": [
+      0.625,
+      0.1875,
+      0.6875,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf17b",
+    "atlas": "terrain",
+    "name": "piston_top",
+    "uv": [
+      0.6875,
+      0.1875,
+      0.75,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf2a4",
+    "atlas": "terrain",
+    "name": "piston_side",
+    "uv": [
+      0.75,
+      0.1875,
+      0.8125,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf3cd",
+    "atlas": "terrain",
+    "name": "piston_bottom",
+    "uv": [
+      0.8125,
+      0.1875,
+      0.875,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf4f6",
+    "atlas": "terrain",
+    "name": "piston_inner_top",
+    "uv": [
+      0.875,
+      0.1875,
+      0.9375,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf61f",
+    "atlas": "terrain",
+    "name": "stem_straight",
+    "uv": [
+      0.9375,
+      0.1875,
+      1.0,
+      0.21875
+    ]
+  },
+  {
+    "pc": "0xadf744",
+    "atlas": "terrain",
+    "name": "rail_normal_turned",
+    "uv": [
+      0.0,
+      0.21875,
+      0.0625,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadf86d",
+    "atlas": "terrain",
+    "name": "wool_colored_black",
+    "uv": [
+      0.0625,
+      0.21875,
+      0.125,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadf996",
+    "atlas": "terrain",
+    "name": "wool_colored_gray",
+    "uv": [
+      0.125,
+      0.21875,
+      0.1875,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadfabb",
+    "atlas": "terrain",
+    "name": "redstone_torch_off",
+    "uv": [
+      0.1875,
+      0.21875,
+      0.25,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadfbe0",
+    "atlas": "terrain",
+    "name": "log_spruce",
+    "uv": [
+      0.25,
+      0.21875,
+      0.3125,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadfd09",
+    "atlas": "terrain",
+    "name": "log_birch",
+    "uv": [
+      0.3125,
+      0.21875,
+      0.375,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadfe32",
+    "atlas": "terrain",
+    "name": "pumpkin_side",
+    "uv": [
+      0.375,
+      0.21875,
+      0.4375,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xadff5b",
+    "atlas": "terrain",
+    "name": "pumpkin_face_off",
+    "uv": [
+      0.4375,
+      0.21875,
+      0.5,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae0084",
+    "atlas": "terrain",
+    "name": "pumpkin_face_on",
+    "uv": [
+      0.5,
+      0.21875,
+      0.5625,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae01ad",
+    "atlas": "terrain",
+    "name": "cake_top",
+    "uv": [
+      0.5625,
+      0.21875,
+      0.625,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae02d6",
+    "atlas": "terrain",
+    "name": "cake_side",
+    "uv": [
+      0.625,
+      0.21875,
+      0.6875,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae03ff",
+    "atlas": "terrain",
+    "name": "cake_inner",
+    "uv": [
+      0.6875,
+      0.21875,
+      0.75,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae0528",
+    "atlas": "terrain",
+    "name": "cake_bottom",
+    "uv": [
+      0.75,
+      0.21875,
+      0.8125,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae0651",
+    "atlas": "terrain",
+    "name": "mushroom_block_skin_red",
+    "uv": [
+      0.8125,
+      0.21875,
+      0.875,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae077a",
+    "atlas": "terrain",
+    "name": "mushroom_block_skin_brown",
+    "uv": [
+      0.875,
+      0.21875,
+      0.9375,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae08a3",
+    "atlas": "terrain",
+    "name": "stem_bent",
+    "uv": [
+      0.9375,
+      0.21875,
+      1.0,
+      0.25
+    ]
+  },
+  {
+    "pc": "0xae09c8",
+    "atlas": "terrain",
+    "name": "rail_normal",
+    "uv": [
+      0.0,
+      0.25,
+      0.0625,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae0af1",
+    "atlas": "terrain",
+    "name": "wool_colored_red",
+    "uv": [
+      0.0625,
+      0.25,
+      0.125,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae0c1a",
+    "atlas": "terrain",
+    "name": "wool_colored_pink",
+    "uv": [
+      0.125,
+      0.25,
+      0.1875,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae0d3f",
+    "atlas": "terrain",
+    "name": "repeater_off",
+    "uv": [
+      0.1875,
+      0.25,
+      0.25,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae0e64",
+    "atlas": "terrain",
+    "name": "leaves_spruce",
+    "uv": [
+      0.25,
+      0.25,
+      0.3125,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae0f8d",
+    "atlas": "terrain",
+    "name": "leaves_spruce_opaque",
+    "uv": [
+      0.3125,
+      0.25,
+      0.375,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae10b6",
+    "atlas": "terrain",
+    "name": "bed_feet_top",
+    "uv": [
+      0.375,
+      0.25,
+      0.4375,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae11df",
+    "atlas": "terrain",
+    "name": "bed_head_top",
+    "uv": [
+      0.4375,
+      0.25,
+      0.5,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae1308",
+    "atlas": "terrain",
+    "name": "melon_side",
+    "uv": [
+      0.5,
+      0.25,
+      0.5625,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae1431",
+    "atlas": "terrain",
+    "name": "melon_top",
+    "uv": [
+      0.5625,
+      0.25,
+      0.625,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae155a",
+    "atlas": "terrain",
+    "name": "cauldron_top",
+    "uv": [
+      0.625,
+      0.25,
+      0.6875,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae1683",
+    "atlas": "terrain",
+    "name": "cauldron_inner",
+    "uv": [
+      0.6875,
+      0.25,
+      0.75,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae17ac",
+    "atlas": "terrain",
+    "name": "sponge_wet",
+    "uv": [
+      0.75,
+      0.25,
+      0.8125,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae18d5",
+    "atlas": "terrain",
+    "name": "mushroom_block_skin_stem",
+    "uv": [
+      0.8125,
+      0.25,
+      0.875,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae19fe",
+    "atlas": "terrain",
+    "name": "mushroom_block_inside",
+    "uv": [
+      0.875,
+      0.25,
+      0.9375,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae1b27",
+    "atlas": "terrain",
+    "name": "vine",
+    "uv": [
+      0.9375,
+      0.25,
+      1.0,
+      0.28125
+    ]
+  },
+  {
+    "pc": "0xae1c4c",
+    "atlas": "terrain",
+    "name": "lapis_block",
+    "uv": [
+      0.0,
+      0.28125,
+      0.0625,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae1d75",
+    "atlas": "terrain",
+    "name": "wool_colored_green",
+    "uv": [
+      0.0625,
+      0.28125,
+      0.125,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae1e9e",
+    "atlas": "terrain",
+    "name": "wool_colored_lime",
+    "uv": [
+      0.125,
+      0.28125,
+      0.1875,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae1fc7",
+    "atlas": "terrain",
+    "name": "repeater_on",
+    "uv": [
+      0.1875,
+      0.28125,
+      0.25,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae20ec",
+    "atlas": "terrain",
+    "name": "glass_pane_top",
+    "uv": [
+      0.25,
+      0.28125,
+      0.3125,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2211",
+    "atlas": "terrain",
+    "name": "bed_feet_end",
+    "uv": [
+      0.3125,
+      0.28125,
+      0.375,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae233a",
+    "atlas": "terrain",
+    "name": "bed_feet_side",
+    "uv": [
+      0.375,
+      0.28125,
+      0.4375,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2463",
+    "atlas": "terrain",
+    "name": "bed_head_side",
+    "uv": [
+      0.4375,
+      0.28125,
+      0.5,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae258c",
+    "atlas": "terrain",
+    "name": "bed_head_end",
+    "uv": [
+      0.5,
+      0.28125,
+      0.5625,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae26b5",
+    "atlas": "terrain",
+    "name": "log_jungle",
+    "uv": [
+      0.5625,
+      0.28125,
+      0.625,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae27de",
+    "atlas": "terrain",
+    "name": "cauldron_side",
+    "uv": [
+      0.625,
+      0.28125,
+      0.6875,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2907",
+    "atlas": "terrain",
+    "name": "cauldron_bottom",
+    "uv": [
+      0.6875,
+      0.28125,
+      0.75,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2a30",
+    "atlas": "terrain",
+    "name": "brewing_stand_base",
+    "uv": [
+      0.75,
+      0.28125,
+      0.8125,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2b59",
+    "atlas": "terrain",
+    "name": "brewing_stand",
+    "uv": [
+      0.8125,
+      0.28125,
+      0.875,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2c82",
+    "atlas": "terrain",
+    "name": "endframe_top",
+    "uv": [
+      0.875,
+      0.28125,
+      0.9375,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2dab",
+    "atlas": "terrain",
+    "name": "endframe_side",
+    "uv": [
+      0.9375,
+      0.28125,
+      1.0,
+      0.3125
+    ]
+  },
+  {
+    "pc": "0xae2ed0",
+    "atlas": "terrain",
+    "name": "lapis_ore",
+    "uv": [
+      0.0,
+      0.3125,
+      0.0625,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae2ff9",
+    "atlas": "terrain",
+    "name": "wool_colored_brown",
+    "uv": [
+      0.0625,
+      0.3125,
+      0.125,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3122",
+    "atlas": "terrain",
+    "name": "wool_colored_yellow",
+    "uv": [
+      0.125,
+      0.3125,
+      0.1875,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae324b",
+    "atlas": "terrain",
+    "name": "rail_golden",
+    "uv": [
+      0.1875,
+      0.3125,
+      0.25,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3370",
+    "atlas": "terrain",
+    "name": "redstone_dust_cross",
+    "uv": [
+      0.25,
+      0.3125,
+      0.3125,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3495",
+    "atlas": "terrain",
+    "name": "redstone_dust_line",
+    "uv": [
+      0.3125,
+      0.3125,
+      0.375,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae35be",
+    "atlas": "terrain",
+    "name": "enchantment_top",
+    "uv": [
+      0.375,
+      0.3125,
+      0.4375,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae36e7",
+    "atlas": "terrain",
+    "name": "dragon_egg",
+    "uv": [
+      0.4375,
+      0.3125,
+      0.5,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3810",
+    "atlas": "terrain",
+    "name": "cocoa_2",
+    "uv": [
+      0.5,
+      0.3125,
+      0.5625,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3939",
+    "atlas": "terrain",
+    "name": "cocoa_1",
+    "uv": [
+      0.5625,
+      0.3125,
+      0.625,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3a62",
+    "atlas": "terrain",
+    "name": "cocoa_0",
+    "uv": [
+      0.625,
+      0.3125,
+      0.6875,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3b8b",
+    "atlas": "terrain",
+    "name": "emerald_ore",
+    "uv": [
+      0.6875,
+      0.3125,
+      0.75,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3cb4",
+    "atlas": "terrain",
+    "name": "trip_wire_source",
+    "uv": [
+      0.75,
+      0.3125,
+      0.8125,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3ddd",
+    "atlas": "terrain",
+    "name": "trip_wire",
+    "uv": [
+      0.8125,
+      0.3125,
+      0.875,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae3f06",
+    "atlas": "terrain",
+    "name": "endframe_eye",
+    "uv": [
+      0.875,
+      0.3125,
+      0.9375,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae402f",
+    "atlas": "terrain",
+    "name": "end_stone",
+    "uv": [
+      0.9375,
+      0.3125,
+      1.0,
+      0.34375
+    ]
+  },
+  {
+    "pc": "0xae4154",
+    "atlas": "terrain",
+    "name": "sandstone_top",
+    "uv": [
+      0.0,
+      0.34375,
+      0.0625,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae427d",
+    "atlas": "terrain",
+    "name": "wool_colored_blue",
+    "uv": [
+      0.0625,
+      0.34375,
+      0.125,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae43a6",
+    "atlas": "terrain",
+    "name": "wool_colored_light_blue",
+    "uv": [
+      0.125,
+      0.34375,
+      0.1875,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae44cf",
+    "atlas": "terrain",
+    "name": "rail_golden_powered",
+    "uv": [
+      0.1875,
+      0.34375,
+      0.25,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae45f8",
+    "atlas": "terrain",
+    "name": "redstone_dust_cross_overlay",
+    "uv": [
+      0.25,
+      0.34375,
+      0.3125,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae471d",
+    "atlas": "terrain",
+    "name": "redstone_dust_line_overlay",
+    "uv": [
+      0.3125,
+      0.34375,
+      0.375,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae4842",
+    "atlas": "terrain",
+    "name": "enchantment_side",
+    "uv": [
+      0.375,
+      0.34375,
+      0.4375,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae496b",
+    "atlas": "terrain",
+    "name": "enchantment_bottom",
+    "uv": [
+      0.4375,
+      0.34375,
+      0.5,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae4a94",
+    "atlas": "terrain",
+    "name": "diamondRing",
+    "uv": [
+      0.5,
+      0.34375,
+      0.5625,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae4bbd",
+    "atlas": "terrain",
+    "name": "itemframe_back",
+    "uv": [
+      0.5625,
+      0.34375,
+      0.625,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae4ce6",
+    "atlas": "terrain",
+    "name": "flower_pot",
+    "uv": [
+      0.625,
+      0.34375,
+      0.6875,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae4e0f",
+    "atlas": "terrain",
+    "name": "comparator_off",
+    "uv": [
+      0.6875,
+      0.34375,
+      0.75,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae4f38",
+    "atlas": "terrain",
+    "name": "comparator_on",
+    "uv": [
+      0.75,
+      0.34375,
+      0.8125,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae5061",
+    "atlas": "terrain",
+    "name": "rail_activator",
+    "uv": [
+      0.8125,
+      0.34375,
+      0.875,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae518a",
+    "atlas": "terrain",
+    "name": "rail_activator_powered",
+    "uv": [
+      0.875,
+      0.34375,
+      0.9375,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae52b3",
+    "atlas": "terrain",
+    "name": "quartz_ore",
+    "uv": [
+      0.9375,
+      0.34375,
+      1.0,
+      0.375
+    ]
+  },
+  {
+    "pc": "0xae53d8",
+    "atlas": "terrain",
+    "name": "sandstone_side",
+    "uv": [
+      0.0,
+      0.375,
+      0.0625,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5501",
+    "atlas": "terrain",
+    "name": "wool_colored_purple",
+    "uv": [
+      0.0625,
+      0.375,
+      0.125,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae562a",
+    "atlas": "terrain",
+    "name": "wool_colored_magenta",
+    "uv": [
+      0.125,
+      0.375,
+      0.1875,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5753",
+    "atlas": "terrain",
+    "name": "detectorRail",
+    "uv": [
+      0.1875,
+      0.375,
+      0.25,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae587c",
+    "atlas": "terrain",
+    "name": "leaves_jungle",
+    "uv": [
+      0.25,
+      0.375,
+      0.3125,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae59a1",
+    "atlas": "terrain",
+    "name": "leaves_jungle_opaque",
+    "uv": [
+      0.3125,
+      0.375,
+      0.375,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5ac6",
+    "atlas": "terrain",
+    "name": "planks_spruce",
+    "uv": [
+      0.375,
+      0.375,
+      0.4375,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5bef",
+    "atlas": "terrain",
+    "name": "planks_jungle",
+    "uv": [
+      0.4375,
+      0.375,
+      0.5,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5d18",
+    "atlas": "terrain",
+    "name": "carrots_stage_0",
+    "uv": [
+      0.5,
+      0.375,
+      0.5625,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5e41",
+    "atlas": "terrain",
+    "name": "carrots_stage_1",
+    "uv": [
+      0.5625,
+      0.375,
+      0.625,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae5f6a",
+    "atlas": "terrain",
+    "name": "carrots_stage_2",
+    "uv": [
+      0.625,
+      0.375,
+      0.6875,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae6093",
+    "atlas": "terrain",
+    "name": "carrots_stage_3",
+    "uv": [
+      0.6875,
+      0.375,
+      0.75,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae61bc",
+    "atlas": "terrain",
+    "name": "slime",
+    "uv": [
+      0.75,
+      0.375,
+      0.8125,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae62e5",
+    "atlas": "terrain",
+    "name": "water",
+    "uv": [
+      0.8125,
+      0.375,
+      0.875,
+      0.40625
+    ]
+  },
+  {
+    "pc": "0xae640e",
+    "atlas": "terrain",
+    "name": "water_flow",
+    "uv": [
+      0.875,
+      0.375,
+      1.0,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6533",
+    "atlas": "terrain",
+    "name": "sandstone_bottom",
+    "uv": [
+      0.0,
+      0.40625,
+      0.0625,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae665c",
+    "atlas": "terrain",
+    "name": "wool_colored_cyan",
+    "uv": [
+      0.0625,
+      0.40625,
+      0.125,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6785",
+    "atlas": "terrain",
+    "name": "wool_colored_orange",
+    "uv": [
+      0.125,
+      0.40625,
+      0.1875,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae68ae",
+    "atlas": "terrain",
+    "name": "redstoneLight",
+    "uv": [
+      0.1875,
+      0.40625,
+      0.25,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae69d7",
+    "atlas": "terrain",
+    "name": "redstoneLight_lit",
+    "uv": [
+      0.25,
+      0.40625,
+      0.3125,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6b00",
+    "atlas": "terrain",
+    "name": "stonebrick_carved",
+    "uv": [
+      0.3125,
+      0.40625,
+      0.375,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6c25",
+    "atlas": "terrain",
+    "name": "planks_birch",
+    "uv": [
+      0.375,
+      0.40625,
+      0.4375,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6d4a",
+    "atlas": "terrain",
+    "name": "anvil_base",
+    "uv": [
+      0.4375,
+      0.40625,
+      0.5,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6e73",
+    "atlas": "terrain",
+    "name": "anvil_top_damaged_1",
+    "uv": [
+      0.5,
+      0.40625,
+      0.5625,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae6f9c",
+    "atlas": "terrain",
+    "name": "quartz_block_chiseled_top",
+    "uv": [
+      0.5625,
+      0.40625,
+      0.625,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae70c5",
+    "atlas": "terrain",
+    "name": "quartz_block_lines_top",
+    "uv": [
+      0.625,
+      0.40625,
+      0.6875,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae71ee",
+    "atlas": "terrain",
+    "name": "quartz_block_top",
+    "uv": [
+      0.6875,
+      0.40625,
+      0.75,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae7317",
+    "atlas": "terrain",
+    "name": "hopper_outside",
+    "uv": [
+      0.75,
+      0.40625,
+      0.8125,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae7440",
+    "atlas": "terrain",
+    "name": "detectorRail_on",
+    "uv": [
+      0.8125,
+      0.40625,
+      0.875,
+      0.4375
+    ]
+  },
+  {
+    "pc": "0xae7565",
+    "atlas": "terrain",
+    "name": "nether_brick",
+    "uv": [
+      0.0,
+      0.4375,
+      0.0625,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae768e",
+    "atlas": "terrain",
+    "name": "wool_colored_silver",
+    "uv": [
+      0.0625,
+      0.4375,
+      0.125,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae77b7",
+    "atlas": "terrain",
+    "name": "nether_wart_stage_0",
+    "uv": [
+      0.125,
+      0.4375,
+      0.1875,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae78e0",
+    "atlas": "terrain",
+    "name": "nether_wart_stage_1",
+    "uv": [
+      0.1875,
+      0.4375,
+      0.25,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae7a09",
+    "atlas": "terrain",
+    "name": "nether_wart_stage_2",
+    "uv": [
+      0.25,
+      0.4375,
+      0.3125,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae7b32",
+    "atlas": "terrain",
+    "name": "sandstone_carved",
+    "uv": [
+      0.3125,
+      0.4375,
+      0.375,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae7c57",
+    "atlas": "terrain",
+    "name": "sandstone_smooth",
+    "uv": [
+      0.375,
+      0.4375,
+      0.4375,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae7d7c",
+    "atlas": "terrain",
+    "name": "anvil_top",
+    "uv": [
+      0.4375,
+      0.4375,
+      0.5,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae7ea5",
+    "atlas": "terrain",
+    "name": "anvil_top_damaged_2",
+    "uv": [
+      0.5,
+      0.4375,
+      0.5625,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae7fce",
+    "atlas": "terrain",
+    "name": "quartz_block_chiseled",
+    "uv": [
+      0.5625,
+      0.4375,
+      0.625,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae80f7",
+    "atlas": "terrain",
+    "name": "quartz_block_lines",
+    "uv": [
+      0.625,
+      0.4375,
+      0.6875,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae8220",
+    "atlas": "terrain",
+    "name": "quartz_block_side",
+    "uv": [
+      0.6875,
+      0.4375,
+      0.75,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae8349",
+    "atlas": "terrain",
+    "name": "hopper_inside",
+    "uv": [
+      0.75,
+      0.4375,
+      0.8125,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae8472",
+    "atlas": "terrain",
+    "name": "lava",
+    "uv": [
+      0.8125,
+      0.4375,
+      0.875,
+      0.46875
+    ]
+  },
+  {
+    "pc": "0xae859b",
+    "atlas": "terrain",
+    "name": "lava_flow",
+    "uv": [
+      0.875,
+      0.4375,
+      1.0,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae86c0",
+    "atlas": "terrain",
+    "name": "destroy_0",
+    "uv": [
+      0.0,
+      0.46875,
+      0.0625,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae87e9",
+    "atlas": "terrain",
+    "name": "destroy_1",
+    "uv": [
+      0.0625,
+      0.46875,
+      0.125,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae8912",
+    "atlas": "terrain",
+    "name": "destroy_2",
+    "uv": [
+      0.125,
+      0.46875,
+      0.1875,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae8a3b",
+    "atlas": "terrain",
+    "name": "destroy_3",
+    "uv": [
+      0.1875,
+      0.46875,
+      0.25,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae8b64",
+    "atlas": "terrain",
+    "name": "destroy_4",
+    "uv": [
+      0.25,
+      0.46875,
+      0.3125,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae8c8d",
+    "atlas": "terrain",
+    "name": "destroy_5",
+    "uv": [
+      0.3125,
+      0.46875,
+      0.375,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae8db6",
+    "atlas": "terrain",
+    "name": "destroy_6",
+    "uv": [
+      0.375,
+      0.46875,
+      0.4375,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae8edb",
+    "atlas": "terrain",
+    "name": "destroy_7",
+    "uv": [
+      0.4375,
+      0.46875,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae9000",
+    "atlas": "terrain",
+    "name": "destroy_8",
+    "uv": [
+      0.5,
+      0.46875,
+      0.5625,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae9129",
+    "atlas": "terrain",
+    "name": "destroy_9",
+    "uv": [
+      0.5625,
+      0.46875,
+      0.625,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae9252",
+    "atlas": "terrain",
+    "name": "hay_block_side",
+    "uv": [
+      0.625,
+      0.46875,
+      0.6875,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae937b",
+    "atlas": "terrain",
+    "name": "quartz_block_bottom",
+    "uv": [
+      0.6875,
+      0.46875,
+      0.75,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae94a4",
+    "atlas": "terrain",
+    "name": "hopper_top",
+    "uv": [
+      0.75,
+      0.46875,
+      0.8125,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae95cd",
+    "atlas": "terrain",
+    "name": "hay_block_top",
+    "uv": [
+      0.8125,
+      0.46875,
+      0.875,
+      0.5
+    ]
+  },
+  {
+    "pc": "0xae96f2",
+    "atlas": "terrain",
+    "name": "coal_block",
+    "uv": [
+      0.0,
+      0.5,
+      0.0625,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae981b",
+    "atlas": "terrain",
+    "name": "hardened_clay",
+    "uv": [
+      0.0625,
+      0.5,
+      0.125,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae9944",
+    "atlas": "terrain",
+    "name": "noteblock",
+    "uv": [
+      0.125,
+      0.5,
+      0.1875,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae9a6d",
+    "atlas": "terrain",
+    "name": "stone_andesite",
+    "uv": [
+      0.1875,
+      0.5,
+      0.25,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae9b96",
+    "atlas": "terrain",
+    "name": "stone_andesite_smooth",
+    "uv": [
+      0.25,
+      0.5,
+      0.3125,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae9cbf",
+    "atlas": "terrain",
+    "name": "stone_diorite",
+    "uv": [
+      0.3125,
+      0.5,
+      0.375,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae9de8",
+    "atlas": "terrain",
+    "name": "stone_diorite_smooth",
+    "uv": [
+      0.375,
+      0.5,
+      0.4375,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xae9f0d",
+    "atlas": "terrain",
+    "name": "stone_granite",
+    "uv": [
+      0.4375,
+      0.5,
+      0.5,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea032",
+    "atlas": "terrain",
+    "name": "stone_granite_smooth",
+    "uv": [
+      0.5,
+      0.5,
+      0.5625,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea15b",
+    "atlas": "terrain",
+    "name": "potatoes_stage_0",
+    "uv": [
+      0.5625,
+      0.5,
+      0.625,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea284",
+    "atlas": "terrain",
+    "name": "potatoes_stage_1",
+    "uv": [
+      0.625,
+      0.5,
+      0.6875,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea3ad",
+    "atlas": "terrain",
+    "name": "potatoes_stage_2",
+    "uv": [
+      0.6875,
+      0.5,
+      0.75,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea4d6",
+    "atlas": "terrain",
+    "name": "potatoes_stage_3",
+    "uv": [
+      0.75,
+      0.5,
+      0.8125,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea5ff",
+    "atlas": "terrain",
+    "name": "log_spruce_top",
+    "uv": [
+      0.8125,
+      0.5,
+      0.875,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea728",
+    "atlas": "terrain",
+    "name": "log_jungle_top",
+    "uv": [
+      0.875,
+      0.5,
+      0.9375,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea851",
+    "atlas": "terrain",
+    "name": "log_birch_top",
+    "uv": [
+      0.9375,
+      0.5,
+      1.0,
+      0.53125
+    ]
+  },
+  {
+    "pc": "0xaea976",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_black",
+    "uv": [
+      0.0,
+      0.53125,
+      0.0625,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeaa9f",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_blue",
+    "uv": [
+      0.0625,
+      0.53125,
+      0.125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeabc8",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_brown",
+    "uv": [
+      0.125,
+      0.53125,
+      0.1875,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeacf1",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_cyan",
+    "uv": [
+      0.1875,
+      0.53125,
+      0.25,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeae1a",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_gray",
+    "uv": [
+      0.25,
+      0.53125,
+      0.3125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeaf43",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_green",
+    "uv": [
+      0.3125,
+      0.53125,
+      0.375,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb06c",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_light_blue",
+    "uv": [
+      0.375,
+      0.53125,
+      0.4375,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb195",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_lime",
+    "uv": [
+      0.4375,
+      0.53125,
+      0.5,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb2ba",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_magenta",
+    "uv": [
+      0.5,
+      0.53125,
+      0.5625,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb3df",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_orange",
+    "uv": [
+      0.5625,
+      0.53125,
+      0.625,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb508",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_pink",
+    "uv": [
+      0.625,
+      0.53125,
+      0.6875,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb631",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_purple",
+    "uv": [
+      0.6875,
+      0.53125,
+      0.75,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb75a",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_red",
+    "uv": [
+      0.75,
+      0.53125,
+      0.8125,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb883",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_silver",
+    "uv": [
+      0.8125,
+      0.53125,
+      0.875,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaeb9ac",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_white",
+    "uv": [
+      0.875,
+      0.53125,
+      0.9375,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaebad5",
+    "atlas": "terrain",
+    "name": "hardened_clay_stained_yellow",
+    "uv": [
+      0.9375,
+      0.53125,
+      1.0,
+      0.5625
+    ]
+  },
+  {
+    "pc": "0xaebbfa",
+    "atlas": "terrain",
+    "name": "glass_black",
+    "uv": [
+      0.0,
+      0.5625,
+      0.0625,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaebd23",
+    "atlas": "terrain",
+    "name": "glass_blue",
+    "uv": [
+      0.0625,
+      0.5625,
+      0.125,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaebe4c",
+    "atlas": "terrain",
+    "name": "glass_brown",
+    "uv": [
+      0.125,
+      0.5625,
+      0.1875,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaebf75",
+    "atlas": "terrain",
+    "name": "glass_cyan",
+    "uv": [
+      0.1875,
+      0.5625,
+      0.25,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec09e",
+    "atlas": "terrain",
+    "name": "glass_gray",
+    "uv": [
+      0.25,
+      0.5625,
+      0.3125,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec1c7",
+    "atlas": "terrain",
+    "name": "glass_green",
+    "uv": [
+      0.3125,
+      0.5625,
+      0.375,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec2f0",
+    "atlas": "terrain",
+    "name": "glass_light_blue",
+    "uv": [
+      0.375,
+      0.5625,
+      0.4375,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec419",
+    "atlas": "terrain",
+    "name": "glass_lime",
+    "uv": [
+      0.4375,
+      0.5625,
+      0.5,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec53e",
+    "atlas": "terrain",
+    "name": "glass_magenta",
+    "uv": [
+      0.5,
+      0.5625,
+      0.5625,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec663",
+    "atlas": "terrain",
+    "name": "glass_orange",
+    "uv": [
+      0.5625,
+      0.5625,
+      0.625,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec78c",
+    "atlas": "terrain",
+    "name": "glass_pink",
+    "uv": [
+      0.625,
+      0.5625,
+      0.6875,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec8b5",
+    "atlas": "terrain",
+    "name": "glass_purple",
+    "uv": [
+      0.6875,
+      0.5625,
+      0.75,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaec9de",
+    "atlas": "terrain",
+    "name": "glass_red",
+    "uv": [
+      0.75,
+      0.5625,
+      0.8125,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaecb07",
+    "atlas": "terrain",
+    "name": "glass_silver",
+    "uv": [
+      0.8125,
+      0.5625,
+      0.875,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaecc30",
+    "atlas": "terrain",
+    "name": "glass_white",
+    "uv": [
+      0.875,
+      0.5625,
+      0.9375,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaecd59",
+    "atlas": "terrain",
+    "name": "glass_yellow",
+    "uv": [
+      0.9375,
+      0.5625,
+      1.0,
+      0.59375
+    ]
+  },
+  {
+    "pc": "0xaece7e",
+    "atlas": "terrain",
+    "name": "glass_pane_top_black",
+    "uv": [
+      0.0,
+      0.59375,
+      0.0625,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaecfa7",
+    "atlas": "terrain",
+    "name": "glass_pane_top_blue",
+    "uv": [
+      0.0625,
+      0.59375,
+      0.125,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed0d0",
+    "atlas": "terrain",
+    "name": "glass_pane_top_brown",
+    "uv": [
+      0.125,
+      0.59375,
+      0.1875,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed1f9",
+    "atlas": "terrain",
+    "name": "glass_pane_top_cyan",
+    "uv": [
+      0.1875,
+      0.59375,
+      0.25,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed322",
+    "atlas": "terrain",
+    "name": "glass_pane_top_gray",
+    "uv": [
+      0.25,
+      0.59375,
+      0.3125,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed44b",
+    "atlas": "terrain",
+    "name": "glass_pane_top_green",
+    "uv": [
+      0.3125,
+      0.59375,
+      0.375,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed574",
+    "atlas": "terrain",
+    "name": "glass_pane_top_light_blue",
+    "uv": [
+      0.375,
+      0.59375,
+      0.4375,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed69d",
+    "atlas": "terrain",
+    "name": "glass_pane_top_lime",
+    "uv": [
+      0.4375,
+      0.59375,
+      0.5,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed7c6",
+    "atlas": "terrain",
+    "name": "glass_pane_top_magenta",
+    "uv": [
+      0.5,
+      0.59375,
+      0.5625,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaed8eb",
+    "atlas": "terrain",
+    "name": "glass_pane_top_orange",
+    "uv": [
+      0.5625,
+      0.59375,
+      0.625,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaeda10",
+    "atlas": "terrain",
+    "name": "glass_pane_top_pink",
+    "uv": [
+      0.625,
+      0.59375,
+      0.6875,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaedb39",
+    "atlas": "terrain",
+    "name": "glass_pane_top_purple",
+    "uv": [
+      0.6875,
+      0.59375,
+      0.75,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaedc62",
+    "atlas": "terrain",
+    "name": "glass_pane_top_red",
+    "uv": [
+      0.75,
+      0.59375,
+      0.8125,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaedd8b",
+    "atlas": "terrain",
+    "name": "glass_pane_top_silver",
+    "uv": [
+      0.8125,
+      0.59375,
+      0.875,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaedeb4",
+    "atlas": "terrain",
+    "name": "glass_pane_top_white",
+    "uv": [
+      0.875,
+      0.59375,
+      0.9375,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaedfdd",
+    "atlas": "terrain",
+    "name": "glass_pane_top_yellow",
+    "uv": [
+      0.9375,
+      0.59375,
+      1.0,
+      0.625
+    ]
+  },
+  {
+    "pc": "0xaee102",
+    "atlas": "terrain",
+    "name": "double_plant_fern_top",
+    "uv": [
+      0.0,
+      0.625,
+      0.0625,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee22b",
+    "atlas": "terrain",
+    "name": "double_plant_grass_top",
+    "uv": [
+      0.0625,
+      0.625,
+      0.125,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee354",
+    "atlas": "terrain",
+    "name": "double_plant_paeonia_top",
+    "uv": [
+      0.125,
+      0.625,
+      0.1875,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee47d",
+    "atlas": "terrain",
+    "name": "double_plant_rose_top",
+    "uv": [
+      0.1875,
+      0.625,
+      0.25,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee5a6",
+    "atlas": "terrain",
+    "name": "double_plant_syringa_top",
+    "uv": [
+      0.25,
+      0.625,
+      0.3125,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee6cf",
+    "atlas": "terrain",
+    "name": "flower_tulip_orange",
+    "uv": [
+      0.3125,
+      0.625,
+      0.375,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee7f8",
+    "atlas": "terrain",
+    "name": "double_plant_sunflower_top",
+    "uv": [
+      0.375,
+      0.625,
+      0.4375,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaee921",
+    "atlas": "terrain",
+    "name": "double_plant_sunflower_front",
+    "uv": [
+      0.4375,
+      0.625,
+      0.5,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaeea4a",
+    "atlas": "terrain",
+    "name": "log_acacia",
+    "uv": [
+      0.5,
+      0.625,
+      0.5625,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaeeb6f",
+    "atlas": "terrain",
+    "name": "log_acacia_top",
+    "uv": [
+      0.5625,
+      0.625,
+      0.625,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaeec94",
+    "atlas": "terrain",
+    "name": "planks_acacia",
+    "uv": [
+      0.625,
+      0.625,
+      0.6875,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaeedbd",
+    "atlas": "terrain",
+    "name": "leaves_acacia",
+    "uv": [
+      0.6875,
+      0.625,
+      0.75,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaeeee6",
+    "atlas": "terrain",
+    "name": "leaves_acacia_fast",
+    "uv": [
+      0.75,
+      0.625,
+      0.8125,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaef00f",
+    "atlas": "terrain",
+    "name": "prismarine_bricks",
+    "uv": [
+      0.8125,
+      0.625,
+      0.875,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaef138",
+    "atlas": "terrain",
+    "name": "red_sand",
+    "uv": [
+      0.875,
+      0.625,
+      0.9375,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaef261",
+    "atlas": "terrain",
+    "name": "red_sandstone_top",
+    "uv": [
+      0.9375,
+      0.625,
+      1.0,
+      0.65625
+    ]
+  },
+  {
+    "pc": "0xaef386",
+    "atlas": "terrain",
+    "name": "double_plant_fern_bottom",
+    "uv": [
+      0.0,
+      0.65625,
+      0.0625,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaef4af",
+    "atlas": "terrain",
+    "name": "double_plant_grass_bottom",
+    "uv": [
+      0.0625,
+      0.65625,
+      0.125,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaef5d8",
+    "atlas": "terrain",
+    "name": "double_plant_paeonia_bottom",
+    "uv": [
+      0.125,
+      0.65625,
+      0.1875,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaef701",
+    "atlas": "terrain",
+    "name": "double_plant_rose_bottom",
+    "uv": [
+      0.1875,
+      0.65625,
+      0.25,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaef82a",
+    "atlas": "terrain",
+    "name": "double_plant_syringa_bottom",
+    "uv": [
+      0.25,
+      0.65625,
+      0.3125,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaef953",
+    "atlas": "terrain",
+    "name": "flower_tulip_pink",
+    "uv": [
+      0.3125,
+      0.65625,
+      0.375,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaefa7c",
+    "atlas": "terrain",
+    "name": "double_plant_sunflower_bottom",
+    "uv": [
+      0.375,
+      0.65625,
+      0.4375,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaefba5",
+    "atlas": "terrain",
+    "name": "double_plant_sunflower_back",
+    "uv": [
+      0.4375,
+      0.65625,
+      0.5,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaefcce",
+    "atlas": "terrain",
+    "name": "log_big_oak",
+    "uv": [
+      0.5,
+      0.65625,
+      0.5625,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaefdf7",
+    "atlas": "terrain",
+    "name": "log_big_oak_top",
+    "uv": [
+      0.5625,
+      0.65625,
+      0.625,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaeff1c",
+    "atlas": "terrain",
+    "name": "planks_big_oak",
+    "uv": [
+      0.625,
+      0.65625,
+      0.6875,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaf0041",
+    "atlas": "terrain",
+    "name": "leaves_big_oak",
+    "uv": [
+      0.6875,
+      0.65625,
+      0.75,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaf016a",
+    "atlas": "terrain",
+    "name": "leaves_big_oak_fast",
+    "uv": [
+      0.75,
+      0.65625,
+      0.8125,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaf0293",
+    "atlas": "terrain",
+    "name": "prismarine_dark",
+    "uv": [
+      0.8125,
+      0.65625,
+      0.875,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaf03bc",
+    "atlas": "terrain",
+    "name": "red_sandstone_bottom",
+    "uv": [
+      0.875,
+      0.65625,
+      0.9375,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaf04e5",
+    "atlas": "terrain",
+    "name": "red_sandstone_normal",
+    "uv": [
+      0.9375,
+      0.65625,
+      1.0,
+      0.6875
+    ]
+  },
+  {
+    "pc": "0xaf060a",
+    "atlas": "terrain",
+    "name": "flower_alium",
+    "uv": [
+      0.0,
+      0.6875,
+      0.0625,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0733",
+    "atlas": "terrain",
+    "name": "flower_blue_orchid",
+    "uv": [
+      0.0625,
+      0.6875,
+      0.125,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf085c",
+    "atlas": "terrain",
+    "name": "flower_houstonia",
+    "uv": [
+      0.125,
+      0.6875,
+      0.1875,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0985",
+    "atlas": "terrain",
+    "name": "flower_oxeye_daisy",
+    "uv": [
+      0.1875,
+      0.6875,
+      0.25,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0aae",
+    "atlas": "terrain",
+    "name": "flower_tulip_red",
+    "uv": [
+      0.25,
+      0.6875,
+      0.3125,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0bd7",
+    "atlas": "terrain",
+    "name": "flower_tulip_white",
+    "uv": [
+      0.3125,
+      0.6875,
+      0.375,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0d00",
+    "atlas": "terrain",
+    "name": "sapling_acacia",
+    "uv": [
+      0.375,
+      0.6875,
+      0.4375,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0e29",
+    "atlas": "terrain",
+    "name": "sapling_roofed_oak",
+    "uv": [
+      0.4375,
+      0.6875,
+      0.5,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf0f52",
+    "atlas": "terrain",
+    "name": "coarse_dirt",
+    "uv": [
+      0.5,
+      0.6875,
+      0.5625,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf107b",
+    "atlas": "terrain",
+    "name": "dirt_podzol_side",
+    "uv": [
+      0.5625,
+      0.6875,
+      0.625,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf11a0",
+    "atlas": "terrain",
+    "name": "dirt_podzol_top",
+    "uv": [
+      0.625,
+      0.6875,
+      0.6875,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf12c5",
+    "atlas": "terrain",
+    "name": "leaves_birch",
+    "uv": [
+      0.6875,
+      0.6875,
+      0.75,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf13ee",
+    "atlas": "terrain",
+    "name": "leaves_birch_fast",
+    "uv": [
+      0.75,
+      0.6875,
+      0.8125,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf1517",
+    "atlas": "terrain",
+    "name": "prismarine_rough",
+    "uv": [
+      0.8125,
+      0.6875,
+      0.875,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf1640",
+    "atlas": "terrain",
+    "name": "red_sandstone_carved",
+    "uv": [
+      0.875,
+      0.6875,
+      0.9375,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf1769",
+    "atlas": "terrain",
+    "name": "red_sandstone_smooth",
+    "uv": [
+      0.9375,
+      0.6875,
+      1.0,
+      0.71875
+    ]
+  },
+  {
+    "pc": "0xaf188e",
+    "atlas": "terrain",
+    "name": "door_acacia_upper",
+    "uv": [
+      0.0,
+      0.71875,
+      0.0625,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf19b7",
+    "atlas": "terrain",
+    "name": "door_birch_upper",
+    "uv": [
+      0.0625,
+      0.71875,
+      0.125,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf1ae0",
+    "atlas": "terrain",
+    "name": "door_dark_oak_upper",
+    "uv": [
+      0.125,
+      0.71875,
+      0.1875,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf1c09",
+    "atlas": "terrain",
+    "name": "door_jungle_upper",
+    "uv": [
+      0.1875,
+      0.71875,
+      0.25,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf1d32",
+    "atlas": "terrain",
+    "name": "door_spruce_upper",
+    "uv": [
+      0.25,
+      0.71875,
+      0.3125,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf1e5b",
+    "atlas": "terrain",
+    "name": "chorus_flower",
+    "uv": [
+      0.3125,
+      0.71875,
+      0.375,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf1f84",
+    "atlas": "terrain",
+    "name": "chorus_flower_dead",
+    "uv": [
+      0.375,
+      0.71875,
+      0.4375,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf20ad",
+    "atlas": "terrain",
+    "name": "chorus_flower_plant",
+    "uv": [
+      0.4375,
+      0.71875,
+      0.5,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf21d6",
+    "atlas": "terrain",
+    "name": "end_bricks",
+    "uv": [
+      0.5,
+      0.71875,
+      0.5625,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf22ff",
+    "atlas": "terrain",
+    "name": "grass_path_side",
+    "uv": [
+      0.5625,
+      0.71875,
+      0.625,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf2428",
+    "atlas": "terrain",
+    "name": "grass_path_top",
+    "uv": [
+      0.625,
+      0.71875,
+      0.6875,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf254d",
+    "atlas": "terrain",
+    "name": "barrier",
+    "uv": [
+      0.6875,
+      0.71875,
+      0.75,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf2672",
+    "atlas": "terrain",
+    "name": "ice_packed",
+    "uv": [
+      0.75,
+      0.71875,
+      0.8125,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf279b",
+    "atlas": "terrain",
+    "name": "sea_lantern",
+    "uv": [
+      0.8125,
+      0.71875,
+      0.875,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf28c4",
+    "atlas": "terrain",
+    "name": "daylight_detector_inverted_top",
+    "uv": [
+      0.875,
+      0.71875,
+      0.9375,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf29ed",
+    "atlas": "terrain",
+    "name": "iron_trapdoor",
+    "uv": [
+      0.9375,
+      0.71875,
+      1.0,
+      0.75
+    ]
+  },
+  {
+    "pc": "0xaf2b12",
+    "atlas": "terrain",
+    "name": "door_acacia_lower",
+    "uv": [
+      0.0,
+      0.75,
+      0.0625,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf2c3b",
+    "atlas": "terrain",
+    "name": "door_birch_lower",
+    "uv": [
+      0.0625,
+      0.75,
+      0.125,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf2d64",
+    "atlas": "terrain",
+    "name": "door_dark_oak_lower",
+    "uv": [
+      0.125,
+      0.75,
+      0.1875,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf2e8d",
+    "atlas": "terrain",
+    "name": "door_jungle_lower",
+    "uv": [
+      0.1875,
+      0.75,
+      0.25,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf2fb6",
+    "atlas": "terrain",
+    "name": "door_spruce_lower",
+    "uv": [
+      0.25,
+      0.75,
+      0.3125,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf30df",
+    "atlas": "terrain",
+    "name": "purpur_block",
+    "uv": [
+      0.3125,
+      0.75,
+      0.375,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3208",
+    "atlas": "terrain",
+    "name": "purpur_pillar",
+    "uv": [
+      0.375,
+      0.75,
+      0.4375,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3331",
+    "atlas": "terrain",
+    "name": "purpur_pillar_top",
+    "uv": [
+      0.4375,
+      0.75,
+      0.5,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf345a",
+    "atlas": "terrain",
+    "name": "end_rod",
+    "uv": [
+      0.5,
+      0.75,
+      0.5625,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3583",
+    "atlas": "terrain",
+    "name": "magma",
+    "uv": [
+      0.5625,
+      0.75,
+      0.625,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf36ac",
+    "atlas": "terrain",
+    "name": "nether_wart_block",
+    "uv": [
+      0.625,
+      0.75,
+      0.6875,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf37d1",
+    "atlas": "terrain",
+    "name": "red_nether_brick",
+    "uv": [
+      0.6875,
+      0.75,
+      0.75,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf38f6",
+    "atlas": "terrain",
+    "name": "frosted_ice_0",
+    "uv": [
+      0.75,
+      0.75,
+      0.8125,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3a1f",
+    "atlas": "terrain",
+    "name": "frosted_ice_1",
+    "uv": [
+      0.8125,
+      0.75,
+      0.875,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3b48",
+    "atlas": "terrain",
+    "name": "frosted_ice_2",
+    "uv": [
+      0.875,
+      0.75,
+      0.9375,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3c71",
+    "atlas": "terrain",
+    "name": "frosted_ice_3",
+    "uv": [
+      0.9375,
+      0.75,
+      1.0,
+      0.78125
+    ]
+  },
+  {
+    "pc": "0xaf3d96",
+    "atlas": "terrain",
+    "name": "beetroots_stage_0",
+    "uv": [
+      0.0,
+      0.78125,
+      0.0625,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf3ebf",
+    "atlas": "terrain",
+    "name": "beetroots_stage_1",
+    "uv": [
+      0.0625,
+      0.78125,
+      0.125,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf3fe8",
+    "atlas": "terrain",
+    "name": "beetroots_stage_2",
+    "uv": [
+      0.125,
+      0.78125,
+      0.1875,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4111",
+    "atlas": "terrain",
+    "name": "beetroots_stage_3",
+    "uv": [
+      0.1875,
+      0.78125,
+      0.25,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf423a",
+    "atlas": "terrain",
+    "name": "chain_command_block_back",
+    "uv": [
+      0.25,
+      0.78125,
+      0.3125,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4363",
+    "atlas": "terrain",
+    "name": "chain_command_block_conditional",
+    "uv": [
+      0.3125,
+      0.78125,
+      0.375,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf448c",
+    "atlas": "terrain",
+    "name": "chain_command_block_front",
+    "uv": [
+      0.375,
+      0.78125,
+      0.4375,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf45b5",
+    "atlas": "terrain",
+    "name": "chain_command_block_side",
+    "uv": [
+      0.4375,
+      0.78125,
+      0.5,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf46de",
+    "atlas": "terrain",
+    "name": "command_block_back",
+    "uv": [
+      0.5,
+      0.78125,
+      0.5625,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4807",
+    "atlas": "terrain",
+    "name": "command_block_conditional",
+    "uv": [
+      0.5625,
+      0.78125,
+      0.625,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4930",
+    "atlas": "terrain",
+    "name": "command_block_front",
+    "uv": [
+      0.625,
+      0.78125,
+      0.6875,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4a59",
+    "atlas": "terrain",
+    "name": "command_block_side",
+    "uv": [
+      0.6875,
+      0.78125,
+      0.75,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4b7e",
+    "atlas": "terrain",
+    "name": "repeating_command_block_back",
+    "uv": [
+      0.75,
+      0.78125,
+      0.8125,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4ca3",
+    "atlas": "terrain",
+    "name": "repeating_command_block_conditional",
+    "uv": [
+      0.8125,
+      0.78125,
+      0.875,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4dcc",
+    "atlas": "terrain",
+    "name": "repeating_command_block_front",
+    "uv": [
+      0.875,
+      0.78125,
+      0.9375,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf4ef5",
+    "atlas": "terrain",
+    "name": "repeating_command_block_side",
+    "uv": [
+      0.9375,
+      0.78125,
+      1.0,
+      0.8125
+    ]
+  },
+  {
+    "pc": "0xaf501a",
+    "atlas": "terrain",
+    "name": "bone_block_side",
+    "uv": [
+      0.0,
+      0.8125,
+      0.0625,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5143",
+    "atlas": "terrain",
+    "name": "bone_block_top",
+    "uv": [
+      0.0625,
+      0.8125,
+      0.125,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf526c",
+    "atlas": "terrain",
+    "name": "unused",
+    "uv": [
+      0.125,
+      0.8125,
+      0.1875,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5395",
+    "atlas": "terrain",
+    "name": "unused",
+    "uv": [
+      0.1875,
+      0.8125,
+      0.25,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf54be",
+    "atlas": "terrain",
+    "name": "observer_front",
+    "uv": [
+      0.25,
+      0.8125,
+      0.3125,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf55e7",
+    "atlas": "terrain",
+    "name": "observer_side",
+    "uv": [
+      0.3125,
+      0.8125,
+      0.375,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5710",
+    "atlas": "terrain",
+    "name": "observer_back",
+    "uv": [
+      0.375,
+      0.8125,
+      0.4375,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5839",
+    "atlas": "terrain",
+    "name": "observer_back_lit",
+    "uv": [
+      0.4375,
+      0.8125,
+      0.5,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5962",
+    "atlas": "terrain",
+    "name": "observer_top",
+    "uv": [
+      0.5,
+      0.8125,
+      0.5625,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5a8b",
+    "atlas": "terrain",
+    "name": "goldRing",
+    "uv": [
+      0.5625,
+      0.8125,
+      0.625,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5bb4",
+    "atlas": "terrain",
+    "name": "emeraldRing",
+    "uv": [
+      0.625,
+      0.8125,
+      0.6875,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5cdd",
+    "atlas": "terrain",
+    "name": "structure_block",
+    "uv": [
+      0.6875,
+      0.8125,
+      0.75,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5e02",
+    "atlas": "terrain",
+    "name": "structure_block_corner",
+    "uv": [
+      0.75,
+      0.8125,
+      0.8125,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf5f27",
+    "atlas": "terrain",
+    "name": "structure_block_data",
+    "uv": [
+      0.8125,
+      0.8125,
+      0.875,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf6050",
+    "atlas": "terrain",
+    "name": "structure_block_load",
+    "uv": [
+      0.875,
+      0.8125,
+      0.9375,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf6179",
+    "atlas": "terrain",
+    "name": "structure_block_save",
+    "uv": [
+      0.9375,
+      0.8125,
+      1.0,
+      0.84375
+    ]
+  },
+  {
+    "pc": "0xaf629e",
+    "atlas": "terrain",
+    "name": "concrete_black",
+    "uv": [
+      0.0,
+      0.84375,
+      0.0625,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf63c7",
+    "atlas": "terrain",
+    "name": "concrete_blue",
+    "uv": [
+      0.0625,
+      0.84375,
+      0.125,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf64f0",
+    "atlas": "terrain",
+    "name": "concrete_brown",
+    "uv": [
+      0.125,
+      0.84375,
+      0.1875,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6619",
+    "atlas": "terrain",
+    "name": "concrete_cyan",
+    "uv": [
+      0.1875,
+      0.84375,
+      0.25,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6742",
+    "atlas": "terrain",
+    "name": "concrete_gray",
+    "uv": [
+      0.25,
+      0.84375,
+      0.3125,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf686b",
+    "atlas": "terrain",
+    "name": "concrete_green",
+    "uv": [
+      0.3125,
+      0.84375,
+      0.375,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6994",
+    "atlas": "terrain",
+    "name": "concrete_light_blue",
+    "uv": [
+      0.375,
+      0.84375,
+      0.4375,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6abd",
+    "atlas": "terrain",
+    "name": "concrete_lime",
+    "uv": [
+      0.4375,
+      0.84375,
+      0.5,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6be6",
+    "atlas": "terrain",
+    "name": "concrete_magenta",
+    "uv": [
+      0.5,
+      0.84375,
+      0.5625,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6d0f",
+    "atlas": "terrain",
+    "name": "concrete_orange",
+    "uv": [
+      0.5625,
+      0.84375,
+      0.625,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6e38",
+    "atlas": "terrain",
+    "name": "concrete_pink",
+    "uv": [
+      0.625,
+      0.84375,
+      0.6875,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf6f61",
+    "atlas": "terrain",
+    "name": "concrete_purple",
+    "uv": [
+      0.6875,
+      0.84375,
+      0.75,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf708a",
+    "atlas": "terrain",
+    "name": "concrete_red",
+    "uv": [
+      0.75,
+      0.84375,
+      0.8125,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf71af",
+    "atlas": "terrain",
+    "name": "concrete_silver",
+    "uv": [
+      0.8125,
+      0.84375,
+      0.875,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf72d4",
+    "atlas": "terrain",
+    "name": "concrete_white",
+    "uv": [
+      0.875,
+      0.84375,
+      0.9375,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf73fd",
+    "atlas": "terrain",
+    "name": "concrete_yellow",
+    "uv": [
+      0.9375,
+      0.84375,
+      1.0,
+      0.875
+    ]
+  },
+  {
+    "pc": "0xaf7522",
+    "atlas": "terrain",
+    "name": "concrete_powder_black",
+    "uv": [
+      0.0,
+      0.875,
+      0.0625,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf764b",
+    "atlas": "terrain",
+    "name": "concrete_powder_blue",
+    "uv": [
+      0.0625,
+      0.875,
+      0.125,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf7774",
+    "atlas": "terrain",
+    "name": "concrete_powder_brown",
+    "uv": [
+      0.125,
+      0.875,
+      0.1875,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf789d",
+    "atlas": "terrain",
+    "name": "concrete_powder_cyan",
+    "uv": [
+      0.1875,
+      0.875,
+      0.25,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf79c6",
+    "atlas": "terrain",
+    "name": "concrete_powder_gray",
+    "uv": [
+      0.25,
+      0.875,
+      0.3125,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf7aef",
+    "atlas": "terrain",
+    "name": "concrete_powder_green",
+    "uv": [
+      0.3125,
+      0.875,
+      0.375,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf7c18",
+    "atlas": "terrain",
+    "name": "concrete_powder_light_blue",
+    "uv": [
+      0.375,
+      0.875,
+      0.4375,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf7d41",
+    "atlas": "terrain",
+    "name": "concrete_powder_lime",
+    "uv": [
+      0.4375,
+      0.875,
+      0.5,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf7e6a",
+    "atlas": "terrain",
+    "name": "concrete_powder_magenta",
+    "uv": [
+      0.5,
+      0.875,
+      0.5625,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf7f93",
+    "atlas": "terrain",
+    "name": "concrete_powder_orange",
+    "uv": [
+      0.5625,
+      0.875,
+      0.625,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf80bc",
+    "atlas": "terrain",
+    "name": "concrete_powder_pink",
+    "uv": [
+      0.625,
+      0.875,
+      0.6875,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf81e5",
+    "atlas": "terrain",
+    "name": "concrete_powder_purple",
+    "uv": [
+      0.6875,
+      0.875,
+      0.75,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf830e",
+    "atlas": "terrain",
+    "name": "concrete_powder_red",
+    "uv": [
+      0.75,
+      0.875,
+      0.8125,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf8433",
+    "atlas": "terrain",
+    "name": "concrete_powder_silver",
+    "uv": [
+      0.8125,
+      0.875,
+      0.875,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf8558",
+    "atlas": "terrain",
+    "name": "concrete_powder_white",
+    "uv": [
+      0.875,
+      0.875,
+      0.9375,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf8681",
+    "atlas": "terrain",
+    "name": "concrete_powder_yellow",
+    "uv": [
+      0.9375,
+      0.875,
+      1.0,
+      0.90625
+    ]
+  },
+  {
+    "pc": "0xaf87a6",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_black",
+    "uv": [
+      0.0,
+      0.90625,
+      0.0625,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf88cf",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_blue",
+    "uv": [
+      0.0625,
+      0.90625,
+      0.125,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf89f8",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_brown",
+    "uv": [
+      0.125,
+      0.90625,
+      0.1875,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf8b21",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_cyan",
+    "uv": [
+      0.1875,
+      0.90625,
+      0.25,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf8c4a",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_gray",
+    "uv": [
+      0.25,
+      0.90625,
+      0.3125,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf8d73",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_green",
+    "uv": [
+      0.3125,
+      0.90625,
+      0.375,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf8e9c",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_light_blue",
+    "uv": [
+      0.375,
+      0.90625,
+      0.4375,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf8fc5",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_lime",
+    "uv": [
+      0.4375,
+      0.90625,
+      0.5,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf90ee",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_magenta",
+    "uv": [
+      0.5,
+      0.90625,
+      0.5625,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf9217",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_orange",
+    "uv": [
+      0.5625,
+      0.90625,
+      0.625,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf9340",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_pink",
+    "uv": [
+      0.625,
+      0.90625,
+      0.6875,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf9469",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_purple",
+    "uv": [
+      0.6875,
+      0.90625,
+      0.75,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf9592",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_red",
+    "uv": [
+      0.75,
+      0.90625,
+      0.8125,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf96bb",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_silver",
+    "uv": [
+      0.8125,
+      0.90625,
+      0.875,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf97e0",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_white",
+    "uv": [
+      0.875,
+      0.90625,
+      0.9375,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf9905",
+    "atlas": "terrain",
+    "name": "glazed_terracotta_yellow",
+    "uv": [
+      0.9375,
+      0.90625,
+      1.0,
+      0.9375
+    ]
+  },
+  {
+    "pc": "0xaf9a2a",
+    "atlas": "terrain",
+    "name": "shulker_top",
+    "uv": [
+      0.0,
+      0.9375,
+      0.0625,
+      0.96875
+    ]
+  }
+]

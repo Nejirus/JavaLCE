@@ -1,4 +1,4 @@
-# Legacy Console 1.13.7 — Minecraft 1.11.2
+# Legacy Console 1.14.0 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.13.7.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.14.0.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -20,7 +20,17 @@ to work around the old stick bug, switch it off after updating. Existing worlds 
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
 
-## What changed in 1.13.7
+## What changed in 1.14.0
+
+- Plastic is bundled and selectable in the texture-pack bar and Texture Packs settings.
+- Original mcps4155 block, item, entity, armor, painting, animated, map, HUD/crosshair and console-menu artwork is mapped to Minecraft 1.11.2.
+- The single bed uses Plastic's red bed. Content absent from 1.11.2, including extra beds, is excluded.
+- Pack activation uses native resource reloads and saved selection. Switching to Default also clears Plastic label colors.
+- Includes the latest 1.11.2 branch changes through 1.13.7, including its updated HUD and structure generation.
+
+See [source mappings and compatibility limits](docs/PS4-155-PLASTIC.md).
+
+## Previous release: 1.13.7
 
 - Village houses, farms, lamps and roads test PS4 1.55's interior world boundary before acceptance. Roads can shorten to fit, preserving villages the previous final-bounds check rejected.
 - A direct native comparison matches 347 village piece graphs and 287 desert temple, jungle temple and witch-hut footprints and orientations. Candidate counts and positions also match 32 complete grids with controlled eligible biomes.
