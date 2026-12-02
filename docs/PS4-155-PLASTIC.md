@@ -7,7 +7,7 @@ Selection uses Minecraft's `options.txt` and survives a complete restart.
 
 The versioned bundled ZIP is copied to
 `resourcepacks/LegacyConsole-Plastic-1.11.2-v3.zip` on first launch. Existing files
-are preserved. A selected, unmodified v1 or v2 bundle migrates to v3. Installation does not select the pack automatically. A standalone
+are preserved. A selected, unmodified v1 or v2 bundle migrates to v3 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
 copy is also supplied with the release; installing that copy is optional.
 
 ## Original inputs

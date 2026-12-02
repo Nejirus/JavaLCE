@@ -5,11 +5,15 @@
   "forge": "13.20.1.2588",
   "java": 8,
   "tests": {
-    "mod": 336,
+    "mod": 338,
     "join_compat": 28
   },
   "native_menu_cases": 250,
   "title_menu_cases": 16,
+  "cleanup_menu_cases": 50,
+  "cleanup_title_cases": 16,
+  "original_v1_v2_removed": true,
+  "full_matrix_ui_classes_resources_unchanged": true,
   "missing_texture_recovery_exercised": true,
   "reference_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
   "loaded_client_and_server_jars_match": true,
@@ -19,8 +23,8 @@
   "physical_controller_tested": false,
   "files": {
     "legacy-console-1.11.2-1.14.2.jar": {
-      "bytes": 10634575,
-      "sha256": "90a29ea73a0aad729f67cc8d855f4f40ce53191be88ebe1214891809b1ca9471"
+      "bytes": 10634906,
+      "sha256": "61a6a8088edddede8e0cd9f42f9ec1b0efa87ac88cf5824aefa31b886b4578d3"
     },
     "legacy-join-compat-1.11.2-1.3.14.jar": {
       "bytes": 7929,

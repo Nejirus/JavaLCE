@@ -1,6 +1,6 @@
 # Legacy Console 1.14.2 validation
 
-Java 8 / Forge 13.20.1.2588 pass **336 mod tests and 28 compatibility add-on
+Java 8 / Forge 13.20.1.2588 pass **338 mod tests and 28 compatibility add-on
 tests**. The new checks cover the actual left/middle/right large-tab timeline
 frames and Forge's dependency acceptance of the new server release. Plastic v3
 passes source hashes, unchanged tab alpha masks, native palette checks and
@@ -17,7 +17,11 @@ Plastic → Default → Plastic, rendering Help, Texture Packs, Settings and Aud
 after each switch. The fixture observes the cached missing Plastic background
 before reapplying it and verifies that it recovers. The captures show the
 panorama, native blue pack/settings panels, and the corrected tab joins.
-Original, selected Plastic v2 migrates to v3; retired bundles are hidden.
+Original, selected Plastic v2 migrates to v3. A follow-up native run adds 50
+layout and 16 title cases and verifies that original v1/v2 ZIPs are deleted
+after migration. Unit checks preserve files with customized contents. The UI
+classes/resources match the full matrix; the follow-up changes only bundled
+pack cleanup. See [cleanup cases](docs/validation/1.14.2/native-cleanup.json).
 
 A dedicated Forge server with the final mod and add-on JARs accepts an
 unmodified 1.11.2 protocol client, which opens `minecraft:crafting_table` and

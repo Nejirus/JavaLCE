@@ -52,6 +52,19 @@ public final class ConsoleBuiltinPacks {
         }
         mc.gameSettings.saveOptions();mc.refreshResources();
       }
+      boolean removed=false;
+      ResourcePackRepository repository=mc.getResourcePackRepository();
+      for(String name:oldBundles) {
+        // Close inactive ZIP handles first, including on Windows. Resource
+        // reload above has already moved any selected original bundle to v3.
+        for(ResourcePackRepository.Entry entry:repository.getRepositoryEntriesAll())
+          if(name.equals(entry.getResourcePackName()))entry.closeResourcePack();
+        if(removeOriginalBundle(directory.resolve(name),PREVIOUS.get(name))) {
+          removed=true;
+          LegacyConsole.log.info("Removed superseded bundled texture pack {}",name);
+        }
+      }
+      if(removed)repository.updateRepositoryEntriesAll();
     } catch (IOException error) {
       installed = true;
       LegacyConsole.log.error("Cannot install the bundled Plastic texture pack", error);
@@ -59,14 +72,21 @@ public final class ConsoleBuiltinPacks {
   }
 
   private static boolean originalPreviousPack(Path directory,String name) throws IOException {
-    Path old=directory.resolve(name);
+    return matchesBundle(directory.resolve(name),PREVIOUS.get(name));
+  }
+
+  private static boolean matchesBundle(Path old,String expected) throws IOException {
     if(!Files.isRegularFile(old))return false;
     try {
       byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(old));
       StringBuilder hash=new StringBuilder();
       for(byte value:digest)hash.append(String.format(java.util.Locale.ROOT,"%02x",value&255));
-      return PREVIOUS.get(name).equals(hash.toString());
+      return expected.equals(hash.toString());
     } catch(java.security.NoSuchAlgorithmException impossible) {throw new IllegalStateException(impossible);}
+  }
+
+  static boolean removeOriginalBundle(Path file,String expected) throws IOException {
+    return matchesBundle(file,expected) && Files.deleteIfExists(file);
   }
 
   static boolean unpack(Path directory, InputStream in) throws IOException {

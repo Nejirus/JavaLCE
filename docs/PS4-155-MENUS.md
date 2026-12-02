@@ -90,8 +90,9 @@ when their create/load screen closes.
 
 Plastic v3 installs alongside previous bundles without overwriting user files.
 A selected v1 or v2 that matches its original bundled SHA-256 migrates to v3.
-Unmodified superseded bundles are hidden in the selectors. Modified copies and
-other selected resource packs are preserved.
+After migration the old ZIP handles close and unmodified v1/v2 bundles are
+deleted. Their downloads are removed from the site. Modified copies and other
+selected resource packs are preserved.
 
 ## Reproduction and limits
 

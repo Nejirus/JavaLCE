@@ -27,7 +27,7 @@ same controller into keyboard/mouse input to avoid duplicate input.
 - Saved-world More World Options uses a left-hand tab with a centered label.
 - Reapplying Plastic repairs textures cached as missing during the previous Default switch, fixing the checkerboard over the title-screen panorama.
 - Settings and texture-pack lists use the original mcps4155 panel skins; the horizontal pack selector uses its native recessed panel.
-- Plastic v3 installs automatically. Selected, unmodified v1/v2 bundles migrate to v3 and are hidden from the selectors; modified files are preserved.
+- Plastic v3 installs automatically. Selected, unmodified v1/v2 bundles migrate to v3 and are removed after the old ZIP handles close; modified files are preserved.
 - Use Join Compatibility **1.3.14**, including its matching Forge dependency declaration.
 
 ## What changed in 1.14.1
