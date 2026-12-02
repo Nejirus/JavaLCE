@@ -76,7 +76,7 @@ public final class LceHudRenderer extends Gui {
   /** Keep Java's extra health/hardcore/spectator HUD when no matching console widget exists. */
   public static boolean supported(Minecraft game) {
     return game.player != null && !game.player.isSpectator()
-        && game.player.getMaxHealth() <= 20 && game.player.getAbsorptionAmount() <= 0
+        && game.player.getMaxHealth() <= 20 && game.player.getAbsorptionAmount() <= 20
         && !game.level.getLevelData().isHardcore()
         && (!(game.player.getVehicle() instanceof LivingEntity)
             || game.player.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse);
@@ -137,13 +137,13 @@ public final class LceHudRenderer extends Gui {
       boolean jumping=player.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse horse&&horse.canJump();
       if(jumping)dev.legacyconsole.client.ui.Ps4Riding.jump(game.player.getJumpRidingScale(),p.x,p.rootY);
       else{
-        image("experience_bar_empty", p.x, p.rootY + 30, LceHudLayout.WIDTH, 7.5f);
-        ConsoleTheme.croppedSprite("lce/hud/experience_bar_full", p.x, p.rootY + 30,
+        image("experience_bar_empty", p.x, p.rootY + 30.5f, LceHudLayout.WIDTH, 7.5f);
+        ConsoleTheme.croppedSprite("lce/hud/experience_bar_full", p.x, p.rootY + 30.5f,
             LceHudLayout.WIDTH, 7.5f, 0, 0, Mth.clamp(player.experienceProgress, 0, 1), 1);
       }
       if (!jumping && player.experienceLevel > 0) {
         String label = Integer.toString(player.experienceLevel);
-        // ExpBar is at +30; PlayerLevel is at -37 source px, with a +2 px text inset.
+        // ExpBar is at +30.5; PlayerLevel is at -37 source px, with a +2 px text inset.
         GlStateManager.pushMatrix();
         GlStateManager.translate(p.x + LceHudLayout.WIDTH / 2, p.rootY + 12.5f, 0);
         GlStateManager.scale(1.5f, 1.5f, 1);
@@ -209,6 +209,7 @@ public final class LceHudRenderer extends Gui {
     boolean hunger = player.hasEffect(MobEffects.HUNGER);
     int food = player.getFoodData().getFoodLevel(), armor = player.getArmorValue();
     random.setSeed(ticks * 312871L);
+    int absorption = Mth.ceil(player.getAbsorptionAmount());
     int maxAir = player.getMaxAirSupply();
     int fullAir = Mth.ceil((player.getAirSupply() - 2) * 10.0 / maxAir);
     int allAir = Mth.ceil(player.getAirSupply() * 10.0 / maxAir);
@@ -233,7 +234,11 @@ public final class LceHudRenderer extends Gui {
       if (part != null) icon("HUD_Food_" + part + (hunger ? "_Poison" : ""), right, foodY);
       }
       if (armor > 0) icon("HUD_Armour_" + (armor >= (i + 1) * 2 ? "Full"
-          : armor == i * 2 + 1 ? "Half" : "Empty"), x, p.rootY);
+          : armor == i * 2 + 1 ? "Half" : "Empty"), x, p.rootY - (absorption > 0 ? 15 : 0));
+      if (i * 2 < absorption) {
+        icon("Health_Background", x, p.rootY);
+        icon(absorption >= (i + 1) * 2 ? "Health_Full_Absorb" : "Health_Half_Absorb", x, p.rootY);
+      }
       if (showAir && i < allAir)
         icon(i < fullAir ? "HUD_Air_Bubble" : "HUD_Air_Pop", right, p.rootY);
     }

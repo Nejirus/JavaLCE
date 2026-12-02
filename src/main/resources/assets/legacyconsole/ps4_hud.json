@@ -1,0 +1,416 @@
+{
+  "repository": "Nejirus/mcps4",
+  "revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "source_height": 1080,
+  "scales": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      689.0,
+      864.0
+    ],
+    [
+      1.5,
+      0.0,
+      0.0,
+      1.5,
+      553.0,
+      788.0
+    ],
+    [
+      2.0,
+      0.0,
+      0.0,
+      2.0,
+      417.0,
+      711.0
+    ]
+  ],
+  "rows": {
+    "FJ_ArmourBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -30.0
+    ],
+    "FJ_FoodBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      303.0,
+      30.0
+    ],
+    "FJ_HealthBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      30.0
+    ],
+    "HotBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      84.0
+    ],
+    "ExpBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      61.0
+    ],
+    "FJ_AirBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      303.0,
+      0.0
+    ],
+    "FJ_HealthAbsorbBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "HorseJumpBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      61.0
+    ],
+    "FJ_HorseHealthBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      303.0,
+      30.0
+    ],
+    "AliveDeadBar": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      61.0
+    ]
+  },
+  "sources": {
+    "HUD1080.fui": "e124b5473be9cfa27d612286a9616296f7bfb33c43e07db3e0ab64848e059cf9",
+    "skinHDHud.fui": "5bd610720f8702d6ce21c61db6882b8cc1c862dcbc8a888d0e9d5f8740296487",
+    "skinHDGraphicsHud.fui": "4d85cda36e7cb84079209df3e2d03c5d56c7b0a553282e3e753c0e33b143843a"
+  },
+  "sprites": {
+    "HUD_Air_Bubble": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "23de0128fed323878b99e3b729f038d6579035fc055a926e97c9a6aacea45744",
+      "sha256": "94509110d76ec2e53f3acc1dddc2e1595b2e470273148a1234fe3f2398503d1a"
+    },
+    "HUD_Air_Pop": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "0c87ddc6cc68dc0ca8d641f24e863cf7d0e56c59b650540d11ec1c69abef21f9",
+      "sha256": "1f3c676d13bd5250ac48edc061a3e6dd0f4dfb0ec6df0bb99a730deee2a1e656"
+    },
+    "HUD_Armour_Empty": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "df2fa8c7c448185dd574e09c7b0f4f04a8f61e71bd25dece64dda4cd178949eb",
+      "sha256": "adcd2df649799bacc3441757e03de5fe660fb6fde81de61e315dc736a600f337"
+    },
+    "HUD_Armour_Full": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "f5b144ba917927bf55e4cdb76e5dd43e3c9b644f43233a9dbe231eb8c2995509",
+      "sha256": "57baae03a7ff448702174d41fe382314790518f112fd7249a0e8c6e1c5dd62b0"
+    },
+    "HUD_Armour_Half": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "2436782017aa9f5cfd9e9fcd3ab68c987b4198a4105f60fa2fd3b1613d47b2c4",
+      "sha256": "57617149673e5053d05b893f01ee6aafdf1d8840c13a0e707f1a512ad64fe08e"
+    },
+    "experience_bar_empty": {
+      "size": [
+        182,
+        5
+      ],
+      "source_sha256": "30fcf2446befdb89485bc8329f0f4ac5ea33bed219892a63f96149f4acc9ba88",
+      "sha256": "7546f1d88c3b33338a190bab66a00e7b731bbc4992928d3aaef96772395b6345"
+    },
+    "experience_bar_full": {
+      "size": [
+        182,
+        5
+      ],
+      "source_sha256": "615b9633fa13e8117cc41c9cfbc8d2a1fbbcfbb377a07905a84d5865a44dc490",
+      "sha256": "fedb08d09871a72ea61181152fd77e956a9e95e4a92e66cc3811b69125265a2e"
+    },
+    "HUD_Food_Background_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "2f4e5d8dd65ec2d88eeaa2b11326dc9c704573b8e4428e225925b9a368f1e81d",
+      "sha256": "94267300227005403a6bcff388bbfb8d50a05bccc9ee2ea531820887bd40c015"
+    },
+    "HUD_Food_Background_Poison": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "40d50f60422cbf82fb37f27039d382763cfe2a2587dc60b1ecc2ddabba2a308c",
+      "sha256": "149771e6f3d5b2c394a69bbf012f736b0aa22789150997e4f0da9d285fcf69bb"
+    },
+    "HUD_Food_Background": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "892432d438c929594827bc629ea0da570bcde73c9414bfd5b1c782fb40cf5de6",
+      "sha256": "9dff950091fcf9bd8aaaf6cc24a5ba912a3db1574c5db230133783452603dc98"
+    },
+    "HUD_Food_Full_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "04b7e25741405b48867be2459d0a409348293e8add9669ef39499545ef6e8da0",
+      "sha256": "5039c0e36cd30ff1a41f4a1308889137aaf2dc3fd77eb10b96bc3d9f3d8105d5"
+    },
+    "HUD_Food_Full_Poison_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "84aca47ae7b624fb129ddfb8bb601176fb9be30cdbde100df7d7fb2c9ca306d4",
+      "sha256": "d12cd178e1698c2199f62d4aa06ebb69ae97394696b695905e67ab236b5651f1"
+    },
+    "HUD_Food_Full_Poison": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "f18823bd7557d1ee6d7cb82d2125763ba5e555e0a26e3cc8d83f083b300190f9",
+      "sha256": "93b1d03414a1a722881b8c26c84f47d1929f82aa45df8080f563583ba840a1d0"
+    },
+    "HUD_Food_Full": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "aec838bb9705925e8151d1ef9dcbefd220712ef3b0adc2de1db836d00bc46f41",
+      "sha256": "4be4bb39862d000c35687a9108021095754f9d0dc421c53d7dee561ff4e28c66"
+    },
+    "HUD_Food_Half_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "e487c1feb8e0dabbf09c049793c8034cb99ac22e6941e2f21ba1b4f97c6f099e",
+      "sha256": "c7c10a209c7c1de5172d4af0e363c8e59142376c1e21f2e31a651ad4470cc247"
+    },
+    "HUD_Food_Half_Poison_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "9a2db79c0af5817183cda52d0094483dec5729e8930dbd4b08d3f1bbd0d942e1",
+      "sha256": "ffe2314c96a3651ecb7f46a889e0f67d206bcaf13874eca5a9524b60dbb3a9f3"
+    },
+    "HUD_Food_Half_Poison": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "8ad7d093919b0615048baa31fc750e5838e4c9dc1c2f98fe43c7c96430ad8225",
+      "sha256": "c9ab8aaf968ad6ca06384976df20f055b1c249dc7da4c39d44afa7434aacc049"
+    },
+    "HUD_Food_Half": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "3261118b165556a63432bd5cef0f77e865afa55e861a112fa8a71b30e878958b",
+      "sha256": "95c76f05ed6cfc8e4490357fa08bf5baaae780e3aae54902a8e3cb7fcec8032e"
+    },
+    "Health_Background_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "d14de5a4a8e52c518e83e6a17015acdf1252c1b6d15e24b985b11fdcb228a942",
+      "sha256": "828cab4c129096e5000bad89911fa708d929126f643b688f07cab71e76a47963"
+    },
+    "Health_Background": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "a79c00b7abf9aaa01c62bb13e81268c839b78cf2b6d1e7945920c60c3897d843",
+      "sha256": "a3c17fbe2e38163a31e4e7a5634e1ae7ad6809e6b313f0c7c931d2e1dd21b0e5"
+    },
+    "Health_Full_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "145855702f68e30d4145e89f27ccc3ea88602f993088a3669afc2158b6facb4e",
+      "sha256": "05952b64673dee94713dd8025daafddec59cfd774aabb0b40c9e9cff87a86473"
+    },
+    "Health_Full_Poison_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "558a64fdd1b6acbd6edee29c63027b1d49b167e65622450d3d6784198165e78e",
+      "sha256": "3bbd7ce1cd2decffb37acca3a7fea077b37ac0d2556b55dd5e58044ab48ce365"
+    },
+    "Health_Full_Poison": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "4511e0ab616dcec0f1736f18488392882fcf4f945b986fb03ffe2ce0ea78d13d",
+      "sha256": "0f5f8b021ed2d0bb9f879e169d06253a3fc20caf642cd2f70e6759f85fd8f431"
+    },
+    "Health_Full": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "c495f5e5ed512d1c7164534a35d73e4ab802960df69196eaf843694f7d0651b6",
+      "sha256": "bb680027d941ed1db7417d938736f899244e008054f78d21a66ce87447330825"
+    },
+    "Health_Half_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "51fcba984991d2ce5b956c48700b51a36ecbeedac65bdb837ae8a680f13bac36",
+      "sha256": "afccf2a13014cf3fe950639d36c578c3db5bbcfd55574e040688151d16ab8453"
+    },
+    "Health_Half_Poison_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "044e20949652e910a9fa910b50b8153eea077a8d5424e51bb2b8e9f92292bb27",
+      "sha256": "66c48724d8ab6664ab639fe7fe5aab240348e654bb2219daea6c78d67505f368"
+    },
+    "Health_Half_Poison": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "78acd7352d3821d906730fe3772637a30c445af995c631aab6b1e6fffa7ce659",
+      "sha256": "4fe612c5d6a7c9acc134f360bd8d396e24e0f8e0fdd9fc8c49741b1c9f9c975d"
+    },
+    "Health_Half": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "406072a4faca1090545951520d91eece0330e8b425664b4e1d3810e0ea810d57",
+      "sha256": "e4a33bf112a88606179376d29dd6039d30a436ff38a1de686381c141c042afa1"
+    },
+    "hotbar_item_back": {
+      "size": [
+        182,
+        22
+      ],
+      "source_sha256": "0dba48441dabba549ba5aa375b562fc3613af941f998980e5de2ecb85f1e9e76",
+      "sha256": "af2ca51b49b2f0ecd480f2d69c27a259a6cce8446eca71f1d84544cf81a28127"
+    },
+    "hotbar_item_selected": {
+      "size": [
+        24,
+        24
+      ],
+      "source_sha256": "8f7dea952dd21b203d38a4c4e1b4d8d789a072610d08983d8993ed8c18768e75",
+      "sha256": "8bf12130adc4619a98f401d80f82a02df4969b90d8d36fd8a327a811fc54fe24"
+    },
+    "HUD_Crosshair": {
+      "size": [
+        15,
+        15
+      ],
+      "source_sha256": "e0de8c8d6666018f767314165d4d76e405e3bf5e953b38ee6b805c9981a0acaf",
+      "sha256": "fc0ead8a73395a7f63c4908b57386ca11a18ed776e67c64c2a57c58eee2f61dd"
+    },
+    "Health_Full_Wither": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "056f6c1004ea49ef6a874b55cec1567f01b8bb788e62c3c7fb6cb6bd2c350064",
+      "sha256": "aae24d815d3ecd45d7e6ac02240247624b18c87a17b3e02c8799c1408cabf689"
+    },
+    "Health_Half_Wither": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "d7b40042316f82a3537f69ab0513ccff4faf5c30e05e6fe14cfc8c79efd5cf55",
+      "sha256": "3cd367005fe3db58958e92a88958a5ed328114935082d15d71f319cdb5ec9f13"
+    },
+    "Health_Full_Wither_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "a7c2796f5f1e1791a65e50ec322db94c865e34dd9c6f50d137d688ade02de14b",
+      "sha256": "0ca8c72340108a7c0b95d1fac5578c486872ab185c5d96443e9a0bd27fdd865c"
+    },
+    "Health_Half_Wither_Flash": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "842548282d0c14e0c3915e06fe94c815decd240ccaa6a17cf5cfa652ec59db7b",
+      "sha256": "b0dec181a3a4a1a2779390fe8317a5c5dc42f1b22ba687a0756d22de8510e595"
+    },
+    "Health_Full_Absorb": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "af43ac5615784b1c33f6a3241663ebd1df5d9b066b2456c92bfb3a0eea289fa0",
+      "sha256": "97b93046764cab970b28c21cc660a63c80850cd147883b1777fd951a31233a80"
+    },
+    "Health_Half_Absorb": {
+      "size": [
+        9,
+        9
+      ],
+      "source_sha256": "d2dc7940569c1999d06a236ba105590f3fdbf5fca303feeaf1db6d0b6e3a5dca",
+      "sha256": "8312ef5da4965a5a87a76f2a23e3d4f92935707aba4b73cbf07e1297af0fe9f9"
+    }
+  }
+}

@@ -5,30 +5,44 @@ import dev.legacyconsole.client.ui.ConsoleDisplayScale;
 import org.junit.Test;
 
 public class LceHudLayoutTest {
-  @Test public void allThreeSizesUseOriginalSdAndHdTimelinePlacements() throws Exception {
+  @Test public void allThreeSizesUsePs4TimelinePlacementsAtEveryResolution() throws Exception {
     com.google.gson.JsonObject source;
     try (java.io.Reader reader = new java.io.InputStreamReader(getClass().getResourceAsStream(
-        "/assets/legacyconsole/lce_widget_layout.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+        "/assets/legacyconsole/ps4_hud.json"), java.nio.charset.StandardCharsets.UTF_8)) {
       source = new com.google.gson.JsonParser().parse(reader).getAsJsonObject();
     }
-    String[] names = {"HudSmall", "HudNormal", "HudLarge"};
     for (int displayHeight : new int[] {720, 1080, 1440, 2160}) {
-      int referenceHeight = displayHeight < 1080 ? 720 : 1080;
-      com.google.gson.JsonArray nodes = source.getAsJsonObject("HUD"+referenceHeight+".swf").getAsJsonArray("root");
       for (int size=0;size<3;size++) {
         LceHudLayout actual = new LceHudLayout(640,360,displayHeight,displayHeight/360,0,size);
-        com.google.gson.JsonArray matrix=null;
-        for (com.google.gson.JsonElement element : nodes) {
-          com.google.gson.JsonObject node=element.getAsJsonObject();
-          if (node.get("name").getAsString().equals(names[size])) matrix=node.getAsJsonArray("matrix");
-        }
-        assertNotNull(matrix);
-        assertEquals(matrix.get(5).getAsFloat()/referenceHeight*360-18,actual.rootY,.001f);
+        com.google.gson.JsonArray matrix=source.getAsJsonArray("scales").get(size).getAsJsonArray();
+        assertEquals(matrix.get(5).getAsFloat()/1080*360-18,actual.rootY,.001f);
         assertEquals(matrix.get(0).getAsFloat()/1.5f,actual.factor,.001f);
         assertEquals(273*actual.factor,actual.width,.001f);
         assertEquals(320,actual.x+actual.width/2,.001f);
         assertEquals(30*actual.factor,actual.slotX(1)-actual.slotX(0),.001f);
         assertTrue(actual.hotbarY+31.5f*actual.factor<342);
+      }
+    }
+  }
+
+  @Test public void hudSpritesMatchTheExtractedPs4Assets() throws Exception {
+    com.google.gson.JsonObject source;
+    try (java.io.Reader reader = new java.io.InputStreamReader(getClass().getResourceAsStream(
+        "/assets/legacyconsole/ps4_hud.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+      source = new com.google.gson.JsonParser().parse(reader).getAsJsonObject();
+    }
+    assertEquals("Nejirus/mcps4", source.get("repository").getAsString());
+    assertTrue(source.getAsJsonObject("sprites").has("Health_Full_Absorb"));
+    assertTrue(source.getAsJsonObject("sprites").has("Health_Half_Absorb"));
+    for (var entry : source.getAsJsonObject("sprites").entrySet()) {
+      String texture = "/assets/legacyconsole/textures/lce/hud/"
+          + entry.getKey().toLowerCase(java.util.Locale.ROOT) + ".png";
+      try (java.io.InputStream input = getClass().getResourceAsStream(texture)) {
+        assertNotNull(texture, input);
+        byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(input.readAllBytes());
+        StringBuilder hex = new StringBuilder();
+        for (byte value : digest) hex.append(String.format("%02x", value & 255));
+        assertEquals(texture, entry.getValue().getAsJsonObject().get("sha256").getAsString(), hex.toString());
       }
     }
   }
@@ -48,10 +62,10 @@ public class LceHudLayoutTest {
   @Test public void hudUsesSourceNormalSceneAndSafeZoneCoordinates() {
     LceHudLayout sd = new LceHudLayout(640,360,720,2,0);
     LceHudLayout hd = new LceHudLayout(640,360,1080,3,0);
-    assertEquals(480, sd.rootY * 2, .001f);
-    assertEquals(721, hd.rootY * 3, .001f);
+    assertEquals(1468f/3, sd.rootY * 2, .001f);
+    assertEquals(734, hd.rootY * 3, .001f);
     assertEquals(273, LceHudLayout.WIDTH, 0);
-    assertEquals(282, sd.hotbarY, .001f);
+    assertEquals(860f/3, sd.hotbarY, .001f);
     assertEquals(30, sd.slotX(1) - sd.slotX(0), 0);
     assertEquals(24, 16 * LceHudLayout.PIXEL, 0);
     LceHudLayout uhd = new LceHudLayout(640,360,2160,6,0);

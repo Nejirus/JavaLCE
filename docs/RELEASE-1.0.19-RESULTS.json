@@ -1,0 +1,58 @@
+{
+  "version": "1.0.19",
+  "minecraft": "1.17.1",
+  "branch": "main",
+  "automated": {
+    "tests": 493,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "port": {
+    "source_branch": "1.11.2",
+    "source_commit": "0c5a92506ea6488efbc7858886b321914373d802",
+    "asset_reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+    "hud_source_manifest": "src/main/resources/assets/legacyconsole/ps4_hud.json",
+    "native_sprites": 37,
+    "hud_sizes": [
+      "Small",
+      "Normal",
+      "Large"
+    ],
+    "resolutions": [
+      720,
+      1080,
+      1440,
+      2160
+    ],
+    "recorded_hud_states": 60,
+    "overflow_fallback_cases": 12,
+    "lan_real_multicast_receiver": "passed",
+    "lan_existing_saved_server_visible_row": "passed",
+    "lan_child_menu_return_without_new_beacon": "passed",
+    "lan_added_second_saved_server": "passed"
+  },
+  "runtime": {
+    "forge": "37.1.1",
+    "java": 17,
+    "server": "production reobfuscated 1.0.19 JARs",
+    "vanilla_join": {
+      "protocol": 756,
+      "mods": [],
+      "login_success": true,
+      "join_game": true,
+      "plugin_requests": []
+    }
+  },
+  "files": {
+    "legacy-console-1.17.1-1.0.19.jar": {
+      "sha256": "6104527525b369e478b3cad230ce0a935ac7d9f21d4d147762958771fae18877",
+      "bytes": 26208462
+    },
+    "legacy-join-compat-1.17.1-1.0.19.jar": {
+      "sha256": "a8aefbb44eb911bfb8ac3deffb0d8efc6fb464d050bc6d06d93fb9f100cebcb6",
+      "bytes": 9699
+    }
+  },
+  "verification_scope": "Controlled player state with recording of the actual status renderer; final texture draw replaced for inspection. Real local multicast receiver plus actual Play menu row construction and selection. Full game-window visuals and physical controller hardware require separate verification."
+}

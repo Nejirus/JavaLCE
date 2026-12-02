@@ -1,3 +1,15 @@
+# 1.0.19 golden apple HUD and LAN discovery checks
+
+The port uses the 1.11.2 fix from commit `0c5a925`, with HUD art and scale placements extracted from the 1.17.1 reference `Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7`.
+
+All 493 automated tests passed. The suite checks all three HUD scale placements at 720p, 1080p, 1440p and 4K and the hashes of all 37 exported HUD sprites. The screen regression checks that discovered games remain below added servers, produce visible buttons, support selection, survive a child-menu return and accept subsequent announcements.
+
+The separate runtime harness records the actual HUD status renderer's texture calls for 60 absorption/resolution/size combinations and 12 overflow fallback cases. It uses controlled player state and replaces only the final texture draw. A local multicast announcement is received by Minecraft's native LAN detector while the Play menu has a saved server. The LAN row is then retained while another server is added and the receiver restarts. These checks cover rendering decisions and native discovery with screen row construction. They do not capture a full game window.
+
+Both production JARs loaded on Forge 37.1.1 with Java 17. An unmodded protocol-756 client successfully joined using the matching compatibility add-on.
+
+Full build results and JAR hashes are recorded in `docs/RELEASE-1.0.19-RESULTS.json`.
+
 # 1.0.18 Legacy village checks
 
 All 491 automated tests passed. The comparison visited all 361,004 playable chunks across nine configurations. JavaLCE 1.0.17 and 1.0.18 both matched the native sets of 774 grid candidates, 230 biome-qualified starts and 212 saved villages. The PS4 seed-driven captures reproduced byte for byte in a second run.

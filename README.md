@@ -14,7 +14,7 @@ A mod for Minecraft: Java Edition that mimic the look, feel, and functionality o
 - Optifine H1 (For LCE Look)
 ## Optional join compatibility
 
-Add `legacy-join-compat-1.17.1-1.0.18.jar` alongside the main mod **on the server** to admit clients without Legacy Console. They use normal Java menus. Matching Legacy Console clients keep console crafting.
+Add `legacy-join-compat-1.17.1-1.0.19.jar` alongside the main mod **on the server** to admit clients without Legacy Console. They use normal Java menus. Matching Legacy Console clients keep console crafting.
 
 The add-on makes only the Legacy Console channel optional and omits its unused crafting-menu registry entry for Forge peers lacking the mod. Other mods' requirements and registry synchronization remain active. It does not supply another mod's missing content.
 ## Building
