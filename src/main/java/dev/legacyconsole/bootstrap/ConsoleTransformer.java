@@ -16,6 +16,7 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     boolean renderItem = transformedName.equals("net.minecraft.client.renderer.RenderItem");
     boolean guiColor = transformedName.equals("net.minecraft.client.renderer.GlStateManager");
     boolean minecraft = transformedName.equals("net.minecraft.client.Minecraft");
+    boolean gameSettings = transformedName.equals("net.minecraft.client.settings.GameSettings");
     boolean soundManager = transformedName.equals("net.minecraft.client.audio.SoundManager");
     boolean soundHandler = transformedName.equals("net.minecraft.client.audio.SoundHandler");
     boolean playerList = transformedName.equals("net.minecraft.server.management.PlayerList");
@@ -43,6 +44,7 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
         && !renderItem
         && !guiColor
         && !minecraft
+        && !gameSettings
         && !soundManager
         && !soundHandler
         && !playerList
@@ -66,6 +68,22 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     new ClassReader(bytes).accept(node, 0);
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
+      if (gameSettings && (method.name.equals("<init>") || method.name.equals("resetSettings"))) {
+        // Change OptiFine's initializer, before its normal optionsof.txt load.
+        // Explicitly saved values and the live option toggle remain untouched.
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn instanceof FieldInsnNode) {
+            FieldInsnNode field = (FieldInsnNode) insn;
+            if (field.getOpcode() != PUTFIELD || !field.owner.equals(node.name)
+                || !field.name.equals("ofAlternateBlocks") || !field.desc.equals("Z")) continue;
+            AbstractInsnNode value = insn.getPrevious();
+            while (value != null && value.getOpcode() < 0) value = value.getPrevious();
+            if (value != null && value.getOpcode() == ICONST_1) {
+              method.instructions.set(value, new InsnNode(ICONST_0));
+              changed = true;
+            }
+          }
+      }
       if (loadingRenderer && matches(method, "setLoadingProgress", "func_73718_a")) {
         method.instructions.insert(
             new MethodInsnNode(

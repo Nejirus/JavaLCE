@@ -111,9 +111,11 @@ final class Ps4UiArt {
 
   final Scene scene;
   final float x, y, scale;
+  private final boolean nativeMenuSkin;
 
   /** A native widget without a menu scene, positioned by its owning renderer. */
   Ps4UiArt(float x, float y, float scale) {
+    nativeMenuSkin = false;
     this.scene = null;
     this.x = x;
     this.y = y;
@@ -125,6 +127,8 @@ final class Ps4UiArt {
   }
 
   Ps4UiArt(String scene, int width, int height, float popupHeight) {
+    nativeMenuSkin = scene.equals("InGameHostOptions") || scene.equals("InGameInfoMenu")
+        || scene.equals("InGamePlayerOptions") || scene.equals("InGameTeleportMenu");
     this.scene = scene.equals("HorseInventoryMenu") ? Ps4Riding.DATA.scene : DATA.scenes.get(scene);
     Ps4UiScale.Layout layout;
     if (scene.equals("TutorialPopup"))
@@ -319,6 +323,10 @@ final class Ps4UiArt {
   }
 
   void image(String symbol, Rect r) {
+    if (nativeMenuSkin && Ps4MenuArt.hasWidget("skinHDGraphics:"+symbol)) {
+      Ps4MenuArt.widgetAt("skinHDGraphics:"+symbol,r.x,r.y,r.w,r.h,scale);
+      return;
+    }
     draw(DATA.sprites.get(symbol).texture, r);
   }
 
@@ -360,6 +368,11 @@ final class Ps4UiArt {
     Panel p = DATA.panels.get(symbol);
     float[] last = p.pieces.get(8).rect;
     float w = last[0] + last[2], h = last[1] + last[3];
+    if (nativeMenuSkin && Ps4MenuArt.hasWidget("skinHDGraphics:"+symbol)) {
+      Rect r=rect(px,py,w*sx,h*sy);
+      Ps4MenuArt.widgetAt("skinHDGraphics:"+symbol,r.x,r.y,r.w,r.h,scale);
+      return;
+    }
     float[] xx = {0, p.grid[0], w * sx - (w - p.grid[1]), w * sx};
     float[] yy = {0, p.grid[2], h * sy - (h - p.grid[3]), h * sy};
     for (int i = 0; i < 9; i++)

@@ -7,6 +7,32 @@ import java.nio.file.*;
 import org.junit.Test;
 
 public class ConsoleBuiltinPacksTest {
+  @Test public void lostStartupMigrationRestoresTheSavedPackStackInOrder() throws Exception {
+    Path directory=Files.createTempDirectory("legacy-plastic-recovery");
+    try {
+      java.util.List<String> saved=java.util.Arrays.asList("Base.zip","LegacyConsole-Plastic-1.11.2-v4.zip","Overlay.zip");
+      assertEquals(saved,ConsoleBuiltinPacks.restoreMissingSelection(directory,
+          java.util.Arrays.asList("Base.zip","Overlay.zip"),saved));
+    } finally {Files.deleteIfExists(directory);}
+  }
+  @Test public void defaultAndExistingCustomizedFilesDoNotTriggerRecovery() throws Exception {
+    Path directory=Files.createTempDirectory("legacy-plastic-custom");
+    try {
+      assertTrue(ConsoleBuiltinPacks.restoreMissingSelection(directory,
+          java.util.Collections.emptyList(),java.util.Collections.emptyList()).isEmpty());
+      Path custom=directory.resolve("LegacyConsole-Plastic-1.11.2-v4.zip");Files.write(custom,new byte[]{1});
+      assertTrue(ConsoleBuiltinPacks.restoreMissingSelection(directory,
+          java.util.Collections.emptyList(),java.util.Collections.singletonList(custom.getFileName().toString())).isEmpty());
+      Files.delete(custom);
+    } finally {Files.deleteIfExists(directory);}
+  }
+  @Test public void savedSelectionReadsTheNativeOptionsJsonArray() throws Exception {
+    Path options=Files.createTempFile("legacy-pack-options-", ".txt");
+    try {
+      Files.write(options,"version:922\nresourcePacks:[\"Base.zip\",\"Plastic \\u2603.zip\"]\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      assertEquals(java.util.Arrays.asList("Base.zip","Plastic \u2603.zip"),ConsoleBuiltinPacks.readSavedSelection(options));
+    } finally {Files.deleteIfExists(options);}
+  }
   @Test public void obsoleteOriginalBundleIsRemoved() throws Exception {
     Path file=Files.createTempFile("legacy-plastic-old-", ".zip");
     try {

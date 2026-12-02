@@ -1,4 +1,47 @@
-# Legacy Console 1.14.3 validation
+# Legacy Console 1.14.4 validation
+
+Java 8 / Forge 13.20.1.2588 pass **349 mod tests and 28 compatibility add-on
+tests**. The Alternate Blocks transformer is executed against an ASM fixture
+that reproduces OptiFine’s initializer, saved value loading and reset: new and
+reset defaults are Off; saved On/Off values and vanilla GameSettings are kept.
+OptiFine G5 itself is unavailable in this environment.
+
+Host Options, player permissions, player lists and teleport pages use native
+mcps4155 skin widgets, including Plastic’s original blue panel and checkboxes.
+Native scene geometry matches the existing Host layouts. Superflat uses native
+left/middle/right tab frames, the separate biome icon/name positions and the
+inner text-field inset. Its text centering adapts to Java’s font metrics.
+
+The initial **150 native render cases** cover three superflat tabs, eight Host
+states, both panoramas and loading with Default/Plastic at 720p, 1440p, 4K, 4:3
+and 16:10 using all three UI stops, plus two additional pack switches. A
+follow-up with the final loading renderer checks **10 loading cases** across
+the same profiles, the native text viewport and every bundled tip. The Host
+panel framebuffer color is compared with the original skin widget. All cases
+check GL errors and visible button bounds.
+
+Separate JVM launches verify selected v4 → v5 migration, persistence after
+Exit Game, explicit Default remaining Default, explicit Plastic remaining
+Plastic, and recovery of a missing retired pack filename. Selection is checked in memory, options.txt and
+the native pack repository; the loaded Plastic panorama must match its source
+JPEG hash. The retired ZIP is removed only after the saved replacement is
+read back successfully.
+
+An isolated execution of the original `FJ_HtmlText_WithPanel` layout block
+confirms a 20-HD-pixel text inset and the native scroll-arrow reserve, giving
+(380,785,1160,98.8) within the loading panel at (360,765,1200,165). Source
+geometry, code addresses, captures and restart reports are stored under
+`docs/validation/1.14.4/`. Plastic v5 passes its validator for **1,639 traced
+textures and 1,659 ZIP entries**. Its older village panorama is the exact
+image in the pinned mcps4155 Plastic archive, not a substituted Default image.
+
+The final JARs are byte-checked against the native restart/loading run. Native
+rendering uses Mesa software OpenGL without a physical controller. The full
+150-case menu pass preceded only the loading-text correction; its affected
+loading view is covered again by the final 10-case pass. Dedicated-server
+connections are not rerun for these client presentation/default changes.
+
+## Previous 1.14.3 validation
 
 Java 8 / Forge 13.20.1.2588 pass **343 mod tests and 28 compatibility add-on
 tests**. New checks cover list-arrow visibility and containment, the recovered

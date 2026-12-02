@@ -12,9 +12,9 @@ import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 import org.apache.logging.log4j.LogManager;
 
 /** Install on the dedicated server, or on the host of a LAN world. */
-@Mod(modid = "legacyjoincompat", name = "Legacy Join Compatibility", version = "1.3.15",
+@Mod(modid = "legacyjoincompat", name = "Legacy Join Compatibility", version = "1.3.16",
     acceptedMinecraftVersions = "[1.11.2]", acceptableRemoteVersions = "*",
-    dependencies = "required-after:forge@[13.20.1.2588,);required-after:legacyconsole@[1.6.15,1.9.6],[1.13.2],[1.13.3],[1.13.4],[1.13.5],[1.13.6],[1.13.7],[1.14.0],[1.14.1],[1.14.2],[1.14.3]")
+    dependencies = "required-after:forge@[13.20.1.2588,);required-after:legacyconsole@[1.6.15,1.9.6],[1.13.2],[1.13.3],[1.13.4],[1.13.5],[1.13.6],[1.13.7],[1.14.0],[1.14.1],[1.14.2],[1.14.3],[1.14.4]")
 public final class LegacyJoinCompat {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {

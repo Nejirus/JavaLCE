@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "source": "Nejirus/mcps4155@95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "routine": "FJ_HtmlText_WithPanel::Init 0x6b5dc0; original layout block 0x6b5f79\u20130x6b6140",
+  "method": "Original machine code with synthetic GUI getters/setters; no game startup",
+  "panel": [
+    360,
+    765,
+    1200,
+    165
+  ],
+  "margin": 20,
+  "reserved_arrow_height": 33,
+  "bottom_arrow_factor": 1.4,
+  "text_rect": [
+    380.0,
+    785.0,
+    1160.0,
+    98.80000305175781
+  ]
+}

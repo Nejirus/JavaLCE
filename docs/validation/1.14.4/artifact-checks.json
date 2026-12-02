@@ -1,0 +1,27 @@
+{
+  "mod_tests": 349,
+  "addon_tests": 28,
+  "native_render_cases": 160,
+  "full_menu_matrix_before_loading_text_correction": 150,
+  "final_loading_cases": 10,
+  "native_tip_cases": 1,
+  "pack_textures": 1639,
+  "pack_entries": 1659,
+  "artifacts": [
+    {
+      "file": "legacy-console-1.11.2-1.14.4.jar",
+      "bytes": 10817403,
+      "sha256": "22bedc0f2791dc7a946ff6ccf807833580100791408732ddbcdecc9586b7ca4a",
+      "byte_identical_to_native_restart_and_final_loading_test": true
+    },
+    {
+      "file": "legacy-join-compat-1.11.2-1.3.16.jar",
+      "bytes": 7955,
+      "sha256": "4d65fdca870780a8da36dd7872b46021319fec5fdb637d97b45766aebfd0b6d3",
+      "byte_identical_to_native_restart_and_final_loading_test": true
+    }
+  ],
+  "plastic_v5_installed": true,
+  "optifine_g5_runtime_tested": false,
+  "dedicated_server_rerun": false
+}

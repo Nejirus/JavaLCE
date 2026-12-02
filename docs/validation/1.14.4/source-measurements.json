@@ -1,0 +1,41 @@
+{
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "host_scenes": [
+    "InGameInfoMenu1080",
+    "InGameHostOptions1080",
+    "InGamePlayerOptions1080",
+    "InGameTeleportMenu1080"
+  ],
+  "host_layout": "Existing source positions verified; active pack now resolves original native panel, checkbox and player icon symbols.",
+  "superflat": {
+    "layer_icon": [
+      85,
+      13,
+      64,
+      64
+    ],
+    "layer_text_container_x": 149,
+    "biome_icon": [
+      60,
+      13,
+      64,
+      64
+    ],
+    "biome_text_container_x": 124,
+    "inner_textfield_x": 2,
+    "text_vertical_adapter": "Java FONT_HEIGHT centered within the original 90-HD-pixel row; native SetLabel at 0x6120b0 also centers text height.",
+    "tab_frames": [
+      "TabOnLeft",
+      "TabOnMiddle",
+      "TabOnRight"
+    ]
+  },
+  "plastic": {
+    "media_archive_git_blob": "5963b02b3e7078a5e97db514e75a2cd3f7cbea86",
+    "x16_archive_git_blob": "ddc79858922c5e63d58518df89aa470893058b31",
+    "day_sha256": "ae8f6ed34839c8cf62b7756f7734ee7df06d9c097855461715244437190c8985",
+    "night_sha256": "27a99fcef21c663d29ace69a87ccdceed779d7acd4c06416c131ae24e500cdea",
+    "finding": "Pinned Plastic media.arc indeed contains the older village/lake/mountain panorama. Original JPEG bytes kept. No alternative panorama in x16Data.pck or TexturePack.pck."
+  }
+}

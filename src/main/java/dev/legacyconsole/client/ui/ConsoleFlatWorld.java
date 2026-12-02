@@ -147,6 +147,9 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
       float f=art.scale*3;
       GlStateManager.pushMatrix();GlStateManager.translate(xPosition,yPosition,0);GlStateManager.scale(f,f,1);
       int color=ConsolePackPalette.color(focus?"FJ_Label_Selected":"FJ_Label",focus?0xffffff00:ConsoleTheme.TEXT);
+      // Native SetLabel vertically centers the rendered line. Java's font has
+      // a different line height from the original 37-source-pixel text field.
+      float textY=(30-mc.fontRendererObj.FONT_HEIGHT)/2f;
       if(tab==0) {
         FlatLayerInfo layer=model.layer(index);
         ItemStack stack=new ItemStack(layer.getLayerMaterial().getBlock(),1,layer.getLayerMaterial().getBlock().getMetaFromState(layer.getLayerMaterial()));
@@ -156,17 +159,20 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
         icon(stack,85f/3,13f/3);
         String count=String.valueOf(layer.getLayerCount());
         GlStateManager.pushMatrix();GlStateManager.translate(
-            50f/3-mc.fontRendererObj.getStringWidth(count)/2f,26f/3,0);
+            50f/3-mc.fontRendererObj.getStringWidth(count)/2f,textY,0);
         ConsoleTheme.rawText(count,0,0,color);GlStateManager.popMatrix();
-        GlStateManager.pushMatrix();GlStateManager.translate(149f/3,26f/3,0);
+        // The authored container starts at 149; its text field adds 2 pixels.
+        GlStateManager.pushMatrix();GlStateManager.translate(151f/3,textY,0);
         ConsoleTheme.rawText(ConsoleTheme.fit(rowName(index),225),0,0,color);
         GlStateManager.popMatrix();
       } else {
         Biome biome=biomes.get(index);
         ConsoleTheme.spriteAt(LceWidgets.path(focus?"checkbox_selected":"checkbox"),5,9,12,12);
         if(model.info.getBiome()==Biome.getIdForBiome(biome))ConsoleTheme.spriteAt(LceWidgets.path("tick"),5,9,14,12);
-        icon(new ItemStack(biome.topBlock.getBlock(),1,biome.topBlock.getBlock().getMetaFromState(biome.topBlock)),28.33f,4.33f);
-        ConsoleTheme.rawText(ConsoleTheme.fit(biome.getBiomeName(),225),50,9,color);
+        icon(new ItemStack(biome.topBlock.getBlock(),1,biome.topBlock.getBlock().getMetaFromState(biome.topBlock)),20,13f/3);
+        GlStateManager.pushMatrix();GlStateManager.translate(126f/3,textY,0);
+        ConsoleTheme.rawText(ConsoleTheme.fit(biome.getBiomeName(),225),0,0,color);
+        GlStateManager.popMatrix();
       }
       GlStateManager.popMatrix();
     }

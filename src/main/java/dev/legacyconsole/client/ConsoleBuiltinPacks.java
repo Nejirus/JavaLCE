@@ -8,12 +8,13 @@ import net.minecraft.client.resources.ResourcePackRepository;
 
 /** Installs the versioned bundled console pack into the native resource-pack repository. */
 public final class ConsoleBuiltinPacks {
-  public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v4.zip";
+  public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v5.zip";
   private static final java.util.Map<String,String> PREVIOUS = new java.util.LinkedHashMap<>();
   static {
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v1.zip","e24dc33df94c81f90a91c94e9284d9ab86680d91d08e3511c302d146c6e7e965");
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v2.zip","de39198b7df02539f4ccc4d18bb52111fcb58724ca01733eeae8b861c7361f55");
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v3.zip","371dc374bdaa03df22e3bde6ba975ec3c53ed8d92af8b5566ee46d2b3d7fc943");
+    PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v4.zip","61cb0fe27e887c1bb1e1ef70200e70bbb28596372450fd6a576c1a619b68ed21");
   }
   private static boolean installed;
 
@@ -21,43 +22,56 @@ public final class ConsoleBuiltinPacks {
 
   public static void install() {
     Minecraft mc = Minecraft.getMinecraft();
-    if (installed || mc.getResourcePackRepository() == null) return;
+    // Forge suppresses GameSettings.saveOptions while it is loading. Never
+    // migrate/delete a selected bundle until its replacement can be saved.
+    if (installed || mc.getResourcePackRepository() == null
+        || net.minecraftforge.fml.client.FMLClientHandler.instance().isLoading()) return;
     Path directory = mc.mcDataDir.toPath().resolve("resourcepacks");
     Path target = directory.resolve(PLASTIC_FILE);
     try {
       if (!Files.exists(target)) {
         try (InputStream in =
             ConsoleBuiltinPacks.class.getResourceAsStream(
-                "/assets/legacyconsole/packs/plastic-1.11.2-v4.zip")) {
+                "/assets/legacyconsole/packs/plastic-1.11.2-v5.zip")) {
           if (in == null) throw new IOException("Missing bundled Plastic pack");
           unpack(directory, in);
         }
         mc.getResourcePackRepository().updateRepositoryEntriesAll();
       }
       installed = true;
+      Path options=mc.mcDataDir.toPath().resolve("options.txt");
+      java.util.List<String> saved=readSavedSelection(options);
+      java.util.List<String> requested=restoreMissingSelection(
+          directory,mc.gameSettings.resourcePacks,saved);
       java.util.Set<String> oldBundles=new java.util.HashSet<>();
-      for(String name:PREVIOUS.keySet())if(originalPreviousPack(directory,name))oldBundles.add(name);
-      if (mc.gameSettings.resourcePacks.stream().anyMatch(oldBundles::contains)) {
+      for(String name:PREVIOUS.keySet())
+        if(originalPreviousPack(directory,name)
+            || requested.contains(name) && !Files.exists(directory.resolve(name)))oldBundles.add(name);
+      if (requested.stream().anyMatch(oldBundles::contains)) {
         ResourcePackRepository repository=mc.getResourcePackRepository();
         repository.updateRepositoryEntriesAll();
         java.util.List<ResourcePackRepository.Entry> selected=new java.util.ArrayList<>();
-        for(String name:mc.gameSettings.resourcePacks) {
-          String replacement=oldBundles.contains(name)?PLASTIC_FILE:name;
+        java.util.Set<String> names=new java.util.LinkedHashSet<>();
+        for(String name:requested)names.add(oldBundles.contains(name)?PLASTIC_FILE:name);
+        for(String name:names)
           for(ResourcePackRepository.Entry entry:repository.getRepositoryEntriesAll())
-            if(entry.getResourcePackName().equals(replacement)){selected.add(entry);break;}
-        }
+            if(entry.getResourcePackName().equals(name)){selected.add(entry);break;}
         repository.setRepositories(selected);
-        for(String name:oldBundles) {
-          java.util.Collections.replaceAll(mc.gameSettings.resourcePacks,name,PLASTIC_FILE);
-          java.util.Collections.replaceAll(mc.gameSettings.incompatibleResourcePacks,name,PLASTIC_FILE);
+        mc.gameSettings.resourcePacks.clear();mc.gameSettings.incompatibleResourcePacks.clear();
+        for(ResourcePackRepository.Entry entry:selected) {
+          mc.gameSettings.resourcePacks.add(entry.getResourcePackName());
+          if(entry.getPackFormat()!=3)mc.gameSettings.incompatibleResourcePacks.add(entry.getResourcePackName());
         }
-        mc.gameSettings.saveOptions();mc.refreshResources();
+        mc.gameSettings.saveOptions();
+        if(!readSavedSelection(options).equals(mc.gameSettings.resourcePacks))
+          throw new IOException("Plastic selection was not saved; retaining the previous bundle");
+        mc.refreshResources();
       }
       boolean removed=false;
       ResourcePackRepository repository=mc.getResourcePackRepository();
       for(String name:oldBundles) {
         // Close inactive ZIP handles first, including on Windows. Resource
-        // reload above has already moved any selected original bundle to v4.
+        // reload above has already moved any selected original bundle to v5.
         for(ResourcePackRepository.Entry entry:repository.getRepositoryEntriesAll())
           if(name.equals(entry.getResourcePackName()))entry.closeResourcePack();
         if(removeOriginalBundle(directory.resolve(name),PREVIOUS.get(name))) {
@@ -70,6 +84,29 @@ public final class ConsoleBuiltinPacks {
       installed = true;
       LegacyConsole.log.error("Cannot install the bundled Plastic texture pack", error);
     }
+  }
+
+  /** Recover the old filename left on disk by a pre-1.14.4 startup migration. */
+  static java.util.List<String> restoreMissingSelection(Path directory,
+      java.util.List<String> current,java.util.List<String> saved) {
+    for(String name:saved)
+      if(PREVIOUS.containsKey(name) && !Files.exists(directory.resolve(name)))
+        return new java.util.ArrayList<>(saved);
+    return new java.util.ArrayList<>(current);
+  }
+
+  static java.util.List<String> readSavedSelection(Path options) throws IOException {
+    if(!Files.isRegularFile(options))return java.util.Collections.emptyList();
+    for(String line:Files.readAllLines(options,java.nio.charset.StandardCharsets.UTF_8)) {
+      if(!line.startsWith("resourcePacks:"))continue;
+      try {
+        String[] names=new com.google.gson.Gson().fromJson(line.substring("resourcePacks:".length()),String[].class);
+        return names==null?java.util.Collections.emptyList():java.util.Arrays.asList(names);
+      } catch(com.google.gson.JsonParseException invalid) {
+        throw new IOException("Invalid saved resource-pack selection",invalid);
+      }
+    }
+    return java.util.Collections.emptyList();
   }
 
   private static boolean originalPreviousPack(Path directory,String name) throws IOException {

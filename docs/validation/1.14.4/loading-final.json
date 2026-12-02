@@ -1,0 +1,142 @@
+[
+  {
+    "pack": "Default",
+    "round": 0,
+    "screen": "loading",
+    "resolution": [
+      1280,
+      720,
+      0
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Default",
+    "round": 0,
+    "screen": "loading",
+    "resolution": [
+      2560,
+      1440,
+      1
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Default",
+    "round": 0,
+    "screen": "loading",
+    "resolution": [
+      1440,
+      1080,
+      2
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Default",
+    "round": 0,
+    "screen": "loading",
+    "resolution": [
+      3840,
+      2160,
+      2
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Default",
+    "round": 0,
+    "screen": "loading",
+    "resolution": [
+      3024,
+      1964,
+      1
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Plastic",
+    "round": 1,
+    "screen": "loading",
+    "resolution": [
+      1280,
+      720,
+      0
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Plastic",
+    "round": 1,
+    "screen": "loading",
+    "resolution": [
+      2560,
+      1440,
+      1
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Plastic",
+    "round": 1,
+    "screen": "loading",
+    "resolution": [
+      1440,
+      1080,
+      2
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Plastic",
+    "round": 1,
+    "screen": "loading",
+    "resolution": [
+      3840,
+      2160,
+      2
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  },
+  {
+    "pack": "Plastic",
+    "round": 1,
+    "screen": "loading",
+    "resolution": [
+      3024,
+      1964,
+      1
+    ],
+    "all_tips_fit_native_text_viewport": 8,
+    "max_tip_height_hd": 57.0,
+    "gl_error": 0,
+    "buttons": 0
+  }
+]

@@ -52,10 +52,13 @@ public class Ps4MenuArtTest {
     }
     new Ps4MenuArt().onResourceManagerReload(resources(base));
     String[] groups={"LoadGame","NewGame","JoinGame"},frames={"TabOnLeft","TabOnMiddle","TabOnRight"};
-    for(int i=0;i<3;i++) {
-      java.util.List<Ps4MenuArt.Node> nodes=skin().scenes.get("LoadCreateJoinMenu1080").groups.get(groups[i]);
-      final String suffix=":LargeTab_"+frames[i];
-      assertTrue(groups[i],nodes.stream().anyMatch(n->n.widget.endsWith(suffix)));
+    for(String scene:new String[]{"LoadCreateJoinMenu1080","SuperFlatMenu1080"}) {
+      String[] panels=scene.startsWith("SuperFlat")?new String[]{"Layers","Biomes","Properties"}:groups;
+      for(int i=0;i<3;i++) {
+        java.util.List<Ps4MenuArt.Node> nodes=skin().scenes.get(scene).groups.get(panels[i]);
+        final String suffix=":LargeTab_"+frames[i];
+        assertTrue(scene+" "+panels[i],nodes.stream().anyMatch(n->n.widget.endsWith(suffix)));
+      }
     }
   }
 
@@ -83,7 +86,7 @@ public class Ps4MenuArtTest {
       base=com.google.common.io.ByteStreams.toByteArray(in);
     }
     byte[] plastic;
-    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v4.zip");
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v5.zip");
         java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(in)) {
       plastic=null;
       for(java.util.zip.ZipEntry entry;(entry=zip.getNextEntry())!=null;)

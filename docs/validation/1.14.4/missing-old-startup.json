@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "phase": "missing-old",
+  "version": "1.14.4",
+  "saved_selection": [
+    "LegacyConsole-Plastic-1.11.2-v5.zip"
+  ],
+  "resolution_defaults_previously_applied": true,
+  "prior_v4_removed": true
+}

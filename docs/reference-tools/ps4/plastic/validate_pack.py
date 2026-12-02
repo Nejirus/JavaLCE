@@ -7,7 +7,7 @@ from PIL import Image
 def validate(project, vanilla):
     root = project / 'src/main/resources/assets/legacyconsole'
     audit = json.loads((root / 'plastic_pack.json').read_text())
-    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v4.zip') as pack, zipfile.ZipFile(vanilla) as java:
+    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v5.zip') as pack, zipfile.ZipFile(vanilla) as java:
         names = set(pack.namelist())
         assert len(names) == len(pack.namelist()), 'Duplicate ZIP paths'
         supported = set(java.namelist())

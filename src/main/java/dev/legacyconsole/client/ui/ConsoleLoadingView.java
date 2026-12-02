@@ -46,13 +46,18 @@ public final class ConsoleLoadingView {
       art.widget("skinHDGraphics:FJ_PointerTextPanel", 360, 765, 1200, 165);
       net.minecraft.client.gui.FontRenderer font = Minecraft.getMinecraft().fontRendererObj;
       float fontScale = art.scale * 3;
+      // FJ_HtmlText_WithPanel::Init (0x6b5dc0) replaces the authored
+      // (16.9,19.5) text position with a 20 HD-pixel margin. Its viewport
+      // also reserves 1.4 times the native 33-pixel scroll-arrow height.
+      float inset = 20 * art.scale;
+      float textHeight = panel[3] - inset - 1.4f * 33 * art.scale;
       GlStateManager.pushMatrix();
-      GlStateManager.translate(panel[0] + 16.9f * art.scale, panel[1] + 19.5f * art.scale, 0);
+      GlStateManager.translate(panel[0] + inset, panel[1] + inset, 0);
       GlStateManager.scale(fontScale, fontScale, 1);
-      int textWidth = Math.max(1, Math.round((panel[2] - 33.8f * art.scale) / fontScale));
+      int textWidth = Math.max(1, (int) ((panel[2] - 2 * inset) / fontScale));
       float y = 0;
       for (String line : font.listFormattedStringToWidth(tip, textWidth)) {
-        if ((y + font.FONT_HEIGHT) * fontScale > panel[3] - 39 * art.scale) break;
+        if ((y + font.FONT_HEIGHT) * fontScale > textHeight) break;
         font.drawStringWithShadow(line, 0, y, 0xffffffff);
         y += font.FONT_HEIGHT + 1;
       }

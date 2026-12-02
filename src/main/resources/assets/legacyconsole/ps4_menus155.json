@@ -1748,6 +1748,158 @@
       ],
       "sha256": "c2ca2c7a1b5b064c97efa712d017e1078edcca60ccf566b0141965377ddc0006"
     },
+    "skinHDGraphics:FJ_Tickbox_Background": {
+      "texture": "skinhdgraphics/fj_tickbox_background",
+      "size": [
+        36,
+        36
+      ],
+      "sha256": "1c83036b8a2ed7066aa426f6eca5f392f1e65f90bead189acb9020347f92cd7a"
+    },
+    "skinHDGraphics:Tickbox_Over": {
+      "texture": "skinhdgraphics/tickbox_over",
+      "size": [
+        36,
+        36
+      ],
+      "sha256": "c3b0d669e9843feabf1c051d74a9abf3bb054c462940d124fd3b453dc95aabe7"
+    },
+    "skinHDGraphics:Tick": {
+      "texture": "skinhdgraphics/tick",
+      "size": [
+        42,
+        36
+      ],
+      "sha256": "731af5312d059907b8098b56d17532f15ddda014a27650227eeb83feeb702909"
+    },
+    "skinHDGraphics:MapIcon0": {
+      "texture": "skinhdgraphics/mapicon0",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "f2c4ef95664134d06056b30c888cf2adcfada639c2716795b4711939bba07ade"
+    },
+    "skinHDGraphics:MapIcon1": {
+      "texture": "skinhdgraphics/mapicon1",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "3b18bc6f7c1340acf2a41117db4230a883ba981bc0127690f2ecd30d65048981"
+    },
+    "skinHDGraphics:MapIcon2": {
+      "texture": "skinhdgraphics/mapicon2",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "3d94ac84da6ca9e6a08fc505394a5ca3087a6d82ddea3a135002ee4610976509"
+    },
+    "skinHDGraphics:MapIcon3": {
+      "texture": "skinhdgraphics/mapicon3",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "5640993a5a0914bc9f77a535c42734c0d03ad7172e7224d04c322e5ca6486bb3"
+    },
+    "skinHDGraphics:MapIcon4": {
+      "texture": "skinhdgraphics/mapicon4",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "0d88d774359a6168bbef0aa65e64d8175c70b5589607e089a37728cfcd22c044"
+    },
+    "skinHDGraphics:MapIcon5": {
+      "texture": "skinhdgraphics/mapicon5",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "cc825f95822290cf13a5efb7fcfa0690dc9730577142bbd72595704943048c29"
+    },
+    "skinHDGraphics:MapIcon6": {
+      "texture": "skinhdgraphics/mapicon6",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "8f480ba63929713039b5f79293db50725c270dfc9940fe242b70d1f0a8c534c3"
+    },
+    "skinHDGraphics:MapIcon7": {
+      "texture": "skinhdgraphics/mapicon7",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "cc9c661b832127d854ec207936cdccb26bb49b38df2d1fc917fa9e7350078470"
+    },
+    "skinHDGraphics:MapIcon8": {
+      "texture": "skinhdgraphics/mapicon8",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "8634d0733407cd27e3960cd718be39707a6b824a8bf56b79f27093ac20146fdc"
+    },
+    "skinHDGraphics:MapIcon9": {
+      "texture": "skinhdgraphics/mapicon9",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "7d3aac855ec25235e0f6f0737b8adddaf5a4eed84d5a3cb74c4d09842aad12ea"
+    },
+    "skinHDGraphics:MapIcon10": {
+      "texture": "skinhdgraphics/mapicon10",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "18ab34bb48299e62145edb43a4aa2eef3530d861119c232f6f062a30cb510107"
+    },
+    "skinHDGraphics:MapIcon11": {
+      "texture": "skinhdgraphics/mapicon11",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "71f918cc80000529f7c48acf0958a6aba29640aa517f13d22b9f0464204db44e"
+    },
+    "skinHDGraphics:MapIcon12": {
+      "texture": "skinhdgraphics/mapicon12",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "97f3bffb3d3e28244c3af943fc8a07377f55c79dac49e9880dd4072f2ad26523"
+    },
+    "skinHDGraphics:MapIcon13": {
+      "texture": "skinhdgraphics/mapicon13",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "11e6aa96c82aba2bd3bd492e3db6825bc96cfda30c3e1ab5f5b667587167d9df"
+    },
+    "skinHDGraphics:MapIcon14": {
+      "texture": "skinhdgraphics/mapicon14",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "be0505dc8e7a307d16b2dc887abdfc8c2e8f0f7eae6928b91f787f985cd35814"
+    },
+    "skinHDGraphics:MapIcon15": {
+      "texture": "skinhdgraphics/mapicon15",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "8957ff31b0125377f2976983d5346f62eb8d255e9434df3ad4aa6de5c2e77b24"
+    },
     "skinHDGraphicsInGame:IconHolder_1x1border": {
       "texture": "skinhdgraphicsingame/iconholder_1x1border",
       "size": [
@@ -3487,7 +3639,7 @@
             ]
           },
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
             "matrix": [
               1.949676513671875,
               0.0,
@@ -3522,7 +3674,7 @@
             ]
           },
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
             "matrix": [
               1.949676513671875,
               0.0,
@@ -3568,7 +3720,7 @@
             ]
           },
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
             "matrix": [
               1.949676513671875,
               0.0,
@@ -3592,7 +3744,7 @@
         ],
         "TabLeft": [
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
             "matrix": [
               1.949676513671875,
               0.0,
@@ -3605,7 +3757,7 @@
         ],
         "TabMiddle": [
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
             "matrix": [
               1.949676513671875,
               0.0,
@@ -3618,7 +3770,7 @@
         ],
         "TabRight": [
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
             "matrix": [
               1.949676513671875,
               0.0,

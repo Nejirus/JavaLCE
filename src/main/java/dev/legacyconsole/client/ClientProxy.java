@@ -170,6 +170,8 @@ public final class ClientProxy extends CommonProxy {
 
   @SubscribeEvent
   public void replaceScreen(GuiOpenEvent event) {
+    // Recover/migrate the saved pack before another first-menu migration saves options.
+    ConsoleBuiltinPacks.install();
     ClientConfig.applyResolutionDefaults();
     hoverSound.reset();
     hoverInput = false;

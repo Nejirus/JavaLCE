@@ -158,9 +158,15 @@ public final class Ps4MenuArt implements IResourceManagerReloadListener {
   }
 
   static void widgetAt(String name, float x, float y, float width, float height) {
+    widgetAt(name,x,y,width,height,1f/3);
+  }
+
+  static boolean hasWidget(String name) { return data.widgets.containsKey(name); }
+
+  static void widgetAt(String name, float x, float y, float width, float height, float unit) {
     Widget widget = data.widgets.get(name);
     if (widget == null) throw new IllegalArgumentException("Missing PS4 widget " + name);
-    draw(widget, x, y, width, height, 1f/3);
+    draw(widget, x, y, width, height, unit);
   }
 
   private static void draw(Widget widget, float x, float y, float width, float height, float unit) {

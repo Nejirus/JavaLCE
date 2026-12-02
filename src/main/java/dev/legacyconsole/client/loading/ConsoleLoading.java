@@ -201,7 +201,7 @@ public final class ConsoleLoading {
     mc.getTextureManager()
         .bindTexture(
             new net.minecraft.util.ResourceLocation(
-                "legacyconsole", "textures/startup/progress_fill.png"));
+                "legacyconsole", "textures/ps4/menus/skinhdgraphics/progressbarfiller.png"));
     GlStateManager.bindTexture(texture);
     GlStateManager.setActiveTexture(active);
     if (mc.loadingScreen != null) mc.loadingScreen.displayLoadingString("Please wait");

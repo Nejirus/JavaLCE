@@ -228,14 +228,15 @@ class Exporter:
             widget['timeline_frame'] = frame['label']
             self.data['widgets'][key] = widget
             variants[frame['label']] = key
-        play = self.data['scenes']['LoadCreateJoinMenu1080']
-        for groups,label in [(['LoadGame','TabLeft'],'TabOnLeft'),
-                             (['NewGame','TabMiddle'],'TabOnMiddle'),
-                             (['JoinGame','TabRight'],'TabOnRight')]:
-            for group in groups:
-                for node in play['groups'][group]:
-                    if node['widget'].endswith(':LargeTab'):
-                        node['widget'] = variants[label]
+        for scene_name, panels in [('LoadCreateJoinMenu1080',['LoadGame','NewGame','JoinGame']),
+                                   ('SuperFlatMenu1080',['Layers','Biomes','Properties'])]:
+            scene = self.data['scenes'][scene_name]
+            for panel,tab,label in zip(panels,['TabLeft','TabMiddle','TabRight'],
+                                       ['TabOnLeft','TabOnMiddle','TabOnRight']):
+                for group in [panel,tab]:
+                    for node in scene['groups'][group]:
+                        if node['widget'].endswith(':LargeTab'):
+                            node['widget'] = variants[label]
         for name in ['FJ_Panel9Grid', 'FJ_panel9Grid_16', 'FJ_PanelRecess',
                      'FJ_PointerTextPanel', 'FJ_SquareRecessedPanel', 'LargeTab', 'LargeTabOff',
                      'ListButton_Norm', 'ListButton_Over', 'ListButton_Outline',
@@ -244,9 +245,14 @@ class Exporter:
                      'icon_structures', 'icon_decoration', 'icon_Redstone_and_Transport',
                      'icon_Materials', 'icon_food', 'icon_tools', 'icon_brewing', 'icon_misc',
                      'scrollUp', 'scrollDown', 'MenuBackground720', 'IconHolder_1x1border', 'SlotHighlight',
-                     'ProgressbarBG', 'Progressbarfiller']:
+                     'ProgressbarBG', 'Progressbarfiller',
+                     'FJ_Tickbox_Background', 'Tickbox_Over', 'Tick']:
             owner, kind, index = self.symbols[name]
             self.widget(owner, kind, index, name)
+        for i in range(16):
+            name = 'MapIcon' + str(i)
+            owner,kind,index = self.symbols[name]
+            self.widget(owner,kind,index,name)
         owner = self.movies[1]
         for name in ['IconHolder_1x1border','SlotHighlight']:
             self.widget(owner, *owner.exports[name], name)

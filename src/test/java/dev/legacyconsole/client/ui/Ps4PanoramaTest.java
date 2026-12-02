@@ -10,7 +10,7 @@ public class Ps4PanoramaTest {
     expected.put("day.jpg","ae8f6ed34839c8cf62b7756f7734ee7df06d9c097855461715244437190c8985");
     expected.put("night.jpg","27a99fcef21c663d29ace69a87ccdceed779d7acd4c06416c131ae24e500cdea");
     try(java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(getClass()
-        .getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v4.zip"))) {
+        .getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v5.zip"))) {
       int found=0;
       for(java.util.zip.ZipEntry entry;(entry=zip.getNextEntry())!=null;) {
         if(!entry.getName().startsWith("assets/legacyconsole/textures/ps4/panorama/"))continue;

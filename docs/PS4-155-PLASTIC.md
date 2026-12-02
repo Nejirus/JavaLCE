@@ -1,13 +1,13 @@
 # Plastic pack for Minecraft 1.11.2
 
-Release 1.14.3 installs **Plastic** as a native Java resource pack and lists it in
+Release 1.14.4 installs **Plastic** as a native Java resource pack and lists it in
 the horizontal texture-pack selector and Help & Options → Texture Packs. Select
 it and confirm to apply; selecting Default restores the previous default art.
 Selection uses Minecraft's `options.txt` and survives a complete restart.
 
 The versioned bundled ZIP is copied to
-`resourcepacks/LegacyConsole-Plastic-1.11.2-v4.zip` on first launch. Existing files
-are preserved. A selected, unmodified v1, v2 or v3 bundle migrates to v4 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
+`resourcepacks/LegacyConsole-Plastic-1.11.2-v5.zip` on first launch. Existing files
+are preserved. A selected, unmodified v1–v4 bundle migrates to v5 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
 copy is also supplied with the release; installing that copy is optional.
 
 ## Original inputs
@@ -109,3 +109,14 @@ Default mcps4155 scene uses Plastic’s native progress-bar and pointer-panel
 skins. See [scene rendering](PS4-155-MENUS.md). No loading illustration or
 panorama is invented. Original v3 bundles migrate to v4, with custom files
 preserved by the existing SHA-256 checks.
+
+## Panorama recheck and v5
+
+The pinned Plastic `Data/media.arc` has Git blob ID
+`5963b02b3e7078a5e97db514e75a2cd3f7cbea86`, matching the source archive used by
+the exporter. Its original `skinHDOrbis.fui` JPEGs show the older village
+landscape. Default’s Orbis JPEGs show the jungle/snow tutorial landscape.
+Neither `x16Data.pck` nor `TexturePack.pck` supplies another panorama. The v5
+pack keeps the original Plastic bytes and adds native host UI widgets and
+correct Superflat tab variants. Selection migration now verifies its saved
+options before removing old bundles; see [menu behavior](PS4-155-MENUS.md).
