@@ -4368,7 +4368,7 @@
       ],
       "sha256": "c6ccb1f7e616e1bff0a9a4b0617a7628c9b89ff73addb97aa11c2b5e289e43ab"
     },
-    "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": {
+    "assets/minecraft/textures/blocks/melon_stem_connected.png": {
       "source": "Data/x16Data.pck:res/terrain.png",
       "native_name": "stem_bent",
       "native_pc": "0xae08a3",
@@ -4380,7 +4380,7 @@
       ],
       "sha256": "c43c9e899a820a19aa541f9ef745936ed47a5a8aff6108183146f98ba93ec1fe"
     },
-    "assets/minecraft/textures/blocks/melon_stem_connected.png": {
+    "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": {
       "source": "Data/x16Data.pck:res/terrain.png",
       "native_name": "stem_bent",
       "native_pc": "0xae08a3",
@@ -9997,6 +9997,13 @@
       },
       "sha256": "d4d3ffaac3dcc17bc2ceb25b27fd12114d4f55c76128ed5b05196b3a253b764e"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/progressbarfiller.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 16,
+      "source_sha256": "65e296ab37afcde66bd7388e779c7cb3328a7106eeae8c59813ce859da02c624",
+      "adapter": null,
+      "sha256": "f59e020bb4bcb5f4a946df83115f51f66d0aa401294850a97a448ffea6286eaa"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_1.png": {
       "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
       "bitmap": 60,
@@ -10988,6 +10995,13 @@
       "source_sha256": "c83ce6d8970c88b4fa7d39820b48642f70671f42aa17bf5d8a203adf43f7a68f",
       "adapter": null,
       "sha256": "102fdc4afdb0e055ebf8448f7e772c43f615c2f5b2ec06a302b801be24517d8a"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/progressbarbg.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 13,
+      "source_sha256": "101cb60c3c6a8f509d7f1330aa96f104d86826e119382d9cc79a8bd41bcd9501",
+      "adapter": null,
+      "sha256": "21e583a67cd291b6b34447be3f4097efb57681c6b7d42cb62145b8aa6828f6e7"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_6.png": {
       "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
@@ -12245,7 +12259,7 @@
     },
     "assets/legacyconsole/textures/ps4/workstations/v155/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollDown",
+      "symbol": "Craft_Scroll_Down",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
@@ -12670,13 +12684,13 @@
     },
     "assets/legacyconsole/textures/lce/ps4/crafting/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollDown",
+      "symbol": "Craft_Scroll_Down",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
     "assets/legacyconsole/textures/lce/play/hd/scroll_down.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollDown",
+      "symbol": "Craft_Scroll_Down",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
@@ -13970,7 +13984,19 @@
     },
     "assets/legacyconsole/ps4_menus155.json": {
       "source": "Original FUI display lists",
-      "sha256": "63d2a5011f61ae316ab679375a47c1ca6a19a4c8662497d5c04ab9bb587df3ca"
+      "sha256": "0db9b8ef8c5df6d7dcccb373faaea4f674179f656374a87c2745947df11e783f"
+    },
+    "assets/legacyconsole/textures/ps4/panorama/day.jpg": {
+      "source": "Data/media.arc:skinHDOrbis.fui",
+      "symbol": "Panorama_Background_S",
+      "adapter": "Original JPEG bytes; shared native timeline",
+      "sha256": "ae8f6ed34839c8cf62b7756f7734ee7df06d9c097855461715244437190c8985"
+    },
+    "assets/legacyconsole/textures/ps4/panorama/night.jpg": {
+      "source": "Data/media.arc:skinHDOrbis.fui",
+      "symbol": "Panorama_Background_N",
+      "adapter": "Original JPEG bytes; shared native timeline",
+      "sha256": "27a99fcef21c663d29ace69a87ccdceed779d7acd4c06416c131ae24e500cdea"
     },
     "assets/minecraft/textures/items/bed.png": {
       "source": "Data/x16Data.pck:res/items.png",

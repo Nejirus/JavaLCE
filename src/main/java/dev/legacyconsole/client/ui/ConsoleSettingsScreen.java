@@ -458,7 +458,8 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
   protected void shell() {
     ConsoleMenuLayout.background(width, height);
     ConsoleMenuLayout.logo(width, height);
-    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_Panel9Grid",panelX,panelY,panelW,panelH);
+    if (section >= 0)
+      Ps4MenuArt.widgetAt("skinHDGraphics:FJ_Panel9Grid", panelX, panelY, panelW, panelH);
   }
 
   @Override

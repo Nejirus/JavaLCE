@@ -7,7 +7,7 @@ from PIL import Image
 def validate(project, vanilla):
     root = project / 'src/main/resources/assets/legacyconsole'
     audit = json.loads((root / 'plastic_pack.json').read_text())
-    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v3.zip') as pack, zipfile.ZipFile(vanilla) as java:
+    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v4.zip') as pack, zipfile.ZipFile(vanilla) as java:
         names = set(pack.namelist())
         assert len(names) == len(pack.namelist()), 'Duplicate ZIP paths'
         supported = set(java.namelist())
@@ -20,7 +20,11 @@ def validate(project, vanilla):
             'legacyconsole/textures/lce/hud/hotbar_item_back.png',
             'legacyconsole/textures/ps4/maps/mapicons.png',
             'legacyconsole/textures/ps4/maps/additionalmapicons.png',
-            'legacyconsole/plastic_ui_style.json']
+            'legacyconsole/plastic_ui_style.json',
+            'legacyconsole/textures/ps4/panorama/day.jpg',
+            'legacyconsole/textures/ps4/panorama/night.jpg',
+            'legacyconsole/textures/ps4/menus/skinhdgraphics/progressbarbg.png',
+            'legacyconsole/textures/ps4/menus/skinhdgraphics/progressbarfiller.png']
         for name in required: assert 'assets/' + name in names, name
         for folder in ['ps4/crafting', 'ps4/workstations', 'ps4/riding', 'lce/widgets/hd', 'lce/widgets/sd']:
             assert any('/' + folder + '/' in name for name in names), folder

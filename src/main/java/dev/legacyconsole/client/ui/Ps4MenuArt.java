@@ -26,7 +26,9 @@ public final class Ps4MenuArt implements IResourceManagerReloadListener {
   static final class Data {
     Map<String, Widget> widgets;
     Map<String, Scene> scenes;
+    Timer loading_timer;
   }
+  static final class Timer { int fps; float[][][] frames; }
   static final class Widget {
     float[] size, grid, matrix;
     String texture;
@@ -54,10 +56,14 @@ public final class Ps4MenuArt implements IResourceManagerReloadListener {
   public Ps4MenuArt() { scene = null; x = y = 0; scale = 1; }
 
   Ps4MenuArt(String name, int width, int height) {
+    this(name,width,height,dev.legacyconsole.client.ClientConfig.consoleUiSize);
+  }
+
+  Ps4MenuArt(String name, int width, int height, int size) {
     scene = data.scenes.get(name + "1080");
     if (scene == null) throw new IllegalArgumentException("Missing PS4 scene " + name);
     Ps4UiScale.Layout layout = Ps4UiScale.scene(width, height,
-        dev.legacyconsole.client.ClientConfig.consoleUiSize, 0, 0,
+        size, 0, 0,
         scene.bounds[0], scene.bounds[1], scene.bounds[2], scene.bounds[3]);
     x = layout.x(); y = layout.y(); scale = layout.scale();
   }
@@ -71,12 +77,21 @@ public final class Ps4MenuArt implements IResourceManagerReloadListener {
     data = DEFAULT;
     try (InputStream in = resources.getResource(MANIFEST).getInputStream()) {
       Data loaded = read(in);
-      if (loaded != null && loaded.widgets != null && loaded.scenes != null) data = loaded;
+      if (loaded != null && loaded.widgets != null && loaded.scenes != null) {
+        // Older/custom console packs may omit a scene introduced by a newer mod.
+        Map<String,Widget> widgets=new HashMap<>(DEFAULT.widgets);widgets.putAll(loaded.widgets);
+        Map<String,Scene> scenes=new HashMap<>(DEFAULT.scenes);scenes.putAll(loaded.scenes);
+        loaded.widgets=widgets;loaded.scenes=scenes;
+        if(loaded.loading_timer==null)loaded.loading_timer=DEFAULT.loading_timer;
+        data = loaded;
+      }
     } catch (IOException error) {
       dev.legacyconsole.LegacyConsole.log.warn("Cannot reload PS4 menu display lists", error);
     }
     recoverMissingTextures();
   }
+
+  static Timer loadingTimer() { return data.loading_timer; }
 
   private static void recoverMissingTextures() {
     Minecraft mc=Minecraft.getMinecraft();

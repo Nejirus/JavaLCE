@@ -17,7 +17,7 @@ REVISION = '95264b474a87a9eff55b2e0674a07c307a95f4d2'
 SCENES = ['MenuBackground1080', 'SettingsMenu1080', 'LoadCreateJoinMenu1080',
           'CreateWorldMenu1080', 'LoadMenu1080', 'LaunchMoreOptionsMenu1080',
           'CreativeMenu1080', 'SuperFlatMenu1080', 'SuperFlatEditLayerMenu1080',
-          'SuperFlatPresets1080', 'MessageBox1080']
+          'SuperFlatPresets1080', 'MessageBox1080', 'FullscreenProgress1080']
 IDENTITY = [1, 0, 0, 1, 0, 0]
 
 
@@ -243,7 +243,8 @@ class Exporter:
                      'Creative_Panel_8', 'Tab_Creative8_L', 'Tab_Creative8_M', 'Tab_Creative8_R',
                      'icon_structures', 'icon_decoration', 'icon_Redstone_and_Transport',
                      'icon_Materials', 'icon_food', 'icon_tools', 'icon_brewing', 'icon_misc',
-                     'scrollUp', 'scrollDown', 'MenuBackground720', 'IconHolder_1x1border', 'SlotHighlight']:
+                     'scrollUp', 'scrollDown', 'MenuBackground720', 'IconHolder_1x1border', 'SlotHighlight',
+                     'ProgressbarBG', 'Progressbarfiller']:
             owner, kind, index = self.symbols[name]
             self.widget(owner, kind, index, name)
         owner = self.movies[1]
@@ -251,6 +252,43 @@ class Exporter:
             self.widget(owner, *owner.exports[name], name)
         owner = self.movies[3]
         self.widget(owner, *owner.exports['FJ_SlotControl'], 'FJ_SlotControl')
+        # Authored child positions of FullscreenProgress's native progress widget.
+        # FUI control scaling resizes the tip panel, not the glyphs inside it.
+        loading = self.data['scenes']['FullscreenProgress1080']
+        loading['bounds'] = [0, 0, 1920, 1080]
+        progress = loading['controls']['ProgressBar']['matrix']
+        owner = self.movies[2]
+        _, index = owner.exports['fourj.ProgressBars.FJ_ProgressBar_Loading']
+        for node in self.nodes(owner, index):
+            if node['name'] in ['ProgressBarBackground','ProgressBarFiller','FJ_TextContainer']:
+                loading['controls'][node['name']] = dict(matrix=compose(progress,node['matrix']))
+        tip = loading['controls']['Tip']['matrix']
+        loading['controls']['TipPanel'] = dict(matrix=tip)
+        _, index = owner.exports['fourj.FJ_Timer']
+        definition = owner.defs[index]
+        slots, timer_frames = {}, []
+        for frame in owner.frames[definition[1]:definition[1]+definition[2]]:
+            for node in owner.geometry[frame['start']:frame['start']+frame['count']]:
+                flags, _, depth, _, _, _ = node['header']
+                if flags & 2:
+                    slots.pop(depth, None)
+                if flags & 1:
+                    slots[depth] = dict(name=node['name'],matrix=node['matrix'],alpha=1)
+                if depth not in slots:
+                    continue
+                if flags & 4:
+                    slots[depth]['matrix'] = node['matrix']
+                if flags & 8:
+                    slots[depth]['alpha'] = struct.unpack_from('<f',owner.b,
+                        owner.geometryStart+node['index']*72+64)[0]
+            squares = []
+            for node in slots.values():
+                if node['name'].startswith('Square') and node['alpha'] > 0:
+                    m = node['matrix']
+                    squares.append([m[4],m[5],28*m[0],28*m[3],node['alpha']])
+            timer_frames.append(squares)
+        assert len(timer_frames) == 80
+        self.data['loading_timer'] = dict(fps=30,frames=timer_frames)
         for movie in self.movies[:2]:
             for name, (kind, index) in movie.exports.items():
                 if kind != 2 or not name.startswith('FJ_Label'):

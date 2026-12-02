@@ -194,6 +194,15 @@ def export(source,project,vanilla):
  from export_menus155 import export as export_menus
  export_menus(base_dir,source/'fui',emit)
 
+ # Original Orbis JPEG bytes. These use the shared Default panorama timelines.
+ panorama=Fui(source/'fui/skinHDOrbis.fui')
+ for name,symbol in [('day','Panorama_Background_S'),('night','Panorama_Background_N')]:
+  kind,index=panorama.exports[symbol];assert kind==3
+  image=panorama.images[index]
+  assert image['size']==(1230,216) and image['bytes'].startswith(b'\xff\xd8')
+  emit('assets/legacyconsole/textures/ps4/panorama/'+name+'.jpg',image['bytes'],
+       {'source':'Data/media.arc:skinHDOrbis.fui','symbol':symbol,'adapter':'Original JPEG bytes; shared native timeline'})
+
  # Bed item: original two console layers, colored using the native Plastic red-bed palette.
  cb=payload['colours.col'][0];p=0;count=struct.unpack_from('>I',cb,4)[0];p=8;colors={}
  for _ in range(count):
@@ -271,7 +280,7 @@ def export(source,project,vanilla):
  emit('assets/legacyconsole/textures/pack_comparison.png',info['comparison.png'][0],{'source':'TexturePack.pck:x16/x16Info.pck:comparison.png','adapter':'Original PNG bytes, no color conversion'})
  files['pack.png']=info['icon.png'][0]
  manifest={'repository':'Nejirus/mcps4155','revision':REV,'sources':{n:sha((source/n).read_bytes())for n in ['Data/x16Data.pck','Data/media.arc','TexturePack.pck']},'native_atlas':{'eboot_sha256':'4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224','capture_sha256':sha((Path(__file__).parent/'atlas155.json').read_bytes()),'registrations':len(tables)},'textures':proof,'omitted':omitted,'palette':colors}
- out=ui/'packs/plastic-1.11.2-v3.zip';out.parent.mkdir(exist_ok=True)
+ out=ui/'packs/plastic-1.11.2-v4.zip';out.parent.mkdir(exist_ok=True)
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED)as z:
   for name,data in sorted(files.items()):
    entry=zipfile.ZipInfo(name,(1980,1,1,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED;z.writestr(entry,data)

@@ -222,16 +222,18 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     if(navigation.count[navigation.tab]==0)
       art.label(navigation.tab==0?"No saved worlds":"No games found",555,255,780,"FJ_Label_Black",ConsoleTheme.DARK);
     if(!error.isEmpty())art.label(error,555,850,780,"FJ_Label_Red",0xffb03030);
-    if(navigation.first[navigation.tab]>0)Ps4MenuArt.widgetAt("skinHDGraphics:scrollUp",
-        list[0]+list[2]-16*art.scale,list[1]-25*art.scale,48*art.scale,33*art.scale);
-    if(navigation.first[navigation.tab]+navigation.rows<navigation.count[navigation.tab])
-      Ps4MenuArt.widgetAt("skinHDGraphics:scrollDown",list[0]+list[2]-16*art.scale,
-          list[1]+list[3],48*art.scale,33*art.scale);
+    if(navigation.canScrollDown())scrollArrow(false);
+    if(navigation.canScrollUp())scrollArrow(true);
     List<String> hints=new ArrayList<>(Arrays.asList("cross","Select","circle","Back"));
     if(navigation.tab!=1 && navigation.count[navigation.tab]>0)Collections.addAll(hints,"square","Options");
     if(navigation.tab==2)Collections.addAll(hints,"triangle","Join Options");
     Collections.addAll(hints,"left_bumper","","right_bumper","Select Tab");
     ConsoleTheme.footer(width,height,hints.toArray(new String[0]));
+  }
+
+  private void scrollArrow(boolean up) {
+    float[] r=Ps4PlayNavigation.arrowBounds(list,art.scale,up);
+    Ps4MenuArt.widgetAt("skinHDGraphics:"+(up?"scrollUp":"scrollDown"),r[0],r[1],r[2],r[3]);
   }
 
   @Override protected void mouseClicked(int x,int y,int button) throws IOException {

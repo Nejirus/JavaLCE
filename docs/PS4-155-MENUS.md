@@ -1,6 +1,6 @@
 # PS4 1.55 frontend and Plastic menus
 
-Legacy Console 1.14.2 uses the original mcps4155 FUI display lists and skins for
+Legacy Console 1.14.3 uses the original mcps4155 FUI display lists and skins for
 Load/Create/Join, create/load settings, more world options, creative, and the
 superflat editor, layer selector, layer actions and presets. The settings scene
 uses the original menu backdrop rather than the older opaque Legacy4J panel.
@@ -42,7 +42,9 @@ The exported Play groups now select those actual frames rather than using
 shape 5 in all three tabs. Saved-world options use the left WorldOptions group
 and the same centered caption geometry as the create-world options.
 
-Settings lists and the Texture Packs list use `skinHDGraphics:FJ_Panel9Grid`;
+Settings detail pages, including the OptiFine Graphics/Shaders wrapper, and
+the Texture Packs list use `skinHDGraphics:FJ_Panel9Grid`. The Settings category
+menu opened from Help & Options has no panel behind its buttons;
 the horizontal texture-pack list uses `FJ_PanelRecess`. Their bounds follow the
 existing Java list viewport, with all artwork coming from the original skin.
 
@@ -55,7 +57,40 @@ remain unchanged. Native title-screen checks perform Default → Plastic →
 Default → Plastic through the actual pack menu, and render Help, Texture Packs
 and Settings after each switch.
 
+## List arrows and loading scene
+
+`FJ_List::UpdateScrollArrows` at `0x61df30` shows Up only for an offset above
+zero, and Down only for `offset + visibleRows < itemCount`. Native layout
+`0x61cb60` keeps a pair of 48×33 source-pixel arrows at the bottom of the list.
+Eight synthetic native executions verify the viewport tests. The original
+control orders Up/Down; the user explicitly requested Down/Up, so this port
+reverses those slots while retaining the native bottom inset. Java's sprite
+bounds stay wholly inside the list, below the six visible rows.
+
+`FullscreenProgress1080.fui` supplies the loading scene. Its progress widget is
+anchored at (960,600): the original 960×30 background begins at (480,585), and
+the 954×24 filler begins at (483,588). The status label is at (480,548).
+The tip control at (360,765) resizes the original `FJ_PointerTextPanel` to
+1200×165. Its geometry, `ProgressbarBG`, `Progressbarfiller` and pack skins are
+exported with the other menus. `skinHD.fui::fourj.FJ_Timer` contributes all
+80 display-list frames, including tweened square transforms and opacity.
+Fullscreen layout uses its own source projection, independent of the menu size
+setting. Java's existing load/join/reload lifecycle and shuffled tips supply
+the dynamic text and progress. The Java logo is the same renderer used by the
+title/pause menu. The unrelated startup rating/Mojang/4J intro is preserved.
+
+Older customized packs can omit new scenes; missing definitions fall back to
+the default mcps4155 manifest rather than failing during a loading frame.
+
 ## Superflat behavior
+
+Tab captions are centered in the original 310-pixel tabs. The native
+`FJ_ListButtonLayerIcon_Normal` places a 70-pixel count field at x=15, a
+64×64 icon at (85,13), and the block name at (149,26).
+`FJ_Button::SetText2` at `0x614b60` centers the count at `0x614e90`; using the
+field’s left edge as the text origin was incorrect. Java item glyphs and text
+use those coordinates, with Java item rendering substituted for console item
+rendering.
 
 The recovered functions are `0x9335f0` / `0x933750` (prompts), `0x934200` /
 `0x9343cd` (input and movement gating), and `0x935f60` (layer selection).
@@ -88,9 +123,9 @@ Normal Java packs without these files use their own icon and `pack.mcmeta`
 description, with no invented comparison image. Preview textures are released
 when their create/load screen closes.
 
-Plastic v3 installs alongside previous bundles without overwriting user files.
-A selected v1 or v2 that matches its original bundled SHA-256 migrates to v3.
-After migration the old ZIP handles close and unmodified v1/v2 bundles are
+Plastic v4 installs alongside previous bundles without overwriting user files.
+A selected v1, v2 or v3 matching its original bundled SHA-256 migrates to v4.
+After migration the old ZIP handles close and unmodified v1/v2/v3 bundles are
 deleted. Their downloads are removed from the site. Modified copies and other
 selected resource packs are preserved.
 

@@ -117,7 +117,8 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
     // Native back tabs sit beneath the selected tab and its main body.
     for(int i=0;i<3;i++)if(i!=tab)art.widget("skinHDGraphics:LargeTabOff",180+i*310,145,310,159);
     art.group(new String[]{"Layers","Biomes","Properties"}[tab]);
-    for(int i=0;i<3;i++)art.label(TABS[i],192+i*310,i==tab?158:166,280,"FJ_Label_Black",ConsoleTheme.DARK);
+    for(int i=0;i<3;i++)art.centeredLabel(TABS[i],180+i*310,i==tab?135:145,
+        310,i==tab?76:68,"FJ_Label_Black",ConsoleTheme.DARK);
     String description=tab==0?rowName(selected[0]):tab==1?biomes.get(selected[1]).getBiomeName():FEATURE_NAMES[selected[2]];
     art.label(description,1120,237,580,"FJ_Label",ConsoleTheme.TEXT);
     if(tab==0)art.label("Height: "+model.layer(selected[0]).getLayerCount(),1120,311,580,"FJ_Label",ConsoleTheme.TEXT);
@@ -135,7 +136,7 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
     return stack.isEmpty()?layer.getLayerMaterial().getBlock().getLocalizedName():stack.getDisplayName();
   }
   private void icon(ItemStack stack,float x,float y) {
-    if(stack.isEmpty())return;GlStateManager.pushMatrix();GlStateManager.translate(x,y,0);GlStateManager.scale(1.25,1.25,1);ConsoleTheme.item(stack,0,0);GlStateManager.popMatrix();
+    if(stack.isEmpty())return;GlStateManager.pushMatrix();GlStateManager.translate(x,y,0);GlStateManager.scale(4f/3,4f/3,1);ConsoleTheme.item(stack,0,0);GlStateManager.popMatrix();
   }
   private final class Row extends GuiButton {
     final int index;
@@ -149,8 +150,17 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
       if(tab==0) {
         FlatLayerInfo layer=model.layer(index);
         ItemStack stack=new ItemStack(layer.getLayerMaterial().getBlock(),1,layer.getLayerMaterial().getBlock().getMetaFromState(layer.getLayerMaterial()));
-        ConsoleTheme.rawText(layer.getLayerCount()+"",5,9,color);icon(stack,28.33f,4.33f);
-        ConsoleTheme.rawText(ConsoleTheme.fit(rowName(index),225),50,9,color);
+        // FJ_ListButtonLayerIcon_Normal: 70-wide count field starting at x=15,
+        // centered by FJ_Button::SetText2 (0x614e90), icon (85,13),
+        // 64x64 icon, and block name (149,26), in original HD coordinates.
+        icon(stack,85f/3,13f/3);
+        String count=String.valueOf(layer.getLayerCount());
+        GlStateManager.pushMatrix();GlStateManager.translate(
+            50f/3-mc.fontRendererObj.getStringWidth(count)/2f,26f/3,0);
+        ConsoleTheme.rawText(count,0,0,color);GlStateManager.popMatrix();
+        GlStateManager.pushMatrix();GlStateManager.translate(149f/3,26f/3,0);
+        ConsoleTheme.rawText(ConsoleTheme.fit(rowName(index),225),0,0,color);
+        GlStateManager.popMatrix();
       } else {
         Biome biome=biomes.get(index);
         ConsoleTheme.spriteAt(LceWidgets.path(focus?"checkbox_selected":"checkbox"),5,9,12,12);

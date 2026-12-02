@@ -1,0 +1,3915 @@
+{
+  "status": "passed",
+  "version": "1.14.3",
+  "cases": [
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        6,
+        15,
+        1
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        6,
+        13,
+        2
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        27,
+        29,
+        33
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 13,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 12,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        45,
+        53,
+        63
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        45,
+        53,
+        63
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 11,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 12,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 0,
+      "pack": "Default",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        23,
+        25,
+        28
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        18,
+        19,
+        21
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        2560,
+        1440,
+        1
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        42,
+        49,
+        60
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 13,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 12,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        1440,
+        1080,
+        2
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        10,
+        10,
+        11
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3840,
+        2160,
+        2
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        42,
+        49,
+        59
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 11,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 12,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "flat-layers",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "flat-biomes",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "flat-properties",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-load-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-load-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-load-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-create",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-join-top",
+      "up_visible": false,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-join-middle",
+      "up_visible": true,
+      "down_visible": true,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-join-bottom",
+      "up_visible": true,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "play-empty",
+      "up_visible": false,
+      "down_visible": false,
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-enter-0",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-enter-50",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-enter-100",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-leave",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-reload",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "loading-connecting",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "panorama-day",
+      "gl_error": 0
+    },
+    {
+      "round": 1,
+      "pack": "Plastic",
+      "resolution": [
+        3024,
+        1964,
+        1
+      ],
+      "screen": "panorama-night",
+      "gl_error": 0
+    },
+    {
+      "round": 2,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        45,
+        53,
+        63
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 2,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 2,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 2,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 2,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 2,
+      "pack": "Default",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "native_panel_pixel": [
+        198,
+        198,
+        198
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 3,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "settings-root",
+      "panel_pixel": [
+        36,
+        42,
+        48
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": false,
+      "buttons": 6,
+      "gl_error": 0
+    },
+    {
+      "round": 3,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "audio",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 3,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-without-optifine",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 8,
+      "gl_error": 0
+    },
+    {
+      "round": 3,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "graphics-wrapper",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    },
+    {
+      "round": 3,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-list-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 4,
+      "gl_error": 0
+    },
+    {
+      "round": 3,
+      "pack": "Plastic",
+      "resolution": [
+        1280,
+        720,
+        0
+      ],
+      "screen": "shader-options-fixture",
+      "panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "native_panel_pixel": [
+        51,
+        126,
+        158
+      ],
+      "panel_matches_native": true,
+      "buttons": 2,
+      "gl_error": 0
+    }
+  ],
+  "renderer": "Mesa software OpenGL",
+  "optifine_runtime_present": false,
+  "shader_delegates": "Private field-compatible presentation fixtures; OptiFine G5 runtime not installed"
+}

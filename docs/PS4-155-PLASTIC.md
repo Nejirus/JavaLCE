@@ -1,13 +1,13 @@
 # Plastic pack for Minecraft 1.11.2
 
-Release 1.14.2 installs **Plastic** as a native Java resource pack and lists it in
+Release 1.14.3 installs **Plastic** as a native Java resource pack and lists it in
 the horizontal texture-pack selector and Help & Options → Texture Packs. Select
 it and confirm to apply; selecting Default restores the previous default art.
 Selection uses Minecraft's `options.txt` and survives a complete restart.
 
 The versioned bundled ZIP is copied to
-`resourcepacks/LegacyConsole-Plastic-1.11.2-v3.zip` on first launch. Existing files
-are preserved. A selected, unmodified v1 or v2 bundle migrates to v3 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
+`resourcepacks/LegacyConsole-Plastic-1.11.2-v4.zip` on first launch. Existing files
+are preserved. A selected, unmodified v1, v2 or v3 bundle migrates to v4 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
 copy is also supplied with the release; installing that copy is optional.
 
 ## Original inputs
@@ -96,3 +96,16 @@ ZIP order, timestamps and compression are fixed. Tests check 1.11 texture paths,
 excluded content, animation bounds, required UI resources, model UV bounds,
 source/output hashes, safe installation and palette reset. Native validation
 evidence is recorded under `docs/validation/1.14.0/`.
+
+## Panorama and loading artwork in v4
+
+`Data/media.arc:skinHDOrbis.fui` contains distinct Plastic day/night panoramas.
+The 1230×216 JPEG bytes are copied unchanged to the existing panorama resource
+paths, using the original shared 4100-frame timeline. The day SHA-256 is
+`ae8f6ed34839c8cf62b7756f7734ee7df06d9c097855461715244437190c8985`;
+night is `27a99fcef21c663d29ace69a87ccdceed779d7acd4c06416c131ae24e500cdea`.
+There is no separate Plastic FullscreenProgress scene in this archive: the
+Default mcps4155 scene uses Plastic’s native progress-bar and pointer-panel
+skins. See [scene rendering](PS4-155-MENUS.md). No loading illustration or
+panorama is invented. Original v3 bundles migrate to v4, with custom files
+preserved by the existing SHA-256 checks.

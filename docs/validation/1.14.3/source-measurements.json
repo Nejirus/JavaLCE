@@ -1,0 +1,68 @@
+{
+  "source_repository": "Nejirus/mcps4155",
+  "source_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "sources": {
+    "FullscreenProgress1080.fui": "0d128a74f7b1b9ff2bc3cc4bbfc34a6e2b4c2dc5ad7076b8be60a6f4994e1160",
+    "skinHD.fui": "e55288cbbcb51f360453acf7b5e49559ddc86c1a93c860fd92078693c52114a2",
+    "SuperFlatMenu1080.fui": "a3c97fb7265c15dfc6a1bd572cbc40372b30e99961c0a88bafe7644ab648b785",
+    "skinHDGraphics.fui": "25cd9693a69edeb5ec63f08bb0f6d44ca91f8ade4714919920f79bfae04b049b"
+  },
+  "superflat_layer_row": {
+    "control": "fourj.Buttons.FJ_ListButtonLayerIcon_Normal",
+    "count_field": [
+      15,
+      26,
+      70,
+      37
+    ],
+    "count_alignment": "center",
+    "text_routine": "0x614b60; centering branch 0x614e90",
+    "icon_rect": [
+      85,
+      13,
+      64,
+      64
+    ],
+    "name_origin": [
+      149,
+      26
+    ]
+  },
+  "loading": {
+    "scene": "FullscreenProgress1080",
+    "progress_background": [
+      480,
+      585,
+      960,
+      30
+    ],
+    "progress_fill": [
+      483,
+      588,
+      954,
+      24
+    ],
+    "tip_panel": [
+      360,
+      765,
+      1200,
+      165
+    ],
+    "timer_fps": 30,
+    "timer_frames": 80,
+    "logo": "Existing Java title/pause logo renderer",
+    "startup_intro_changed": false
+  },
+  "plastic": {
+    "archive": "Orbis/DLC/Plastic Texture Pack/Data/media.arc",
+    "day_jpeg": "ae8f6ed34839c8cf62b7756f7734ee7df06d9c097855461715244437190c8985",
+    "night_jpeg": "27a99fcef21c663d29ace69a87ccdceed779d7acd4c06416c131ae24e500cdea",
+    "separate_loading_scene_in_pack": false,
+    "loading_skin": "Shared mcps4155 scene plus native Plastic progress/pointer-panel symbols"
+  },
+  "java_adaptations": [
+    "World-loading lifecycle and shuffled tips use existing Java hooks.",
+    "Java item rendering and Minecraft font replace the console text/item renderers.",
+    "Explicitly requested Down-left / Up-right arrow order reverses native slots."
+  ]
+}

@@ -27,4 +27,12 @@ final class Ps4PlayNavigation {
   boolean page(int direction) { return move(direction*rows); }
   void switchTab(int delta) { tab=Math.floorMod(tab+delta,3);reveal(); }
   int id() { return 100+selected[tab]; }
+  boolean canScrollUp() { return first[tab] > 0; }
+  boolean canScrollDown() { return first[tab] + rows < count[tab]; }
+
+  /** FJ_List's bottom-aligned 48x33 arrow pair, in the requested Down/Up order. */
+  static float[] arrowBounds(float[] list, float scale, boolean up) {
+    return new float[] {list[0]+list[2]-(up?48:96)*scale,
+        list[1]+list[3]-33*scale,48*scale,33*scale};
+  }
 }

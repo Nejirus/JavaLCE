@@ -1,0 +1,161 @@
+{
+  "source": "Nejirus/mcps4155@95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "layout_routine": "0x61cb60",
+  "visibility_routine": "0x61df30",
+  "method": "Original machine code, synthetic widget getters/setters, source-coordinate round helper; no game startup",
+  "adaptation": "Native control puts Up on the left. User explicitly requested Down on the left / Up on the right; slot order is reversed while retaining native bottom alignment and visibility tests. Java sprite bounds are kept fully inside the list.",
+  "cases": [
+    {
+      "count": 0,
+      "first": 0,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": false
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": false
+      }
+    },
+    {
+      "count": 1,
+      "first": 0,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": false
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": false
+      }
+    },
+    {
+      "count": 6,
+      "first": 0,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": false
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": false
+      }
+    },
+    {
+      "count": 7,
+      "first": 0,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": false
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": true
+      }
+    },
+    {
+      "count": 7,
+      "first": 1,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": true
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": false
+      }
+    },
+    {
+      "count": 15,
+      "first": 0,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": false
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": true
+      }
+    },
+    {
+      "count": 15,
+      "first": 4,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": true
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": true
+      }
+    },
+    {
+      "count": 15,
+      "first": 9,
+      "rows": 6,
+      "up": {
+        "center": [
+          1295.0,
+          851.0
+        ],
+        "visible": true
+      },
+      "down": {
+        "center": [
+          1343.0,
+          851.0
+        ],
+        "visible": false
+      }
+    }
+  ]
+}

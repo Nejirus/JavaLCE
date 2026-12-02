@@ -9,6 +9,34 @@ import net.minecraft.client.resources.*;
 import org.junit.Test;
 
 public class Ps4MenuArtTest {
+  @Test public void loadingUsesTheRecoveredFullscreenProgressAndTimer() throws Exception {
+    Ps4MenuArt.Data original;
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/ps4_menus155.json")) {
+      original=new com.google.gson.Gson().fromJson(new InputStreamReader(in,StandardCharsets.UTF_8),Ps4MenuArt.Data.class);
+    }
+    Ps4MenuArt.Scene scene=original.scenes.get("FullscreenProgress1080");
+    assertArrayEquals(new float[]{0,0,1920,1080},scene.bounds,0);
+    assertArrayEquals(new float[]{1,0,0,1,480,585},scene.controls.get("ProgressBarBackground").matrix,0);
+    assertArrayEquals(new float[]{1,0,0,1,483,588},scene.controls.get("ProgressBarFiller").matrix,0);
+    assertEquals(30,original.loading_timer.fps);assertEquals(80,original.loading_timer.frames.length);
+    assertArrayEquals(new float[]{0,81,42,42,169f/256},original.loading_timer.frames[0][0],0);
+    assertArrayEquals(new float[]{0,0,42,42,1},original.loading_timer.frames[0][1],0);
+  }
+
+  @Test public void anOlderPackManifestCanFallBackToNewDefaultScenes() throws Exception {
+    byte[] old="{\"widgets\":{},\"scenes\":{}}".getBytes(StandardCharsets.UTF_8),base;
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/ps4_menus155.json")) {
+      base=com.google.common.io.ByteStreams.toByteArray(in);
+    }
+    Ps4MenuArt listener=new Ps4MenuArt();
+    try {
+      listener.onResourceManagerReload(resources(old));
+      assertNotNull(skin().scenes.get("FullscreenProgress1080"));
+      assertNotNull(skin().widgets.get("skinHDGraphics:ProgressbarBG"));
+      assertEquals(80,skin().loading_timer.frames.length);
+    } finally {listener.onResourceManagerReload(resources(base));}
+  }
+
   @Test public void compressedTabGridsNeverReverseTheirCenterSlices() {
     for(float extent:new float[]{.1f,10,30,76,94,102,159,310}) {
       float[] cuts=Ps4MenuArt.gridCuts(extent,53,53);
@@ -55,7 +83,7 @@ public class Ps4MenuArtTest {
       base=com.google.common.io.ByteStreams.toByteArray(in);
     }
     byte[] plastic;
-    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v3.zip");
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v4.zip");
         java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(in)) {
       plastic=null;
       for(java.util.zip.ZipEntry entry;(entry=zip.getNextEntry())!=null;)

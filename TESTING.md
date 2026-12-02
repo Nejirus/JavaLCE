@@ -1,4 +1,35 @@
-# Legacy Console 1.14.2 validation
+# Legacy Console 1.14.3 validation
+
+Java 8 / Forge 13.20.1.2588 pass **343 mod tests and 28 compatibility add-on
+tests**. New checks cover list-arrow visibility and containment, the recovered
+fullscreen loading scene and 80-frame timer, fallback for older customized pack
+manifests, and the exact original Plastic panorama JPEG hashes. Plastic v4
+passes its validator for **1,620 traced textures and 1,640 ZIP entries**.
+
+Eight direct executions of mcps4155’s FJ_List layout/visibility code agree with
+the port’s overflow conditions. The requested Down/Up ordering reverses the
+native Up/Down slots; the bottom inset and viewport tests come from the binary.
+The recovered `FJ_Button::SetText2` branch centers the superflat count inside
+its authored 70-pixel field; icon and label coordinates come from the FUI.
+
+The final production JARs pass **262 native render cases**: six settings/wrapper
+pages, three superflat tabs, eight Play-list states, six loading-view states
+and both panoramas, using Default/Plastic at 720p, 1440p, 4K, 4:3 and 16:10
+with all three UI stops. Two additional pack switches recheck the six settings
+pages. The original selected Plastic v3 migrates to v4 and is deleted.
+Forge accepts the matching compatibility add-on in the native client; its
+transformer/dependency acceptance passes the add-on suite. The two JARs are
+byte-identical to the native-tested files. A dedicated-server connection is
+not rerun for these presentation-only changes.
+
+The final render report and selected captures are stored under
+`docs/validation/1.14.3/`. The shared OptiFine wrapper is rendered using native
+Video Settings and private shader-list/options delegates with G5-compatible
+fields. This tests the production wrapper’s panel rendering and pack changes;
+OptiFine G5 itself is not available in this environment. Rendering uses Mesa
+software OpenGL and does not establish hardware/controller behavior.
+
+## Previous 1.14.2 validation
 
 Java 8 / Forge 13.20.1.2588 pass **338 mod tests and 28 compatibility add-on
 tests**. The new checks cover the actual left/middle/right large-tab timeline

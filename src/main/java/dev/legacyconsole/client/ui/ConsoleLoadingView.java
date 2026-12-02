@@ -4,7 +4,7 @@ import dev.legacyconsole.client.loading.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 
-/** 1.17.1 FullscreenProgress720 layout, rendered over this build's PS4 panorama. */
+/** mcps4155 FullscreenProgress1080 and its reloadable native skin over the PS4 panorama. */
 public final class ConsoleLoadingView {
   private ConsoleLoadingView() {}
 
@@ -12,53 +12,51 @@ public final class ConsoleLoadingView {
       int width, int height, ConsoleLoading.State state, String tip, long elapsedMillis) {
     ConsoleTheme.background(width, height);
     ConsoleMenuLayout.logo(width, height);
-    float scale = LceViewport.scale(width, height);
+    // FullscreenProgress1080 is a fullscreen scene, independent of menu/HUD size.
+    Ps4MenuArt art = new Ps4MenuArt("FullscreenProgress", width, height, 1);
     if (state.kind() == ConsoleLoading.Kind.CONNECTING) {
-      for (LceConnectionTimer.Square square :
-          LceConnectionTimer.squares(width, height, elapsedMillis)) {
-        LceLoadingLayout.Bounds b = square.bounds();
+      float[] timer = art.control("Timer", 1, 1);
+      Ps4MenuArt.Timer animation = Ps4MenuArt.loadingTimer();
+      int frame = (int) ((Math.max(0, elapsedMillis) * animation.fps / 1000) % animation.frames.length);
+      for (float[] square : animation.frames[frame]) {
+        float x = timer[0] + square[0] * art.scale, y = timer[1] + square[1] * art.scale;
         GlStateManager.pushMatrix();
-        GlStateManager.translate(b.x(), b.y(), 0);
-        GlStateManager.scale(b.width(), b.height(), 1);
-        net.minecraft.client.gui.Gui.drawRect(
-            0, 0, 1, 1, (Math.round(square.opacity() * 255 / 256f) << 24) | 0xffffff);
+        GlStateManager.translate(x, y, 0);
+        GlStateManager.scale(square[2] * art.scale, square[3] * art.scale, 1);
+        net.minecraft.client.gui.Gui.drawRect(0, 0, 1, 1,
+            (Math.round(square[4] * 255) << 24) | 0xffffff);
         GlStateManager.popMatrix();
       }
       cancelFooter(width, height);
       return;
     }
-    centered(state.title(), width / 2f, LceViewport.y(width, height, 300));
-    centered(state.status(), width / 2f, LceViewport.y(width, height, 374));
-    LceLoadingLayout.Bounds bar = LceLoadingLayout.bar(width, height);
-    ConsoleTheme.spriteAt(
-        "startup/progress_background", bar.x(), bar.y(), bar.width(), bar.height());
-    LceLoadingLayout.Bounds fill = LceLoadingLayout.fill(width, height, state.progress());
-    if (fill.width() > 0)
-      ConsoleTheme.regionSprite(
-          "startup/progress_fill",
-          fill.x(),
-          fill.y(),
-          fill.width(),
-          fill.height(),
-          0,
-          0,
-          LceLoadingLayout.progress(state.progress()),
-          1);
+    float[] heading = art.control("Title", 454, 70);
+    title(state.title(), heading[0] + heading[2] / 2, heading[1], art.scale);
+    float[] status = art.control("FJ_TextContainer", 960, 37);
+    text(state.status(), status[0], status[1], status[2], art.scale * 3);
+    float[] bar = art.control("ProgressBarBackground", 960, 30);
+    Ps4MenuArt.widgetAt("skinHDGraphics:ProgressbarBG", bar[0], bar[1], bar[2], bar[3]);
+    float[] fill = art.control("ProgressBarFiller", 954, 24);
+    float progress = LceLoadingLayout.progress(state.progress());
+    if (progress > 0)
+      ConsoleTheme.regionSprite("ps4/menus/skinhdgraphics/progressbarfiller",
+          fill[0], fill[1], fill[2] * progress, fill[3], 0, 0, progress, 1);
     if (state.tips() && !tip.isEmpty()) {
-      LceLoadingLayout.Bounds panel = LceLoadingLayout.tips(width, height);
-      GlStateManager.pushMatrix();
-      GlStateManager.translate(panel.x(), panel.y(), 0);
-      GlStateManager.scale(scale, scale, 1);
-      ConsoleTheme.spriteAt("startup/tip_panel", 0, 0, 800, 110);
-      GlStateManager.popMatrix();
+      float[] panel = art.control("TipPanel", 300, 150);
+      art.widget("skinHDGraphics:FJ_PointerTextPanel", 360, 765, 1200, 165);
       net.minecraft.client.gui.FontRenderer font = Minecraft.getMinecraft().fontRendererObj;
-      int textWidth = Math.max(1, Math.round(panel.width() - 40 * scale));
-      float y = panel.y() + 20 * scale;
+      float fontScale = art.scale * 3;
+      GlStateManager.pushMatrix();
+      GlStateManager.translate(panel[0] + 16.9f * art.scale, panel[1] + 19.5f * art.scale, 0);
+      GlStateManager.scale(fontScale, fontScale, 1);
+      int textWidth = Math.max(1, Math.round((panel[2] - 33.8f * art.scale) / fontScale));
+      float y = 0;
       for (String line : font.listFormattedStringToWidth(tip, textWidth)) {
-        if (y + font.FONT_HEIGHT > panel.y() + panel.height() - 10 * scale) break;
-        font.drawStringWithShadow(line, (width - font.getStringWidth(line)) / 2f, y, 0xffffffff);
+        if ((y + font.FONT_HEIGHT) * fontScale > panel[3] - 39 * art.scale) break;
+        font.drawStringWithShadow(line, 0, y, 0xffffffff);
         y += font.FONT_HEIGHT + 1;
       }
+      GlStateManager.popMatrix();
     }
     if (state.kind() == ConsoleLoading.Kind.JOINING) cancelFooter(width, height);
   }
@@ -83,9 +81,24 @@ public final class ConsoleLoadingView {
     return new LceLoadingLayout.Bounds(prompt.x, top, prompt.nextX - prompt.x, bottom - top);
   }
 
-  private static void centered(String text, float x, float middleY) {
+  private static void text(String value, float x, float y, float width, float scale) {
+    GlStateManager.pushMatrix();
+    GlStateManager.translate(x, y, 0);
+    GlStateManager.scale(scale, scale, 1);
+    ConsoleTheme.rawText(ConsoleTheme.fit(value, Math.max(1, Math.round(width / scale))), 0, 0, 0xffffffff);
+    GlStateManager.popMatrix();
+  }
+
+  private static void title(String value, float center, float y, float unit) {
     net.minecraft.client.gui.FontRenderer font = Minecraft.getMinecraft().fontRendererObj;
-    font.drawStringWithShadow(
-        text, x - font.getStringWidth(text) / 2f, middleY - font.FONT_HEIGHT / 2f, 0xffffffff);
+    float scale = unit * 6;
+    GlStateManager.pushMatrix();
+    GlStateManager.translate(center - font.getStringWidth(value) * scale / 2, y, 0);
+    GlStateManager.scale(scale, scale, 1);
+    // FJ_OutlineTitle's eight black copies are three HD pixels from the white copy.
+    for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
+      if (dx != 0 || dy != 0) font.drawString(value, dx * .5f, dy * .5f, 0xff000000, false);
+    font.drawString(value, 0, 0, 0xffffffff);
+    GlStateManager.popMatrix();
   }
 }
