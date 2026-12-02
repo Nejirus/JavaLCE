@@ -112,6 +112,7 @@ final class ConsolePacks {
       ResourcePackRepository repository=mc.getResourcePackRepository();
       repository.updateRepositoryEntriesAll();
       entries=new java.util.ArrayList<>(repository.getRepositoryEntriesAll());
+      entries.removeIf(dev.legacyconsole.client.ConsoleBuiltinPacks::superseded);
       java.util.List<ResourcePackRepository.Entry> current=repository.getRepositoryEntries();
       String active=current.isEmpty()?null:current.get(current.size()-1).getResourcePackName();
       for(int i=0;i<entries.size();i++)if(entries.get(i).getResourcePackName().equals(active))applied=i+1;

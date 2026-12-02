@@ -1205,6 +1205,453 @@
         0.0
       ]
     },
+    "skinHDGraphics:LargeTab_TabOnLeft": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "e2e6669386befe4725bb11abc2dbcd2f7f3bb31b2ffb06166660db7b709e3faf"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "timeline_frame": "TabOnLeft"
+    },
+    "skinHDGraphics:LargeTab_TabOnMiddle": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "dfaea3e673371b417924f163129e77b831fa0ab964bf28483100002fa916a67a"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "e2e6669386befe4725bb11abc2dbcd2f7f3bb31b2ffb06166660db7b709e3faf"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "timeline_frame": "TabOnMiddle"
+    },
+    "skinHDGraphics:LargeTab_TabOnRight": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "dfaea3e673371b417924f163129e77b831fa0ab964bf28483100002fa916a67a"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "timeline_frame": "TabOnRight"
+    },
     "skinHDGraphics:ListButton_Norm": {
       "texture": "skinhdgraphics/listbutton_norm",
       "size": [
@@ -1506,7 +1953,7 @@
             ]
           },
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
             "matrix": [
               1.955902099609375,
               0.0,
@@ -1541,7 +1988,7 @@
             ]
           },
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
             "matrix": [
               1.955902099609375,
               0.0,
@@ -1576,7 +2023,7 @@
             ]
           },
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
             "matrix": [
               1.9434051513671875,
               0.0,
@@ -1600,7 +2047,7 @@
         ],
         "TabLeft": [
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
             "matrix": [
               1.955902099609375,
               0.0,
@@ -1626,7 +2073,7 @@
         ],
         "TabMiddle": [
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
             "matrix": [
               1.955902099609375,
               0.0,
@@ -1652,7 +2099,7 @@
         ],
         "TabRight": [
           {
-            "widget": "skinHDGraphics:LargeTab",
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
             "matrix": [
               1.9434051513671875,
               0.0,

@@ -211,6 +211,31 @@ class Exporter:
                 background=[leaf for n in f.geometry[:f.frames[0]['count']]
                             if not n['name'] for leaf in self.expand(f, n)],
                 sha256=hashlib.sha256(f.b).hexdigest())
+        # The source LargeTab timeline has distinct left, middle and right joins.
+        # These are actual shape frames, not translations of the left-hand shape.
+        owner = self.fallback_movies[0]
+        _, index = owner.exports['LargeTab']
+        definition = owner.defs[index]
+        grid = [struct.unpack('<f',struct.pack('<I',v))[0] for v in definition[5:9]]
+        variants = {}
+        for frame in owner.frames[definition[1]:definition[1]+definition[2]]:
+            node = owner.geometry[frame['start']]
+            assert frame['count'] == 1 and node['header'][1] & 255 == 1
+            name = 'LargeTab_' + frame['label']
+            key = owner.path.stem + ':' + name
+            widget = self.shape(owner,node['header'][3],name,grid)
+            widget['matrix'] = node['matrix']
+            widget['timeline_frame'] = frame['label']
+            self.data['widgets'][key] = widget
+            variants[frame['label']] = key
+        play = self.data['scenes']['LoadCreateJoinMenu1080']
+        for groups,label in [(['LoadGame','TabLeft'],'TabOnLeft'),
+                             (['NewGame','TabMiddle'],'TabOnMiddle'),
+                             (['JoinGame','TabRight'],'TabOnRight')]:
+            for group in groups:
+                for node in play['groups'][group]:
+                    if node['widget'].endswith(':LargeTab'):
+                        node['widget'] = variants[label]
         for name in ['FJ_Panel9Grid', 'FJ_panel9Grid_16', 'FJ_PanelRecess',
                      'FJ_PointerTextPanel', 'FJ_SquareRecessedPanel', 'LargeTab', 'LargeTabOff',
                      'ListButton_Norm', 'ListButton_Over', 'ListButton_Outline',

@@ -17,6 +17,20 @@ public class Ps4MenuArtTest {
     }
   }
 
+  @Test public void playTabsUseTheNativeLeftMiddleAndRightTimelineFrames() throws Exception {
+    byte[] base;
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/ps4_menus155.json")) {
+      base=com.google.common.io.ByteStreams.toByteArray(in);
+    }
+    new Ps4MenuArt().onResourceManagerReload(resources(base));
+    String[] groups={"LoadGame","NewGame","JoinGame"},frames={"TabOnLeft","TabOnMiddle","TabOnRight"};
+    for(int i=0;i<3;i++) {
+      java.util.List<Ps4MenuArt.Node> nodes=skin().scenes.get("LoadCreateJoinMenu1080").groups.get(groups[i]);
+      final String suffix=":LargeTab_"+frames[i];
+      assertTrue(groups[i],nodes.stream().anyMatch(n->n.widget.endsWith(suffix)));
+    }
+  }
+
   private IResourceManager resources(final byte[] bytes) {
     return (IResourceManager) Proxy.newProxyInstance(getClass().getClassLoader(),
         new Class<?>[]{IResourceManager.class}, (proxy, method, args) -> {
@@ -41,7 +55,7 @@ public class Ps4MenuArtTest {
       base=com.google.common.io.ByteStreams.toByteArray(in);
     }
     byte[] plastic;
-    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v2.zip");
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v3.zip");
         java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(in)) {
       plastic=null;
       for(java.util.zip.ZipEntry entry;(entry=zip.getNextEntry())!=null;)

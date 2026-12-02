@@ -24,7 +24,7 @@ final class ConsolePackSelector extends GuiButton {
     hovered=ConsoleTheme.buttonHover(this,mx,my);
     selection.focus(focus);
     LceWidgets.label("Texture Packs",r[0],r[1]-37f/3,focus?0xffffff00:ConsoleTheme.DARK);
-    LceWidgets.panel("recess",r[0],r[1],r[2],r[3]);
+    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_PanelRecess",r[0],r[1],r[2],r[3]);
     int count=selection.visibleSlots(r[2]);
     float inset=(r[2]-count*30)/2;
     for(int i=0;i<count && selection.first+i<selection.size();i++) {

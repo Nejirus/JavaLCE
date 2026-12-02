@@ -1,13 +1,13 @@
 # Plastic pack for Minecraft 1.11.2
 
-Release 1.14.1 installs **Plastic** as a native Java resource pack and lists it in
+Release 1.14.2 installs **Plastic** as a native Java resource pack and lists it in
 the horizontal texture-pack selector and Help & Options → Texture Packs. Select
 it and confirm to apply; selecting Default restores the previous default art.
 Selection uses Minecraft's `options.txt` and survives a complete restart.
 
 The versioned bundled ZIP is copied to
-`resourcepacks/LegacyConsole-Plastic-1.11.2-v2.zip` on first launch. Existing files
-are preserved. A selected, unmodified v1 bundle migrates to v2. Installation does not select the pack automatically. A standalone
+`resourcepacks/LegacyConsole-Plastic-1.11.2-v3.zip` on first launch. Existing files
+are preserved. A selected, unmodified v1 or v2 bundle migrates to v3. Installation does not select the pack automatically. A standalone
 copy is also supplied with the release; installing that copy is optional.
 
 ## Original inputs

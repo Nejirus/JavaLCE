@@ -23,7 +23,8 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
     super(load, "World Options");
     this.load = load;
     this.create = null;
-    section = 1;
+    section = 0;
+    focusIds[0] = 11;
   }
 
   @Override
@@ -181,8 +182,8 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
     Ps4MenuArt.backdrop(width, height);
     if (load != null) {
       art.group("TextPanelBackground");
-      art.group("GameOptions");
-      art.label("World Options",342,203,660,"FJ_Label_Black",ConsoleTheme.DARK);
+      art.group("WorldOptions");
+      tabLabel("World Options",left,true);
       for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
       ConsoleTheme.footer(width,height,"cross","Select","circle","Back");return;
     }

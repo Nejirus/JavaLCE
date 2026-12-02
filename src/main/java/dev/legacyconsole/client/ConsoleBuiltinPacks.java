@@ -8,9 +8,12 @@ import net.minecraft.client.resources.ResourcePackRepository;
 
 /** Installs the versioned bundled console pack into the native resource-pack repository. */
 public final class ConsoleBuiltinPacks {
-  public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v2.zip";
-  private static final String PREVIOUS_FILE = "LegacyConsole-Plastic-1.11.2-v1.zip";
-  private static final String PREVIOUS_SHA256 = "e24dc33df94c81f90a91c94e9284d9ab86680d91d08e3511c302d146c6e7e965";
+  public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v3.zip";
+  private static final java.util.Map<String,String> PREVIOUS = new java.util.LinkedHashMap<>();
+  static {
+    PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v1.zip","e24dc33df94c81f90a91c94e9284d9ab86680d91d08e3511c302d146c6e7e965");
+    PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v2.zip","de39198b7df02539f4ccc4d18bb52111fcb58724ca01733eeae8b861c7361f55");
+  }
   private static boolean installed;
 
   private ConsoleBuiltinPacks() {}
@@ -24,25 +27,29 @@ public final class ConsoleBuiltinPacks {
       if (!Files.exists(target)) {
         try (InputStream in =
             ConsoleBuiltinPacks.class.getResourceAsStream(
-                "/assets/legacyconsole/packs/plastic-1.11.2-v2.zip")) {
+                "/assets/legacyconsole/packs/plastic-1.11.2-v3.zip")) {
           if (in == null) throw new IOException("Missing bundled Plastic pack");
           unpack(directory, in);
         }
         mc.getResourcePackRepository().updateRepositoryEntriesAll();
       }
       installed = true;
-      if (originalPreviousPack(directory) && mc.gameSettings.resourcePacks.contains(PREVIOUS_FILE)) {
+      java.util.Set<String> oldBundles=new java.util.HashSet<>();
+      for(String name:PREVIOUS.keySet())if(originalPreviousPack(directory,name))oldBundles.add(name);
+      if (mc.gameSettings.resourcePacks.stream().anyMatch(oldBundles::contains)) {
         ResourcePackRepository repository=mc.getResourcePackRepository();
         repository.updateRepositoryEntriesAll();
         java.util.List<ResourcePackRepository.Entry> selected=new java.util.ArrayList<>();
         for(String name:mc.gameSettings.resourcePacks) {
-          String replacement=PREVIOUS_FILE.equals(name)?PLASTIC_FILE:name;
+          String replacement=oldBundles.contains(name)?PLASTIC_FILE:name;
           for(ResourcePackRepository.Entry entry:repository.getRepositoryEntriesAll())
             if(entry.getResourcePackName().equals(replacement)){selected.add(entry);break;}
         }
         repository.setRepositories(selected);
-        java.util.Collections.replaceAll(mc.gameSettings.resourcePacks,PREVIOUS_FILE,PLASTIC_FILE);
-        java.util.Collections.replaceAll(mc.gameSettings.incompatibleResourcePacks,PREVIOUS_FILE,PLASTIC_FILE);
+        for(String name:oldBundles) {
+          java.util.Collections.replaceAll(mc.gameSettings.resourcePacks,name,PLASTIC_FILE);
+          java.util.Collections.replaceAll(mc.gameSettings.incompatibleResourcePacks,name,PLASTIC_FILE);
+        }
         mc.gameSettings.saveOptions();mc.refreshResources();
       }
     } catch (IOException error) {
@@ -51,14 +58,14 @@ public final class ConsoleBuiltinPacks {
     }
   }
 
-  private static boolean originalPreviousPack(Path directory) throws IOException {
-    Path old=directory.resolve(PREVIOUS_FILE);
+  private static boolean originalPreviousPack(Path directory,String name) throws IOException {
+    Path old=directory.resolve(name);
     if(!Files.isRegularFile(old))return false;
     try {
       byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(old));
       StringBuilder hash=new StringBuilder();
       for(byte value:digest)hash.append(String.format(java.util.Locale.ROOT,"%02x",value&255));
-      return PREVIOUS_SHA256.equals(hash.toString());
+      return PREVIOUS.get(name).equals(hash.toString());
     } catch(java.security.NoSuchAlgorithmException impossible) {throw new IllegalStateException(impossible);}
   }
 
@@ -74,6 +81,14 @@ public final class ConsoleBuiltinPacks {
     } finally {
       Files.deleteIfExists(temporary);
     }
+  }
+
+  public static boolean superseded(ResourcePackRepository.Entry entry) {
+    String name=entry.getResourcePackName();
+    if(!PREVIOUS.containsKey(name))return false;
+    Path directory=Minecraft.getMinecraft().mcDataDir.toPath().resolve("resourcepacks");
+    try {return Files.isRegularFile(directory.resolve(PLASTIC_FILE)) && originalPreviousPack(directory,name);}
+    catch(IOException error){return false;}
   }
 
   public static String name(ResourcePackRepository.Entry entry) {

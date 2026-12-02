@@ -1,4 +1,39 @@
-# Legacy Console 1.14.1 validation
+# Legacy Console 1.14.2 validation
+
+Java 8 / Forge 13.20.1.2588 pass **336 mod tests and 28 compatibility add-on
+tests**. The new checks cover the actual left/middle/right large-tab timeline
+frames and Forge's dependency acceptance of the new server release. Plastic v3
+passes source hashes, unchanged tab alpha masks, native palette checks and
+resource validation for **1,616 traced textures and 1,636 ZIP entries**.
+
+The production JAR passes **250 native menu cases**: 25 real screens with
+Default and Plastic across 720p, 1440p, 4K, 4:3 and 16:10, using all three UI
+size stops. The matrix now includes saved-world More World Options, Texture
+Packs and Help & Options. It checks bounds and GL errors, the left-hand loaded
+world tab, and that Create has exactly the new-world choice.
+
+A further **16 title-screen cases** use the real pack picker to run Default →
+Plastic → Default → Plastic, rendering Help, Texture Packs, Settings and Audio
+after each switch. The fixture observes the cached missing Plastic background
+before reapplying it and verifies that it recovers. The captures show the
+panorama, native blue pack/settings panels, and the corrected tab joins.
+Original, selected Plastic v2 migrates to v3; retired bundles are hidden.
+
+A dedicated Forge server with the final mod and add-on JARs accepts an
+unmodified 1.11.2 protocol client, which opens `minecraft:crafting_table` and
+receives no Legacy Console channel. The final files are byte-identical to the
+JARs used by the native client and server. Test fixtures and Minecraft classes
+are absent from the production artifacts.
+
+See [native cases](docs/validation/1.14.2/native-menus.json),
+[artifact checks](docs/validation/1.14.2/artifact-checks.json),
+[vanilla connection](docs/validation/1.14.2/vanilla-client.json), and
+[menu source details](docs/PS4-155-MENUS.md).
+
+The render pass uses Mesa software OpenGL without OptiFine or a physical
+controller; it does not establish hardware-specific or new G5 behavior.
+
+## Previous 1.14.1 validation
 
 Java 8 / Forge 13.20.1.2588 pass **335 mod tests and 27 compatibility add-on
 tests**. The added coverage checks native scene controls, tab/list navigation,

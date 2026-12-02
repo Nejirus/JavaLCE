@@ -1,6 +1,6 @@
 # PS4 1.55 frontend and Plastic menus
 
-Legacy Console 1.14.1 uses the original mcps4155 FUI display lists and skins for
+Legacy Console 1.14.2 uses the original mcps4155 FUI display lists and skins for
 Load/Create/Join, create/load settings, more world options, creative, and the
 superflat editor, layer selector, layer actions and presets. The settings scene
 uses the original menu backdrop rather than the older opaque Legacy4J panel.
@@ -27,12 +27,33 @@ for `MenuBackground720`: Default's solid fill has a 1.5 wrapper transform;
 Plastic's bitmap has a 1.0 wrapper. Both fill the whole viewport. Switching
 back to Default restores geometry, background and label colors together.
 
-Small Java adaptations are explicit: saved games and installed packs replace
-console storage/DLC services; saved Java servers and discovered LAN games share
+Small Java adaptations are explicit: saved games replace console storage services, and
+Create reserves its list for new/tutorial/bundled worlds; saved Java servers and discovered LAN games share
 the Join tab. The Load tab's unused platform storage strip is removed by using
 Create/Join's original recessed-panel height. Tab labels and single-line row
 names are centered, with equal top/side row insets. Play Game is a title-screen
 route; attempting to open the browser inside a running world returns to Pause.
+
+## Tab frames, panels and repeated pack changes
+
+The `LargeTab` definition in `skinHDGraphics.fui` has three named frames:
+`TabOnLeft`, `TabOnMiddle` and `TabOnRight`, referencing shapes 5, 6 and 7.
+The exported Play groups now select those actual frames rather than using
+shape 5 in all three tabs. Saved-world options use the left WorldOptions group
+and the same centered caption geometry as the create-world options.
+
+Settings lists and the Texture Packs list use `skinHDGraphics:FJ_Panel9Grid`;
+the horizontal texture-pack list uses `FJ_PanelRecess`. Their bounds follow the
+existing Java list viewport, with all artwork coming from the original skin.
+
+Minecraft 1.11.2 caches `TextureUtil.MISSING_TEXTURE` for a pack-only texture
+when Default is selected. Reloading that singleton does not load the texture
+again. After the active FUI manifest reloads, cached missing entries for its
+images and the panorama are replaced by fresh `SimpleTexture` objects. The
+shared missing-texture GL ID is never deleted. The panorama images themselves
+remain unchanged. Native title-screen checks perform Default → Plastic →
+Default → Plastic through the actual pack menu, and render Help, Texture Packs
+and Settings after each switch.
 
 ## Superflat behavior
 
@@ -67,9 +88,10 @@ Normal Java packs without these files use their own icon and `pack.mcmeta`
 description, with no invented comparison image. Preview textures are released
 when their create/load screen closes.
 
-Plastic v2 installs alongside v1 without overwriting user files. If selected
-v1 matches the original bundled SHA-256, the selected entry migrates to v2,
-preserving other selected packs. A modified v1 is left alone.
+Plastic v3 installs alongside previous bundles without overwriting user files.
+A selected v1 or v2 that matches its original bundled SHA-256 migrates to v3.
+Unmodified superseded bundles are hidden in the selectors. Modified copies and
+other selected resource packs are preserved.
 
 ## Reproduction and limits
 

@@ -4172,7 +4172,7 @@
       ],
       "sha256": "3e4de6deec46fdd2ebf3f4ac91bdb6fc137cb578e64bd81ab85ee5a6a8f3ff93"
     },
-    "assets/minecraft/textures/blocks/pumpkin_stem_disconnected.png": {
+    "assets/minecraft/textures/blocks/melon_stem_disconnected.png": {
       "source": "Data/x16Data.pck:res/terrain.png",
       "native_name": "stem_straight",
       "native_pc": "0xadf61f",
@@ -4184,7 +4184,7 @@
       ],
       "sha256": "33405196fac003f7a322c2691f21554a358c258db1184a2b6c7e69faaffc1884"
     },
-    "assets/minecraft/textures/blocks/melon_stem_disconnected.png": {
+    "assets/minecraft/textures/blocks/pumpkin_stem_disconnected.png": {
       "source": "Data/x16Data.pck:res/terrain.png",
       "native_name": "stem_straight",
       "native_pc": "0xadf61f",
@@ -9965,6 +9965,38 @@
       "adapter": null,
       "sha256": "61aa14e9080571774515754896cf58e057e6af2ae9a30b16a2ce773b06d2c016"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_1.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 60,
+      "source_sha256": "ae041bbb54de3a50fc674b74e9f5354e46d1b45924698f3d618abcad5b0bd27c",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "d4d3ffaac3dcc17bc2ceb25b27fd12114d4f55c76128ed5b05196b3a253b764e"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_1.png": {
       "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
       "bitmap": 60,
@@ -10103,6 +10135,70 @@
       },
       "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_1.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 78,
+      "source_sha256": "ae041bbb54de3a50fc674b74e9f5354e46d1b45924698f3d618abcad5b0bd27c",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "d4d3ffaac3dcc17bc2ceb25b27fd12114d4f55c76128ed5b05196b3a253b764e"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_7.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 72,
+      "source_sha256": "fcbe8f60c2ac9517b7e76d383553aed3eedff17e04bd9bb1d187cc77d5109da6",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_pointertextpanel_5.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 159,
@@ -10116,6 +10212,102 @@
       "source_sha256": "774521cdb936e719b243f6a7fc473845cf4b131b54d6623d328f179ddada3434",
       "adapter": null,
       "sha256": "65f2495fa69994df7ca53a26e82bb77ff308a078bd00d988c4c0efaad94d8e84"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_0.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 79,
+      "source_sha256": "f2907aac39e0741720a662ab0ff8a53d664e580672ee6fc26114201154f166ba",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "3e4e6391c84f859884b37c025a8ce4eabd6c13115bf5e7d091f7b285c3ddf1bc"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_1.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 69,
+      "source_sha256": "ae041bbb54de3a50fc674b74e9f5354e46d1b45924698f3d618abcad5b0bd27c",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "d4d3ffaac3dcc17bc2ceb25b27fd12114d4f55c76128ed5b05196b3a253b764e"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_5.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 74,
+      "source_sha256": "9b42b8a9a118738bfd00c4c1b7c02eb087e8547435b59a44f5820bfeac09bce3",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "157efa94fa05cf3cd046e72ba10a9dfc3e67c3c853d88d8937aaf40e53e852a2"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/iconholder_1x1border.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10156,12 +10348,108 @@
       },
       "sha256": "91132542148442be4aa4627cf8041e38cc440b9db8c2bcf9a4ad3f43a867c750"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_4.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 57,
+      "source_sha256": "fcbe8f60c2ac9517b7e76d383553aed3eedff17e04bd9bb1d187cc77d5109da6",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_5.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 65,
+      "source_sha256": "9b42b8a9a118738bfd00c4c1b7c02eb087e8547435b59a44f5820bfeac09bce3",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "157efa94fa05cf3cd046e72ba10a9dfc3e67c3c853d88d8937aaf40e53e852a2"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_pointertextpanel_8.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 156,
       "source_sha256": "0a7f54859c30833821c4087865a5f5310988a42cc456c9dc92a9e0dcc502b6a7",
       "adapter": null,
       "sha256": "7791cda44a8691e453559bf0682e498c4fb310023ba601bebe6fbadefb4b9131"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_2.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 68,
+      "source_sha256": "9e2d8de2af7248234ab4bca995d6a944e9630bfacddc828f8fdffbe63ab0249d",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "91132542148442be4aa4627cf8041e38cc440b9db8c2bcf9a4ad3f43a867c750"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/listbutton_over.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10176,6 +10464,38 @@
       "source_sha256": "4cb56fa9310681d76171769f6c60c7d32d798083b5cffd4e77f82faaa2ef0287",
       "adapter": null,
       "sha256": "ddc046a925f323b517d833b560b810c64bfdb79b216210b970a51f5e66eb3e8e"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_3.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 76,
+      "source_sha256": "3d34664a1067f8c93cd1d2b52e2d260d2d9725cd72ef74af0d315fb365ae8392",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "c031079b90c4c1ead441468c7bf4bf03bee3f2a3e00562e8019c92b07789b8da"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_pointertextpanel_7.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10251,12 +10571,76 @@
       },
       "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_4.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 75,
+      "source_sha256": "fcbe8f60c2ac9517b7e76d383553aed3eedff17e04bd9bb1d187cc77d5109da6",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/listbutton_outline.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 112,
       "source_sha256": "0b9ffd7881686564bea6d84c21c8c4e09ad05b12b0359dd27d10af149afb64de",
       "adapter": null,
       "sha256": "a08d39267cc3d1544d9f712b84f699163b4a0a10eb89ba91d29e903af28697be"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_4.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 66,
+      "source_sha256": "fcbe8f60c2ac9517b7e76d383553aed3eedff17e04bd9bb1d187cc77d5109da6",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_squarerecessedpanel_2.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10286,6 +10670,70 @@
       "adapter": null,
       "sha256": "e6d310996b2aea7b17b3b820cf8558dde39a1e687b00efa331fc6652f90bce58"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_6.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 55,
+      "source_sha256": "3d34664a1067f8c93cd1d2b52e2d260d2d9725cd72ef74af0d315fb365ae8392",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "c031079b90c4c1ead441468c7bf4bf03bee3f2a3e00562e8019c92b07789b8da"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_2.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 77,
+      "source_sha256": "9e2d8de2af7248234ab4bca995d6a944e9630bfacddc828f8fdffbe63ab0249d",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "91132542148442be4aa4627cf8041e38cc440b9db8c2bcf9a4ad3f43a867c750"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panel9grid_16_8.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 174,
@@ -10299,6 +10747,38 @@
       "source_sha256": "3fb97a8536738d3c425250eb2f1ab109248ce97c5dce2d3963ddf2f7a011ce19",
       "adapter": null,
       "sha256": "692d166cafebe68db564e4b4eaf84e80652a9445437626f0bf165a3bd92e8017"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_5.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 56,
+      "source_sha256": "9b42b8a9a118738bfd00c4c1b7c02eb087e8547435b59a44f5820bfeac09bce3",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "157efa94fa05cf3cd046e72ba10a9dfc3e67c3c853d88d8937aaf40e53e852a2"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panel9grid_3.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10328,6 +10808,70 @@
       "adapter": null,
       "sha256": "184c104126de628c2713412d53bfd726f0b4bd680d4497b569ac7bff23fca829"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_8.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 71,
+      "source_sha256": "9b42b8a9a118738bfd00c4c1b7c02eb087e8547435b59a44f5820bfeac09bce3",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "157efa94fa05cf3cd046e72ba10a9dfc3e67c3c853d88d8937aaf40e53e852a2"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_3.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 67,
+      "source_sha256": "3d34664a1067f8c93cd1d2b52e2d260d2d9725cd72ef74af0d315fb365ae8392",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "c031079b90c4c1ead441468c7bf4bf03bee3f2a3e00562e8019c92b07789b8da"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panel9grid_16_0.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 182,
@@ -10338,6 +10882,70 @@
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_0.png": {
       "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
       "bitmap": 61,
+      "source_sha256": "f2907aac39e0741720a662ab0ff8a53d664e580672ee6fc26114201154f166ba",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "3e4e6391c84f859884b37c025a8ce4eabd6c13115bf5e7d091f7b285c3ddf1bc"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_0.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 61,
+      "source_sha256": "f2907aac39e0741720a662ab0ff8a53d664e580672ee6fc26114201154f166ba",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "3e4e6391c84f859884b37c025a8ce4eabd6c13115bf5e7d091f7b285c3ddf1bc"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_0.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 70,
       "source_sha256": "f2907aac39e0741720a662ab0ff8a53d664e580672ee6fc26114201154f166ba",
       "adapter": {
         "kind": "Native frontend silhouette and alpha; original skin material palette",
@@ -10466,12 +11074,76 @@
       "adapter": null,
       "sha256": "663fc748f90dbaced7d247974c750daaa75740d4d77eb175dde5a252bd34f0b8"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_7.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 54,
+      "source_sha256": "fcbe8f60c2ac9517b7e76d383553aed3eedff17e04bd9bb1d187cc77d5109da6",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/listbutton_norm.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 113,
       "source_sha256": "7eaf97a2aeda321691e68e15b6cc3ee77de4ffc16ff4777dd5c814f2c5d2bae4",
       "adapter": null,
       "sha256": "29bd39bca7ebdeb456a8e11d90bbf820df9fbed4094e31535b74bc15666ba14f"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_3.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 58,
+      "source_sha256": "3d34664a1067f8c93cd1d2b52e2d260d2d9725cd72ef74af0d315fb365ae8392",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "c031079b90c4c1ead441468c7bf4bf03bee3f2a3e00562e8019c92b07789b8da"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_squarerecessedpanel_7.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10480,12 +11152,76 @@
       "adapter": null,
       "sha256": "aef6f5432e1a82f3832dddbc4414109f464d1e879e4be4593e767687b3b41edc"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_2.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 59,
+      "source_sha256": "9e2d8de2af7248234ab4bca995d6a944e9630bfacddc828f8fdffbe63ab0249d",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "91132542148442be4aa4627cf8041e38cc440b9db8c2bcf9a4ad3f43a867c750"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 97,
       "source_sha256": "f3965c3736b4fa15541dd20ce61b08b7891739eafd21a7036257de19ea398c12",
       "adapter": null,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_7.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 63,
+      "source_sha256": "fcbe8f60c2ac9517b7e76d383553aed3eedff17e04bd9bb1d187cc77d5109da6",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "b06c3340caad887ea1d9b4380186d4bb17393a091dcc67742be614486317eb24"
     },
     "assets/legacyconsole/textures/ps4/workstations/v155/potion_effect_icon_blindness_small.png": {
       "source": "Data/media.arc:skinHDGraphicsInGame.fui",
@@ -13065,6 +13801,134 @@
       },
       "sha256": "c95bf631214a9414a1ad6edf56ae73005887b731c848447a5c84a847ea886168"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonleft_8.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 53,
+      "source_sha256": "2f05db903e4364688d9f1d859c45f742b2f8b835d4040eacb176192e16e2cfc7",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "ded9a63fd7af5a9326c2fd815a7ec2671f5d779800dfb9329c1a353cde32f2a5"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_6.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 64,
+      "source_sha256": "9cfb6a6860dd472591b4a435ec829471046951a687e1a6ddbf7f15a91f208fba",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "e7ca2edcec43d19493396e328eec293566ce7fa9461bf9c879caf22c567eb657"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonmiddle_8.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 62,
+      "source_sha256": "2f05db903e4364688d9f1d859c45f742b2f8b835d4040eacb176192e16e2cfc7",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "ded9a63fd7af5a9326c2fd815a7ec2671f5d779800dfb9329c1a353cde32f2a5"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/largetab_tabonright_6.png": {
+      "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
+      "bitmap": 73,
+      "source_sha256": "9cfb6a6860dd472591b4a435ec829471046951a687e1a6ddbf7f15a91f208fba",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            13,
+            32,
+            46
+          ],
+          "255,255,255": [
+            78,
+            192,
+            208
+          ],
+          "198,198,198": [
+            51,
+            126,
+            158
+          ],
+          "85,85,85": [
+            39,
+            97,
+            137
+          ]
+        }
+      },
+      "sha256": "e7ca2edcec43d19493396e328eec293566ce7fa9461bf9c879caf22c567eb657"
+    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/moreoptionstaboff.png": {
       "source": "Common/Media/MediaOrbis.arc:skinHDGraphics.fui",
       "bitmap": 82,
@@ -13106,7 +13970,7 @@
     },
     "assets/legacyconsole/ps4_menus155.json": {
       "source": "Original FUI display lists",
-      "sha256": "7aa72e58935374bf9361f9b52c4df2dd430fe1de44a5d0fb7f1a6414ed77f245"
+      "sha256": "63d2a5011f61ae316ab679375a47c1ca6a19a4c8662497d5c04ab9bb587df3ca"
     },
     "assets/minecraft/textures/items/bed.png": {
       "source": "Data/x16Data.pck:res/items.png",

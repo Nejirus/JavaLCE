@@ -18,7 +18,8 @@ public final class ConsolePackScreen extends ConsoleVerticalList {
   public void initGui() {
     dev.legacyconsole.client.ConsoleBuiltinPacks.install();
     mc.getResourcePackRepository().updateRepositoryEntriesAll();
-    packs = mc.getResourcePackRepository().getRepositoryEntriesAll();
+    packs = new ArrayList<>(mc.getResourcePackRepository().getRepositoryEntriesAll());
+    packs.removeIf(dev.legacyconsole.client.ConsoleBuiltinPacks::superseded);
     super.initGui();
   }
 

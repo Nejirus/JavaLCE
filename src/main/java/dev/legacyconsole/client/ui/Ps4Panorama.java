@@ -42,6 +42,12 @@ public final class Ps4Panorama {
     return frames[frame];
   }
 
+  static java.util.Set<ResourceLocation> resourceLocations() {
+    java.util.Set<ResourceLocation> locations=new java.util.HashSet<>();
+    for(Image image:DATA.images.values())locations.add(new ResourceLocation("legacyconsole","textures/ps4/panorama/"+image.texture));
+    return locations;
+  }
+
   public static void render(int width, int height) {
     Minecraft mc = Minecraft.getMinecraft();
     boolean night =

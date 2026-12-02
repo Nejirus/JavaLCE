@@ -75,6 +75,29 @@ public final class Ps4MenuArt implements IResourceManagerReloadListener {
     } catch (IOException error) {
       dev.legacyconsole.LegacyConsole.log.warn("Cannot reload PS4 menu display lists", error);
     }
+    recoverMissingTextures();
+  }
+
+  private static void recoverMissingTextures() {
+    Minecraft mc=Minecraft.getMinecraft();
+    if(mc==null || mc.getTextureManager()==null)return;
+    Set<ResourceLocation> images=new HashSet<>(Ps4Panorama.resourceLocations());
+    for(Widget widget:data.widgets.values()) {
+      if(widget.texture!=null)images.add(menuTexture(widget.texture));
+      if(widget.pieces!=null)for(Piece piece:widget.pieces)
+        if(piece.texture!=null)images.add(menuTexture(piece.texture));
+    }
+    for(ResourceLocation image:images) {
+      // A texture supplied only by Plastic can become MISSING_TEXTURE when
+      // Default is loaded. Reloading that singleton later is a no-op in 1.11.2.
+      // Replace this map entry without deleting the shared missing-texture ID.
+      if(mc.getTextureManager().getTexture(image)==net.minecraft.client.renderer.texture.TextureUtil.MISSING_TEXTURE)
+        mc.getTextureManager().loadTexture(image,new net.minecraft.client.renderer.texture.SimpleTexture(image));
+    }
+  }
+
+  private static ResourceLocation menuTexture(String name) {
+    return new ResourceLocation("legacyconsole","textures/ps4/menus/"+name+".png");
   }
 
   float px(float source) { return x + source * scale; }

@@ -105,7 +105,7 @@ abstract class ConsoleVerticalList extends ConsolePanelScreen implements Control
   protected void shell() {
     ConsoleMenuLayout.background(width, height);
     ConsoleMenuLayout.logo(width, height);
-    ConsoleTheme.lcePanel(panelX, panelY, panelW, panelH);
+    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_Panel9Grid",panelX,panelY,panelW,panelH);
     ConsoleTheme.centered(
         ConsoleTheme.fit(title, panelW), width / 2, panelY - 12, ConsoleTheme.TEXT);
   }

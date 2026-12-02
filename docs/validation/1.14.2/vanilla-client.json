@@ -1,0 +1,16 @@
+{
+  "login": true,
+  "positions": [
+    [
+      -937.5,
+      4,
+      764.5
+    ]
+  ],
+  "windows": [
+    "minecraft:crafting_table"
+  ],
+  "customChannels": [
+    "MC|Brand"
+  ]
+}

@@ -8,6 +8,20 @@ import org.objectweb.asm.*;
 import static org.junit.Assert.*;
 
 public class JoinTransformerTest implements Opcodes {
+    @Test public void acceptsFrontendRepairRelease() throws Exception {
+        String dependencies=dev.legacyconsole.joincompat.LegacyJoinCompat.class
+            .getAnnotation(net.minecraftforge.fml.common.Mod.class).dependencies();
+        String console=java.util.Arrays.stream(dependencies.split(";"))
+            .filter(d->d.startsWith("required-after:legacyconsole@")).findFirst().get();
+        net.minecraftforge.fml.common.versioning.VersionRange range=
+            net.minecraftforge.fml.common.versioning.VersionRange.createFromVersionSpec(console.substring(console.indexOf('@')+1));
+        assertTrue(range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion("1.14.2")));
+        assertFalse(range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion("1.17.1")));
+        assertTrue(check("1.14.2", Collections.emptyMap(), Side.CLIENT));
+        assertTrue(check("1.14.2", Collections.singletonMap("legacyconsole", "1.14.2"), Side.CLIENT));
+        assertFalse(check("1.14.2", Collections.singletonMap("legacyconsole", "1.14.1"), Side.CLIENT));
+    }
+
     @Test public void acceptsPlasticMenuReleases() throws Exception {
         assertTrue(check("1.14.0", Collections.emptyMap(), Side.CLIENT));
         assertTrue(check("1.14.1", Collections.emptyMap(), Side.CLIENT));

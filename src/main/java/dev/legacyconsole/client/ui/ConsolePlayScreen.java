@@ -30,7 +30,6 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   private final List<ServerData> lanServers=new ArrayList<>();
   private final Map<String,ResourceLocation> icons=new HashMap<>();
   private final Ps4PlayNavigation navigation;
-  private ConsolePacks.Selection createPacks;
   private final ServerPinger pinger=new ServerPinger();
   private ServerList servers;
   private LanServerDetector.LanServerList lanList;
@@ -48,9 +47,8 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
 
   @Override public void initGui() {
     art=new Ps4MenuArt("LoadCreateJoinMenu",width,height);
-    createPacks=new ConsolePacks.Selection();
     loadData();startLan();syncLanServers();
-    navigation.update(worlds.size(),createPacks.size(),servers.countServers()+lanServers.size());
+    navigation.update(worlds.size(),1,servers.countServers()+lanServers.size());
     if(pendingJoinSelection>=0) {
       navigation.tab=2;navigation.select(pendingJoinSelection);pendingJoinSelection=-1;
     }
@@ -93,9 +91,9 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   private String rowTitle(int tab,int index) {
     if(tab==0)return worlds.get(index).getDisplayName();
     if(tab==2)return server(index).serverName;
-    int preview=createPacks.preview;createPacks.preview=index;
-    String name=createPacks.name();createPacks.preview=preview;
-    return index==0?"Create New World":name;
+    // This list is for new, tutorial and bundled worlds. Installed packs belong
+    // to the world setup screen; no tutorial/bundled saves are shipped yet.
+    return "Create New World";
   }
 
   private void rebuild() {
@@ -105,7 +103,7 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     list[1]=art.py(247);
     list[3]=620*art.scale;
     navigation.rows=Math.max(1,(int)(list[3]/(90*art.scale)));
-    navigation.update(worlds.size(),createPacks.size(),servers.countServers()+lanServers.size());
+    navigation.update(worlds.size(),1,servers.countServers()+lanServers.size());
     buttonList.clear();
     int first=navigation.first[navigation.tab];
     for(int i=first;i<Math.min(navigation.count[navigation.tab],first+navigation.rows);i++) {
@@ -129,7 +127,7 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     navigation.tab=tab;navigation.select(index);
     if(tab==0)mc.displayGuiScreen(new ConsoleLoadWorld(this,worlds.get(index)));
     else if(tab==2)mc.displayGuiScreen(new ConsoleJoinGame(this,server(index)));
-    else mc.displayGuiScreen(new ConsoleCreateWorld(this,index));
+    else mc.displayGuiScreen(new ConsoleCreateWorld(this));
   }
 
   private void options() {
@@ -272,7 +270,11 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
       float[] r=LceWidgets.bounds(this);art.listButton(r,focus);
       ResourceLocation texture=column==1?null:icon(column,index);
       if(column==1) {
-        createPacks.icon(index,r[0]+15*art.scale,r[1]+13*art.scale,64*art.scale,64*art.scale);
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(r[0]+15*art.scale,r[1]+13*art.scale,0);
+        GlStateManager.scale(4*art.scale,4*art.scale,1);
+        ConsoleTheme.item(new net.minecraft.item.ItemStack(net.minecraft.init.Blocks.GRASS),0,0);
+        GlStateManager.popMatrix();
       } else if(texture!=null)mc.getTextureManager().bindTexture(texture);
       else mc.getTextureManager().bindTexture(new ResourceLocation("textures/misc/unknown_server.png"));
       if(column!=1) {
