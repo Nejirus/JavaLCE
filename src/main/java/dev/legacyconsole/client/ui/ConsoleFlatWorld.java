@@ -12,7 +12,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.FlatLayerInfo;
 import org.lwjgl.input.*;
 
-/** Port of Legacy4J LegacyFlatWorldScreen. The supplied LCE revision has no layer editor. */
+/** mcps4155 SuperFlatMenu1080 layer, biome and property lists over Java's flat generator. */
 public final class ConsoleFlatWorld extends ConsolePanelScreen implements ControllerScreen {
   private static final String[] TABS={"Layers","Biomes","Properties"};
   private static final String[] FEATURES={"decoration","lake","lava_lake","village","biome_1","mineshaft","stronghold","dungeon","oceanmonument"};
@@ -23,6 +23,8 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
   private final int[] selected=new int[3],first=new int[3];
   private int tab,rows;
   private boolean moving;
+  private Ps4MenuArt art;
+  private float[] list;
 
   public ConsoleFlatWorld(GuiCreateWorld create,String preset) {
     this(create,preset,value->create.chunkProviderSettingsJson=value);
@@ -34,31 +36,33 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
   public String preset() {return model.preset();}
   public void preset(String value) {model.preset(value);selected[0]=first[0]=0;}
   private int count() {return tab==0?model.size():tab==1?biomes.size():FEATURES.length;}
-  private int pitch() {return tab==2?15:30;}
+  private int pitch() {return Math.max(1,Math.round((tab==2?45:90)*art.scale));}
   @Override public void initGui() {
-    panelW=282;panelH=Math.min(248,height-76);
-    panelX=(width-panelW-(width>=500?194:0))/2;panelY=(height-panelH)/2;
+    art=new Ps4MenuArt("SuperFlatMenu",width,height);
+    panelW=Math.round(930*art.scale);panelH=Math.round(740*art.scale);
+    panelX=Math.round(art.rootX());panelY=Math.round(art.rootY()+76*art.scale);
     rebuild();
   }
   private void rebuild() {
     buttonList.clear();selected[tab]=Math.max(0,Math.min(selected[tab],count()-1));
-    rows=Math.max(1,(panelH-22)/pitch());
+    list=art.control(new String[]{"LayersList","BiomesList","PropertiesList"}[tab],50,50);
+    rows=Math.max(1,(int)(list[3]/pitch()));
     first[tab]=Math.max(0,Math.min(first[tab],Math.max(0,count()-rows)));
     if(selected[tab]<first[tab])first[tab]=selected[tab];
     if(selected[tab]>=first[tab]+rows)first[tab]=selected[tab]-rows+1;
     for(int i=first[tab];i<Math.min(count(),first[tab]+rows);i++) {
       GuiButton b;
       if(tab==2) {
-        ConsoleButton box=new ConsoleButton(100+i,panelX+11,panelY+11+(i-first[tab])*15,260,12,
+        ConsoleButton box=new ConsoleButton(100+i,Math.round(list[0]),Math.round(list[1]+(i-first[tab])*pitch()),Math.round(list[2]),Math.round(36*art.scale),
             FEATURE_NAMES[i]+": "+(model.info.getWorldFeatures().containsKey(FEATURES[i])?"On":"Off"));
         box.allowCheckbox=true;b=box;
-      } else b=new Row(i,panelX+11,panelY+11+(i-first[tab])*30);
+      } else b=new Row(i,Math.round(list[0]),Math.round(list[1]+(i-first[tab])*pitch()));
       buttonList.add(b);
     }
     MenuFocus.set(this,100+selected[tab]);
   }
   private void select(int index) {
-    int previous=selected[tab];selected[tab]=Math.floorMod(index,Math.max(1,count()));
+    int previous=selected[tab];selected[tab]=moving?Math.max(0,Math.min(index,model.size()-2)):Math.floorMod(index,Math.max(1,count()));
     if(moving && tab==0)model.move(previous,selected[tab]);
     rebuild();ControllerMenus.focus(this,100+selected[tab]);
     if(previous!=selected[tab])ConsoleAudio.play("focus");
@@ -69,10 +73,22 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
   private void activate() {
     if(tab==0) {
       if(moving) {moving=false;return;}
-      mc.displayGuiScreen(new LayerOptions(selected[0]));return;
+      // UIScene_SuperFlatMenu 0x933750: the fixed bottom layer offers Add Layer only.
+      if(selected[0]==model.size()-1)editLayer(false);
+      else mc.displayGuiScreen(new LayerOptions(selected[0]));return;
     } else if(tab==1)model.info.setBiome(Biome.getIdForBiome(biomes.get(selected[1])));
     else model.toggle(FEATURES[selected[2]]);
     rebuild();
+  }
+  private void editLayer(boolean edit) {
+    int index=selected[0];
+    if(!edit && model.height()>=256)return;
+    mc.displayGuiScreen(new ConsoleFlatLayerSelector(this,model.layer(index),model.available(index,edit),edit,
+        (block,metadata,height)->model.put(index,edit,height,block,metadata)));
+  }
+  private void toggleMove() {
+    // 0x9343cd rejects the final layer before entering the move state.
+    if(moving || selected[0]<model.size()-1)moving=!moving;
   }
   private void presets() {if(!moving)mc.displayGuiScreen(new ConsolePresetScreen(this,true,this::preset));}
   @Override protected void actionPerformed(GuiButton button) {
@@ -83,7 +99,7 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
     if(key==Keyboard.KEY_UP || key==Keyboard.KEY_DOWN)select(selected[tab]+(key==Keyboard.KEY_UP?-1:1));
     else if(key==Keyboard.KEY_RETURN) {ConsoleAudio.play("confirm");activate();}
     else if(key==Keyboard.KEY_LBRACKET || key==Keyboard.KEY_RBRACKET)changeTab(key==Keyboard.KEY_LBRACKET?-1:1);
-    else if(key==Keyboard.KEY_X && tab==0)moving=!moving;
+    else if(key==Keyboard.KEY_X && tab==0)toggleMove();
     else if(key==Keyboard.KEY_O)presets();
     else super.keyTyped(c,key);
   }
@@ -91,28 +107,25 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
     super.handleMouseInput();int wheel=Mouse.getEventDWheel();if(wheel!=0)select(selected[tab]+(wheel>0?-1:1));
   }
   @Override protected void mouseClicked(int x,int y,int button) throws IOException {
-    if(button==0 && y>=panelY-24 && y<panelY && x>=panelX && x<panelX+panelW) {
-      tab=Math.min(2,(x-panelX)/94);moving=false;rebuild();return;
+    if(button==0 && y>=art.rootY() && y<art.rootY()+76*art.scale && x>=panelX && x<panelX+panelW) {
+      tab=Math.min(2,(int)((x-art.rootX())/(310*art.scale)));moving=false;rebuild();return;
     }
     super.mouseClicked(x,y,button);
   }
   @Override public void drawScreen(int mx,int my,float partial) {
-    ConsoleTheme.background(width,height);
-    for(int i=0;i<3;i++)if(i!=tab)ConsoleTheme.joinedTab(panelX+i*94,panelY,94,false,i==0?0:i==2?2:1,TABS[i]);
-    if(width>=500) {
-      LceWidgets.panel("pointer_panel",panelX+panelW-2,panelY+5,194,panelH-10);
-      String description=tab==0?rowName(selected[0]):tab==1?biomes.get(selected[1]).getBiomeName():FEATURE_NAMES[selected[2]];
-      fontRendererObj.drawSplitString(description,panelX+panelW+6,panelY+13,180,ConsoleTheme.TEXT);
-      if(tab==0)ConsoleTheme.text("Height: "+model.layer(selected[0]).getLayerCount(),panelX+panelW+6,panelY+40,ConsoleTheme.TEXT);
-    }
-    LceWidgets.panel("panel",panelX,panelY,panelW,panelH);
-    LceWidgets.panel("recess",panelX+7,panelY+7,panelW-14,panelH-14);
-    ConsoleTheme.joinedTab(panelX+tab*94,panelY,94,true,tab==0?0:tab==2?2:1,TABS[tab]);
+    Ps4MenuArt.backdrop(width,height);
+    // Native back tabs sit beneath the selected tab and its main body.
+    for(int i=0;i<3;i++)if(i!=tab)art.widget("skinHDGraphics:LargeTabOff",180+i*310,145,310,159);
+    art.group(new String[]{"Layers","Biomes","Properties"}[tab]);
+    for(int i=0;i<3;i++)art.label(TABS[i],192+i*310,i==tab?158:166,280,"FJ_Label_Black",ConsoleTheme.DARK);
+    String description=tab==0?rowName(selected[0]):tab==1?biomes.get(selected[1]).getBiomeName():FEATURE_NAMES[selected[2]];
+    art.label(description,1120,237,580,"FJ_Label",ConsoleTheme.TEXT);
+    if(tab==0)art.label("Height: "+model.layer(selected[0]).getLayerCount(),1120,311,580,"FJ_Label",ConsoleTheme.TEXT);
     for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
-    if(first[tab]>0)ConsoleTheme.sprite("gui/sprites/widget/scroll_up",panelX+panelW-9,panelY+4,7,5);
-    if(first[tab]+rows<count())ConsoleTheme.sprite("gui/sprites/widget/scroll_down",panelX+panelW-9,panelY+panelH-9,7,5);
-    List<String> hints=new ArrayList<>(Arrays.asList("cross",tab==0?(moving?"Place":"Layer Options"):"Select","circle","Back"));
-    if(tab==0 && !moving)Collections.addAll(hints,"square","Move Layer");
+    if(first[tab]>0)Ps4MenuArt.widgetAt("skinHDGraphics:scrollUp",list[0]+list[2]-48*art.scale,list[1]-25*art.scale,48*art.scale,33*art.scale);
+    if(first[tab]+rows<count())Ps4MenuArt.widgetAt("skinHDGraphics:scrollDown",list[0]+list[2]-48*art.scale,list[1]+list[3],48*art.scale,33*art.scale);
+    List<String> hints=new ArrayList<>(Arrays.asList("cross",tab==0?(moving?"Place":selected[0]==model.size()-1?"Add Layer":"Layer Options"):"Select","circle","Back"));
+    if(tab==0 && !moving && selected[0]<model.size()-1)Collections.addAll(hints,"square","Move Layer");
     if(!moving)Collections.addAll(hints,"triangle","Presets","left_bumper","","right_bumper","Select Tab");
     ConsoleTheme.footer(width,height,hints.toArray(new String[0]));
   }
@@ -126,31 +139,43 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
   }
   private final class Row extends GuiButton {
     final int index;
-    Row(int index,int x,int y) {super(100+index,x,y,260,30,"");this.index=index;}
+    Row(int index,int x,int y) {super(100+index,x,y,Math.round(list[2]),pitch(),"");this.index=index;}
     @Override public void drawButton(net.minecraft.client.Minecraft game,int mx,int my) {
       hovered=ConsoleTheme.buttonHover(this,mx,my);boolean focus=MenuFocus.focused(this,hovered);
-      String path=focus?LceWidgets.path("list_button_selected"):"lce/play/"+(mc.displayHeight>=1080?"hd/":"sd/")+"list_button";
-      ConsoleTheme.sprite(path,xPosition,yPosition,width,height);
-      int color=focus?0xffffff00:ConsoleTheme.TEXT;
+      float[] r=LceWidgets.bounds(this);art.listButton(r,focus);
+      float f=art.scale*3;
+      GlStateManager.pushMatrix();GlStateManager.translate(xPosition,yPosition,0);GlStateManager.scale(f,f,1);
+      int color=ConsolePackPalette.color(focus?"FJ_Label_Selected":"FJ_Label",focus?0xffffff00:ConsoleTheme.TEXT);
       if(tab==0) {
-        FlatLayerInfo layer=model.layer(index);ItemStack stack=new ItemStack(layer.getLayerMaterial().getBlock(),1,layer.getLayerMaterial().getBlock().getMetaFromState(layer.getLayerMaterial()));
-        ConsoleTheme.text(layer.getLayerCount()+"",xPosition+12,yPosition+11,color);icon(stack,xPosition+39,yPosition+5);
-        ConsoleTheme.text(ConsoleTheme.fit(rowName(index),width-71),xPosition+67,yPosition+11,color);
+        FlatLayerInfo layer=model.layer(index);
+        ItemStack stack=new ItemStack(layer.getLayerMaterial().getBlock(),1,layer.getLayerMaterial().getBlock().getMetaFromState(layer.getLayerMaterial()));
+        ConsoleTheme.rawText(layer.getLayerCount()+"",5,9,color);icon(stack,28.33f,4.33f);
+        ConsoleTheme.rawText(ConsoleTheme.fit(rowName(index),225),50,9,color);
       } else {
-        Biome biome=biomes.get(index);ConsoleTheme.spriteAt(LceWidgets.path(focus?"checkbox_selected":"checkbox"),xPosition+6,yPosition+9,12,12);
-        if(model.info.getBiome()==Biome.getIdForBiome(biome))ConsoleTheme.spriteAt(LceWidgets.path("tick"),xPosition+6,yPosition+9,14,12);
-        icon(new ItemStack(biome.topBlock.getBlock(),1,biome.topBlock.getBlock().getMetaFromState(biome.topBlock)),xPosition+26,yPosition+5);
-        ConsoleTheme.text(ConsoleTheme.fit(biome.getBiomeName(),width-58),xPosition+54,yPosition+11,color);
+        Biome biome=biomes.get(index);
+        ConsoleTheme.spriteAt(LceWidgets.path(focus?"checkbox_selected":"checkbox"),5,9,12,12);
+        if(model.info.getBiome()==Biome.getIdForBiome(biome))ConsoleTheme.spriteAt(LceWidgets.path("tick"),5,9,14,12);
+        icon(new ItemStack(biome.topBlock.getBlock(),1,biome.topBlock.getBlock().getMetaFromState(biome.topBlock)),28.33f,4.33f);
+        ConsoleTheme.rawText(ConsoleTheme.fit(biome.getBiomeName(),225),50,9,color);
       }
+      GlStateManager.popMatrix();
     }
     @Override public void playPressSound(net.minecraft.client.audio.SoundHandler handler) {ConsoleAudio.play("confirm");}
   }
   private final class LayerOptions extends ConsolePanelScreen {
     final int index;
+    private Ps4MenuArt popup;
     LayerOptions(int index) {super(ConsoleFlatWorld.this,"Layer Options");this.index=index;panelH=150;}
     @Override public void initGui() {
       super.initGui();addRow(0,0,"Edit Layer");addRow(1,1,"Add Layer");addRow(2,2,"Delete Layer");addRow(3,3,"Back");
+      popup=new Ps4MenuArt("MessageBox",width,height);
+      for(int i=0;i<buttonList.size();i++)popup.place(buttonList.get(i),"Button"+i,600,60);
       buttonList.get(1).enabled=model.height()<256;buttonList.get(2).enabled=model.size()>1;
+    }
+    @Override protected void shell() {
+      Ps4MenuArt.backdrop(width,height);popup.group("BackgroundPanel");
+      popup.label(title,660,260,600,"FJ_Label_Black",ConsoleTheme.DARK);
+      popup.label("Add, edit or delete a layer.",660,312,600,"FJ_Label_Black",ConsoleTheme.DARK);
     }
     @Override protected void actionPerformed(GuiButton b) {
       if(b.id==0 || b.id==1)mc.displayGuiScreen(new ConsoleFlatLayerSelector(ConsoleFlatWorld.this,model.layer(index),model.available(index,b.id==0),b.id==0,(block,metadata,height)->model.put(index,b.id==0,height,block,metadata)));
@@ -164,7 +189,7 @@ public final class ConsoleFlatWorld extends ConsolePanelScreen implements Contro
   }
   @Override public boolean controllerButton(int button) {
     if(button==PadState.CROSS) {ConsoleAudio.play("confirm");activate();return true;}
-    if(button==PadState.SQUARE && tab==0) {moving=!moving;return true;}
+    if(button==PadState.SQUARE && tab==0) {toggleMove();return true;}
     if(button==PadState.TRIANGLE) {presets();return true;}
     if(button==PadState.L1 || button==PadState.R1) {changeTab(button==PadState.L1?-1:1);return true;}
     return false;

@@ -1,4 +1,39 @@
-# Legacy Console 1.13.7 validation
+# Legacy Console 1.14.1 validation
+
+Java 8 / Forge 13.20.1.2588 pass **335 mod tests and 27 compatibility add-on
+tests**. The added coverage checks native scene controls, tab/list navigation,
+Default/Plastic background and skin reloads, blue Plastic tab artwork, original
+localized pack metadata and the original comparison image. The Plastic pack
+validator passes **1,589 traced textures and 1,609 ZIP entries**.
+
+A separate private test mod opened 22 real screens under the production JAR in
+**220 native Forge render cases**: Default and Plastic at 1280×720/UI 0,
+2560×1440/UI 1, 1440×1080/UI 2 (4:3), 3840×2160/UI 2 and
+3024×1964/UI 1 (16:10). Each checks visible button bounds, creative slot bounds
+and GL errors. It exercises all three Play tabs; create/load and their Plastic
+previews; world/game options; creative; settings; and the superflat tabs,
+layer actions, layer editor and presets. Captures use the actual framebuffer.
+The fixture also checks the in-world Play browser guard, unmodified v1 → v2
+selection migration, previewing Plastic before applying it, and Default reset.
+The tab follow-up repeats this matrix using the original front-end silhouettes,
+Plastic material colors and corrected nine-grid corner limits.
+
+An actual dedicated Forge server accepted a vanilla 1.11.2 protocol client with
+the new compatibility add-on. That client opened `minecraft:crafting_table`
+and received no Legacy Console channel. The tested server entrypoint and compatibility transformer bytecode match
+the final release; the follow-up changes client tab rendering and pack resources.
+Neither production JAR includes the private menu fixture or Minecraft classes.
+
+Evidence: [native menu report](docs/validation/1.14.1/native-menus.json),
+[release byte checks](docs/validation/1.14.1/artifact-checks.json),
+[vanilla connection](docs/validation/1.14.1/vanilla-client.json), and
+[menu provenance/adaptations](docs/PS4-155-MENUS.md).
+
+The native pass uses Mesa software OpenGL without OptiFine or a physical
+controller. It verifies layout/reloads and the existing input routing, not
+hardware-specific controller behavior or a new OptiFine G5 audit.
+
+## Previous 1.13.7 structure validation
 
 Java 8 and Forge 13.20.1.2588 pass **327 mod tests and 26 compatibility add-on
 tests**. The new checks cover every village factory's bytecode, both faces of

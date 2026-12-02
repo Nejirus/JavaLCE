@@ -94,6 +94,18 @@ final class ConsolePacks {
     final java.util.List<ResourcePackRepository.Entry> entries;
     int applied,preview,first;
     private boolean focused;
+    private final java.util.Map<Integer,ConsolePackInfo> information=new java.util.HashMap<>();
+    private final java.util.Map<Integer,ResourceLocation> comparisons=new java.util.HashMap<>();
+    private ConsolePackInfo info() {
+      return information.computeIfAbsent(preview,index->ConsolePackInfo.read(entries.get(index-1).getResourcePack()));
+    }
+    void close() {
+      for(ResourceLocation texture:comparisons.values())Minecraft.getMinecraft().getTextureManager().deleteTexture(texture);
+      comparisons.clear();
+    }
+    private String nativeText(String key,String fallback) {
+      return preview==0?fallback:info().text(Minecraft.getMinecraft().gameSettings.language,key,fallback);
+    }
     Selection() {
       dev.legacyconsole.client.ConsoleBuiltinPacks.install();
       Minecraft mc=Minecraft.getMinecraft();
@@ -118,8 +130,8 @@ final class ConsolePacks {
       if(preview>=first+visible)first=preview-visible+1;
       if(old!=preview)dev.legacyconsole.client.ConsoleAudio.play("focus");
     }
-    String name() {return preview==0?"Default":dev.legacyconsole.client.ConsoleBuiltinPacks.name(entries.get(preview-1));}
-    String description() {return preview==0?"The classic Minecraft textures, icons and user interface!":entries.get(preview-1).getTexturePackDescription();}
+    String name() {return nativeText("IDS_DISPLAY_NAME",preview==0?"Default":dev.legacyconsole.client.ConsoleBuiltinPacks.name(entries.get(preview-1)));}
+    String description() {return nativeText("IDS_TP_DESCRIPTION",preview==0?"The classic Minecraft textures, icons and user interface!":entries.get(preview-1).getTexturePackDescription());}
     void icon(int index,float x,float y,float width,float height) {
       Minecraft mc=Minecraft.getMinecraft();
       if(index==0) {
@@ -138,7 +150,16 @@ final class ConsolePacks {
         GlStateManager.popMatrix();
     }
     void sidebar(float x,float y,float width,float height,boolean create) {
-      LceWidgets.panel("pointer_panel",x,y,width,height);
+      Ps4MenuArt.widgetAt("skinHDGraphics:FJ_PointerTextPanel",x,y,width,height);
+      sidebarContents(x,y,width,height,create);
+    }
+    void sidebarContents(float x,float y,float width,float height,boolean create) {
+      float factor=width/167f;
+      GlStateManager.pushMatrix();GlStateManager.translate(x,y,0);GlStateManager.scale(factor,factor,1);
+      sidebarInfo(0,0,167,height/factor,create);
+      GlStateManager.popMatrix();
+    }
+    private void sidebarInfo(float x,float y,float width,float height,boolean create) {
       // Bind after panel construction so the very first frame cannot sample the panel texture.
       icon(preview,x+13,y+7,32,32);
       Minecraft mc=Minecraft.getMinecraft();
@@ -154,6 +175,14 @@ final class ConsolePacks {
         LceWidgets.label(line,x+13,ty,ConsoleTheme.TEXT);ty+=9;
       }
       if(preview==0)ConsoleTheme.spriteAt("lce/widgets/default_pack_comparison",x+13,y+comparison,145,72);
+      else if(info().comparison!=null) {
+        ResourceLocation texture=comparisons.computeIfAbsent(preview,index->mc.getTextureManager()
+            .getDynamicTextureLocation("console_pack_comparison",new DynamicTexture(info().comparison)));
+        mc.getTextureManager().bindTexture(texture);
+        GlStateManager.color(1,1,1,1);
+        GlStateManager.pushMatrix();GlStateManager.translate(x+13,y+comparison,0);GlStateManager.scale(145,72,1);
+        Gui.drawModalRectWithCustomSizedTexture(0,0,0,0,1,1,1,1);GlStateManager.popMatrix();
+      }
     }
     void activate(GuiScreen parent) {
       final int choice=preview;

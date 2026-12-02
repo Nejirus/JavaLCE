@@ -11,6 +11,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
   private int section;
   private final int[] focusIds = {101, 11};
   private float left, top;
+  private Ps4MenuArt art;
 
   public ConsoleWorldSettings(ConsoleCreateWorld create) {
     super(create, "More World Options");
@@ -28,8 +29,9 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
   @Override
   public void initGui() {
     super.initGui();
-    left = (width - 640) / 2f + 111;
-    top = (height - 360) / 2f + 113;
+    art=new Ps4MenuArt("LaunchMoreOptionsMenu",width,height);
+    left = art.rootX();
+    top = art.rootY();
     panelX = Math.round(left);
     panelY = Math.round(top + 26);
     panelW = 249;
@@ -46,7 +48,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
       ((ConsoleButton) b).allowCheckbox =
           id == 4 || id == 7 || id == 10 || id == 11 || id == 6 || id == 13;
     b.enabled = enabled;
-    buttonList.add(LceWidgets.place(b, left + rx / 3, top + ry / 3, w, h));
+    buttonList.add(LceWidgets.place(b, left + rx * art.scale, top + ry * art.scale, w*3*art.scale, h*3*art.scale));
   }
 
   private String toggle(int id, String caption) {
@@ -176,43 +178,26 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
 
   @Override
   public void drawScreen(int mx, int my, float partial) {
-    ConsoleTheme.background(width, height);
+    Ps4MenuArt.backdrop(width, height);
     if (load != null) {
-      LceWidgets.panel("pointer_panel", left + 710f / 3, top + 30, 197.667f, 139.33f);
-      LceWidgets.panel("panel16", left, top + 26, 248.667f, 169.333f);
-      ConsoleTheme.centered(
-          "World Options", Math.round(left + 124.333f), Math.round(top + 12), ConsoleTheme.TEXT);
-      for (GuiButton button : buttonList) button.drawButton(mc, mx, my);
-      ConsoleTheme.footer(width, height, "cross", "Select", "circle", "Back");
-      return;
+      art.group("TextPanelBackground");
+      art.group("GameOptions");
+      art.label("World Options",342,203,660,"FJ_Label_Black",ConsoleTheme.DARK);
+      for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
+      ConsoleTheme.footer(width,height,"cross","Select","circle","Back");return;
     }
-    // Original source depth order: inactive tabs, description, body, then selected tab.
-    ConsoleTheme.spriteAt("lce/widgets/hd/world_tab_off", left, top + 11f / 3, 373f / 3, 83f / 3);
-    ConsoleTheme.spriteAt(
-        "lce/widgets/hd/world_tab_off", left + 373f / 3, top + 11f / 3, 373f / 3, 83f / 3);
-    LceWidgets.panel("pointer_panel", left + 710f / 3, top + 30, 197.667f, 139.33f);
-    LceWidgets.panel("panel16", left, top + 26, 248.667f, 169.333f);
-    ConsoleTheme.spriteAt(
-        "lce/widgets/hd/" + (section == 0 ? "world_tab_world" : "world_tab_game"),
-        left + (section == 0 ? 0 : 373f / 3),
-        top,
-        373f / 3,
-        30);
-    tabLabel("World Options", left, section == 0);
-    tabLabel("Game Options", left + 373f / 3, section == 1);
+    art.group("BackTabs");
+    art.group("TextPanelBackground");
+    art.group(section==0?"WorldOptions":"GameOptions");
+    tabLabel("World Options",left,section==0);
+    tabLabel("Game Options",left+373*art.scale,section==1);
     if (section == 0) {
-      LceWidgets.label(
-          "Seed", left + 38f / 3, top + (create.legacyWorld() ? 92 : 112) / 3f, ConsoleTheme.DARK);
-      if (!create.legacyWorld())
-        LceWidgets.label(
-            "Leave blank for a random seed", left + 39f / 3, top + 209f / 3, ConsoleTheme.DARK);
-      // Java's native terrain types occupy the console-only finite World Size control.
-      if (!create.legacyWorld())
-        LceWidgets.label(
-            create.flatWorld() ? "Superflat Options" : "World Type",
-            left + 38f / 3,
-            top + 262f / 3,
-            ConsoleTheme.DARK);
+      art.label("Seed",art.scene.root[0]+38,art.scene.root[1]+(create.legacyWorld()?92:112),660,"FJ_Label_Black",ConsoleTheme.DARK);
+      if (!create.legacyWorld()) {
+        art.label("Leave blank for a random seed",art.scene.root[0]+39,art.scene.root[1]+209,660,"FJ_Label_Black",ConsoleTheme.DARK);
+        art.label(create.flatWorld()?"Superflat Options":"World Type",art.scene.root[0]+38,
+            art.scene.root[1]+262,660,"FJ_Label_Black",ConsoleTheme.DARK);
+      }
     }
     int id = MenuFocus.id(this);
     for (GuiButton b : buttonList)
@@ -233,11 +218,11 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
           "Search for a random seed with a balanced mix of biomes. Explicit seeds are used unchanged.";
     if (id == 5 && create.legacyWorld()) description = "Legacy: a finite console world.";
     if (description != null) {
-      float y = top + 106f / 3;
+      float y = art.scene.root[1] + 106;
       for (String line : fontRendererObj.listFormattedStringToWidth(description, 176)) {
-        if (y + 9 > top + 162) break;
-        LceWidgets.label(line, left + 755f / 3, y, ConsoleTheme.TEXT);
-        y += 9;
+        if (y + 27 > art.scene.root[1] + 486) break;
+        art.label(line,art.scene.root[0]+755,y,528,"FJ_Label",ConsoleTheme.TEXT);
+        y += 27;
       }
     }
     for (GuiButton b : buttonList) b.drawButton(mc, mx, my);
@@ -255,22 +240,16 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
   }
 
   private void tabLabel(String text, float x, boolean selected) {
-    // LaunchMoreOptionsMenuExtended sets both tab labels to ALIGN_CENTER.
-    LcePromptFont font = LcePromptFont.INSTANCE;
-    float[] ink = font.ink(text);
-    ConsoleTheme.promptLabel(
-        text,
-        x + (373f / 3 - ink[0] - ink[1]) / 2,
-        top + (selected ? 26 : 34) / 3f - 1,
-        ConsoleTheme.DARK,
-        false);
+    float sourceX=(x-left)/art.scale+art.scene.root[0];
+    art.centeredLabel(text,sourceX,art.scene.root[1]+(selected?12:20),373,54,
+        "FJ_Label_Black",ConsoleTheme.DARK);
   }
 
   @Override
   protected void mouseClicked(int x, int y, int button) throws java.io.IOException {
-    if (load == null && button == 0 && y >= top && y < top + 26 && x >= left && x < left + 249) {
+    if (load == null && button == 0 && y >= top && y < top + 78*art.scale && x >= left && x < left + 747*art.scale) {
       focusIds[section] = MenuFocus.id(this);
-      section = x < left + 373f / 3 ? 0 : 1;
+      section = x < left + 373*art.scale ? 0 : 1;
       rebuild();
       ControllerMenus.reset();
       return;

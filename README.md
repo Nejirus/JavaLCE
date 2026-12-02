@@ -1,4 +1,4 @@
-# Legacy Console 1.14.0 — Minecraft 1.11.2
+# Legacy Console 1.14.1 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.14.0.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.14.1.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,18 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.14.1
+
+- Settings, Load/Create/Join, create/load, more world options, creative and superflat menus now use mcps4155 display lists and reloadable skins.
+- Plastic includes those menu skins, its original localized catalog description and comparison image. The custom PS4 1.55 description is removed.
+- Load/Create/Join tab and row text is centered, top/side row padding matches, and the unused bottom storage strip is removed. The browser opens from Play Game on the title screen only.
+- Original PS4 slider track/thumb artwork is mapped correctly. Plastic's background covers the full viewport.
+- Superflat uses the native layer-action, fixed-bottom-layer and Move Layer behavior, plus the original layer editor and preset scenes.
+- The original bundled Plastic v1 selection migrates to v2; modified files are preserved.
+- Use Legacy Join Compatibility **1.3.13** with this build.
+
+See [source mappings and menu behavior](docs/PS4-155-MENUS.md).
 
 ## What changed in 1.14.0
 

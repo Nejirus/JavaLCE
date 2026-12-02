@@ -1,0 +1,33 @@
+{
+  "version": "1.14.1",
+  "join_compat_version": "1.3.13",
+  "minecraft": "1.11.2",
+  "forge": "13.20.1.2588",
+  "java": 8,
+  "tests": {
+    "mod": 335,
+    "join_compat": 27
+  },
+  "native_menu_cases": 220,
+  "reference_revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "loaded_client_classes_and_ui_resources_match": true,
+  "tested_server_entrypoint_and_addon_classes_match": true,
+  "private_fixture_excluded_from_mod": true,
+  "render_backend": "Mesa software OpenGL on private Xorg",
+  "optifine_in_new_render_pass": false,
+  "physical_controller_tested": false,
+  "files": {
+    "legacy-console-1.11.2-1.14.1.jar": {
+      "bytes": 10619258,
+      "sha256": "abd6617b923706bc06710b5dacff3e96597a1c48909b1a2ffe2872135ba574eb"
+    },
+    "legacy-join-compat-1.11.2-1.3.13.jar": {
+      "bytes": 7910,
+      "sha256": "fa90c22668ceb9646f587146f09ebc1bb95d8d461773f6d10084f2012aedff70"
+    },
+    "plastic-1.11.2-v2.zip": {
+      "bytes": 1724373,
+      "sha256": "de39198b7df02539f4ccc4d18bb52111fcb58724ca01733eeae8b861c7361f55"
+    }
+  }
+}

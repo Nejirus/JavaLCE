@@ -15,7 +15,7 @@ import net.minecraft.util.NonNullList;
 import net.minecraft.world.gen.FlatLayerInfo;
 import org.lwjgl.input.*;
 
-/** Legacy4J FlatWorldLayerSelector's block grid, height control and native flat-layer result. */
+/** mcps4155 SuperFlatEditLayerMenu1080 block grid, preview and height control. */
 final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements ControllerScreen {
   interface Apply {void layer(Block block,int metadata,int height);}
   private static final class Entry {
@@ -29,6 +29,9 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
   private int selected,heightValue=1,page,gridRows=5,pageSize=50;
   private int sliderY,detailY,okY;
   private boolean dragging;
+  private Ps4MenuArt art;
+  private float cellSize;
+  private float[] grid;
 
   ConsoleFlatLayerSelector(GuiScreen parent,FlatLayerInfo layer,int maxHeight,boolean edit,Apply apply) {
     super(parent,edit?"Edit Layer":"Add Layer");this.apply=apply;this.maxHeight=maxHeight;
@@ -49,57 +52,61 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
     }
   }
   @Override public void initGui() {
-    panelW=325;gridRows=Math.max(1,Math.min(5,(height-170)/27));pageSize=gridRows*10;
-    panelH=110+gridRows*27;panelX=(width-panelW)/2;panelY=(height-panelH)/2;
-    sliderY=panelY+32+gridRows*27;detailY=sliderY+20;okY=detailY+29;
+    art=new Ps4MenuArt("SuperFlatEditLayerMenu",width,height);
+    panelX=Math.round(art.rootX());panelY=Math.round(art.rootY());
+    panelW=Math.round(950*art.scale);panelH=Math.round(755*art.scale);
+    grid=art.control("containerList",50,50);cellSize=81*art.scale;
+    gridRows=5;pageSize=50;
+    sliderY=Math.round(art.control("LayerHeight",900,48)[1]);
+    detailY=Math.round(art.py(art.scene.root[1]+578));
+    okY=Math.round(art.control("ConfirmLayer",600,60)[1]);
     page=selected/pageSize;rebuild();
   }
   private int pages() {return Math.max(1,(entries.size()+pageSize-1)/pageSize);}
   private void rebuild() {
     buttonList.clear();
     for(int i=0;i<pageSize;i++)
-      buttonList.add(new Cell(i,panelX+23+i%10*27,panelY+24+i/10*27));
-    ConsoleSlider height=new ConsoleSlider(100,panelX+21,sliderY,271,
+      buttonList.add(new Cell(i,Math.round(grid[0]+i%10*cellSize),Math.round(grid[1]+i/10*cellSize)));
+    ConsoleSlider height=new ConsoleSlider(100,0,0,220,
         ()->maxHeight==1?0:(heightValue-1)/(double)(maxHeight-1),
         v->heightValue=1+(int)Math.round(v*(maxHeight-1)),()->"Layer Height: "+heightValue);
-    height.height=16;buttonList.add(height);
-    buttonList.add(new ConsoleButton(101,panelX+57,okY,200,20,"OK"));
+    art.place(height,"LayerHeight",900,48);buttonList.add(height);
+    buttonList.add(art.place(new ConsoleButton(101,0,0,200,20,"OK"),"ConfirmLayer",600,60));
   }
   private void page(int value) {
     int next=Math.max(0,Math.min(pages()-1,value));
     if(page==next)return;page=next;rebuild();ControllerMenus.focus(this,0);ConsoleAudio.play("focus");
   }
-  private void scrollAt(int y) {page((int)Math.round((pages()-1)*(y-(panelY+24))/(double)Math.max(1,gridRows*27-1)));}
+  private void scrollAt(int y) {page((int)Math.round((pages()-1)*(y-grid[1])/(double)Math.max(1,405*art.scale-1)));}
   @Override protected void actionPerformed(GuiButton b) {
     if(b.id<100) {selected=page*pageSize+b.id;}
     else if(b.id==101) {Entry entry=entries.get(selected);apply.layer(entry.block,entry.metadata,heightValue);back();}
   }
   @Override public void drawScreen(int mx,int my,float partial) {
-    ConsoleTheme.background(width,height);LceWidgets.panel("panel",panelX,panelY,panelW,panelH);
-    ConsoleTheme.centered(title,panelX+panelW/2,panelY+8,ConsoleTheme.DARK);
-    LceWidgets.panel("recess",panelX+20,detailY,275,27);
+    Ps4MenuArt.backdrop(width,height);art.group("MainPanel");
+    float rx=art.scene.root[0],ry=art.scene.root[1];
+    art.label(title,rx+31,ry+31,850,"FJ_Label_Black",ConsoleTheme.DARK);
     Entry selected=entries.get(this.selected);
-    ConsoleTheme.text(heightValue+"",panelX+24,detailY+10,ConsoleTheme.TEXT);
-    icon(selected.stack,panelX+50,detailY+3);
-    ConsoleTheme.text(ConsoleTheme.fit(selected.name(),220),panelX+70,detailY+10,ConsoleTheme.TEXT);
-    LceWidgets.panel("square_recess",panelX+299.5f,panelY+24,13,gridRows*27);
-    LceWidgets.panel("panel16",panelX+297.5f,panelY+23+(pages()==1?0:page*(gridRows*27-15f)/(pages()-1)),16,16);
-    if(page>0)ConsoleTheme.sprite("gui/sprites/widget/scroll_up",panelX+302,panelY+13,7,5);
-    if(page+1<pages())ConsoleTheme.sprite("gui/sprites/widget/scroll_down",panelX+302,panelY+25+gridRows*27,7,5);
+    art.label(heightValue+"",rx+48,ry+600,100,"FJ_Label",ConsoleTheme.TEXT);
+    icon(selected.stack,art.px(rx+130),art.py(ry+586));
+    art.label(selected.name(),rx+196,ry+600,650,"FJ_Label",ConsoleTheme.TEXT);
+    float thumb=pages()==1?0:page*(405-48f)/(pages()-1);
+    art.widget("skinHDGraphics:FJ_panel9Grid_16",rx+863,ry+86+thumb,48,48);
     for(GuiButton b:buttonList)b.drawButton(mc,mx,my);
     ConsoleTheme.footer(width,height,"cross","Select","circle","Back","left_trigger","Page Up","right_trigger","Page Down");
   }
   private void icon(ItemStack stack,float x,float y) {
-    if(stack.isEmpty())return;GlStateManager.pushMatrix();GlStateManager.translate(x,y,0);GlStateManager.scale(1.25,1.25,1);ConsoleTheme.item(stack,0,0);GlStateManager.popMatrix();
+    if(stack.isEmpty())return;GlStateManager.pushMatrix();GlStateManager.translate(x,y,0);GlStateManager.scale(art.scale*4,art.scale*4,1);ConsoleTheme.item(stack,0,0);GlStateManager.popMatrix();
   }
   private final class Cell extends GuiButton {
-    Cell(int id,int x,int y) {super(id,x,y,27,27,"");enabled=page*pageSize+id<entries.size();}
+    Cell(int id,int x,int y) {super(id,x,y,Math.round(cellSize),Math.round(cellSize),"");enabled=page*pageSize+id<entries.size();}
     @Override public void drawButton(Minecraft mc,int mx,int my) {
       hovered=ConsoleTheme.buttonHover(this,mx,my);
-      ConsoleTheme.sprite("lce/crafting_slot",xPosition,yPosition,27,27);
+      Ps4MenuArt.widgetAt("skinHDGraphics:IconHolder_1x1border",xPosition,yPosition,cellSize,cellSize);
       if(!enabled)return;
-      if(MenuFocus.focused(this,hovered))ConsoleTheme.spriteSize("gui/sprites/container/slot_highlight",xPosition+1,yPosition+1,25,25);
-      icon(entries.get(page*pageSize+id).stack,xPosition+3.5f,yPosition+3.5f);
+      if(MenuFocus.focused(this,hovered))Ps4MenuArt.widgetAt("skinHDGraphicsInGame:SlotHighlight",xPosition+4*art.scale,yPosition+4*art.scale,cellSize-8*art.scale,cellSize-8*art.scale);
+      GlStateManager.pushMatrix();GlStateManager.translate(xPosition+4*art.scale,yPosition+4*art.scale,0);GlStateManager.scale((cellSize-8*art.scale)/16,(cellSize-8*art.scale)/16,1);
+      ConsoleTheme.item(entries.get(page*pageSize+id).stack,0,0);GlStateManager.popMatrix();
     }
     @Override public void playPressSound(net.minecraft.client.audio.SoundHandler handler) {ConsoleAudio.play("focus");}
   }
@@ -107,7 +114,7 @@ final class ConsoleFlatLayerSelector extends ConsolePanelScreen implements Contr
     super.handleMouseInput();int wheel=Mouse.getEventDWheel();if(wheel!=0)page(page+(wheel>0?-1:1));
   }
   @Override protected void mouseClicked(int x,int y,int button) throws IOException {
-    if(button==0 && x>=panelX+299 && x<panelX+313 && y>=panelY+24 && y<panelY+24+gridRows*27) {dragging=true;scrollAt(y);return;}
+    if(button==0 && x>=art.px(art.scene.root[0]+863) && x<art.px(art.scene.root[0]+911) && y>=grid[1] && y<grid[1]+405*art.scale) {dragging=true;scrollAt(y);return;}
     super.mouseClicked(x,y,button);
   }
   @Override protected void mouseClickMove(int x,int y,int button,long elapsed) {if(dragging)scrollAt(y);else super.mouseClickMove(x,y,button,elapsed);}

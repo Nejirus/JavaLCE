@@ -11,24 +11,19 @@ public class ConsoleLaunchLayoutTest {
   @Test public void controlsFollowOriginalFullyOpenHdSceneCoordinates() throws Exception {
     JsonObject source;
     try (Reader reader=new InputStreamReader(getClass().getResourceAsStream(
-        "/assets/legacyconsole/lce_widget_layout.json"),StandardCharsets.UTF_8)) {
+        "/assets/legacyconsole/ps4_menus155.json"),StandardCharsets.UTF_8)) {
       source=new JsonParser().parse(reader).getAsJsonObject();
     }
     for (boolean create : new boolean[] {true,false}) {
       ConsoleLaunchLayout layout=new ConsoleLaunchLayout(640,360,create);
-      JsonObject sprites=source.getAsJsonObject(create?"CreateWorldMenu1080.swf":"LoadMenu1080.swf").getAsJsonObject("sprites");
-      JsonArray frames=sprites.getAsJsonArray(create?"CreateWorldMenu1080_fla.Panel_3":"Panel");
-      JsonArray nodes=frames.get(frames.size()-1).getAsJsonObject().getAsJsonArray("nodes");
+      JsonObject controlsSource=source.getAsJsonObject("scenes")
+          .getAsJsonObject(create?"CreateWorldMenu1080":"LoadMenu1080").getAsJsonObject("controls");
       String[][] controls={{"mode","GameModeToggle"},{"difficulty","Difficulty"},
           {"packs","TexturePackSelector"},{"more","MoreOptions"},
           {"launch",create?"NewWorld":"LoadSettings"}};
       for(String[] control:controls) {
         float[] r=LceWidgets.exact(layout.place(new GuiButton(0,0,0,""),control[0]));
-        JsonArray matrix=null;
-        for(JsonElement e:nodes) {
-          JsonObject node=e.getAsJsonObject();
-          if(node.has("name") && node.get("name").getAsString().equals(control[1]))matrix=node.getAsJsonArray("matrix");
-        }
+        JsonArray matrix=controlsSource.getAsJsonObject(control[1]).getAsJsonArray("matrix");
         assertNotNull(matrix);
         assertEquals(layout.x+matrix.get(4).getAsFloat()/3,r[0],.001f);
         assertEquals(layout.y+matrix.get(5).getAsFloat()/3,r[1],.001f);

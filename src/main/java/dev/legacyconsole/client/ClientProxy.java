@@ -77,6 +77,7 @@ public final class ClientProxy extends CommonProxy {
     ((net.minecraft.client.resources.IReloadableResourceManager)
         Minecraft.getMinecraft().getResourceManager())
         .registerReloadListener(new ConsolePackPalette());
+    ((net.minecraft.client.resources.IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new Ps4MenuArt());
   }
 
   @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -179,6 +180,11 @@ public final class ClientProxy extends CommonProxy {
       ControllerInput.INSTANCE.blockAfterMenu();
     else if (screen != null) ControllerInput.INSTANCE.menuOpened();
     if (screen == null || !ClientConfig.consoleMenus) return;
+    if (Minecraft.getMinecraft().world!=null && (screen instanceof ConsolePlayScreen
+        || screen.getClass()==GuiWorldSelection.class || screen.getClass()==GuiMultiplayer.class)) {
+      event.setGui(new ConsolePauseMenu());
+      return;
+    }
     if (OptifineMenus.handles(screen, Minecraft.getMinecraft().currentScreen)) {
       event.setGui(OptifineMenus.wrap(screen, Minecraft.getMinecraft().currentScreen));
     } else if (screen.getClass() == GuiMainMenu.class) {

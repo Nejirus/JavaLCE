@@ -28,6 +28,12 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
   }
 
   @Override
+  public void onGuiClosed() {
+    if(packs!=null)packs.close();
+    super.onGuiClosed();
+  }
+
+  @Override
   public void initGui() {
     super.initGui();
     if (info == null) info = mc.getSaveLoader().getWorldInfo(world.getFileName());
@@ -46,8 +52,11 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
     panelW = Math.round(layout.w);
     panelH = Math.round(layout.h);
     if (packs == null) packs = new ConsolePacks.Selection();
-    ConsoleButton mode =
-        layout.place(new ConsoleButton(2, 0, 0, 220, 20, "Game Mode: " + modeName()), "mode");
+    ConsoleSlider mode =
+        layout.place(new ConsoleSlider(2,0,0,220,
+            () -> info!=null && info.getGameType()==GameType.CREATIVE?1:0,
+            value -> {if(info!=null && (value>=.5)!=(info.getGameType()==GameType.CREATIVE))cycleMode();},
+            () -> "Game Mode: "+modeName()), "mode");
     mode.enabled = info != null && !info.isHardcoreModeEnabled() && !survivalLocked();
     buttonList.add(mode);
     ConsoleSlider difficulty =
@@ -144,11 +153,13 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
 
   @Override
   public void drawScreen(int mx, int my, float partial) {
-    ConsoleTheme.background(width, height);
+    Ps4MenuArt.backdrop(width, height);
     packs.focus(packSelector.focused(mx, my));
     layout.render(packs);
-    float x = layout.x, y = layout.y;
-    LceWidgets.panel("square_recess", x + 38f / 3, y + 9, 31.5f, 31.5f);
+    net.minecraft.client.renderer.GlStateManager.pushMatrix();
+    net.minecraft.client.renderer.GlStateManager.translate(layout.x,layout.y,0);
+    net.minecraft.client.renderer.GlStateManager.scale(layout.art.scale*3,layout.art.scale*3,1);
+    float x = 0, y = 0;
     if (icon == null)
       try {
         java.io.File file = mc.getSaveLoader().getFile(world.getFileName(), "icon.png");
@@ -186,6 +197,7 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
         x + 37f / 3,
         y + 130f / 3,
         ConsoleTheme.DARK);
+    net.minecraft.client.renderer.GlStateManager.popMatrix();
     for (GuiButton button : buttonList)
       if (button.id == 2) button.displayString = "Game Mode: " + modeName();
     for (GuiButton b : buttonList) b.drawButton(mc, mx, my);

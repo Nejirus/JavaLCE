@@ -46,6 +46,12 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     chunkProviderSettingsJson = legacySettings.toJson();
   }
 
+  ConsoleCreateWorld(GuiScreen parent,int texturePack) {
+    this(parent);
+    packs=new ConsolePacks.Selection();
+    packs.preview=Math.max(0,Math.min(packs.size()-1,texturePack));
+  }
+
   @Override
   public void recreateFromExistingWorld(WorldInfo info) {
     super.recreateFromExistingWorld(info);
@@ -130,6 +136,12 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
   }
 
   @Override
+  public void onGuiClosed() {
+    if(packs!=null)packs.close();
+    super.onGuiClosed();
+  }
+
+  @Override
   public void initGui() {
     super.initGui();
     models.clear();
@@ -148,7 +160,10 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
     buttonList.add(
         layout.place(new ConsoleTextInput(100, 0, 0, 220, 18, name().getText()), "name"));
     buttonList.add(
-        layout.place(new ConsoleButton(2, 0, 0, 220, 20, models.get(2).displayString), "mode"));
+        layout.place(new ConsoleSlider(2,0,0,220,
+            () -> "creative".equals(mode())?1:0,
+            value -> {String wanted=value>=.5?"creative":"survival";if(!wanted.equals(mode())){setMode(wanted);rebuild();}},
+            () -> "Game Mode: "+("creative".equals(mode())?"Creative":"Survival")), "mode"));
     buttonList.add(
         layout.place(
             new ConsoleSlider(
@@ -380,10 +395,11 @@ public final class ConsoleCreateWorld extends GuiCreateWorld implements Controll
 
   @Override
   public void drawScreen(int mx, int my, float partial) {
-    ConsoleTheme.background(width, height);
+    Ps4MenuArt.backdrop(width, height);
     packs.focus(packSelector.focused(mx, my));
     layout.render(packs);
-    LceWidgets.label("World Name", layout.x + 35.05f / 3, layout.y + 31f / 3, ConsoleTheme.DARK);
+    layout.art.label("World Name",layout.art.scene.root[0]+35.05f,
+        layout.art.scene.root[1]+31,660,"FJ_Label_Black",ConsoleTheme.DARK);
     for (GuiButton b : buttonList)
       if (b.id == 2)
         b.displayString = hardcore() ? "Game Mode: Survival" : models.get(2).displayString;

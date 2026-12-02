@@ -458,7 +458,7 @@ public final class ConsoleSettingsScreen extends ConsolePanelScreen implements C
   protected void shell() {
     ConsoleMenuLayout.background(width, height);
     ConsoleMenuLayout.logo(width, height);
-    if (section >= 0) ConsoleTheme.lcePanel(panelX, panelY, panelW, panelH);
+
   }
 
   @Override

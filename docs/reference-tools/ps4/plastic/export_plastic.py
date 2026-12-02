@@ -176,7 +176,7 @@ def export(source,project,vanilla):
     emit('assets/legacyconsole/'+str(path.relative_to(ui)),rgba(data),{'source':'Data/media.arc:skinHDGraphicsInGame.fui','symbol':symbol,'piece':i})
  # Both Java resolution families use the original PS4 HD artwork, sampled at their UI size.
  menu=Fui(source/'fui/skinHDGraphics.fui')
- widget_symbols={'menu_button':'FJ_MainMenuButton_Norm','menu_button_selected':'MainMenuButton_Over','checkbox':'FJ_Tickbox_Background','checkbox_selected':'Tickbox_Over','tick':'Tick','slider':'Slider_Graphic','slider_highlight':'SliderBackgroundHighlight','slider_handle':'SliderTrack_Terminator','slider_outline':'MainMenuButton_Outline','text_background':'TextInputBG','text_border':'TextInputBGBorder','text_selected_border':'TextInputSelectedBorder','pack_outline':'TexturePackSelectorBorder','scroll_arrow':'scrollRight'}
+ widget_symbols={'menu_button':'FJ_MainMenuButton_Norm','menu_button_selected':'MainMenuButton_Over','checkbox':'FJ_Tickbox_Background','checkbox_selected':'Tickbox_Over','tick':'Tick','slider':'FJ_Slider_Background','slider_highlight':'SliderBackgroundHighlight','slider_handle':'Slider_Graphic','slider_outline':'MainMenuButton_Outline','text_background':'TextInputBG','text_border':'TextInputBGBorder','text_selected_border':'TextInputSelectedBorder','pack_outline':'TexturePackSelectorBorder','scroll_arrow':'scrollRight'}
  for target,symbol in widget_symbols.items():
   ps=pieces(menu,symbol)
   if not ps:continue
@@ -189,6 +189,10 @@ def export(source,project,vanilla):
   for resolution in ['sd','hd']:
    path='assets/legacyconsole/textures/lce/widgets/'+resolution+'/'+target+'.png'
    if(project/'src/main/resources'/path).exists():emit(path,im,{'source':'Data/media.arc:skinHDGraphics.fui','symbol':symbol,'adapter':'Native bitmap or losslessly assembled nine-grid pieces'})
+
+ # Menus use matching display lists and skin assets, including pack-specific solid/bitmap backgrounds.
+ from export_menus155 import export as export_menus
+ export_menus(base_dir,source/'fui',emit)
 
  # Bed item: original two console layers, colored using the native Plastic red-bed palette.
  cb=payload['colours.col'][0];p=0;count=struct.unpack_from('>I',cb,4)[0];p=8;colors={}
@@ -260,10 +264,14 @@ def export(source,project,vanilla):
     if key in colors:props['egg.'+part+'.'+java]=colors[key]
  files['assets/minecraft/mcpatcher/color.properties']=('\n'.join(k+'='+format(v,'06x')for k,v in sorted(props.items()))+'\n').encode()
 
- files['pack.mcmeta']=json.dumps({'pack':{'pack_format':3,'description':'Plastic — original PS4 1.55 textures and console UI for Minecraft 1.11.2.'}},ensure_ascii=False).encode()
+ from read_languages import read_languages
+ languages=read_languages(meta['languages.loc'][0])
+ files['pack.mcmeta']=json.dumps({'pack':{'pack_format':3,'description':languages['en-EN']['IDS_TP_DESCRIPTION']}},ensure_ascii=False).encode()
+ files['assets/legacyconsole/pack_information.json']=json.dumps({'languages':languages,'source':'TexturePack.pck:languages.loc'},ensure_ascii=False).encode()
+ emit('assets/legacyconsole/textures/pack_comparison.png',info['comparison.png'][0],{'source':'TexturePack.pck:x16/x16Info.pck:comparison.png','adapter':'Original PNG bytes, no color conversion'})
  files['pack.png']=info['icon.png'][0]
  manifest={'repository':'Nejirus/mcps4155','revision':REV,'sources':{n:sha((source/n).read_bytes())for n in ['Data/x16Data.pck','Data/media.arc','TexturePack.pck']},'native_atlas':{'eboot_sha256':'4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224','capture_sha256':sha((Path(__file__).parent/'atlas155.json').read_bytes()),'registrations':len(tables)},'textures':proof,'omitted':omitted,'palette':colors}
- out=ui/'packs/plastic-1.11.2-v1.zip';out.parent.mkdir(exist_ok=True)
+ out=ui/'packs/plastic-1.11.2-v2.zip';out.parent.mkdir(exist_ok=True)
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED)as z:
   for name,data in sorted(files.items()):
    entry=zipfile.ZipInfo(name,(1980,1,1,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED;z.writestr(entry,data)

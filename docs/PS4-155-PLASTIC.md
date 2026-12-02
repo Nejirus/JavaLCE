@@ -1,13 +1,13 @@
 # Plastic pack for Minecraft 1.11.2
 
-Release 1.14.0 installs **Plastic** as a native Java resource pack and lists it in
+Release 1.14.1 installs **Plastic** as a native Java resource pack and lists it in
 the horizontal texture-pack selector and Help & Options → Texture Packs. Select
 it and confirm to apply; selecting Default restores the previous default art.
 Selection uses Minecraft's `options.txt` and survives a complete restart.
 
 The versioned bundled ZIP is copied to
-`resourcepacks/LegacyConsole-Plastic-1.11.2-v1.zip` on first launch. Existing files
-are preserved. Installation does not select the pack automatically. A standalone
+`resourcepacks/LegacyConsole-Plastic-1.11.2-v2.zip` on first launch. Existing files
+are preserved. A selected, unmodified v1 bundle migrates to v2. Installation does not select the pack automatically. A standalone
 copy is also supplied with the release; installing that copy is optional.
 
 ## Original inputs
@@ -21,7 +21,7 @@ All Plastic artwork comes from **Nejirus/mcps4155** revision
 
 `src/main/resources/assets/legacyconsole/plastic_pack.json` records SHA-256 of
 these archives and every emitted texture, its archive/member, native UV or FUI
-symbol, and any material adapter. The original pack icon is included. Default
+symbol, and any material adapter. The original pack icon, localized description and comparison image are included. Default
 `Common/res/TitleUpdate/res/{items,terrain}.png` atlases are naming references;
 their artwork is not copied into Plastic.
 
@@ -56,7 +56,7 @@ fields and reload with the selected pack, including the older trading scene.
 - **Animations:** native frame indices/times and interpolation flags become Java
   `.mcmeta`. The clock and compass strips become the frame textures expected by
   the existing Java item models; no intermediate artwork is painted.
-- **UI:** original BGRA-encoded FUI bitmap channels become RGBA. Existing scene
+- **UI:** frontend and superflat source scene geometry and pack-specific backgrounds now reload together; see [the menu port](PS4-155-MENUS.md). Original BGRA-encoded FUI bitmap channels become RGBA. Existing scene
   dimensions, input behavior and scale stops are retained. Named nine-grid
   pieces and bitmaps replace their mod counterparts; PS4 supplies HD art, which
   is sampled at the mod's existing SD/HD UI sizes. The native UI font is retained.

@@ -16,9 +16,7 @@ final class ConsoleMenuLayout extends Gui {
   private ConsoleMenuLayout() {}
 
   static void background(int width, int height) {
-    if (Minecraft.getMinecraft().world == null) ConsoleTheme.background(width, height);
-    // MenuBackground720.swf: original solid black fill, alpha 0x3f.
-    else drawRect(0, 0, width, height, 0x3f000000);
+    Ps4MenuArt.backdrop(width, height);
   }
 
   static void logo(int width, int height) {

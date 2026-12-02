@@ -42,9 +42,8 @@ public abstract class ConsolePanelScreen extends GuiScreen {
   }
 
   protected void shell() {
-    if (mc.world == null) ConsoleTheme.background(width, height);
-    else drawDefaultBackground();
-    ConsoleTheme.panel(panelX, panelY, panelW, panelH);
+    Ps4MenuArt.backdrop(width,height);
+    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_Panel9Grid",panelX,panelY,panelW,panelH);
     ConsoleTheme.centered(title, width / 2, panelY + 13, ConsoleTheme.DARK);
   }
 

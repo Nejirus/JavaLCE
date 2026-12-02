@@ -7,7 +7,7 @@ from PIL import Image
 def validate(project, vanilla):
     root = project / 'src/main/resources/assets/legacyconsole'
     audit = json.loads((root / 'plastic_pack.json').read_text())
-    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v1.zip') as pack, zipfile.ZipFile(vanilla) as java:
+    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v2.zip') as pack, zipfile.ZipFile(vanilla) as java:
         names = set(pack.namelist())
         assert len(names) == len(pack.namelist()), 'Duplicate ZIP paths'
         supported = set(java.namelist())
@@ -42,6 +42,19 @@ def validate(project, vanilla):
             if name in audit['textures']:
                 assert hashlib.sha256(pack.read(name)).hexdigest() == audit['textures'][name]['sha256'], name
         for name in audit['textures']: assert name in names, name
+        # Missing frontend tab skins retain their original silhouettes and alpha.
+        # Only the native Plastic material palette changes; whole tab images
+        # must never be stretched into the frontend nine-grid slots.
+        for name,evidence in audit['textures'].items():
+            adapter=evidence.get('adapter')
+            if isinstance(adapter,dict) and adapter.get('kind','').startswith('Native frontend silhouette'):
+                original=Image.open(project/'src/main/resources'/name).convert('RGBA')
+                themed=Image.open(BytesIO(pack.read(name))).convert('RGBA')
+                assert original.size==themed.size,name
+                assert original.getchannel('A').tobytes()==themed.getchannel('A').tobytes(),name
+        for name,color in [('largetab_4',(51,126,158)),('largetaboff_4',(39,105,138))]:
+            im=Image.open(BytesIO(pack.read('assets/legacyconsole/textures/ps4/menus/skinhdgraphics/'+name+'.png'))).convert('RGBA')
+            assert im.getpixel((25,25))[:3]==color,name
         bed = Image.open(BytesIO(pack.read('assets/minecraft/textures/blocks/plastic_red_bed.png'))).convert('RGBA')
         assert bed.crop((6,6,22,38)).getextrema()[3] == (255,255), 'Transparent mattress top'
         assert bed.getpixel((10,10)) == (246,244,247,255), 'Native white-overlay pillow changed'
