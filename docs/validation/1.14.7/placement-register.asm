@@ -247,10 +247,9 @@
 00187dc5 pop      rbx
 00187dc6 pop      r14
 00187dc8 pop      rbp
-00187dc9 ret      
+00187dc9 ret
 00187dca call     0xe8ca20
-00187dcf ud2      
+00187dcf ud2
 00187dd1 call     0xe8ca50
-00187dd6 nop      
+00187dd6 nop
 00187dd7 nop      word ptr [rax + rax]
-

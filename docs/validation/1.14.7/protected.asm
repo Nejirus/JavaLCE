@@ -21,10 +21,9 @@
 0009bb8e pop      rbx
 0009bb8f pop      r14
 0009bb91 pop      rbp
-0009bb92 ret      
+0009bb92 ret
 0009bb93 nop      word ptr cs:[rax + rax]
 
 0009bb20 mov      al, byte ptr [rdi + 0x830]
-0009bb26 ret      
+0009bb26 ret
 0009bb27 nop      word ptr [rax + rax]
-

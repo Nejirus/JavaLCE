@@ -39,7 +39,7 @@
 00117ced mov      rax, rcx
 00117cf0 shr      rax, 0x20
 00117cf4 xor      rax, rcx
-00117cf7 ret      
+00117cf7 ret
 00117cf8 nop      dword ptr [rax + rax]
 00117d00 jrcxz    0x117d7b
 00117d02 add      eax, 0xf3c501c8
@@ -53,9 +53,9 @@
 00117e86 mov      eax, dword ptr [rdi + 4]
 00117e89 cmp      eax, dword ptr [rsi + 4]
 00117e8c sete     al
-00117e8f ret      
+00117e8f ret
 00117e90 xor      eax, eax
-00117e92 ret      
+00117e92 ret
 00117e93 nop      word ptr cs:[rax + rax]
 00117ea0 pop      rbp
 00117ea1 jmp      0x117ea6
@@ -224,18 +224,17 @@
 00c39cf9 pop      r14
 00c39cfb pop      r15
 00c39cfd pop      rbp
-00c39cfe ret      
+00c39cfe ret
 00c39cff call     0xe8ca50
-00c39d04 nop      
-00c39d05 nop      
-00c39d06 nop      
-00c39d07 nop      
-00c39d08 nop      
-00c39d09 nop      
-00c39d0a nop      
-00c39d0b nop      
-00c39d0c nop      
-00c39d0d nop      
-00c39d0e nop      
-00c39d0f nop      
-
+00c39d04 nop
+00c39d05 nop
+00c39d06 nop
+00c39d07 nop
+00c39d08 nop
+00c39d09 nop
+00c39d0a nop
+00c39d0b nop
+00c39d0c nop
+00c39d0d nop
+00c39d0e nop
+00c39d0f nop

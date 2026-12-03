@@ -147,8 +147,7 @@
 0040a308 pop      r14
 0040a30a pop      r15
 0040a30c pop      rbp
-0040a30d ret      
-0040a30e nop      
+0040a30d ret
+0040a30e nop
 0040a310 adc      al, 0xc3
 0040a312 nop      word ptr cs:[rax + rax]
-

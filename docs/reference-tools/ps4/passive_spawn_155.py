@@ -4,7 +4,7 @@ World/chunk services, allocators, block skins, strings and decorators are synthe
 Category initialization, chunk scan/hash/order, RNG candidate walks and biome
 spawn-table construction run the original executable code.
 """
-import argparse,ctypes as C,hashlib,json
+import argparse,ctypes as C,hashlib,json,re
 from pathlib import Path
 from native_module import Module
 P=C.c_void_p;I=C.c_int;U=C.c_uint64
@@ -115,5 +115,6 @@ if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('binary',type=Path);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
  result=chunk_vectors(args.binary);result['biomes']=biome_vectors(args.binary)
  result['repository']='Nejirus/mcps4155';result['revision']='95264b474a87a9eff55b2e0674a07c307a95f4d2'
- args.output.write_text(json.dumps(result,indent=2)+'\n')
+ text=re.sub(r'\[\s+(-?\d+),\s+(-?\d+),\s+(-?\d+|true|false)\s+\]',lambda m:'['+', '.join(m.groups())+']',json.dumps(result,indent=2))
+ args.output.write_text(text+'\n')
  print(json.dumps(dict(status='passed',chunk_cases=len(result['cases']),candidate_queries=sum(len(r['positions'])for r in result['traces']),biome_profiles=len(result['biomes']))))
