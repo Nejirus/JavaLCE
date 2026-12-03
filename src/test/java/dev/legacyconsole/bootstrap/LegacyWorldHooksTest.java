@@ -61,6 +61,26 @@ public class LegacyWorldHooksTest {
     assertEquals(1, hooks);
   }
 
+  @Test
+  public void commonTransformerAppliesPortalScaleToNativeProviderWithValidFrames() throws Exception {
+    String name = "net.minecraft.world.WorldProvider";
+    byte[] original;
+    try (InputStream in = getClass().getClassLoader().getResourceAsStream(name.replace('.', '/') + ".class")) {
+      original = com.google.common.io.ByteStreams.toByteArray(in);
+    }
+    ClassNode node = new ClassNode();
+    new ClassReader(new LegacyStructureTransformer().transform(name, name, original)).accept(node, 0);
+    int hooks = 0;
+    for (MethodNode method : node.methods) {
+      if (method.instructions.size() > 0)
+        new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, method);
+      for (AbstractInsnNode insn : method.instructions.toArray())
+        if (insn instanceof MethodInsnNode
+            && ((MethodInsnNode) insn).owner.equals("dev/legacyconsole/worldgen/LegacyNetherBorder")) hooks++;
+    }
+    assertTrue("Common provider must apply saved-size portal scaling", hooks > 0);
+  }
+
   private ClassNode transformed(String name) throws Exception {
     byte[] original;
     try (InputStream in =

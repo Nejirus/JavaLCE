@@ -1,0 +1,5 @@
+allprojects { afterEvaluate {
+ sourceSets { netherQa { java.srcDirs=['/workspace/scratch/nether146/qa-src']; compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath } }
+ task netherQaJar(type: Jar) { archiveName='nether-qa.jar'; from sourceSets.netherQa.output; finalizedBy 'reobfNetherQaJar' }
+ reobf { netherQaJar {} }
+} }

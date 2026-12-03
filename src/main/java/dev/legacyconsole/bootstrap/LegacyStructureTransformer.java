@@ -4,13 +4,15 @@ import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-/** PS4 structure rules shared by integrated and dedicated servers. */
+/** PS4 world-generation rules shared by integrated and dedicated servers. */
 public final class LegacyStructureTransformer implements IClassTransformer, Opcodes {
   private static final String VILLAGE = "net.minecraft.world.gen.structure.StructureVillagePieces$";
 
   @Override
   public byte[] transform(String name, String transformedName, byte[] bytes) {
     if (bytes == null) return null;
+    if (transformedName.equals("net.minecraft.world.WorldProvider"))
+      return transformMovementFactor(bytes);
     if (transformedName.equals("net.minecraft.world.gen.structure.WoodlandMansionPieces$Grid")
         || transformedName.equals("net.minecraft.world.gen.structure.StructureOceanMonumentPieces$MonumentBuilding"))
       return transformRoomOrder(bytes, transformedName.endsWith("$Grid"));
@@ -26,6 +28,28 @@ public final class LegacyStructureTransformer implements IClassTransformer, Opco
         return transformVillageBounds(bytes);
     }
     return bytes;
+  }
+
+  private static byte[] transformMovementFactor(byte[] bytes) {
+    ClassNode node = new ClassNode();
+    new ClassReader(bytes).accept(node, 0);
+    int edits = 0;
+    for (MethodNode method : node.methods)
+      if (method.name.equals("getMovementFactor") && method.desc.equals("()D"))
+        for (AbstractInsnNode insn : method.instructions.toArray())
+          if (insn.getOpcode() == DRETURN) {
+            InsnList hook = new InsnList();
+            hook.add(new VarInsnNode(ALOAD, 0));
+            hook.add(new MethodInsnNode(INVOKESTATIC,
+                "dev/legacyconsole/worldgen/LegacyNetherBorder", "movementFactor",
+                "(DLnet/minecraft/world/WorldProvider;)D", false));
+            method.instructions.insertBefore(insn, hook);
+            edits++;
+          }
+    if (edits == 0) throw new IllegalStateException("Missing Nether portal scale hook");
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+    node.accept(writer);
+    return writer.toByteArray();
   }
 
   private static byte[] transformVillageBounds(byte[] bytes) {

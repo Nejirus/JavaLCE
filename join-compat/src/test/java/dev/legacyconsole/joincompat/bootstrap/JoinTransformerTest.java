@@ -15,11 +15,12 @@ public class JoinTransformerTest implements Opcodes {
             .filter(d->d.startsWith("required-after:legacyconsole@")).findFirst().get();
         net.minecraftforge.fml.common.versioning.VersionRange range=
             net.minecraftforge.fml.common.versioning.VersionRange.createFromVersionSpec(console.substring(console.indexOf('@')+1));
-        assertTrue(range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion("1.14.5")));
+        for (String version : Arrays.asList("1.14.3", "1.14.4", "1.14.5", "1.14.6"))
+            assertTrue(version, range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion(version)));
         assertFalse(range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion("1.17.1")));
-        assertTrue(check("1.14.5", Collections.emptyMap(), Side.CLIENT));
-        assertTrue(check("1.14.5", Collections.singletonMap("legacyconsole", "1.14.5"), Side.CLIENT));
-        assertFalse(check("1.14.5", Collections.singletonMap("legacyconsole", "1.14.1"), Side.CLIENT));
+        assertTrue(check("1.14.6", Collections.emptyMap(), Side.CLIENT));
+        assertTrue(check("1.14.6", Collections.singletonMap("legacyconsole", "1.14.6"), Side.CLIENT));
+        assertFalse(check("1.14.6", Collections.singletonMap("legacyconsole", "1.14.1"), Side.CLIENT));
     }
 
     @Test public void acceptsPlasticMenuReleases() throws Exception {

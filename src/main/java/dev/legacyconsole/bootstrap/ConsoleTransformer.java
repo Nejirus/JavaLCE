@@ -329,7 +329,7 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
             new MethodInsnNode(
                 INVOKESTATIC,
                 "dev/legacyconsole/client/LegacyWorldPresentation",
-                "finiteOverworld",
+                "finiteWorld",
                 "()Z",
                 false));
         hook.add(new JumpInsnNode(IFEQ, original));

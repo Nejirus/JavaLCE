@@ -1,0 +1,8 @@
+# 1.14.6 finite Nether validation
+
+- `native-sizes.py <mcps4155 eboot.bin>` executes the pinned size getter and reads its original tables. It needs Linux x86-64 with AVX and the existing `docs/reference-tools/ps4/native_module.py`; it never invokes game startup. The input executable is not included.
+- `native-sizes.json` records all four original results; `.asm` files retain the inspected getters, surface loop, dimensions and UI table use.
+- `native-nether.json` records the production Forge 13.20.1.2588 dedicated-server checks on seed 15. The private fixture changes the saved size in a task-owned world to exercise each case, replays Load for cached chunks and checks all flagged wall cells of four face/corner pairs. Unit tests independently cover the complete perimeter.
+- `NetherQA.java` and `qa.init.gradle` retain the development fixture. Adjust their scratch/output paths to reproduce elsewhere. Run the task-built fixture beside the production JARs in a disposable Legacy server world. It starts after two server ticks and shuts down when finished. The fixture is absent from both release JARs.
+- Real Forge cancellation and PlayerInteractionManager harvesting are exercised in Survival/Creative, with physical collision, floor/ceiling, ordinary mining, chunk repair, native Anvil roundtrip, exterior preservation, actual provider ratios and the unchanged End border. The fixture does not simulate a controller or a player's full portal search/placement journey.
+- `artifact-checks.json` ties the release JARs to the native run and test totals. This release does not repeat previous client rendering, physical controller or network-join tests.

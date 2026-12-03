@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "version": "1.14.6",
+  "seed": 15,
+  "cases": [
+    {
+      "size": "CLASSIC",
+      "width": 288,
+      "portal_scale": 3.0,
+      "wall_cells_checked": 58274,
+      "sides_and_corners": 8,
+      "creative_and_survival_harvest_denied": true,
+      "floor_and_ceiling_protected": true,
+      "normal_mining_retained": true,
+      "old_chunk_repaired": true,
+      "native_chunk_roundtrip": true,
+      "exterior_build_preserved": true
+    },
+    {
+      "size": "SMALL",
+      "width": 352,
+      "portal_scale": 3.0,
+      "wall_cells_checked": 58209,
+      "sides_and_corners": 8,
+      "creative_and_survival_harvest_denied": true,
+      "floor_and_ceiling_protected": true,
+      "normal_mining_retained": true,
+      "old_chunk_repaired": true,
+      "native_chunk_roundtrip": true,
+      "exterior_build_preserved": true
+    },
+    {
+      "size": "MEDIUM",
+      "width": 512,
+      "portal_scale": 6.0,
+      "wall_cells_checked": 58371,
+      "sides_and_corners": 8,
+      "creative_and_survival_harvest_denied": true,
+      "floor_and_ceiling_protected": true,
+      "normal_mining_retained": true,
+      "old_chunk_repaired": true,
+      "native_chunk_roundtrip": true,
+      "exterior_build_preserved": true
+    },
+    {
+      "size": "LARGE",
+      "width": 640,
+      "portal_scale": 8.0,
+      "wall_cells_checked": 58183,
+      "sides_and_corners": 8,
+      "creative_and_survival_harvest_denied": true,
+      "floor_and_ceiling_protected": true,
+      "normal_mining_retained": true,
+      "old_chunk_repaired": true,
+      "native_chunk_roundtrip": true,
+      "exterior_build_preserved": true
+    }
+  ],
+  "ordinary_nether_retained": true,
+  "end_border": 5.9999968E7
+}

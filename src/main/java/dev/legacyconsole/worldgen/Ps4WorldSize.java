@@ -3,16 +3,27 @@ package dev.legacyconsole.worldgen;
 
 /** Sizes from LCE LevelData/LevelType, measured in Overworld blocks. */
 public enum Ps4WorldSize {
-  CLASSIC("Classic", 864),
-  SMALL("Small", 1024),
-  MEDIUM("Medium", 3072),
-  LARGE("Large", 5120);
+  CLASSIC("Classic", 864, 3),
+  SMALL("Small", 1024, 3),
+  MEDIUM("Medium", 3072, 6),
+  LARGE("Large", 5120, 8);
   public final String label;
   public final int blocks;
+  public final int netherScale;
 
-  Ps4WorldSize(String label, int blocks) {
+  Ps4WorldSize(String label, int blocks, int netherScale) {
     this.label = label;
     this.blocks = blocks;
+    this.netherScale = netherScale;
+  }
+
+  /** NetherDimension::getXZSize (0x2d4370): ceil of Overworld chunks / scale. */
+  public int netherChunks() {
+    return (blocks / 16 + netherScale - 1) / netherScale;
+  }
+
+  public int netherBlocks() {
+    return netherChunks() * 16;
   }
 
   public Ps4WorldSize next() {

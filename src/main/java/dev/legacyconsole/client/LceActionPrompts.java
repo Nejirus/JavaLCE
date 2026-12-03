@@ -72,6 +72,7 @@ public final class LceActionPrompts {
         Block block = state.getBlock();
         boolean mine =
             state.getMaterial() != Material.AIR
+                && !dev.legacyconsole.worldgen.LegacyNetherBorder.protects(mc.world, pos)
                 && !state.getMaterial().isLiquid()
                 && (player.capabilities.isCreativeMode
                     || state.getBlockHardness(mc.world, pos) >= 0)

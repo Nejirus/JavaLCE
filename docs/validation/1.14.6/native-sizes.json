@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "size_table": "0xe9ee00 (indexed 1\u20134)",
+  "scale_table": "0xe9ede0 (indexed 1\u20134)",
+  "ui_routine": "0x88ecc0",
+  "size_getter": "0x2d4370",
+  "method": "Original machine code; synthetic LevelData getters; no game startup",
+  "cases": [
+    {
+      "size": "Classic",
+      "overworld_chunks": 54,
+      "portal_scale": 3,
+      "nether_chunks": 18,
+      "nether_blocks": 288,
+      "min_block": -144,
+      "max_block": 143
+    },
+    {
+      "size": "Small",
+      "overworld_chunks": 64,
+      "portal_scale": 3,
+      "nether_chunks": 22,
+      "nether_blocks": 352,
+      "min_block": -176,
+      "max_block": 175
+    },
+    {
+      "size": "Medium",
+      "overworld_chunks": 192,
+      "portal_scale": 6,
+      "nether_chunks": 32,
+      "nether_blocks": 512,
+      "min_block": -256,
+      "max_block": 255
+    },
+    {
+      "size": "Large",
+      "overworld_chunks": 320,
+      "portal_scale": 8,
+      "nether_chunks": 40,
+      "nether_blocks": 640,
+      "min_block": -320,
+      "max_block": 319
+    }
+  ]
+}

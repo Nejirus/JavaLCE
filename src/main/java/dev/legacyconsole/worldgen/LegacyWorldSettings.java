@@ -18,6 +18,16 @@ public final class LegacyWorldSettings {
     return new LegacyWorldSettings(Ps4WorldSize.LARGE, Ps4BiomeScale.SMALL);
   }
 
+  /** 1.11's secondary-dimension wrapper does not delegate getGeneratorOptions. */
+  public static LegacyWorldSettings forWorld(net.minecraft.world.World world) {
+    net.minecraft.world.storage.WorldInfo info = world.getWorldInfo();
+    while (info instanceof net.minecraft.world.storage.DerivedWorldInfo)
+      info = net.minecraftforge.fml.relauncher.ReflectionHelper.getPrivateValue(
+          net.minecraft.world.storage.DerivedWorldInfo.class,
+          (net.minecraft.world.storage.DerivedWorldInfo) info, "delegate", "field_76115_a");
+    return parse(info.getGeneratorOptions());
+  }
+
   public String toJson() {
     JsonObject json = new JsonObject();
     json.addProperty("legacyVersion", VERSION);

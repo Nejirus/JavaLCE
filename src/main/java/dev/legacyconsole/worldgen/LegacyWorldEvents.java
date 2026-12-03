@@ -24,7 +24,7 @@ public final class LegacyWorldEvents {
   public static void applyBorder(World world, Ps4WorldSize size) {
     WorldBorder border = world.getWorldBorder();
     border.setCenter(0, 0);
-    border.setTransition(size.blocks);
+    border.setTransition(world.provider.getDimension() == -1 ? size.netherBlocks() : size.blocks);
     border.setWarningDistance(0);
     border.setWarningTime(0);
     border.setDamageAmount(0);
@@ -34,9 +34,9 @@ public final class LegacyWorldEvents {
   @SubscribeEvent
   public void load(WorldEvent.Load event) {
     World world = event.getWorld();
-    if (!world.isRemote && LegacyWorldType.isOverworld(world))
+    if (!world.isRemote && (LegacyWorldType.isOverworld(world) || LegacyNetherBorder.isNether(world)))
       applyBorder(
-          world, LegacyWorldSettings.parse(world.getWorldInfo().getGeneratorOptions()).size);
+          world, LegacyWorldSettings.forWorld(world).size);
   }
 
   @SubscribeEvent
@@ -49,8 +49,12 @@ public final class LegacyWorldEvents {
         || !initialized.add(server)) return;
     for (WorldServer world : server.worlds)
       if (world != null && world.provider.getDimension() != 0) {
-        world.getWorldBorder().setCenter(0, 0);
-        world.getWorldBorder().setTransition(59999968);
+        if (LegacyNetherBorder.isNether(world))
+          applyBorder(world, LegacyWorldSettings.forWorld(world).size);
+        else {
+          world.getWorldBorder().setCenter(0, 0);
+          world.getWorldBorder().setTransition(59999968);
+        }
       }
   }
 

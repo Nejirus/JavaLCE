@@ -1,4 +1,34 @@
-# Legacy Console 1.14.5 validation
+# Legacy Console 1.14.6 validation
+
+Java 8 / Forge 13.20.1.2588 pass **355 mod tests and 28 compatibility add-on
+tests**, with no skipped or failing tests. New coverage checks every boundary
+chunk, side and corner at every Y level for all four Nether sizes, world-type
+scoping, Creative/Survival protection, saved secondary-dimension options and
+the common portal-scale transformer against the native provider bytecode.
+
+The original mcps4155 `NetherDimension::getXZSize` machine code returns
+**288, 352, 512 and 640 blocks** for Classic, Small, Medium and Large. Its
+original UI tables supply the corresponding **3, 3, 6 and 8** portal ratios.
+This executes an isolated routine with synthetic LevelData access, not the
+full PS4 game.
+
+A real dedicated Forge server running the final production mod and compatibility
+JARs verifies **32 face/corner chunk cases and 233,037 wall cells** across the
+four sizes. Checks cover collision, native Creative and Survival harvesting
+being refused, protected floor/ceiling, normal netherrack mining, previously
+explored boundary repair, native Anvil chunk save/reload, preserved exterior
+builds, actual WorldProvider ratios, normal Java Nether behavior and the
+unchanged End border. The fixture changes saved size options and replays
+chunk Load to test cached chunks; normal play keeps its saved world size.
+
+Evidence and artifact hashes are under `docs/validation/1.14.6/`. Neither
+release JAR contains the fixture or Minecraft classes. The update supplies
+the finite shell over Java Nether terrain; block-for-block PS4 Nether terrain,
+wall RNG and fortress parity are not claimed. Full portal searching/placement,
+client rendering and network joins are not rerun for this release. The
+existing Plastic v6 and shaderpack are unchanged.
+
+## Previous 1.14.5 validation
 
 Java 8 / Forge 13.20.1.2588 pass **349 mod tests and 28 compatibility add-on
 tests**. The audio regression exercises a queued owned stream after the intro
