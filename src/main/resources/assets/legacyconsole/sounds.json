@@ -266,5 +266,257 @@
     "sounds": [
       "legacyconsole:ui/pack_scroll"
     ]
+  },
+  "packmusic.littlebigplanet.0_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_1",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_2",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_3": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_3",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_4": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_4",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_5": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_5",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_6": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_6",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.1_2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/1_2",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_7": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_7",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_8": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_8",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_9": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_9",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_10": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_10",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.4_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/4_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.0_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/0_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.1_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/1_1",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.1_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/1_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.festive.0_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/festive/0_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.festive.0_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/festive/0_1",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.festive.1_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/festive/1_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.festive.1_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/festive/1_1",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.festive.2_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/festive/2_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.0_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/0_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.0_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/0_1",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.0_2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/0_2",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.1_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/1_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.1_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/1_1",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.4_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/4_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.halloween2015.2_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/halloween2015/2_0",
+        "stream": true
+      }
+    ]
+  },
+  "packmusic.littlebigplanet.2_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "legacyconsole:packmusic/littlebigplanet/2_0",
+        "stream": true
+      }
+    ]
   }
 }

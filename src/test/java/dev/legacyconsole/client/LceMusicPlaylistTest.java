@@ -6,6 +6,22 @@ import java.util.*;
 import org.junit.Test;
 
 public class LceMusicPlaylistTest {
+  @Test public void dlcPoolsUseBoundedNativeRetriesAndResetIndependently() {
+    Scripted random=new Scripted(0,1,0,1);
+    LceMusicPlaylist playlist=new LceMusicPlaylist(random);
+    String[] tracks={"a","b"};
+    assertEquals("a",playlist.next("overworld",tracks));
+    assertEquals("b",playlist.next("overworld",tracks));
+    assertEquals("a",playlist.next("nether",tracks));
+    assertEquals("b",playlist.next("overworld",tracks));
+    Scripted repeated=new Scripted(0);
+    playlist=new LceMusicPlaylist(repeated);
+    tracks=new String[]{"a","b","c"};
+    assertEquals("a",playlist.next("world",tracks));
+    assertEquals("a",playlist.next("world",tracks));
+    assertEquals(3,repeated.calls);
+    assertEquals("only",playlist.next("world",new String[]{"only"}));
+  }
   private static final class Scripted extends Random {
     final int[] values;
     int calls;

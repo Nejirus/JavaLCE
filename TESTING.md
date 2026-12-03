@@ -1,3 +1,21 @@
+## Legacy Console 1.15.3 — DLC UI and audio
+
+The four updated v2 packs use native label imports, Festive More World Options
+images, every player-preview recess tile, white Halloween option descriptions
+and LittleBigPlanet's green pack description. Native catalog/audio details are
+in [docs/PS4-155-TEXTURE-PACKS.md](docs/PS4-155-TEXTURE-PACKS.md).
+
+Validation: the complete Java suite, compatibility suite, four source texture
+validators, 36 exact native recess-tile comparisons, three native Festive tab
+comparisons, all 28 Vorbis stream hashes/sample rates/frame counts/channel
+counts, and targeted real Forge client menu/container captures and 28 actual
+music stream playback checks. Final evidence and artifact hashes are in
+[docs/validation/1.15.3](docs/validation/1.15.3).
+
+OptiFine G5, physical controllers and a real PS4 framebuffer comparison were
+not run. Java item meshes remain Java models; Halloween does not apply a
+pack-specific icon reduction in the recovered PS4 slot renderer.
+
 # Legacy Console 1.15.2 validation
 
 Java 8 / Forge 13.20.1.2588 pass **377 mod tests and 28 compatibility tests**.

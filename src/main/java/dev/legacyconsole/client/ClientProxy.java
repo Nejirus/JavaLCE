@@ -73,6 +73,7 @@ public final class ClientProxy extends CommonProxy {
     MinecraftForge.EVENT_BUS.register(audio);
     MinecraftForge.EVENT_BUS.register(new Ps4ItemTooltips());
     ConsoleAudio.installCodec();
+    ((net.minecraft.client.resources.IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new Ps4PackMusic());
     MinecraftForge.EVENT_BUS.register(new ConsoleHud());
     ((net.minecraft.client.resources.IReloadableResourceManager)
         Minecraft.getMinecraft().getResourceManager())

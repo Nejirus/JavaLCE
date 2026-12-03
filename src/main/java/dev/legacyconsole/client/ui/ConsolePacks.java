@@ -170,13 +170,13 @@ final class ConsolePacks {
       float ty=y+7;
       for(String line:mc.fontRendererObj.listFormattedStringToWidth(name(),(int)width-61)) {
         if(ty>=y+39)break;
-        LceWidgets.label(line,x+48,ty,ConsoleTheme.TEXT);ty+=9;
+        ConsoleTheme.rawText(line,Math.round(x+48),Math.round(ty),ConsolePackPalette.color("FJ_Label_White",ConsoleTheme.TEXT));ty+=9;
       }
       ty=y+43;
       float comparison=create?134:128;
       for(String line:mc.fontRendererObj.listFormattedStringToWidth(description(),(int)width-26)) {
         if(ty+9>y+comparison-4)break;
-        LceWidgets.label(line,x+13,ty,ConsoleTheme.TEXT);ty+=9;
+        ConsoleTheme.rawText(line,Math.round(x+13),Math.round(ty),ConsolePackPalette.color("FJ_Label_White",ConsoleTheme.TEXT));ty+=9;
       }
       if(preview==0)ConsoleTheme.spriteAt("lce/widgets/default_pack_comparison",x+13,y+comparison,145,72);
       else if(info().comparison!=null) {

@@ -239,3 +239,12 @@ and FUI timeline positions. The images are copied byte for byte. The PS4 map
 marker atlases and host/player behavior are backported from the audited 1.17.1
 build. Source revisions, hashes and target adapters are recorded in
 PS4-FEATURES-1110-REFERENCE.json.
+
+### PS4 1.55 DLC music and UI corrections (1.15.3)
+
+LittleBigPlanet, Festive and Halloween 2015 original music comes from
+`Nejirus/mcps4155` revision `95264b474a87a9eff55b2e0674a07c307a95f4d2`.
+Original cue names/credits remain in the native catalogs. Sources, hashes and
+Java playback adaptations are recorded in `PS4-155-PACK-AUDIO.json` and
+`docs/PS4-155-TEXTURE-PACKS.md`. Vorbis conversion uses vgmstream r2168 and
+FFmpeg libvorbis; Meanies Theme is downmixed to stereo for Minecraft/OpenAL.

@@ -186,7 +186,7 @@ def export(source,project,vanilla,slug='plastic',version=7):
 
  # Named panel pieces used by the console crafting and container adapters.
  graphics=Fui(source/'fui/skinHDGraphicsInGame.fui')
- for symbol in ['FJ_Panel9Grid','FJ_SquareRecessedPanel','FJ_SquareRecessedPanelEnchant','FJ_PointerTextPanel']:
+ for symbol in ['FJ_Panel9Grid','FJ_PanelRecess','FJ_SquareRecessedPanel','FJ_SquareRecessedPanelEnchant','FJ_PointerTextPanel']:
   for i,(data,rect)in enumerate(pieces(graphics,symbol)):
    for path in (ui/'textures').rglob(symbol.lower()+'_'+str(i)+'.png'):
     emit('assets/legacyconsole/'+str(path.relative_to(ui)),rgba(data),{'source':'Data/media.arc:skinHDGraphicsInGame.fui','symbol':symbol,'piece':i})
@@ -271,6 +271,18 @@ def export(source,project,vanilla,slug='plastic',version=7):
    node=movie.geometry[frame['start']]
    if node['header'][1]&255==5:
     value=movie.textfields[node['header'][3]]['color'];label_colors[name]=((value&255)<<24)|(value>>8)
+ # A label class imports its actual graphics style. The similarly named
+ # literal labels in other libraries can have a different color.
+ libraries=[Fui(base_dir/name) for name in ['skinHDLabels.fui','skinHD.fui','skinHDInGame.fui']]
+ for library in libraries:
+  for wrapper,(kind,index) in library.exports.items():
+   if kind!=2 or not wrapper.startswith('fourj.Labels.'):continue
+   definition=library.defs[index];frame=library.frames[definition[1]]
+   nodes=library.geometry[frame['start']:frame['start']+frame['count']]
+   if len(nodes)==1 and nodes[0]['header'][1]&255==4:
+    native=library.imports[nodes[0]['header'][3]]
+    if native in label_colors:label_colors[wrapper.rsplit('.',1)[1]]=label_colors[native]
+ if 'FJ_Label_SmallBlack' in label_colors:label_colors['FJ_Label_Black_Small']=label_colors['FJ_Label_SmallBlack']
  files['assets/legacyconsole/plastic_ui_style.json']=json.dumps(label_colors,sort_keys=True).encode()
  # OptiFine's documented color properties extend the native maps to fixed foliage/potion colors.
  props={'lilypad':colors['Tile_WaterLily']}
@@ -294,7 +306,8 @@ def export(source,project,vanilla,slug='plastic',version=7):
  from read_languages import read_languages
  languages=read_languages(meta['languages.loc'][0])
  files['pack.mcmeta']=json.dumps({'pack':{'pack_format':3,'description':languages['en-EN']['IDS_TP_DESCRIPTION']}},ensure_ascii=False).encode()
- files['assets/legacyconsole/pack_information.json']=json.dumps({'languages':languages,'source':'TexturePack.pck:languages.loc'},ensure_ascii=False).encode()
+ from dlc_audio import music
+ files['assets/legacyconsole/pack_information.json']=json.dumps({'languages':languages,'source':'TexturePack.pck:languages.loc','music':music(slug,meta)},ensure_ascii=False).encode()
  emit('assets/legacyconsole/textures/pack_comparison.png',info['comparison.png'][0],{'source':'TexturePack.pck:'+info_path+':comparison.png','adapter':'Original PNG bytes, no color conversion'})
  files['pack.png']=info['icon.png'][0]
  manifest={'repository':'Nejirus/mcps4155','revision':REV,'sources':{n:sha((source/n).read_bytes())for n in [archive,'Data/media.arc','TexturePack.pck']},'pack_slug':slug,'texture_resolution':int(re.search(r'x(\d+)',archive)[1]),'native_atlas':{'eboot_sha256':'4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224','capture_sha256':sha((Path(__file__).parent/'atlas155.json').read_bytes()),'registrations':len(tables)},'textures':proof,'omitted':omitted,'palette':colors}

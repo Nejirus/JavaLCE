@@ -7,6 +7,23 @@ import java.nio.file.*;
 import org.junit.Test;
 
 public class ConsoleBuiltinPacksTest {
+  @Test public void upgradesKeepPackFamiliesAndStackOrderAndPreserveCustomCopies() {
+    assertEquals(java.util.Collections.singleton(ConsoleBuiltinPacks.PLASTIC_FILE),
+        ConsoleBuiltinPacks.replacementSelection(java.util.Collections.singletonList(
+          "LegacyConsole-Plastic-1.11.2-v1.zip"),
+          java.util.Collections.singleton("LegacyConsole-Plastic-1.11.2-v1.zip")));
+    java.util.List<String> selected=java.util.Arrays.asList("Base.zip",
+        "LegacyConsole-LittleBigPlanet-1.11.2-v1.zip","LegacyConsole-Festive-1.11.2-v1.zip",
+        "LegacyConsole-Halloween2015-1.11.2-v1.zip","Overlay.zip");
+    assertEquals(java.util.Arrays.asList("Base.zip",ConsoleBuiltinPacks.LITTLEBIGPLANET_FILE,
+        "LegacyConsole-Festive-1.11.2-v1.zip",ConsoleBuiltinPacks.HALLOWEEN_FILE,"Overlay.zip"),
+        new java.util.ArrayList<>(ConsoleBuiltinPacks.replacementSelection(selected,
+            new java.util.HashSet<>(java.util.Arrays.asList(selected.get(1),selected.get(3))))));
+    assertEquals(java.util.Collections.singleton(ConsoleBuiltinPacks.CANDY_FILE),
+        ConsoleBuiltinPacks.replacementSelection(java.util.Arrays.asList(
+          "LegacyConsole-Candy-1.11.2-v1.zip",ConsoleBuiltinPacks.CANDY_FILE),
+          java.util.Collections.singleton("LegacyConsole-Candy-1.11.2-v1.zip")));
+  }
   @Test public void everyConsolePackInstallsWithoutOverwritingACustomizedCopy() throws Exception {
     Path directory=Files.createTempDirectory("legacy-pack-catalog");
     try {

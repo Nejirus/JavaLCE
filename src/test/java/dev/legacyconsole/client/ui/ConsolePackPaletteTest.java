@@ -9,6 +9,27 @@ import net.minecraft.client.resources.*;
 import org.junit.Test;
 
 public class ConsolePackPaletteTest {
+  @Test public void bundledLabelClassesUseTheirImportedStyleInsteadOfSimilarLiteralNames() throws Exception {
+    String[] packs={"festive","littlebigplanet","halloween2015"};
+    int[] expected={0xffb9c6e8,0xff92d143,0xff0f0f0f};
+    ConsolePackPalette listener=new ConsolePackPalette();
+    try {
+      for(int i=0;i<packs.length;i++) {
+        String json=null;
+        try(java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(getClass().getResourceAsStream(
+            "/assets/legacyconsole/packs/"+packs[i]+"-1.11.2-v2.zip"))) {
+          java.util.zip.ZipEntry entry;
+          while((entry=zip.getNextEntry())!=null)if(entry.getName().equals("assets/legacyconsole/plastic_ui_style.json")) {
+            ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;
+            while((n=zip.read(buf))!=-1)out.write(buf,0,n);json=new String(out.toByteArray(),StandardCharsets.UTF_8);break;
+          }
+        }
+        assertNotNull(json);listener.onResourceManagerReload(resources(json));
+        assertEquals(packs[i],expected[i],ConsolePackPalette.color("FJ_Label_Black",0));
+        if(packs[i].equals("littlebigplanet"))assertEquals(0xff94d143,ConsolePackPalette.color("FJ_Label_White",0));
+      }
+    } finally {listener.onResourceManagerReload(resources(null));}
+  }
   private IResourceManager resources(String json) {
     return (IResourceManager)
         Proxy.newProxyInstance(

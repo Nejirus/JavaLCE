@@ -15,12 +15,12 @@ public class JoinTransformerTest implements Opcodes {
             .filter(d->d.startsWith("required-after:legacyconsole@")).findFirst().get();
         net.minecraftforge.fml.common.versioning.VersionRange range=
             net.minecraftforge.fml.common.versioning.VersionRange.createFromVersionSpec(console.substring(console.indexOf('@')+1));
-        for (String version : Arrays.asList("1.14.3", "1.14.4", "1.14.5", "1.14.6", "1.14.7", "1.15.0", "1.15.1", "1.15.2"))
+        for (String version : Arrays.asList("1.14.3", "1.14.4", "1.14.5", "1.14.6", "1.14.7", "1.15.0", "1.15.1", "1.15.2", "1.15.3"))
             assertTrue(version, range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion(version)));
         assertFalse(range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion("1.17.1")));
-        assertTrue(check("1.14.7", Collections.emptyMap(), Side.CLIENT));
-        assertTrue(check("1.14.7", Collections.singletonMap("legacyconsole", "1.14.7"), Side.CLIENT));
-        assertFalse(check("1.14.7", Collections.singletonMap("legacyconsole", "1.14.1"), Side.CLIENT));
+        assertTrue(check("1.15.3", Collections.emptyMap(), Side.CLIENT));
+        assertTrue(check("1.15.3", Collections.singletonMap("legacyconsole", "1.15.3"), Side.CLIENT));
+        assertFalse(check("1.15.3", Collections.singletonMap("legacyconsole", "1.14.1"), Side.CLIENT));
     }
 
     @Test public void acceptsPlasticMenuReleases() throws Exception {

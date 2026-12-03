@@ -189,7 +189,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
       if (MenuFocus.id(this)==15) {
         float y=art.scene.root[1]+106;
         for (String line:fontRendererObj.listFormattedStringToWidth(LceActionPrompts.source("IDS_GAMEOPTION_RESET_NETHER"),176)) {
-          art.label(line,art.scene.root[0]+755,y,528,"FJ_Label",ConsoleTheme.TEXT);y+=27;
+          art.label(line,art.scene.root[0]+755,y,528,null,0xffffffff);y+=27;
         }
       }
       for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
@@ -230,7 +230,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
       float y = art.scene.root[1] + 106;
       for (String line : fontRendererObj.listFormattedStringToWidth(description, 176)) {
         if (y + 27 > art.scene.root[1] + 486) break;
-        art.label(line,art.scene.root[0]+755,y,528,"FJ_Label",ConsoleTheme.TEXT);
+        art.label(line,art.scene.root[0]+755,y,528,null,0xffffffff);
         y += 27;
       }
     }

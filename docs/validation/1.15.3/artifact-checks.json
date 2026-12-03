@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "branch": "1.11.2",
+  "artifacts": [
+    {
+      "file": "legacy-console-1.11.2-1.15.3.jar",
+      "bytes": 108753524,
+      "sha256": "b872e9146b163d9d9014e88ce035c17a3c75175a6f6d9a5ca9a53cd0ff971df0"
+    },
+    {
+      "file": "legacy-join-compat-1.11.2-1.3.23.jar",
+      "bytes": 8037,
+      "sha256": "5588f88cf90f2d28077827509a381f2facaf32f7ec6d04ef465b000c95374460"
+    }
+  ],
+  "tests": {
+    "mod": 381,
+    "compatibility": 28
+  },
+  "source_atlas_crops": 2542,
+  "shulker_composites": 64,
+  "native_recess_tiles": 36,
+  "native_festive_tabs": 3,
+  "client_captures": 20,
+  "openal_music_streams": 28
+}

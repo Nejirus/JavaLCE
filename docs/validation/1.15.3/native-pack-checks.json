@@ -1,0 +1,175 @@
+{
+  "status": "passed",
+  "native_recess_tiles": 36,
+  "native_festive_tab_images": 3,
+  "decoded_music_files": [
+    {
+      "event": "packmusic.littlebigplanet.0_1",
+      "channels": 2,
+      "frames": 4200054,
+      "sha256": "9473c058bfffaccff3a23271d95b38a8c05e915cfa7e96e7aa0594774ebe8cd8"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_2",
+      "channels": 2,
+      "frames": 13717779,
+      "sha256": "833be8b225ad28e41dd968e3b6b4ffa005d635c98a7dc562aa0a3607391feb2d"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_3",
+      "channels": 2,
+      "frames": 7791868,
+      "sha256": "14f0e7f80db24045c10f43da85efd0ebcef4c993a8c16ee109819292ac76707f"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_4",
+      "channels": 2,
+      "frames": 16748509,
+      "sha256": "0f1034bc946aa9d41f452bc58c7043b82dceeb5881332a0adfcd5d37e72e985d"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_5",
+      "channels": 2,
+      "frames": 9492029,
+      "sha256": "ed3b936066da64b1589e995ae85272fd21e8753500096466c43353f1abf49fae"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_6",
+      "channels": 2,
+      "frames": 14156929,
+      "sha256": "9942656162e34f3e9669a0d761fef6497cf16ad60b31b96e14318f0b0ec17e56"
+    },
+    {
+      "event": "packmusic.littlebigplanet.1_2",
+      "channels": 2,
+      "frames": 8400925,
+      "sha256": "f18dbe7afd84d5aac3d2442735104830e0e50339d86cd326690310f9166182c0"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_7",
+      "channels": 2,
+      "frames": 7958723,
+      "sha256": "c5f42a56b7584a323757c20cba2adb1b2ac56140f58f028394bc758e5c7c0f9b"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_8",
+      "channels": 2,
+      "frames": 11013216,
+      "sha256": "a21739c1454221581453cdb867f7cae14eecf7af2404a35a47bf7e3239830ca4"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_9",
+      "channels": 2,
+      "frames": 8986663,
+      "sha256": "143ab8d427deae34580a5db5517a0b29c9283a09c8d862647489511b926e105c"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_10",
+      "channels": 2,
+      "frames": 8060171,
+      "sha256": "d8d047632deb83b5e0b8256119fc100f5b3b878ce5327a41e0f4ca5593d84439"
+    },
+    {
+      "event": "packmusic.littlebigplanet.4_0",
+      "channels": 2,
+      "frames": 9145164,
+      "sha256": "ffc57a24ddffe04a95ccaa3205d4d7efb2216ae0f0f96ba18cc67ae305461d7f"
+    },
+    {
+      "event": "packmusic.littlebigplanet.0_0",
+      "channels": 2,
+      "frames": 5818976,
+      "sha256": "9955bdff4ef25bad924fa44cca322e9b35c3644667744bb42a5beb95f607cca6"
+    },
+    {
+      "event": "packmusic.littlebigplanet.1_1",
+      "channels": 2,
+      "frames": 12723523,
+      "sha256": "6a1e95c955f1db1e6da63d366a3eac0c2619d5e90b0faa3ff26269168d2ca535"
+    },
+    {
+      "event": "packmusic.littlebigplanet.1_0",
+      "channels": 2,
+      "frames": 8011212,
+      "sha256": "af443ade56cb4db17ff8e30e4424aa17dc65d6268f93181f9454165c32755364"
+    },
+    {
+      "event": "packmusic.festive.0_0",
+      "channels": 2,
+      "frames": 7511226,
+      "sha256": "80f85105f678baa35d717ee96e286f32e91ccc8f9c5d8861a2a25a44174ba4fb"
+    },
+    {
+      "event": "packmusic.festive.0_1",
+      "channels": 2,
+      "frames": 10980900,
+      "sha256": "5e753aa34ee106393bf8c026e7a3772bbec95a7ff34b467c8fd89baccc46be44"
+    },
+    {
+      "event": "packmusic.festive.1_0",
+      "channels": 2,
+      "frames": 10559536,
+      "sha256": "7c1dd117bd3f99b46607c5db88b5d0c6a10350897e620ce4eb01c93189b1dbb1"
+    },
+    {
+      "event": "packmusic.festive.1_1",
+      "channels": 2,
+      "frames": 12345801,
+      "sha256": "9dab9e1a31aba5b3c7fb538f4ea04bbb2c3deef293b9a5eadd7053a381b686e7"
+    },
+    {
+      "event": "packmusic.festive.2_0",
+      "channels": 2,
+      "frames": 39887408,
+      "sha256": "640af665fd2ba41db2e700b33135c134c309ae8885ba864010623c5ff3803b82"
+    },
+    {
+      "event": "packmusic.halloween2015.0_0",
+      "channels": 2,
+      "frames": 13248001,
+      "sha256": "0f2dc4bc0f5805b79c7ab35bd91bebb78942d1aa4ed06f82e0b62c9f52f3b625"
+    },
+    {
+      "event": "packmusic.halloween2015.0_1",
+      "channels": 2,
+      "frames": 17614688,
+      "sha256": "9d818dd762ab72c9c7ca21d75e469d1e6d1c6c55df6bebf66aa67a8a4951f0b9"
+    },
+    {
+      "event": "packmusic.halloween2015.0_2",
+      "channels": 2,
+      "frames": 12568440,
+      "sha256": "5177bc26bf193467908d700cdc13df6521b4e6daca83793f44f443d6cb4833da"
+    },
+    {
+      "event": "packmusic.halloween2015.1_0",
+      "channels": 2,
+      "frames": 12960001,
+      "sha256": "c49dd55248240df260a4eae42bc8ea48626ade70e9eb1902963eb1fa7415464f"
+    },
+    {
+      "event": "packmusic.halloween2015.1_1",
+      "channels": 2,
+      "frames": 16128002,
+      "sha256": "c59958396a915949d5bdec609a974e08b39a1f04b440cab1ac73ee5303cd998a"
+    },
+    {
+      "event": "packmusic.halloween2015.4_0",
+      "channels": 2,
+      "frames": 5509567,
+      "sha256": "27e37e1deba99f8bea5097b65765813f615d417dd094d48bcfdbef9f0eaad542"
+    },
+    {
+      "event": "packmusic.halloween2015.2_0",
+      "channels": 2,
+      "frames": 16845286,
+      "sha256": "4a3e1de3d45c28dde8e6a2956826c7ea344489149dc9c5f1378c62dbc49f4ce1"
+    },
+    {
+      "event": "packmusic.littlebigplanet.2_0",
+      "channels": 2,
+      "frames": 5551390,
+      "sha256": "1fb4992e745c06bbc6509ef20e0b70a500913f129da1950bdb16be0442704dec"
+    }
+  ]
+}

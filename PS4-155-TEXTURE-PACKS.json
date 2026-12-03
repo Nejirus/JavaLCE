@@ -2,15 +2,15 @@
   "repository": "Nejirus/mcps4155",
   "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
   "minecraft": "1.11.2",
-  "mod_version": "1.15.2",
+  "mod_version": "1.15.3",
   "packs": [
     {
       "slug": "littlebigplanet",
       "title": "LittleBigPlanet",
-      "download": "LegacyConsole-LittleBigPlanet-1.11.2-v1.zip",
-      "bundled_resource": "packs/littlebigplanet-1.11.2-v1.zip",
-      "sha256": "aa832fd8bdd434b78476cd24df95168fa7298b6edd0a677c8f55e0d57acb61f9",
-      "bytes": 5286725,
+      "download": "LegacyConsole-LittleBigPlanet-1.11.2-v2.zip",
+      "bundled_resource": "packs/littlebigplanet-1.11.2-v2.zip",
+      "sha256": "74b020d42e836a2c5005e1033ec1b59032fbb8f029095fef49719025b7d42103",
+      "bytes": 5288165,
       "source_directory": "Orbis/DLC/LittleBigPlanet",
       "sources": {
         "Data/x32Data.pck": "4c957e15ffa4acc44fc43897dd3548549056e104a5c26c760f4b8bc7ea23f1b5",
@@ -24,10 +24,10 @@
     {
       "slug": "festive",
       "title": "Festive",
-      "download": "LegacyConsole-Festive-1.11.2-v1.zip",
-      "bundled_resource": "packs/festive-1.11.2-v1.zip",
-      "sha256": "c274c4632937350b3360374b7cb63f039a094862ed410b17cdee383c50a93f4f",
-      "bytes": 2686399,
+      "download": "LegacyConsole-Festive-1.11.2-v2.zip",
+      "bundled_resource": "packs/festive-1.11.2-v2.zip",
+      "sha256": "a4bbca46b631eaad2eb6fa6e603ffa0abd384914e72599fe8b423d74526b547b",
+      "bytes": 2687750,
       "source_directory": "Orbis/DLC/Festive",
       "sources": {
         "Data/x16Data.pck": "287420a06a1da6a731784bd44669497bbb2c9ccc5b54706341a15308e77f32f7",
@@ -41,10 +41,10 @@
     {
       "slug": "candy",
       "title": "Candy",
-      "download": "LegacyConsole-Candy-1.11.2-v1.zip",
-      "bundled_resource": "packs/candy-1.11.2-v1.zip",
-      "sha256": "cbc9ffda2fc4a77fb260b07dbf66bf4e225554013478e593eaef1f7bcc19203c",
-      "bytes": 2507423,
+      "download": "LegacyConsole-Candy-1.11.2-v2.zip",
+      "bundled_resource": "packs/candy-1.11.2-v2.zip",
+      "sha256": "c8854d2586da2303428648c374a1fb5be02da6af1d5e38a20e6572dfd1851548",
+      "bytes": 2508754,
       "source_directory": "Orbis/DLC/Candy Texture Pack",
       "sources": {
         "Data/x16Data.pck": "0ec4f99d18312b86cdfa82b9859d259c48213ec37cae07390ce9737a6c8cf266",
@@ -58,10 +58,10 @@
     {
       "slug": "halloween2015",
       "title": "Halloween 2015",
-      "download": "LegacyConsole-Halloween2015-1.11.2-v1.zip",
-      "bundled_resource": "packs/halloween2015-1.11.2-v1.zip",
-      "sha256": "a6a6f882619f5c85c094c356c8450506bc67ff6edd2c44649629708f848a20c9",
-      "bytes": 2556964,
+      "download": "LegacyConsole-Halloween2015-1.11.2-v2.zip",
+      "bundled_resource": "packs/halloween2015-1.11.2-v2.zip",
+      "sha256": "9e1dfd1cb28e85fdf791fce30b44271e62b01d1f40fd23ad1ee6fd9627808f7c",
+      "bytes": 2558352,
       "source_directory": "Orbis/DLC/Halloween 2015",
       "sources": {
         "Data/x16Data.pck": "6659228f7f3ac16f966f62c31935c44e87be64a82b0ae0a3bb92b152606de7ee",
@@ -75,12 +75,16 @@
   ],
   "native_atlas_crop_checks": 2542,
   "shulker_composite_checks": 64,
-  "scope": "Texture/resource packs, original UI skins, source catalog descriptions/icons/comparison images and panoramas; no mash-up worlds, skin catalog or audio replacement",
+  "scope": "Texture/resource packs, original UI skins, catalog images and panoramas; native menu and dimension music catalogs in core mod. No mash-up worlds or skin catalog.",
   "adaptations": [
     "Java legacy biped UV expansion at the source pixel density",
     "Native two-pass bed and shulker materials baked with original palette colors",
     "Original FUI triangle geometry and gradient matrices rasterized at 4x coverage for LittleBigPlanet panels",
     "Festive zero-duration water animation entries use one Java tick, retaining original frame pixels",
-    "Frontend silhouette adapters retain original alpha and native theme palette mapping"
+    "Frontend silhouette adapters retain original alpha and native theme palette mapping",
+    "Label wrappers resolve their actual imported graphics style",
+    "More World Options tab bitmaps use native same-size pack exports when supplied",
+    "Native panel-recess nine-grid styles replace every player-preview background tile",
+    "Original Binka music converted to Java-compatible Vorbis; Meanies Theme downmixed to stereo"
   ]
 }

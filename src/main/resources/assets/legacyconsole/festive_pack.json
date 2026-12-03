@@ -4378,7 +4378,7 @@
       ],
       "sha256": "b32a4e21c480b422dc3788ef967e1656ebde6e4821992d58bf81c3fe62fcdf41"
     },
-    "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": {
+    "assets/minecraft/textures/blocks/melon_stem_connected.png": {
       "source": "Data/x16Data.pck:res/terrain.png",
       "native_name": "stem_bent",
       "native_pc": "0xae08a3",
@@ -4390,7 +4390,7 @@
       ],
       "sha256": "19cbc9dec34100a0143419eec19a410cac588c7ba5bd621d5208de0175d60c20"
     },
-    "assets/minecraft/textures/blocks/melon_stem_connected.png": {
+    "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": {
       "source": "Data/x16Data.pck:res/terrain.png",
       "native_name": "stem_bent",
       "native_pc": "0xae08a3",
@@ -8887,7 +8887,7 @@
       "sha256": "f4f02c89ce0ee4efe45d0bee9bd2865b4b7db0ce743510d69799d9b411006a27"
     },
     "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_8.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
       "symbol": "FJ_PanelRecess",
       "piece": 8,
       "sha256": "3c353be721ded19c59ee6b09d374603abf881aa5016a0507b9990a67c0dbb1de"
@@ -8898,7 +8898,7 @@
       "sha256": "7ed44da810854a28e2f1e3af5b98f032808e6e20203ffa4d1bf113ce3ba7965a"
     },
     "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_0.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
       "symbol": "FJ_PanelRecess",
       "piece": 0,
       "sha256": "36ad174b845fd106466bd260b68c88d16b0ff180f75b724d50829914366516c7"
@@ -8949,7 +8949,7 @@
       "sha256": "58a21cbd0032a886a09c192fc75956fad96bf4b4ab9c14ffcffebacbb0d813c4"
     },
     "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_2.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
       "symbol": "FJ_PanelRecess",
       "piece": 2,
       "sha256": "eafd4516a13dfdcbeb97efe9c772a83f46f72e1bcb32bf5c6c6f445bd58c1edb"
@@ -9727,7 +9727,7 @@
       "sha256": "caca198802596541fa1c7650ebdf9c000fa874899f51b043b8399da1512c0487"
     },
     "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_6.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
       "symbol": "FJ_PanelRecess",
       "piece": 6,
       "sha256": "e1b83134ecd6a907041d5c0baeb18a6be9f4a876a3e595385bb26251b6b94c5d"
@@ -9795,7 +9795,7 @@
       "sha256": "47cc341477f8b4306c54b1b0444fd4e33863d4ebcbe0ea1ab1cd33cf6a642768"
     },
     "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_1.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
       "symbol": "FJ_PanelRecess",
       "piece": 1,
       "sha256": "871c02029f15e62a58a2504884669508448bb6e08abf347fa253be1f7e75cd1e"
@@ -9973,36 +9973,10 @@
       "sha256": "1ed6cbf7df20f13582f078ad63fe5619c12c95ff15f39b494ca80537a746b05f"
     },
     "assets/legacyconsole/textures/ps4/menus/launchmoreoptionsmenu1080/local_3_1.png": {
-      "source": "Common/Media/MediaOrbis.arc:LaunchMoreOptionsMenu1080.fui",
-      "bitmap": 1,
-      "source_sha256": "83dca68d6ac1498915369c264e35a0844c1532610506baddd64eda8c460326df",
-      "adapter": {
-        "kind": "Native frontend silhouette and alpha; original skin material palette",
-        "state": "off",
-        "palette": {
-          "0,0,0": [
-            24,
-            46,
-            12
-          ],
-          "209,209,209": [
-            37,
-            65,
-            22
-          ],
-          "155,155,155": [
-            37,
-            65,
-            22
-          ],
-          "84,84,84": [
-            37,
-            65,
-            22
-          ]
-        }
-      },
-      "sha256": "4deaa3f4b019fa3568dc3911e66824e6573e0f6a5f70187c5b479d0f157918ae"
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "symbol": "MoreOptionsTabOff",
+      "piece": 0,
+      "sha256": "9e2fb6bb18b6f7a7d62285c1e976deb4013b39b0377f94ba0ef6e5fa7c97f85b"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_8.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -13514,6 +13488,65 @@
       "symbol": "Potion_Effect_Icon_Health_Boost",
       "sha256": "0c1827a18a171fca7212509ba4ce9fffaf18883099aeb3d55b6a9686e17279ec"
     },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_1.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 191,
+      "source_sha256": "2e1d9902dd564fb572be059958d5ed17d15685184d964cad5ef590b79558f220",
+      "adapter": null,
+      "sha256": "871c02029f15e62a58a2504884669508448bb6e08abf347fa253be1f7e75cd1e"
+    },
+    "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_3.png": {
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
+      "symbol": "FJ_PanelRecess",
+      "piece": 3,
+      "sha256": "48e9caebb540022c7ef0397350d36d57c149f22ba52422abf0ca18a57e6bc8ac"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_3.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 189,
+      "source_sha256": "149483dea1161428124736add1f6d26d1cc5f31754eb91a1ad3c2c7fe4abb8e4",
+      "adapter": null,
+      "sha256": "48e9caebb540022c7ef0397350d36d57c149f22ba52422abf0ca18a57e6bc8ac"
+    },
+    "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_4.png": {
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
+      "symbol": "FJ_PanelRecess",
+      "piece": 4,
+      "sha256": "3695e508fc69c2d89fc8cd84bc732d373a499e18386337ee67e3e82f7a373a68"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_4.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 188,
+      "source_sha256": "f2a9829418f2af7d9b876773b4a5e910f5eb13bdca7e38a0c202597d335d8979",
+      "adapter": null,
+      "sha256": "3695e508fc69c2d89fc8cd84bc732d373a499e18386337ee67e3e82f7a373a68"
+    },
+    "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_5.png": {
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
+      "symbol": "FJ_PanelRecess",
+      "piece": 5,
+      "sha256": "909067301b01e57302e55e09b6aa5f2df32f8440c063c76aeb29a0e9e89a3106"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_5.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 187,
+      "source_sha256": "bfa0479cf25863b5a9b9f68bc978bca1b21ea3777489ed9d5f8993f67b6a598a",
+      "adapter": null,
+      "sha256": "909067301b01e57302e55e09b6aa5f2df32f8440c063c76aeb29a0e9e89a3106"
+    },
+    "assets/legacyconsole/textures/ps4/workstations/fj_panelrecess_7.png": {
+      "source": "Data/media.arc:skinHDGraphicsInGame.fui",
+      "symbol": "FJ_PanelRecess",
+      "piece": 7,
+      "sha256": "a3c14b144bbb1c044ed791bf316ac81dbcb510fdaf75f823aa43528fc0b7d4ee"
+    },
+    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_7.png": {
+      "source": "Data/media.arc:skinHDGraphics.fui",
+      "bitmap": 185,
+      "source_sha256": "264e8ee98be6912e12950d1b0f5633546af595401f5bc9f3b2609171a6b8efba",
+      "adapter": null,
+      "sha256": "a3c14b144bbb1c044ed791bf316ac81dbcb510fdaf75f823aa43528fc0b7d4ee"
+    },
     "assets/legacyconsole/textures/ps4/workstations/fj_squarerecessedpanel_1.png": {
       "source": "Data/media.arc:skinHDGraphicsInGame.fui",
       "symbol": "FJ_SquareRecessedPanel",
@@ -13995,41 +14028,6 @@
       },
       "sha256": "43bac1a3358982db53811eaf1902c0da49051fad3ea6295945e56cf8d81bf882"
     },
-    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_1.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
-      "bitmap": 191,
-      "source_sha256": "2e1d9902dd564fb572be059958d5ed17d15685184d964cad5ef590b79558f220",
-      "adapter": null,
-      "sha256": "871c02029f15e62a58a2504884669508448bb6e08abf347fa253be1f7e75cd1e"
-    },
-    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_3.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
-      "bitmap": 189,
-      "source_sha256": "149483dea1161428124736add1f6d26d1cc5f31754eb91a1ad3c2c7fe4abb8e4",
-      "adapter": null,
-      "sha256": "48e9caebb540022c7ef0397350d36d57c149f22ba52422abf0ca18a57e6bc8ac"
-    },
-    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_4.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
-      "bitmap": 188,
-      "source_sha256": "f2a9829418f2af7d9b876773b4a5e910f5eb13bdca7e38a0c202597d335d8979",
-      "adapter": null,
-      "sha256": "3695e508fc69c2d89fc8cd84bc732d373a499e18386337ee67e3e82f7a373a68"
-    },
-    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_5.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
-      "bitmap": 187,
-      "source_sha256": "bfa0479cf25863b5a9b9f68bc978bca1b21ea3777489ed9d5f8993f67b6a598a",
-      "adapter": null,
-      "sha256": "909067301b01e57302e55e09b6aa5f2df32f8440c063c76aeb29a0e9e89a3106"
-    },
-    "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_7.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
-      "bitmap": 185,
-      "source_sha256": "264e8ee98be6912e12950d1b0f5633546af595401f5bc9f3b2609171a6b8efba",
-      "adapter": null,
-      "sha256": "a3c14b144bbb1c044ed791bf316ac81dbcb510fdaf75f823aa43528fc0b7d4ee"
-    },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panel9grid_16_4.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 197,
@@ -14174,7 +14172,7 @@
     },
     "assets/legacyconsole/ps4_menus155.json": {
       "source": "Original FUI display lists",
-      "sha256": "4e7aaecd43fe0e04566b760d2750966582506cd3dcf74ed3d66c4b4b7f3ef363"
+      "sha256": "441e1c52132b040d1ee60613f7e19e20ef63df630fe6785600220ac9afda468e"
     },
     "assets/legacyconsole/textures/ps4/panorama/day.jpg": {
       "source": "Data/media.arc:skinHDOrbis.fui",

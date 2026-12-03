@@ -43,6 +43,15 @@ class Exporter:
         for f in self.fallback_movies:
             for name,value in f.exports.items():
                 self.symbols.setdefault(name,(f,*value))
+        self.native_tab_images = {}
+        original = Fui(scenes/'skinHDGraphics.fui')
+        installed = self.movies[0]
+        for symbol in ['MoreOptionsTabWorld','MoreOptionsTabGame','MoreOptionsTabOff']:
+            kind,index=original.exports[symbol]
+            if symbol in installed.exports and installed.path.parent!=scenes:
+                new_kind,new_index=installed.exports[symbol]
+                if kind==new_kind==3 and original.images[index]['size']==installed.images[new_index]['size']:
+                    self.native_tab_images[hashlib.sha256(original.images[index]['bytes']).digest()]=(installed,new_index,symbol)
         self.tab_palettes = {}
         self.tab_bitmap_roles = {}
         if skins != scenes:
@@ -76,6 +85,9 @@ class Exporter:
 
     def bitmap(self, movie, index, name):
         image = movie.images[index]
+        if movie.path.parent==self.scene_dir:
+            native=self.native_tab_images.get(hashlib.sha256(image['bytes']).digest())
+            if native:return self.bitmap(*native)
         texture = movie.path.stem.lower() + '/' + name.lower()
         bitmap = rgba(image['bytes'])
         role = None

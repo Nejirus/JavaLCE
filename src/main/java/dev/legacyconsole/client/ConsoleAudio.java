@@ -21,6 +21,8 @@ public final class ConsoleAudio {
   private ISound record;
   private int musicStarted, recordStarted;
   private int musicDimension;
+  private String musicPack="";
+  private int packPool=-1;
   private long startupUpdated;
 
   public ConsoleAudio() {
@@ -200,6 +202,13 @@ public final class ConsoleAudio {
     }
     int dimension = mc.world == null ? 0 : musicPool(mc.world.provider.getDimension());
     updateDimension(dimension, mc.getSoundHandler());
+    int pool=Ps4PackMusic.pool(mc.world==null,dimension);
+    String pack=Ps4PackMusic.id();
+    if(!musicPack.equals(pack) || packPool!=pool) {
+      if(music!=null)mc.getSoundHandler().stopSound(music);
+      music=null;musicStarted=0;playlist.changedDimension();
+      musicPack=pack;packPool=pool;
+    }
     if (record != null) {
       if (mc.getSoundHandler().isSoundPlaying(record)) {
         recordStarted = 20;
@@ -220,13 +229,13 @@ public final class ConsoleAudio {
       playlist.completed();
     }
     if (!playlist.ready(sourceFrames)) return;
-    String track =
-        mc.world == null && ClientConfig.musicMode != 0
-            ? ClientConfig.musicMode == 1 ? "menu2" : "menu3"
-            : playlist.next(dimension);
+    boolean menuOverride=mc.world==null && ClientConfig.musicMode!=0;
+    String[] packTracks=menuOverride?null:Ps4PackMusic.tracks(pool);
+    String track=menuOverride ? ClientConfig.musicMode==1?"menu2":"menu3"
+        : packTracks==null?playlist.next(dimension):playlist.next(pack+":"+pool,packTracks);
     music =
         new MusicRecord(
-            new ResourceLocation(LegacyConsole.ID, "music." + track),
+            new ResourceLocation(LegacyConsole.ID, packTracks==null ? "music."+track : track),
             SoundCategory.MUSIC,
             ClientConfig.musicVolume,
             1,
