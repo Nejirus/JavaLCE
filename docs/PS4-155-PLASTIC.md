@@ -1,13 +1,13 @@
 # Plastic pack for Minecraft 1.11.2
 
-Release 1.14.4 installs **Plastic** as a native Java resource pack and lists it in
+Release 1.14.5 installs **Plastic** as a native Java resource pack and lists it in
 the horizontal texture-pack selector and Help & Options → Texture Packs. Select
 it and confirm to apply; selecting Default restores the previous default art.
 Selection uses Minecraft's `options.txt` and survives a complete restart.
 
 The versioned bundled ZIP is copied to
-`resourcepacks/LegacyConsole-Plastic-1.11.2-v5.zip` on first launch. Existing files
-are preserved. A selected, unmodified v1–v4 bundle migrates to v5 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
+`resourcepacks/LegacyConsole-Plastic-1.11.2-v6.zip` on first launch. Existing files
+are preserved. A selected, unmodified v1–v5 bundle migrates to v6 and the original old ZIP is removed. Installation does not select the pack automatically. A standalone
 copy is also supplied with the release; installing that copy is optional.
 
 ## Original inputs
@@ -120,3 +120,13 @@ Neither `x16Data.pck` nor `TexturePack.pck` supplies another panorama. The v5
 pack keeps the original Plastic bytes and adds native host UI widgets and
 correct Superflat tab variants. Selection migration now verifies its saved
 options before removing old bundles; see [menu behavior](PS4-155-MENUS.md).
+
+## Startup audio and offhand in v6
+
+Plastic v6 adds the original `hotbar_offhand_slot` bitmap. The bundled pack
+contains no music or sound definitions. Its automatic upgrade uses a scoped
+visual refresh that keeps the owned startup stream and OpenAL engine alive
+even after the intro has completed. Explicit ordinary resource reloads retain
+the native sound reload policy after that scope, including if refresh throws.
+The existing save/readback verification and original-file hash checks still
+precede removal of a retired bundled ZIP.

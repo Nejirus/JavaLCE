@@ -26,7 +26,7 @@ manifest=dict(repository='Nejirus/mcps4155',revision='95264b474a87a9eff55b2e0674
     sources={f.path.name:hashlib.sha256(f.b).hexdigest() for f in [scene,hud,graphics]},sprites={})
 for symbol,(kind,index) in graphics.exports.items():
     output=assets/'textures/lce/hud'/(symbol.lower()+'.png')
-    if kind!=3 or not (output.exists() or symbol in ['Health_Full_Absorb','Health_Half_Absorb']):
+    if kind!=3 or not (output.exists() or symbol in ['Health_Full_Absorb','Health_Half_Absorb','hotbar_offhand_slot']):
         continue
     entry=graphics.images[index]
     image=Image.open(BytesIO(entry['bytes'])).convert('RGBA')

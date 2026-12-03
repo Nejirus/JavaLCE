@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "version": "1.14.5",
+  "music_events_observed": 0,
+  "observations": [
+    {
+      "label": "resource-reload",
+      "intro_active": true,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v6.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 2081028293,
+      "source_identity": 482477974,
+      "channel": "2ec5c4b2-d3c0-4baa-9298-11fb43c1afb0",
+      "position_ms": 1300.3174,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    },
+    {
+      "label": "resource-reload",
+      "intro_active": true,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v6.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 2081028293,
+      "source_identity": 482477974,
+      "channel": "2ec5c4b2-d3c0-4baa-9298-11fb43c1afb0",
+      "position_ms": 2995.374,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    },
+    {
+      "label": "first-menu",
+      "intro_active": false,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v6.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 2081028293,
+      "source_identity": 482477974,
+      "channel": "2ec5c4b2-d3c0-4baa-9298-11fb43c1afb0",
+      "position_ms": 15673.471,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    }
+  ],
+  "plastic_v5_removed": true
+}

@@ -1,4 +1,38 @@
-# Legacy Console 1.14.4 validation
+# Legacy Console 1.14.5 validation
+
+Java 8 / Forge 13.20.1.2588 pass **349 mod tests and 28 compatibility add-on
+tests**. The audio regression exercises a queued owned stream after the intro
+ends, nested bundled-pack refreshes, exception cleanup, disabled music and
+missing/uninitialized stream states. Outside the protected scope, native
+sound reloads remain enabled.
+
+A real Forge/OpenAL startup with selected Plastic v5 migrates to v6 while the
+original startup music is playing. Resource-manager callbacks and the first
+title frame observe the same music object, sound engine, streaming source
+and channel. Playback time advances through the rating card, intro and first title frame;
+the stream remains playing after the pack upgrade. The old ZIP is
+removed and v6 is saved. A separate final-JAR launch verifies an existing v6
+selection and the same startup continuity without migration. These are engine
+and stream-state observations with the null audio device, not a listening test.
+
+**144 native HUD cases** render Default and Plastic at 720p, 1080p, 1440p,
+4K, 4:3 and 16:10, at all three HUD size stops, for left/right main-hand
+preferences and empty/shield offhands. Frame pixels are compared with the
+active native offhand bitmap, including Plastic’s original blue pixels.
+Empty hands leave the background clear; every case checks GL errors and
+horizontal containment. Captures use the actual production HUD renderer.
+
+The native console sprite is 22×22, drawn at the HUD’s existing scale with
+the item inset from `FJ_HotbarOffhandSlot`. The final production JAR is used
+for the complete HUD render pass and the separate launch with v6 already
+selected. Neither release JAR contains the private validation fixture or
+Minecraft classes. Plastic v6 passes **1,640 traced textures and 1,660 ZIP
+entries**. Evidence is under `docs/validation/1.14.5/`.
+
+Native rendering uses Mesa software OpenGL. OptiFine G5, physical controllers
+and a dedicated-server connection are not retested for these client changes.
+
+## Previous 1.14.4 validation
 
 Java 8 / Forge 13.20.1.2588 pass **349 mod tests and 28 compatibility add-on
 tests**. The Alternate Blocks transformer is executed against an ASM fixture

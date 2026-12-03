@@ -411,6 +411,14 @@
       ],
       "source_sha256": "d2dc7940569c1999d06a236ba105590f3fdbf5fca303feeaf1db6d0b6e3a5dca",
       "sha256": "8312ef5da4965a5a87a76f2a23e3d4f92935707aba4b73cbf07e1297af0fe9f9"
+    },
+    "hotbar_offhand_slot": {
+      "size": [
+        22,
+        22
+      ],
+      "source_sha256": "5259e46b001152c81053b3ccf9975d5ff087625814e398a7a7f9c79cd79c1389",
+      "sha256": "b860e512d1482d2ecb3de61105dd419ca315f4063f88df76ce66c47378a54b30"
     }
   }
 }

@@ -5,7 +5,7 @@ The executable SHA-256 is `4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646
 
 `HUD1080.fui`, `skinHDHud.fui` and `skinHDGraphicsHud.fui` supply the three
 HUD timeline placements, component offsets and native bitmap data. Their
-hashes, matrices and the 37 exported PNG hashes are recorded in
+hashes, matrices and the 38 exported PNG hashes are recorded in
 [`ps4_hud155.json`](../src/main/resources/assets/legacyconsole/ps4_hud155.json).
 The [exporter](reference-tools/ps4/export_hud_155.py) reads files extracted from
 the reference media archive with the existing `read_fui.py` parser. FUI image
@@ -42,3 +42,18 @@ or alter server connectivity.
 Java fallbacks for unsupported HUD states remain, including health or
 absorption above twenty points and Hardcore. This update does not establish
 complete PS4 HUD parity for those states.
+
+## Offhand artwork in 1.14.5
+
+`skinHDGraphicsHud.fui::hotbar_offhand_slot` is the native 22×22 bitmap.
+`skinHDHud.fui::FJ_HotbarOffhandSlot` places it at 3× source scale and the
+item slot at (9,9), equivalent to a three-bitmap-pixel inset. The console HUD
+now draws this reloadable sprite at its existing adjacent offhand location,
+with the same HUD transform as the main bar. Java’s primary-hand preference
+chooses the left or right side; both use the same console bitmap. It remains
+hidden for an empty offhand. Item rendering and gameplay remain Java’s.
+
+Plastic’s `Data/media.arc:skinHDGraphicsHud.fui` supplies its named original
+22×22 sprite through the existing direct-symbol pack exporter. No offhand
+bitmap is repainted or synthesized. Plastic v6 introduces that resource. The
+native Java fallback HUD for unsupported status states remains unchanged.

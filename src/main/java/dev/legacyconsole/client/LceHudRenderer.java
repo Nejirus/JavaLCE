@@ -17,7 +17,6 @@ import net.minecraft.util.math.MathHelper;
 /** Original HUD bitmaps and Hud.as state/slot layout, rendered by Java's native item renderer. */
 public final class LceHudRenderer extends Gui {
   private static final LceHudRenderer DRAW = new LceHudRenderer();
-  private static final ResourceLocation WIDGETS = new ResourceLocation("textures/gui/widgets.png");
   private final Random random = new Random();
   private int lastHealth = 20, flashUntil, lastHorse = -1, lastHorseHealth, horseFlashUntil;
 
@@ -75,13 +74,11 @@ public final class LceHudRenderer extends Gui {
     GlStateManager.pushMatrix();
     GlStateManager.translate(p.x, barY, 0);
     GlStateManager.scale(1.5f, 1.5f, 1);
-    // Offhand is a 1.9 addition: retain its real Java widget and item, adjacent to LCE's bar.
+    // skinHDHud's FJ_HotbarOffhandSlot uses a 22x22 bitmap and a 3-pixel item inset.
     ItemStack offhand = player.getHeldItemOffhand();
     int offX = player.getPrimaryHand() == EnumHandSide.RIGHT ? -26 : 192;
     if (!offhand.isEmpty()) {
-      game.getTextureManager().bindTexture(WIDGETS);
-      GlStateManager.color(1, 1, 1, 1);
-      drawTexturedModalRect(offX - 3, -1, offX < 0 ? 24 : 53, 22, 29, 24);
+      image("hotbar_offhand_slot", offX - 3, 0, 22, 22);
     }
     GlStateManager.enableDepth();
     GlStateManager.enableRescaleNormal();

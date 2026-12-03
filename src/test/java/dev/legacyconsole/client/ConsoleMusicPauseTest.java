@@ -131,15 +131,29 @@ public class ConsoleMusicPauseTest {
       ConsoleAudio.reloadForStartup(manager);
       assertEquals(0, manager.reloads);
       finished.setBoolean(null, true);
+      // Bundle migration happens after the splash is dismissed. The queued
+      // stream must survive even before OpenAL reports its first buffer ready.
+      ConsoleAudio.refreshBuiltinPack(() -> ConsoleAudio.reloadForStartup(manager));
+      assertEquals(0, manager.reloads);
+      try {
+        ConsoleAudio.refreshBuiltinPack(() -> {
+          ConsoleAudio.refreshBuiltinPack(() -> ConsoleAudio.reloadForStartup(manager));
+          throw new IllegalStateException("Synthetic failed visual reload");
+        });
+        fail("Expected reload failure");
+      } catch (IllegalStateException expected) {
+        assertEquals("Synthetic failed visual reload", expected.getMessage());
+      }
+      // Exception/nesting must restore the native sound reload policy.
       ConsoleAudio.reloadForStartup(manager);
       assertEquals(1, manager.reloads);
       finished.setBoolean(null, false);
       ClientConfig.menuMusic = false;
-      ConsoleAudio.reloadForStartup(manager);
+      ConsoleAudio.refreshBuiltinPack(() -> ConsoleAudio.reloadForStartup(manager));
       assertEquals(2, manager.reloads);
       ClientConfig.menuMusic = true;
       playing.clear();
-      ConsoleAudio.reloadForStartup(manager);
+      ConsoleAudio.refreshBuiltinPack(() -> ConsoleAudio.reloadForStartup(manager));
       assertEquals(3, manager.reloads);
       current.set(null, null);
       ConsoleAudio.reloadForStartup(manager);

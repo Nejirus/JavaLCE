@@ -7,7 +7,7 @@ from PIL import Image
 def validate(project, vanilla):
     root = project / 'src/main/resources/assets/legacyconsole'
     audit = json.loads((root / 'plastic_pack.json').read_text())
-    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v5.zip') as pack, zipfile.ZipFile(vanilla) as java:
+    with zipfile.ZipFile(root / 'packs/plastic-1.11.2-v6.zip') as pack, zipfile.ZipFile(vanilla) as java:
         names = set(pack.namelist())
         assert len(names) == len(pack.namelist()), 'Duplicate ZIP paths'
         supported = set(java.namelist())
@@ -18,6 +18,7 @@ def validate(project, vanilla):
             'minecraft/textures/entity/end_gateway_beam.png',
             'legacyconsole/textures/lce/hud/hud_crosshair.png',
             'legacyconsole/textures/lce/hud/hotbar_item_back.png',
+            'legacyconsole/textures/lce/hud/hotbar_offhand_slot.png',
             'legacyconsole/textures/ps4/maps/mapicons.png',
             'legacyconsole/textures/ps4/maps/additionalmapicons.png',
             'legacyconsole/plastic_ui_style.json',

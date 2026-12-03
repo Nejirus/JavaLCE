@@ -13,6 +13,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 public final class ConsoleAudio {
   private static ConsoleAudio current;
+  private static int builtinPackRefreshes;
   private ISound music;
   private final java.util.Random random = new java.util.Random();
   private final LceMusicPlaylist playlist = new LceMusicPlaylist(random);
@@ -52,9 +53,19 @@ public final class ConsoleAudio {
     if (loaded) current.tick();
   }
 
-  /** Startup refreshes sound definitions twice; keep the already-playing boot stream alive. */
+  /** A bundled visual-pack upgrade must not restart the music at the first title frame. */
+  public static void refreshBuiltinPack(Runnable refresh) {
+    builtinPackRefreshes++;
+    try {
+      refresh.run();
+    } finally {
+      builtinPackRefreshes--;
+    }
+  }
+
+  /** Keep the boot stream through startup definitions and the saved bundle upgrade. */
   public static void reloadForStartup(net.minecraft.client.audio.SoundManager manager) {
-    if (dev.legacyconsole.client.loading.ConsoleStartup.active()
+    if ((dev.legacyconsole.client.loading.ConsoleStartup.active() || builtinPackRefreshes > 0)
         && ClientConfig.menuMusic
         && current != null
         && current.music != null) {

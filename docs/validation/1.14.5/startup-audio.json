@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "version": "1.14.5",
+  "music_events_observed": 0,
+  "observations": [
+    {
+      "label": "resource-reload",
+      "intro_active": true,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v5.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 570022263,
+      "source_identity": 764118121,
+      "channel": "78438b5f-a568-44f9-aef7-531c076167c9",
+      "position_ms": 580.4989,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    },
+    {
+      "label": "resource-reload",
+      "intro_active": true,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v5.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 570022263,
+      "source_identity": 764118121,
+      "channel": "78438b5f-a568-44f9-aef7-531c076167c9",
+      "position_ms": 2368.4355,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    },
+    {
+      "label": "resource-reload",
+      "intro_active": false,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v6.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 570022263,
+      "source_identity": 764118121,
+      "channel": "78438b5f-a568-44f9-aef7-531c076167c9",
+      "position_ms": 14024.8545,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    },
+    {
+      "label": "first-menu",
+      "intro_active": false,
+      "saved_packs": [
+        "LegacyConsole-Plastic-1.11.2-v6.zip"
+      ],
+      "owned_music": "legacyconsole:music.menu2",
+      "engine_identity": 570022263,
+      "source_identity": 764118121,
+      "channel": "78438b5f-a568-44f9-aef7-531c076167c9",
+      "position_ms": 18877.824,
+      "playing": true,
+      "same_music": true,
+      "same_engine": true,
+      "same_source": true,
+      "same_channel": true
+    }
+  ],
+  "plastic_v5_removed": true
+}

@@ -12392,7 +12392,7 @@
     },
     "assets/legacyconsole/textures/ps4/workstations/v155/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "Craft_Scroll_Down",
+      "symbol": "scrollDown",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
@@ -12533,6 +12533,11 @@
       "source": "Data/media.arc:skinHDGraphicsHud.fui",
       "symbol": "HUD_Food_Half_Poison",
       "sha256": "c7c271b373e25512bd73036328cd73f5af309d7e3aaebe0e213eb60d21e7aff5"
+    },
+    "assets/legacyconsole/textures/lce/hud/hotbar_offhand_slot.png": {
+      "source": "Data/media.arc:skinHDGraphicsHud.fui",
+      "symbol": "hotbar_offhand_slot",
+      "sha256": "ac19a87078cfbef07868efb5571965d12620c4e58851fd111c8db650cc7ee649"
     },
     "assets/legacyconsole/textures/lce/hud/hud_armour_half.png": {
       "source": "Data/media.arc:skinHDGraphicsHud.fui",
@@ -12817,13 +12822,13 @@
     },
     "assets/legacyconsole/textures/lce/ps4/crafting/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "Craft_Scroll_Down",
+      "symbol": "scrollDown",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
     "assets/legacyconsole/textures/lce/play/hd/scroll_down.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "Craft_Scroll_Down",
+      "symbol": "scrollDown",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },

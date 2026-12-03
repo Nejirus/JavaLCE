@@ -1,0 +1,2306 @@
+[
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Default",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      146,
+      146,
+      146
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1280,
+      720
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      1440,
+      1080
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 0,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 1,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Right",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Empty",
+    "frame_pixel": [
+      48,
+      48,
+      48
+    ],
+    "gl_error": 0
+  },
+  {
+    "pack": "Plastic",
+    "resolution": [
+      3024,
+      1964
+    ],
+    "hud_size": 2,
+    "primary_hand": "Left",
+    "offhand": "Shield",
+    "frame_pixel": [
+      51,
+      126,
+      158
+    ],
+    "gl_error": 0
+  }
+]

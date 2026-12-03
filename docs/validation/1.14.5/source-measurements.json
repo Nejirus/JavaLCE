@@ -1,0 +1,40 @@
+{
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "control": "skinHDHud.fui::FJ_HotbarOffhandSlot",
+  "bitmap": "skinHDGraphicsHud.fui::hotbar_offhand_slot",
+  "bitmap_size": [
+    22,
+    22
+  ],
+  "bitmap_matrix": [
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+  ],
+  "item_matrix": [
+    1.99993896484375,
+    0,
+    0,
+    2,
+    9,
+    9
+  ],
+  "default_sprite": {
+    "size": [
+      22,
+      22
+    ],
+    "source_sha256": "5259e46b001152c81053b3ccf9975d5ff087625814e398a7a7f9c79cd79c1389",
+    "sha256": "b860e512d1482d2ecb3de61105dd419ca315f4063f88df76ce66c47378a54b30"
+  },
+  "plastic_sprite": {
+    "source": "Data/media.arc:skinHDGraphicsHud.fui",
+    "symbol": "hotbar_offhand_slot",
+    "sha256": "ac19a87078cfbef07868efb5571965d12620c4e58851fd111c8db650cc7ee649"
+  },
+  "java_adapter": "Existing adjacent offhand location, Java main-hand preference and native item rendering; the console HUD transform scales slot and item together. Empty offhand stays hidden."
+}

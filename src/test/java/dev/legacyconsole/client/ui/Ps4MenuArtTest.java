@@ -86,7 +86,7 @@ public class Ps4MenuArtTest {
       base=com.google.common.io.ByteStreams.toByteArray(in);
     }
     byte[] plastic;
-    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v5.zip");
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v6.zip");
         java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(in)) {
       plastic=null;
       for(java.util.zip.ZipEntry entry;(entry=zip.getNextEntry())!=null;)

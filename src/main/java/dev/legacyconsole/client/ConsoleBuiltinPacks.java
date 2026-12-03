@@ -8,13 +8,14 @@ import net.minecraft.client.resources.ResourcePackRepository;
 
 /** Installs the versioned bundled console pack into the native resource-pack repository. */
 public final class ConsoleBuiltinPacks {
-  public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v5.zip";
+  public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v6.zip";
   private static final java.util.Map<String,String> PREVIOUS = new java.util.LinkedHashMap<>();
   static {
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v1.zip","e24dc33df94c81f90a91c94e9284d9ab86680d91d08e3511c302d146c6e7e965");
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v2.zip","de39198b7df02539f4ccc4d18bb52111fcb58724ca01733eeae8b861c7361f55");
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v3.zip","371dc374bdaa03df22e3bde6ba975ec3c53ed8d92af8b5566ee46d2b3d7fc943");
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v4.zip","61cb0fe27e887c1bb1e1ef70200e70bbb28596372450fd6a576c1a619b68ed21");
+    PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v5.zip","187fcb9371ae756e577dbb33fc138ac7d28b4008161920544abf73fd0f0efd89");
   }
   private static boolean installed;
 
@@ -32,7 +33,7 @@ public final class ConsoleBuiltinPacks {
       if (!Files.exists(target)) {
         try (InputStream in =
             ConsoleBuiltinPacks.class.getResourceAsStream(
-                "/assets/legacyconsole/packs/plastic-1.11.2-v5.zip")) {
+                "/assets/legacyconsole/packs/plastic-1.11.2-v6.zip")) {
           if (in == null) throw new IOException("Missing bundled Plastic pack");
           unpack(directory, in);
         }
@@ -65,13 +66,13 @@ public final class ConsoleBuiltinPacks {
         mc.gameSettings.saveOptions();
         if(!readSavedSelection(options).equals(mc.gameSettings.resourcePacks))
           throw new IOException("Plastic selection was not saved; retaining the previous bundle");
-        mc.refreshResources();
+        ConsoleAudio.refreshBuiltinPack(mc::refreshResources);
       }
       boolean removed=false;
       ResourcePackRepository repository=mc.getResourcePackRepository();
       for(String name:oldBundles) {
         // Close inactive ZIP handles first, including on Windows. Resource
-        // reload above has already moved any selected original bundle to v5.
+        // reload above has already moved any selected original bundle to v6.
         for(ResourcePackRepository.Entry entry:repository.getRepositoryEntriesAll())
           if(name.equals(entry.getResourcePackName()))entry.closeResourcePack();
         if(removeOriginalBundle(directory.resolve(name),PREVIOUS.get(name))) {
