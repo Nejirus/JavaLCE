@@ -1,0 +1,5 @@
+allprojects { afterEvaluate {
+ sourceSets { passiveQa { java.srcDirs=['/workspace/scratch/passive147/qa-src']; compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath } }
+ task passiveQaJar(type: Jar) { archiveName='passive-qa.jar'; from sourceSets.passiveQa.output; finalizedBy 'reobfPassiveQaJar' }
+ reobf { passiveQaJar {} }
+} }

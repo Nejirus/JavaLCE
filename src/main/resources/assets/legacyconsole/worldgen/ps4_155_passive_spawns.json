@@ -1,0 +1,1177 @@
+{
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "profiles": {
+    "base": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "forest": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [
+        {
+          "entity": "wolf",
+          "weight": 5,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd6c0002"
+        }
+      ],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "flower_forest": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "rabbit",
+          "weight": 4,
+          "min": 2,
+          "max": 3,
+          "native_type": "0x2d680005"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "birch": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "roofed": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "plains": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "horse",
+          "weight": 5,
+          "min": 2,
+          "max": 6,
+          "native_type": "0x2d690001"
+        },
+        {
+          "entity": "donkey",
+          "weight": 1,
+          "min": 1,
+          "max": 3,
+          "native_type": "0x2d698001"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "savanna": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "horse",
+          "weight": 1,
+          "min": 2,
+          "max": 6,
+          "native_type": "0x2d690001"
+        },
+        {
+          "entity": "donkey",
+          "weight": 1,
+          "min": 1,
+          "max": 1,
+          "native_type": "0x2d698001"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "savanna_plateau": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "horse",
+          "weight": 1,
+          "min": 2,
+          "max": 6,
+          "native_type": "0x2d690001"
+        },
+        {
+          "entity": "donkey",
+          "weight": 1,
+          "min": 1,
+          "max": 1,
+          "native_type": "0x2d698001"
+        },
+        {
+          "entity": "llama",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d698003"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "jungle": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "parrot",
+          "weight": 40,
+          "min": 1,
+          "max": 2,
+          "native_type": "0x2d6c0003"
+        },
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "jungle_edge": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "parrot",
+          "weight": 40,
+          "min": 1,
+          "max": 2,
+          "native_type": "0x2d6c0003"
+        },
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "taiga": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "rabbit",
+          "weight": 4,
+          "min": 2,
+          "max": 3,
+          "native_type": "0x2d680005"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [
+        {
+          "entity": "wolf",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd6c0002"
+        }
+      ],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "mega_taiga": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "rabbit",
+          "weight": 4,
+          "min": 2,
+          "max": 3,
+          "native_type": "0x2d680005"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [
+        {
+          "entity": "wolf",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd6c0002"
+        }
+      ],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "desert": {
+      "ANIMAL": [
+        {
+          "entity": "rabbit",
+          "weight": 4,
+          "min": 2,
+          "max": 3,
+          "native_type": "0x2d680005"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [],
+      "MOOSHROOM": []
+    },
+    "ice": {
+      "ANIMAL": [
+        {
+          "entity": "rabbit",
+          "weight": 10,
+          "min": 2,
+          "max": 3,
+          "native_type": "0x2d680005"
+        },
+        {
+          "entity": "polar_bear",
+          "weight": 1,
+          "min": 1,
+          "max": 2,
+          "native_type": "0x2d680006"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "ice_spikes": {
+      "ANIMAL": [
+        {
+          "entity": "rabbit",
+          "weight": 10,
+          "min": 2,
+          "max": 3,
+          "native_type": "0x2d680005"
+        },
+        {
+          "entity": "polar_bear",
+          "weight": 1,
+          "min": 1,
+          "max": 2,
+          "native_type": "0x2d680006"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "mushroom": {
+      "ANIMAL": [],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [],
+      "WOLF": [],
+      "CHICKEN": [],
+      "MOOSHROOM": [
+        {
+          "entity": "mooshroom",
+          "weight": 8,
+          "min": 4,
+          "max": 8,
+          "native_type": "0x2d6a0001"
+        }
+      ]
+    },
+    "ocean": {
+      "ANIMAL": [],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [],
+      "MOOSHROOM": []
+    },
+    "mesa": {
+      "ANIMAL": [],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "beach": {
+      "ANIMAL": [],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [],
+      "MOOSHROOM": []
+    },
+    "river": {
+      "ANIMAL": [],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [],
+      "MOOSHROOM": []
+    },
+    "swamp": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "hills": {
+      "ANIMAL": [
+        {
+          "entity": "sheep",
+          "weight": 12,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680002"
+        },
+        {
+          "entity": "pig",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d680003"
+        },
+        {
+          "entity": "cow",
+          "weight": 8,
+          "min": 4,
+          "max": 4,
+          "native_type": "0x2d6a0000"
+        },
+        {
+          "entity": "llama",
+          "weight": 5,
+          "min": 4,
+          "max": 6,
+          "native_type": "0x2d698003"
+        }
+      ],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    },
+    "stone_beach": {
+      "ANIMAL": [],
+      "AMBIENT": [
+        {
+          "entity": "bat",
+          "weight": 10,
+          "min": 8,
+          "max": 8,
+          "native_type": "0x1d004001"
+        }
+      ],
+      "WATER": [
+        {
+          "entity": "squid",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd102001"
+        }
+      ],
+      "WOLF": [],
+      "CHICKEN": [
+        {
+          "entity": "chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "native_type": "0xd680004"
+        }
+      ],
+      "MOOSHROOM": []
+    }
+  }
+}

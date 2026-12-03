@@ -11,6 +11,8 @@ public final class LegacyStructureTransformer implements IClassTransformer, Opco
   @Override
   public byte[] transform(String name, String transformedName, byte[] bytes) {
     if (bytes == null) return null;
+    if (transformedName.equals("net.minecraft.world.WorldServer"))
+      return transformPassiveSpawning(bytes);
     if (transformedName.equals("net.minecraft.world.WorldProvider"))
       return transformMovementFactor(bytes);
     if (transformedName.equals("net.minecraft.world.gen.structure.WoodlandMansionPieces$Grid")
@@ -28,6 +30,24 @@ public final class LegacyStructureTransformer implements IClassTransformer, Opco
         return transformVillageBounds(bytes);
     }
     return bytes;
+  }
+
+  private static byte[] transformPassiveSpawning(byte[] bytes) {
+    ClassNode node=new ClassNode();new ClassReader(bytes).accept(node,0);int edits=0;
+    for(MethodNode method:node.methods) for(AbstractInsnNode insn:method.instructions.toArray())
+      if(insn instanceof MethodInsnNode) {
+        MethodInsnNode call=(MethodInsnNode)insn;
+        if(call.owner.equals("net/minecraft/world/WorldEntitySpawner")
+            && (call.name.equals("findChunksForSpawning")||call.name.equals("func_77192_a"))
+            && call.desc.equals("(Lnet/minecraft/world/WorldServer;ZZZ)I")) {
+          method.instructions.set(call,new MethodInsnNode(INVOKESTATIC,
+              "dev/legacyconsole/worldgen/LegacyPassiveSpawning","spawn",
+              "(Lnet/minecraft/world/WorldEntitySpawner;Lnet/minecraft/world/WorldServer;ZZZ)I",false));
+          edits++;
+        }
+      }
+    if(edits!=1)throw new IllegalStateException("Missing passive mob spawning hook");
+    ClassWriter writer=new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
   }
 
   private static byte[] transformMovementFactor(byte[] bytes) {

@@ -81,6 +81,26 @@ public class LegacyWorldHooksTest {
     assertTrue("Common provider must apply saved-size portal scaling", hooks > 0);
   }
 
+  @Test
+  public void commonWorldTickHookRetainsValidFramesAndOneOriginalSpawningDispatch() throws Exception {
+    String name="net.minecraft.world.WorldServer";byte[] bytes;
+    try(InputStream in=getClass().getClassLoader().getResourceAsStream(name.replace('.', '/')+".class")) {
+      bytes=com.google.common.io.ByteStreams.toByteArray(in);
+    }
+    ClassNode node=new ClassNode();
+    new ClassReader(new LegacyStructureTransformer().transform(name,name,bytes)).accept(node,0);
+    int hooks=0;
+    for(MethodNode method:node.methods) {
+      if(method.instructions.size()>0)new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name,method);
+      for(AbstractInsnNode insn:method.instructions.toArray())if(insn instanceof MethodInsnNode) {
+        MethodInsnNode call=(MethodInsnNode)insn;
+        if(call.owner.equals("dev/legacyconsole/worldgen/LegacyPassiveSpawning")&&call.name.equals("spawn"))hooks++;
+        assertFalse(call.owner.equals("net/minecraft/world/WorldEntitySpawner")&&call.name.equals("findChunksForSpawning"));
+      }
+    }
+    assertEquals(1,hooks);
+  }
+
   private ClassNode transformed(String name) throws Exception {
     byte[] original;
     try (InputStream in =

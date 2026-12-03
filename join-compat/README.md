@@ -1,15 +1,15 @@
-# Legacy Join Compatibility 1.3.18
+# Legacy Join Compatibility 1.3.19
 
 An optional server add-on for Minecraft Java 1.11.2 and Forge 13.20.1.2588.
-Version 1.3.18 supports **Legacy Console 1.14.6** and the older builds listed in
+Version 1.3.19 supports **Legacy Console 1.14.7** and the older builds listed in
 [REFERENCE.json](REFERENCE.json). Vanilla 1.11.2 clients can join and use native
 crafting tables.
 
 ## Install
 
 1. Stop the server.
-2. Keep `legacy-console-1.11.2-1.14.6.jar` in its `mods` folder.
-3. Replace the old add-on with `legacy-join-compat-1.11.2-1.3.18.jar` in that folder.
+2. Keep `legacy-console-1.11.2-1.14.7.jar` in its `mods` folder.
+3. Replace the old add-on with `legacy-join-compat-1.11.2-1.3.19.jar` in that folder.
 4. Restart the server. Friends connect using Minecraft Java **1.11.2**.
 
 Friends do not need this add-on, Legacy Console, or Forge. Clients that use
@@ -61,6 +61,6 @@ Use **Java 8** and the Gradle wrapper from the JavaLCE checkout:
 ./gradlew -p join-compat setupCiWorkspace build -x getAssets
 ```
 
-The distributable is `join-compat/build/libs/legacy-join-compat-1.11.2-1.3.18.jar`.
+The distributable is `join-compat/build/libs/legacy-join-compat-1.11.2-1.3.19.jar`.
 From the extracted standalone source archive, use Java 8 and run
 `gradle setupCiWorkspace build -x getAssets` with Gradle 2.14.

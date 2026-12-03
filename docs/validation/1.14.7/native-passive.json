@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "version": "1.14.7",
+  "seed": 15,
+  "controlled_forest_grass_chunks": 81,
+  "native_world_tick_dispatch": true,
+  "java_400_tick_frames_excluded": true,
+  "first_animals_cycle": 1,
+  "populated": {
+    "ANIMAL": 50,
+    "AMBIENT": 0,
+    "WATER": 15,
+    "WOLF": 8,
+    "CHICKEN": 8,
+    "MOOSHROOM": 0
+  },
+  "after_removal": {
+    "ANIMAL": 25,
+    "AMBIENT": 0,
+    "WATER": 15,
+    "WOLF": 4,
+    "CHICKEN": 4,
+    "MOOSHROOM": 0
+  },
+  "refilled": {
+    "ANIMAL": 50,
+    "AMBIENT": 4,
+    "WATER": 15,
+    "WOLF": 8,
+    "CHICKEN": 8,
+    "MOOSHROOM": 0
+  },
+  "gamerule_respected": true,
+  "progress": [
+    {
+      "cycle": 1,
+      "counts": {
+        "ANIMAL": 8,
+        "AMBIENT": 0,
+        "WATER": 15,
+        "WOLF": 8,
+        "CHICKEN": 0,
+        "MOOSHROOM": 0
+      }
+    }
+  ]
+}

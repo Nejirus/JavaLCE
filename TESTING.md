@@ -1,4 +1,44 @@
-# Legacy Console 1.14.6 validation
+# Legacy Console 1.14.7 validation
+
+Java 8 / Forge 13.20.1.2588 pass **364 mod tests and 28 compatibility add-on
+tests**, with no failures or skipped tests.
+
+The original mcps4155 binary supplies five complete polling-map cases, covering
+player overlap, finite edges and different world sizes. All ordered chunks and
+edge flags match the Java port. **1,800 candidate queries** across three seeds
+match the original RNG stream, scan order and attempt budget under controlled
+world services with no selected mob. These isolated native executions do not
+start the PS4 game or validate a live PS4 world's entity positions.
+
+Original biome constructors yield **23 profiles and 129 weighted entries**;
+entity flags, weights and group bounds match the bundled tables. Java tests
+also check cadences, category/species limits, replenishment, unloaded-chunk and
+location rejection, biome-entry identity, supported entity lookup and the
+common WorldServer bytecode hook with verifiable frames. Parrots are absent
+from the runtime tables because they do not exist in Java 1.11.2.
+
+A real Forge dedicated server runs the final release JARs with a private
+fixture in an initially empty Legacy world (seed 15). An 81-chunk controlled
+forest/grass surface reaches **50 general animals, 8 wolves and 8 chickens**,
+with squid reaching their 15-per-species limit. The fixture invokes the actual
+transformed WorldServer tick at 80-tick intervals and deliberately excludes
+all multiples of Java's 400-tick creature interval. After removing half the
+land animals, the same native world-tick path replenishes those populations.
+Disabling doMobSpawning stops further additions. The controlled checks advance
+world time directly; they are not wall-clock arrival-time measurements.
+
+Evidence, source extracts, the private fixture, reproduction tool and exact
+artifact hashes are under `docs/validation/1.14.7/`. Both JARs match the native
+server run and exclude the fixture and Minecraft classes. Existing entities
+are not deleted; limits affect natural spawning. Ordinary Java worlds, other
+dimensions and Java's hostile pass retain their original dispatch.
+
+Java entity construction, AI, initial variants and persistence/despawning
+remain in use; full live PS4 entity-position/seed parity is not claimed.
+Physical controllers, client rendering and network joins are not rerun for
+this server spawning change. Plastic v6 and LCE Look 1.1.3 are unchanged.
+
+## Previous 1.14.6 validation
 
 Java 8 / Forge 13.20.1.2588 pass **355 mod tests and 28 compatibility add-on
 tests**, with no skipped or failing tests. New coverage checks every boundary
