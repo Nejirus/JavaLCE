@@ -47,7 +47,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
             : new ConsoleButton(id, 0, 0, 220, 20, text);
     if (b instanceof ConsoleButton)
       ((ConsoleButton) b).allowCheckbox =
-          id == 4 || id == 7 || id == 10 || id == 11 || id == 6 || id == 13;
+          id == 4 || id == 7 || id == 10 || id == 11 || id == 6 || id == 13 || id == 15;
     b.enabled = enabled;
     buttonList.add(LceWidgets.place(b, left + rx * art.scale, top + ry * art.scale, w*3*art.scale, h*3*art.scale));
   }
@@ -78,6 +78,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
               + (load.hostPrivileges() ? "On" : "Off")
               + (load.hostLocked() ? " (Locked)" : ""),
           !load.hostLocked());
+      add(15,39,192,220,12,"Reset Nether: " + (load.resetNether() ? "On" : "Off"),true);
       return;
     }
     if (section == 0 && create.legacyWorld()) {
@@ -151,6 +152,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
     if (load != null) {
       if (button.id == 6) load.toggleHostPrivileges();
       else if (button.id == 11) load.toggleFireSpreads();
+      else if (button.id == 15) load.toggleResetNether();
       rebuild();
       ControllerMenus.focus(this, button.id);
       return;
@@ -184,6 +186,12 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
       art.group("TextPanelBackground");
       art.group("WorldOptions");
       tabLabel("World Options",left,true);
+      if (MenuFocus.id(this)==15) {
+        float y=art.scene.root[1]+106;
+        for (String line:fontRendererObj.listFormattedStringToWidth(LceActionPrompts.source("IDS_GAMEOPTION_RESET_NETHER"),176)) {
+          art.label(line,art.scene.root[0]+755,y,528,"FJ_Label",ConsoleTheme.TEXT);y+=27;
+        }
+      }
       for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
       ConsoleTheme.footer(width,height,"cross","Select","circle","Back");return;
     }

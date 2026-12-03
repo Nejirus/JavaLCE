@@ -249,5 +249,17 @@
         "stream": true
       }
     ]
+  },
+  "block.end_portal_frame.fill": {
+    "sounds": [
+      "legacyconsole:world/eyeplace1",
+      "legacyconsole:world/eyeplace2",
+      "legacyconsole:world/eyeplace3"
+    ]
+  },
+  "block.end_portal.spawn": {
+    "sounds": [
+      "legacyconsole:world/endportal"
+    ]
   }
 }

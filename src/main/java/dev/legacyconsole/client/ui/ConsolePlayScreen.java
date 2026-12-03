@@ -144,10 +144,14 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   public void loadWorld(WorldSummary world) {loadWorld(world,()->{});}
 
   public void loadWorld(WorldSummary world,Runnable beforeLaunch) {
+    loadWorldIf(world,()->{beforeLaunch.run();return true;});
+  }
+
+  public void loadWorldIf(WorldSummary world,java.util.function.BooleanSupplier beforeLaunch) {
     Runnable launch=()->{
       if(mc.getSaveLoader().canLoadWorld(world.getFileName())) {
-        beforeLaunch.run();
-        FMLClientHandler.instance().tryLoadExistingWorld(new GuiWorldSelection(this),world);
+        if(beforeLaunch.getAsBoolean())
+          FMLClientHandler.instance().tryLoadExistingWorld(new GuiWorldSelection(this),world);
       }
     };
     if(world.askToOpenWorld())mc.displayGuiScreen(new ConsoleConfirmScreen(this,"World Version",

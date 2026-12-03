@@ -75,6 +75,17 @@ public class UiSoundCodecTest {
         });
   }
 
+  @Test public void worldRecordingsKeepTheirOriginalPcmAndChannelLayout() throws Exception {
+    for(String name:new String[]{"eyeplace1","eyeplace2","eyeplace3","endportal"}) {
+      URL url=sound("legacyconsole:sounds/world/"+name+".ogg","world/"+name);
+      UiSoundCodec codec=new UiSoundCodec();assertTrue(codec.initialize(url));
+      try(AudioInputStream original=AudioSystem.getAudioInputStream(url)) {
+        byte[] expected=com.google.common.io.ByteStreams.toByteArray(original);SoundBuffer decoded=codec.readAll();
+        assertArrayEquals(name,expected,decoded.audioData);assertEquals(name.equals("endportal")?2:1,decoded.audioFormat.getChannels());assertEquals(decoded.audioFormat.getChannels(),codec.getAudioFormat().getChannels());
+      } finally {codec.cleanup();}
+    }
+  }
+
   @Test
   public void signedMonoSamplesReachBothSpeakersWithoutGainOrClipping() {
     byte[] original = {0, 0, -1, -1, -1, 127, 0, -128, 0x34, 0x12};

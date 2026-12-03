@@ -68,6 +68,18 @@ public final class ConsoleTransformer implements IClassTransformer, Opcodes {
     new ClassReader(bytes).accept(node, 0);
     boolean changed = false, frames = false;
     for (MethodNode method : node.methods) {
+      if (worldRender && (matches(method, "playEvent", "func_180439_a")
+          || matches(method, "broadcastSound", "func_180440_a"))) {
+        int eventLocal = method.desc.startsWith("(I") ? 1 : 2;
+        LabelNode original = new LabelNode();
+        InsnList hook = new InsnList();
+        hook.add(new VarInsnNode(ILOAD, eventLocal));
+        hook.add(new VarInsnNode(ALOAD, eventLocal + 1));
+        hook.add(new MethodInsnNode(INVOKESTATIC, "dev/legacyconsole/client/ConsolePortalAudio",
+            "event", "(ILnet/minecraft/util/math/BlockPos;)Z", false));
+        hook.add(new JumpInsnNode(IFEQ, original));hook.add(new InsnNode(RETURN));hook.add(original);
+        method.instructions.insert(hook);changed = frames = true;
+      }
       if (gameSettings && (method.name.equals("<init>") || method.name.equals("resetSettings"))) {
         // Change OptiFine's initializer, before its normal optionsof.txt load.
         // Explicitly saved values and the live option toggle remain untouched.

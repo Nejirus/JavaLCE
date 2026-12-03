@@ -64,6 +64,10 @@ public final class LceMusicPlaylist {
     return TRACKS[track];
   }
 
+  public void changedDimension() {
+    delay = 0;
+  }
+
   public void completed() {
     delay = random.nextInt(20 * 60 * 3);
   }

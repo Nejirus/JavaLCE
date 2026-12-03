@@ -11,6 +11,12 @@ public final class LegacyStructureTransformer implements IClassTransformer, Opco
   @Override
   public byte[] transform(String name, String transformedName, byte[] bytes) {
     if (bytes == null) return null;
+    if (transformedName.equals("net.minecraft.item.ItemEnderEye"))
+      return transformPortalSounds(bytes);
+    if (transformedName.equals("net.minecraft.world.WorldProviderHell"))
+      return transformNetherGenerator(bytes);
+    if (transformedName.startsWith("net.minecraft.world.gen.structure.StructureNetherBridgePieces$"))
+      return transformNetherPieces(bytes);
     if (transformedName.equals("net.minecraft.world.WorldServer"))
       return transformPassiveSpawning(bytes);
     if (transformedName.equals("net.minecraft.world.WorldProvider"))
@@ -30,6 +36,68 @@ public final class LegacyStructureTransformer implements IClassTransformer, Opco
         return transformVillageBounds(bytes);
     }
     return bytes;
+  }
+
+  private static byte[] transformNetherGenerator(byte[] bytes) {
+    ClassNode node = new ClassNode();new ClassReader(bytes).accept(node, 0);int edits = 0;
+    for (MethodNode method : node.methods)
+      if (matches(method, "createChunkGenerator", "func_186060_c"))
+        for (AbstractInsnNode insn : method.instructions.toArray()) if (insn.getOpcode() == ARETURN) {
+          InsnList hook = new InsnList();hook.add(new VarInsnNode(ALOAD, 0));
+          hook.add(new MethodInsnNode(INVOKESTATIC, "dev/legacyconsole/worldgen/LegacyNetherChunkGenerator",
+              "select", "(Lnet/minecraft/world/chunk/IChunkGenerator;Lnet/minecraft/world/WorldProvider;)Lnet/minecraft/world/chunk/IChunkGenerator;", false));
+          method.instructions.insertBefore(insn, hook);edits++;
+        }
+    if (edits != 1) throw new IllegalStateException("Missing Legacy Nether generator hook");
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
+  }
+
+  private static byte[] transformNetherPieces(byte[] bytes) {
+    ClassNode node = new ClassNode();new ClassReader(bytes).accept(node, 0);int edits = 0;
+    for (MethodNode method : node.methods) {
+      if (node.name.endsWith("$Start") && method.name.equals("<init>")
+          && method.desc.equals("(Ljava/util/Random;II)V")) {
+        for (AbstractInsnNode insn : method.instructions.toArray()) if (insn.getOpcode() == RETURN) {
+          InsnList hook = new InsnList();hook.add(new VarInsnNode(ALOAD, 0));
+          hook.add(new MethodInsnNode(INVOKESTATIC, "dev/legacyconsole/worldgen/Ps4NetherStructures",
+              "configure", "(Lnet/minecraft/world/gen/structure/StructureNetherBridgePieces$Start;)V", false));
+          method.instructions.insertBefore(insn, hook);edits++;
+        }
+      }
+      for (AbstractInsnNode insn : method.instructions.toArray()) if (insn instanceof MethodInsnNode) {
+        MethodInsnNode call = (MethodInsnNode) insn;
+        if (matchesCall(call, "isAboveGround", "func_74964_a")
+            && call.desc.equals("(Lnet/minecraft/world/gen/structure/StructureBoundingBox;)Z")) {
+          call.owner = "dev/legacyconsole/worldgen/Ps4NetherStructures";call.name = "bounds";edits++;
+        }
+      }
+    }
+    if (edits == 0) return bytes;
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
+  }
+
+  private static boolean matchesCall(MethodInsnNode call, String mcp, String srg) {
+    return call.name.equals(mcp) || call.name.equals(srg);
+  }
+
+  private static byte[] transformPortalSounds(byte[] bytes) {
+    ClassNode node = new ClassNode();new ClassReader(bytes).accept(node, 0);int edits = 0;
+    for (MethodNode method : node.methods)
+      if (matches(method, "onItemUse", "func_180614_a")) {
+        // The last return is the server's successful insertion. Permission failures,
+        // occupied frames and the client prediction all return earlier.
+        AbstractInsnNode end = method.instructions.getLast();
+        while (end != null && end.getOpcode() != ARETURN) end = end.getPrevious();
+        if (end == null) continue;
+        InsnList hook = new InsnList();
+        hook.add(new VarInsnNode(ALOAD, 2));
+        hook.add(new VarInsnNode(ALOAD, 3));
+        hook.add(new MethodInsnNode(INVOKESTATIC, "dev/legacyconsole/world/ConsolePortalSounds",
+            "inserted", "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)V", false));
+        method.instructions.insertBefore(end, hook);edits++;
+      }
+    if (edits != 1) throw new IllegalStateException("Missing End portal insertion sound hook");
+    ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
   }
 
   private static byte[] transformPassiveSpawning(byte[] bytes) {

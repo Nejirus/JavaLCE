@@ -1,0 +1,5 @@
+allprojects {afterEvaluate {
+ sourceSets {netherClientQa {java.srcDirs=['/workspace/scratch/nether150/client-qa-src'];compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath}}
+ task netherClientQaJar(type:Jar){archiveName='nether-client-qa.jar';from sourceSets.netherClientQa.output;finalizedBy 'reobfNetherClientQaJar'}
+ reobf {netherClientQaJar {}}
+}}

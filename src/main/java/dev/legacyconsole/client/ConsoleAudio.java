@@ -20,6 +20,7 @@ public final class ConsoleAudio {
   private final LceAudioClock clock = new LceAudioClock();
   private ISound record;
   private int musicStarted, recordStarted;
+  private int musicDimension;
   private long startupUpdated;
 
   public ConsoleAudio() {
@@ -197,6 +198,8 @@ public final class ConsoleAudio {
       music = null;
       return;
     }
+    int dimension = mc.world == null ? 0 : musicPool(mc.world.provider.getDimension());
+    updateDimension(dimension, mc.getSoundHandler());
     if (record != null) {
       if (mc.getSoundHandler().isSoundPlaying(record)) {
         recordStarted = 20;
@@ -220,7 +223,7 @@ public final class ConsoleAudio {
     String track =
         mc.world == null && ClientConfig.musicMode != 0
             ? ClientConfig.musicMode == 1 ? "menu2" : "menu3"
-            : playlist.next(mc.player == null ? 0 : mc.player.dimension);
+            : playlist.next(dimension);
     music =
         new MusicRecord(
             new ResourceLocation(LegacyConsole.ID, "music." + track),
@@ -233,8 +236,22 @@ public final class ConsoleAudio {
             0,
             0,
             0);
+    musicDimension = dimension;
     mc.getSoundHandler().playSound(music);
     musicStarted = 0;
+  }
+
+  static int musicPool(int dimension) {
+    return dimension == -1 ? -1 : dimension == 1 ? 1 : 0;
+  }
+
+  void updateDimension(int dimension, net.minecraft.client.audio.SoundHandler handler) {
+    if (musicDimension == dimension) return;
+    musicDimension = dimension;
+    if (music != null) handler.stopSound(music);
+    music = null;
+    musicStarted = 0;
+    playlist.changedDimension();
   }
 
   @SubscribeEvent

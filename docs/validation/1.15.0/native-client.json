@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "version": "1.15.0",
+  "plastic_version": 6,
+  "captures": [
+    "default-reset-options.png",
+    "default-reset-confirm.png",
+    "plastic-reset-options.png",
+    "plastic-reset-confirm.png"
+  ],
+  "portal_sounds": [
+    "legacyconsole:block.end_portal_frame.fill",
+    "legacyconsole:block.end_portal.spawn"
+  ],
+  "optifine_tested": false
+}

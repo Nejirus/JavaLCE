@@ -11,6 +11,7 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
   private final WorldSummary world;
   private WorldInfo info;
   private boolean changed;
+  private boolean resetNether;
   private Boolean onlineGame;
   private ConsoleLaunchLayout layout;
   private ConsolePacks.Selection packs;
@@ -124,10 +125,26 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
 
   @Override
   protected void actionPerformed(GuiButton b) {
-    if (b.id == 0)
-      play.loadWorld(
+    if (b.id == 0) {
+      if (resetNether) mc.displayGuiScreen(new ConsoleResetNetherScreen(this,reset -> {resetNether=reset;launch();}));
+      else launch();
+    }
+    else if (b.id == 6) {
+      dev.legacyconsole.world.WorldOnlineGame.write(saveFolder.toPath(), !onlineGame);
+      onlineGame = !onlineGame;
+      b.displayString = "Online Game: " + (onlineGame ? "On" : "Off");
+    } else if (b.id == 4) mc.displayGuiScreen(new ConsoleWorldSettings(this));
+    else if (b.id == 5) packs.activate(this);
+    else if (b.id == 2) cycleMode();
+  }
+
+  private void launch() {
+      play.loadWorldIf(
           world,
           () -> {
+            try {
+            if (resetNether && (mc.world != null || mc.getIntegratedServer() != null))
+              throw new java.io.IOException("Close the running world before resetting its Nether.");
             if (origin != null) dev.legacyconsole.world.WorldPolicy.preserve(saveFolder, origin);
             if (survivalLocked() && info != null) {
               origin.enforce(info);
@@ -138,18 +155,27 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
               handler.saveWorldInfo(info);
               mc.getSaveLoader().flushCache();
             }
+            if (resetNether) {
+              mc.getSaveLoader().flushCache();
+              net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
+              java.nio.file.Path backup=dev.legacyconsole.world.ConsoleNetherReset.reset(saveFolder.toPath());
+              dev.legacyconsole.LegacyConsole.log.info("Nether reset backup: {}",backup);
+              resetNether=false;
+            }
             if (info != null)
               ConsoleWorldLaunch.prepare(
                   world.getFileName(), info.getGameType(), info.getDifficulty(), null, onlineGame);
+            return true;
+            } catch (java.io.IOException error) {
+              dev.legacyconsole.LegacyConsole.log.error("Cannot reset Nether",error);
+              mc.displayGuiScreen(new ConsoleResetNetherScreen.Failure(this,error.getMessage()));
+              return false;
+            }
           });
-    else if (b.id == 6) {
-      dev.legacyconsole.world.WorldOnlineGame.write(saveFolder.toPath(), !onlineGame);
-      onlineGame = !onlineGame;
-      b.displayString = "Online Game: " + (onlineGame ? "On" : "Off");
-    } else if (b.id == 4) mc.displayGuiScreen(new ConsoleWorldSettings(this));
-    else if (b.id == 5) packs.activate(this);
-    else if (b.id == 2) cycleMode();
   }
+
+  boolean resetNether() {return resetNether;}
+  void toggleResetNether() {resetNether=!resetNether;}
 
   @Override
   public void drawScreen(int mx, int my, float partial) {

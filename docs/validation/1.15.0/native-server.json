@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "fortress_layout_cases": 48,
+  "fortress_pieces": 6148,
+  "fortress_grid_cases": 16,
+  "fortress_starts": 28,
+  "native_provider_hook": true,
+  "portal_effects": "[1039, 1039, 1038]",
+  "ordinary_world_preserved": true,
+  "population_and_chunk_save": true
+}

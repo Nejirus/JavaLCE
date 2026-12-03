@@ -38,7 +38,7 @@ public final class UiSoundCodec implements ICodec {
     ui = url != null && url.toString().startsWith("mcsounddomain:legacyconsole:sounds/ui/");
     focus = ui && url.toString().equals("mcsounddomain:legacyconsole:sounds/ui/focus.ogg");
     pcmFramePosition = 0;
-    if (ui) {
+    if (url != null && url.toString().startsWith("mcsounddomain:legacyconsole:sounds/")) {
       // Minecraft appends .ogg to sound resources. The LCE samples retain their
       // original PCM WAV bytes; detect the container rather than re-encode them.
       try (BufferedInputStream input = new BufferedInputStream(url.openStream())) {
@@ -96,7 +96,8 @@ public final class UiSoundCodec implements ICodec {
       AudioFormat format = pcm.getFormat();
       if (focus) finishFocus(bytes, format, pcm.getFrameLength());
       pcmFramePosition += bytes.length / format.getFrameSize();
-      return centered(new SoundBuffer(bytes, format));
+      SoundBuffer buffer = new SoundBuffer(bytes, format);
+      return ui ? centered(buffer) : buffer;
     } catch (IOException error) {
       pcmEnded = true;
       return null;
@@ -185,7 +186,7 @@ public final class UiSoundCodec implements ICodec {
 
   @Override
   public AudioFormat getAudioFormat() {
-    if (pcm != null) return outputFormat(pcm.getFormat());
+    if (pcm != null) return ui ? outputFormat(pcm.getFormat()) : pcm.getFormat();
     return ui ? outputFormat(delegate.getAudioFormat()) : delegate.getAudioFormat();
   }
 

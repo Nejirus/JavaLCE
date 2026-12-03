@@ -1,0 +1,65 @@
+{
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "source": "Sound/Minecraft.msscmp",
+  "bank_sha256": "1193863e130e02231feb816c5b8d5c51787e3893851ffac0a98a3a516d4b7c84",
+  "decoder": "vgmstream r2168; original BCF1 to PCM16; no resampling or lossy re-encoding",
+  "assets": [
+    {
+      "wave": "Minecraft/block/end_portal/endportal",
+      "bank_index": 34,
+      "entry": 102352,
+      "data_offset": 1261568,
+      "encoded_bytes": 98138,
+      "encoded_sha256": "a8cbaab4e40b3d7fe6616e19ff12dd7f965f8b54f36e068143cb5935c2557be5",
+      "destination": "src/main/resources/assets/legacyconsole/sounds/world/endportal.ogg",
+      "sha256": "d3b1bda986c6d762afcc77a2596254dae14f429751e3b5a9666899ccccb37409",
+      "pcm_sha256": "e1e10c77caecdd0a5444730a49949230c97aad492bee6b8d02a37c58c0039dda",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 339233
+    },
+    {
+      "wave": "Minecraft/block/end_portal_frame/eyeplace1",
+      "bank_index": 35,
+      "entry": 102412,
+      "data_offset": 1359872,
+      "encoded_bytes": 4550,
+      "encoded_sha256": "45e5acb3c329f4d452ce8fdfdaf0c15dfcf2805704144b3b2dbd3b39013f4834",
+      "destination": "src/main/resources/assets/legacyconsole/sounds/world/eyeplace1.ogg",
+      "sha256": "1ddb214428e5fb8c896c7e7dff6fa82cc050cfaee625e676caf84bcd53070745",
+      "pcm_sha256": "26eb78affce61be85986a8f10b74b1d9ac25bbc566999bbc89d052bc41ce8b0f",
+      "sample_rate": 48000,
+      "channels": 1,
+      "frames": 67134
+    },
+    {
+      "wave": "Minecraft/block/end_portal_frame/eyeplace2",
+      "bank_index": 36,
+      "entry": 102472,
+      "data_offset": 1368064,
+      "encoded_bytes": 4484,
+      "encoded_sha256": "20336984f8a974e67ab242f491b971642be6bfc2b4ff49bed02e509168bd1165",
+      "destination": "src/main/resources/assets/legacyconsole/sounds/world/eyeplace2.ogg",
+      "sha256": "e8eca2d45630e59ae099f29cd63b21b9987f1ad5ebc726a4ef661b3db5667c5c",
+      "pcm_sha256": "275ac5bc503fbcd534f9aa1ab1ebaec9da15198f7a2406ad3af4c1f1b32ed00b",
+      "sample_rate": 48000,
+      "channels": 1,
+      "frames": 68630
+    },
+    {
+      "wave": "Minecraft/block/end_portal_frame/eyeplace3",
+      "bank_index": 37,
+      "entry": 102532,
+      "data_offset": 1376256,
+      "encoded_bytes": 5376,
+      "encoded_sha256": "8f9f03f33fd8d996cde7210a32f0e3757fd1281ccf4722728d7d5a689f61c026",
+      "destination": "src/main/resources/assets/legacyconsole/sounds/world/eyeplace3.ogg",
+      "sha256": "07dfa9bd89c57ac67a862044de574eccae05b381cb0b51a6733325b6c6a51c02",
+      "pcm_sha256": "cf4b627e07f146bc26a88b44e99bff49234f2e1964e2b05b1ebc797594840ae4",
+      "sample_rate": 48000,
+      "channels": 1,
+      "frames": 83712
+    }
+  ]
+}

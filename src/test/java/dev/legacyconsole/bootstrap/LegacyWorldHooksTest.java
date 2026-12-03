@@ -9,6 +9,23 @@ import org.objectweb.asm.tree.*;
 import org.objectweb.asm.tree.analysis.*;
 
 public class LegacyWorldHooksTest {
+  @Test public void endPortalAndNetherHooksApplyToNativeClassesWithValidFrames() throws Exception {
+    String[] names={"net.minecraft.item.ItemEnderEye","net.minecraft.world.WorldProviderHell",
+        "net.minecraft.world.gen.structure.StructureNetherBridgePieces$Start",
+        "net.minecraft.world.gen.structure.StructureNetherBridgePieces$Straight"};
+    for(String name:names) {
+      byte[] original;try(InputStream in=getClass().getClassLoader().getResourceAsStream(name.replace('.','/')+".class")){original=com.google.common.io.ByteStreams.toByteArray(in);}
+      ClassNode node=new ClassNode();new ClassReader(new LegacyStructureTransformer().transform(name,name,original)).accept(node,0);int hooks=0;
+      for(MethodNode method:node.methods) {
+        if(method.instructions.size()>0)new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name,method);
+        for(AbstractInsnNode insn:method.instructions.toArray())if(insn instanceof MethodInsnNode&&((MethodInsnNode)insn).owner.startsWith("dev/legacyconsole/"))hooks++;
+      }
+      assertTrue(name,hooks>0);
+    }
+    ClassNode render=transformed("net.minecraft.client.renderer.RenderGlobal");int soundHooks=0;
+    for(MethodNode m:render.methods)for(AbstractInsnNode insn:m.instructions.toArray())if(insn instanceof MethodInsnNode&&((MethodInsnNode)insn).owner.equals("dev/legacyconsole/client/ConsolePortalAudio"))soundHooks++;
+    assertEquals("World and global effect packet receivers",2,soundHooks);
+  }
   @Test
   public void nativeMapCreationFallbackScalingAndEmptyItemAllUseLegacyHooks() throws Exception {
     ClassNode map = transformed("net.minecraft.item.ItemMap");

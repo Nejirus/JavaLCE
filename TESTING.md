@@ -1,4 +1,31 @@
-# Legacy Console 1.14.7 validation
+# Legacy Console 1.15.0 validation
+
+Java 8 / Forge 13.20.1.2588 pass **374 mod tests and 28 compatibility add-on tests**.
+
+The pinned PS4 1.55 executable supplies 192 exact chunk-byte comparisons after base terrain,
+surfaces and caves, 36 population caller traces, 24 quartz/magma vein cases, 48 fortress layouts
+with 6,148 individual pieces, and 16 complete in-bounds fortress grids with 28 starts.
+Each piece's type, order, rotation, generation depth and X/Y/Z bounds match in Forge.
+
+The final JARs are exercised in a real dedicated Forge server, checking the common Nether
+provider hook, ordinary-world preservation, fortress assembly and candidate grids, actual eye
+insertion and portal-opening packets, one-time safe reset-player spawn, population and chunk
+save markers. Only disposable QA worlds are used.
+
+A real client renders the Reset Nether options and confirmation with Default and Plastic v6
+at 2560×1440. Both new world sounds reach the live sound engine; unit checks also verify every
+decoded PCM byte and the original mono/stereo channel counts. The in-game confirmation warns
+about removing Nether builds. Backup/relocation tests preserve inventories, XP and other dimensions,
+and reject corrupt NBT or linked save paths before moving regions.
+
+Evidence and exact final artifact hashes are under `docs/validation/1.15.0/`.
+See [recovery details and adaptation limits](docs/PS4-155-NETHER.md). These checks do not assert
+whole-world identity for every decoration, loot roll, entity AI or fluid simulation outcome.
+OptiFine G5 and physical controllers were not rerun for this update. Plastic v6 and LCE Look
+1.1.3 are unchanged.
+
+## Previous 1.14.7 validation
+
 
 Java 8 / Forge 13.20.1.2588 pass **364 mod tests and 28 compatibility add-on
 tests**, with no failures or skipped tests.

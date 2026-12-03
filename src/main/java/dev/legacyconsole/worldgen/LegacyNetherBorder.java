@@ -10,13 +10,26 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ChunkEvent;
+import net.minecraftforge.event.world.ChunkDataEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
-/** Finite Nether shell over Java terrain; mcps4155 supplies sizes and the 1–4-block wall rule. */
+/** Finite Nether protection, plus shell repair for chunks from the earlier Java terrain generator. */
 public final class LegacyNetherBorder {
   public static final int HEIGHT = 128;
+  private static final java.util.Set<Chunk> NATIVE = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<Chunk,Boolean>()));
+  private static final String NATIVE_TAG = "LegacyNetherTerrain155";
+
+  static void nativeTerrain(Chunk chunk) {NATIVE.add(chunk);}
+
+  @SubscribeEvent public void read(ChunkDataEvent.Load event) {
+    if (event.getData().getBoolean(NATIVE_TAG)) nativeTerrain(event.getChunk());
+  }
+
+  @SubscribeEvent public void save(ChunkDataEvent.Save event) {
+    if (NATIVE.contains(event.getChunk())) event.getData().setBoolean(NATIVE_TAG,true);
+  }
 
   public static boolean isNether(World world) {
     return LegacyWorldType.isLegacy(world) && world.provider.getDimension() == -1;
@@ -69,7 +82,7 @@ public final class LegacyNetherBorder {
   }
 
   public static int apply(World world, Chunk chunk) {
-    if (world.isRemote || !isNether(world)) return 0;
+    if (world.isRemote || !isNether(world) || NATIVE.contains(chunk)) return 0;
     Ps4WorldSize size = LegacyWorldSettings.forWorld(world).size;
     byte[] mask = mask(size, chunk.xPosition, chunk.zPosition);
     if (mask == null) return 0;

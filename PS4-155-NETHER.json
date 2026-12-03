@@ -1,0 +1,41 @@
+{
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "executable_sha256": "4099f0c23df8da165cbe293cb3db635bf098f92681498974b8646129eaf7c224",
+  "version": "1.15.0",
+  "scope": "Legacy world type Nether; ordinary Java world types and the End retain their generators",
+  "routines": {
+    "HellRandomLevelSource.constructor": "0x2d6490",
+    "prepareHeights": "0x2d6a10",
+    "buildSurfaces": "0x2d6fe0",
+    "getHeights": "0x2d7970",
+    "postProcess": "0x2d7e20",
+    "LargeHellCaveFeature.tunnel": "0x333260",
+    "LargeHellCaveFeature.addFeature": "0x333f20",
+    "NetherBridgeFeature.isFeatureChunk": "0x426440",
+    "NetherBridgeStart.constructor": "0x426910",
+    "pieceBounds": "0x4279b0/0x428c60",
+    "weightInitialization": "0x432b3f",
+    "OreFeature.place": "0x441d60",
+    "resetNetherPlayerPositions": "0x2173e0",
+    "EnderEyeItem.useOn": "0x2486b0"
+  },
+  "validation": {
+    "terrain_surface_cave_chunks": 192,
+    "population_traces": 36,
+    "ore_veins": 24,
+    "fortress_layouts": 48,
+    "fortress_pieces": 6148,
+    "fortress_grids": 16,
+    "fortress_starts_in_grids": 28
+  },
+  "adaptations": [
+    "Native finite generation plugs into Forge WorldProviderHell only for Legacy saves.",
+    "Native byte buffers adapt to Java ChunkPrimer and original block IDs.",
+    "Fortress component serializers and common block geometry use the corresponding Java classes with native weights, order and finite candidate checks.",
+    "Original fire, glowstone, bush and spring behavior is hosted by the corresponding Java feature classes; Java entity AI and fluid runtime remain in use.",
+    "Region reset uses Java DIM-1 and Fortress data paths with backups and atomic replacement; PS4 DBL_MAX player sentinel becomes explicit Overworld relocation with a safe login spawn.",
+    "Portal effects use vanilla packets 1039/1038 rather than new registry/network IDs.",
+    "Original recordings retain their decoded PCM bytes and channel counts."
+  ]
+}

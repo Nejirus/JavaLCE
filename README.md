@@ -1,4 +1,4 @@
-# Legacy Console 1.14.7 — Minecraft 1.11.2
+# Legacy Console 1.15.0 — Minecraft 1.11.2
 
 A console interface and controller mod for Forge. Version 1.10.0 backports the
 PS4 menu translations from the 1.17.1 build, with the older PS4 1.55 trading
@@ -10,7 +10,7 @@ audio and controller glyphs continue to serve the rest of the interface.
 
 1. Use **Minecraft Java 1.11.2**, **Forge 13.20.1.2588**, and **Java 8**.
 2. Remove the old Legacy Console JAR from that instance's `mods` folder.
-3. Put **legacy-console-1.11.2-1.14.7.jar** in `mods`, then launch Forge.
+3. Put **legacy-console-1.11.2-1.15.0.jar** in `mods`, then launch Forge.
 4. Connect an Xbox 360/One, DualShock 3/4 or DualSense through the operating system.
    SDL2 controller libraries and an updated mapping database are bundled.
 
@@ -19,6 +19,16 @@ Settings remain in `config/legacyconsole-client.cfg`. If you enabled Invert Look
 to work around the old stick bug, switch it off after updating. Existing worlds and the
 normal `servers.dat` list are used. Turn off other programs that translate the
 same controller into keyboard/mouse input to avoid duplicate input.
+
+## What changed in 1.15.0
+
+- Legacy worlds use the recovered PS4 1.55 Nether density, surfaces, bedrock walls, caves, decoration order and fortress placement/layout rules. Ordinary Java worlds keep Java Nether generation. Existing chunks remain intact; new chunks use the new generator.
+- **More World Options → Reset Nether** offers the original confirmation choices. Confirming resets only the Nether, retains a backup in the save's `legacy-nether-backups` directory, and returns players saved there to a safe Overworld spawn. The Overworld, End, inventories and experience are retained.
+- Music changes pools when entering or leaving the Nether or End, while retaining menu/Overworld and pause continuity.
+- Eye insertion and End portal activation now play the original PS4 1.55 recordings. Plastic v6 works with the Reset Nether checkbox and dialogs.
+- Use Join Compatibility **1.3.20**. Plastic v6 and LCE Look 1.1.3 are unchanged.
+
+See [source recovery, validation and adaptation limits](docs/PS4-155-NETHER.md).
 
 ## What changed in 1.14.7
 
