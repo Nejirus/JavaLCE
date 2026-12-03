@@ -25,10 +25,12 @@ def arc(path, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True, help='A new working directory for Plastic inputs')
+    parser.add_argument('--pack', choices=['Plastic Texture Pack','LittleBigPlanet','Festive','Candy Texture Pack','Halloween 2015'],default='Plastic Texture Pack')
     parser.add_argument('--base-media', type=Path, help='Optional existing pinned Common/Media/MediaOrbis.arc')
     args = parser.parse_args(); out = args.output
-    for name in ['Data/x16Data.pck', 'Data/media.arc', 'TexturePack.pck']:
-        download('Orbis/DLC/Plastic Texture Pack/' + name, out / name)
+    resolution='x32' if args.pack=='LittleBigPlanet' else 'x16'
+    for name in ['Data/'+resolution+'Data.pck', 'Data/media.arc', 'TexturePack.pck']:
+        download('Orbis/DLC/'+args.pack+'/' + name, out / name)
     for name in ['items.png', 'terrain.png']:
         download('Common/res/TitleUpdate/res/' + name, out / 'default' / name)
     base = args.base_media or out.parent / 'MediaOrbis.arc'

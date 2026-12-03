@@ -9,6 +9,25 @@ import net.minecraft.client.resources.ResourcePackRepository;
 /** Installs the versioned bundled console pack into the native resource-pack repository. */
 public final class ConsoleBuiltinPacks {
   public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v7.zip";
+  public static final String LITTLEBIGPLANET_FILE="LegacyConsole-LittleBigPlanet-1.11.2-v1.zip";
+  public static final String FESTIVE_FILE="LegacyConsole-Festive-1.11.2-v1.zip";
+  public static final String CANDY_FILE="LegacyConsole-Candy-1.11.2-v1.zip";
+  public static final String HALLOWEEN_FILE="LegacyConsole-Halloween2015-1.11.2-v1.zip";
+  private static final java.util.Map<String,String> BUNDLES=new java.util.LinkedHashMap<>();
+  private static final java.util.Map<String,String> NAMES=new java.util.LinkedHashMap<>();
+  static {
+    bundle(PLASTIC_FILE,"plastic-1.11.2-v7.zip","Plastic");
+    bundle(LITTLEBIGPLANET_FILE,"littlebigplanet-1.11.2-v1.zip","LittleBigPlanet");
+    bundle(FESTIVE_FILE,"festive-1.11.2-v1.zip","Festive");
+    bundle(CANDY_FILE,"candy-1.11.2-v1.zip","Candy");
+    bundle(HALLOWEEN_FILE,"halloween2015-1.11.2-v1.zip","Halloween 2015");
+  }
+  private static void bundle(String file,String resource,String name) {
+    BUNDLES.put(file,resource);NAMES.put(file,name);
+  }
+  public static java.util.Set<String> files() {
+    return java.util.Collections.unmodifiableSet(BUNDLES.keySet());
+  }
   private static final java.util.Map<String,String> PREVIOUS = new java.util.LinkedHashMap<>();
   static {
     PREVIOUS.put("LegacyConsole-Plastic-1.11.2-v1.zip","e24dc33df94c81f90a91c94e9284d9ab86680d91d08e3511c302d146c6e7e965");
@@ -29,17 +48,18 @@ public final class ConsoleBuiltinPacks {
     if (installed || mc.getResourcePackRepository() == null
         || net.minecraftforge.fml.client.FMLClientHandler.instance().isLoading()) return;
     Path directory = mc.mcDataDir.toPath().resolve("resourcepacks");
-    Path target = directory.resolve(PLASTIC_FILE);
     try {
-      if (!Files.exists(target)) {
+      boolean added=false;
+      for(java.util.Map.Entry<String,String> bundle:BUNDLES.entrySet()) {
+        if(Files.exists(directory.resolve(bundle.getKey())))continue;
         try (InputStream in =
             ConsoleBuiltinPacks.class.getResourceAsStream(
-                "/assets/legacyconsole/packs/plastic-1.11.2-v7.zip")) {
-          if (in == null) throw new IOException("Missing bundled Plastic pack");
-          unpack(directory, in);
+                "/assets/legacyconsole/packs/"+bundle.getValue())) {
+          if (in == null) throw new IOException("Missing bundled pack "+bundle.getKey());
+          added|=unpack(directory,bundle.getKey(),in);
         }
-        mc.getResourcePackRepository().updateRepositoryEntriesAll();
       }
+      if(added)mc.getResourcePackRepository().updateRepositoryEntriesAll();
       installed = true;
       Path options=mc.mcDataDir.toPath().resolve("options.txt");
       java.util.List<String> saved=readSavedSelection(options);
@@ -84,7 +104,7 @@ public final class ConsoleBuiltinPacks {
       if(removed)repository.updateRepositoryEntriesAll();
     } catch (IOException error) {
       installed = true;
-      LegacyConsole.log.error("Cannot install the bundled Plastic texture pack", error);
+      LegacyConsole.log.error("Cannot install the bundled console texture packs", error);
     }
   }
 
@@ -130,10 +150,15 @@ public final class ConsoleBuiltinPacks {
   }
 
   static boolean unpack(Path directory, InputStream in) throws IOException {
+    return unpack(directory,PLASTIC_FILE,in);
+  }
+
+  static boolean unpack(Path directory,String file,InputStream in) throws IOException {
+    if(!BUNDLES.containsKey(file))throw new IOException("Unknown bundled texture pack "+file);
     Files.createDirectories(directory);
-    Path target = directory.resolve(PLASTIC_FILE);
+    Path target = directory.resolve(file);
     if (Files.exists(target)) return false;
-    Path temporary = Files.createTempFile(directory, "legacy-plastic-", ".tmp");
+    Path temporary = Files.createTempFile(directory, "legacy-pack-", ".tmp");
     try {
       Files.copy(in, temporary, StandardCopyOption.REPLACE_EXISTING);
       Files.move(temporary, target);
@@ -152,8 +177,6 @@ public final class ConsoleBuiltinPacks {
   }
 
   public static String name(ResourcePackRepository.Entry entry) {
-    return PLASTIC_FILE.equals(entry.getResourcePackName())
-        ? "Plastic"
-        : entry.getResourcePackName();
+    return NAMES.getOrDefault(entry.getResourcePackName(),entry.getResourcePackName());
   }
 }

@@ -7,6 +7,21 @@ import java.nio.file.*;
 import org.junit.Test;
 
 public class ConsoleBuiltinPacksTest {
+  @Test public void everyConsolePackInstallsWithoutOverwritingACustomizedCopy() throws Exception {
+    Path directory=Files.createTempDirectory("legacy-pack-catalog");
+    try {
+      assertEquals(5,ConsoleBuiltinPacks.files().size());
+      for(String file:ConsoleBuiltinPacks.files()) {
+        assertTrue(ConsoleBuiltinPacks.unpack(directory,file,new ByteArrayInputStream(new byte[]{1,2,3})));
+        assertFalse(ConsoleBuiltinPacks.unpack(directory,file,new ByteArrayInputStream(new byte[]{4,5})));
+        assertArrayEquals(new byte[]{1,2,3},Files.readAllBytes(directory.resolve(file)));
+      }
+      try(java.util.stream.Stream<Path> files=Files.list(directory)) {assertEquals(5,files.count());}
+    } finally {
+      for(String file:ConsoleBuiltinPacks.files())Files.deleteIfExists(directory.resolve(file));
+      Files.deleteIfExists(directory);
+    }
+  }
   @Test public void lostStartupMigrationRestoresTheSavedPackStackInOrder() throws Exception {
     Path directory=Files.createTempDirectory("legacy-plastic-recovery");
     try {

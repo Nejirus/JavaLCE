@@ -1,0 +1,5 @@
+allprojects {afterEvaluate {
+ sourceSets {packClientQa {java.srcDirs=['/workspace/scratch/packs152/qa-src'];compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath}}
+ task packClientQaJar(type:Jar){archiveName='pack-client-qa.jar';from sourceSets.packClientQa.output;finalizedBy 'reobfPackClientQaJar'}
+ reobf {packClientQaJar {}}
+}}

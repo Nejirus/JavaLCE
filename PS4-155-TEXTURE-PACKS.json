@@ -1,0 +1,86 @@
+{
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "minecraft": "1.11.2",
+  "mod_version": "1.15.2",
+  "packs": [
+    {
+      "slug": "littlebigplanet",
+      "title": "LittleBigPlanet",
+      "download": "LegacyConsole-LittleBigPlanet-1.11.2-v1.zip",
+      "bundled_resource": "packs/littlebigplanet-1.11.2-v1.zip",
+      "sha256": "aa832fd8bdd434b78476cd24df95168fa7298b6edd0a677c8f55e0d57acb61f9",
+      "bytes": 5286725,
+      "source_directory": "Orbis/DLC/LittleBigPlanet",
+      "sources": {
+        "Data/x32Data.pck": "4c957e15ffa4acc44fc43897dd3548549056e104a5c26c760f4b8bc7ea23f1b5",
+        "Data/media.arc": "9b180d75deb0322d471d6dd39ec87b3098d5e560f94e238b5617091febf18a5c",
+        "TexturePack.pck": "ac2c855fa8d46b7fe66feb9af89eb1767504794ad502a023949e427b51e52717"
+      },
+      "native_resolution": 32,
+      "provenanced_textures": 1646,
+      "audit": "src/main/resources/assets/legacyconsole/littlebigplanet_pack.json"
+    },
+    {
+      "slug": "festive",
+      "title": "Festive",
+      "download": "LegacyConsole-Festive-1.11.2-v1.zip",
+      "bundled_resource": "packs/festive-1.11.2-v1.zip",
+      "sha256": "c274c4632937350b3360374b7cb63f039a094862ed410b17cdee383c50a93f4f",
+      "bytes": 2686399,
+      "source_directory": "Orbis/DLC/Festive",
+      "sources": {
+        "Data/x16Data.pck": "287420a06a1da6a731784bd44669497bbb2c9ccc5b54706341a15308e77f32f7",
+        "Data/media.arc": "9b8bfb54c6607d97fb26c1f35700d6f680e70db98314ffb93a2d7b9c70cae615",
+        "TexturePack.pck": "b973cd71900b4da33368a8ffb705bc6b6a1d64421e68f2f9615d75f9f0253109"
+      },
+      "native_resolution": 16,
+      "provenanced_textures": 1663,
+      "audit": "src/main/resources/assets/legacyconsole/festive_pack.json"
+    },
+    {
+      "slug": "candy",
+      "title": "Candy",
+      "download": "LegacyConsole-Candy-1.11.2-v1.zip",
+      "bundled_resource": "packs/candy-1.11.2-v1.zip",
+      "sha256": "cbc9ffda2fc4a77fb260b07dbf66bf4e225554013478e593eaef1f7bcc19203c",
+      "bytes": 2507423,
+      "source_directory": "Orbis/DLC/Candy Texture Pack",
+      "sources": {
+        "Data/x16Data.pck": "0ec4f99d18312b86cdfa82b9859d259c48213ec37cae07390ce9737a6c8cf266",
+        "Data/media.arc": "cee3502500466da08d01db85bb631df637a0270ab452fd3fac1c0931a62ad139",
+        "TexturePack.pck": "ab5a787bb40cc35457aebdb07d8129b12edd070d0776d8eccb27f98d1eb147c6"
+      },
+      "native_resolution": 16,
+      "provenanced_textures": 1646,
+      "audit": "src/main/resources/assets/legacyconsole/candy_pack.json"
+    },
+    {
+      "slug": "halloween2015",
+      "title": "Halloween 2015",
+      "download": "LegacyConsole-Halloween2015-1.11.2-v1.zip",
+      "bundled_resource": "packs/halloween2015-1.11.2-v1.zip",
+      "sha256": "a6a6f882619f5c85c094c356c8450506bc67ff6edd2c44649629708f848a20c9",
+      "bytes": 2556964,
+      "source_directory": "Orbis/DLC/Halloween 2015",
+      "sources": {
+        "Data/x16Data.pck": "6659228f7f3ac16f966f62c31935c44e87be64a82b0ae0a3bb92b152606de7ee",
+        "Data/media.arc": "1396b8ad310ec0cccdd90492265c6f9c55136af28ed7d89d0e17cbef79cbbbbd",
+        "TexturePack.pck": "682b37a2069e2f03bf0f8b73f10ff9209cbe61dfc168aed512ba768011479598"
+      },
+      "native_resolution": 16,
+      "provenanced_textures": 1647,
+      "audit": "src/main/resources/assets/legacyconsole/halloween2015_pack.json"
+    }
+  ],
+  "native_atlas_crop_checks": 2542,
+  "shulker_composite_checks": 64,
+  "scope": "Texture/resource packs, original UI skins, source catalog descriptions/icons/comparison images and panoramas; no mash-up worlds, skin catalog or audio replacement",
+  "adaptations": [
+    "Java legacy biped UV expansion at the source pixel density",
+    "Native two-pass bed and shulker materials baked with original palette colors",
+    "Original FUI triangle geometry and gradient matrices rasterized at 4x coverage for LittleBigPlanet panels",
+    "Festive zero-duration water animation entries use one Java tick, retaining original frame pixels",
+    "Frontend silhouette adapters retain original alpha and native theme palette mapping"
+  ]
+}

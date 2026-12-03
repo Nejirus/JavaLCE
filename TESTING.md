@@ -1,3 +1,26 @@
+# Legacy Console 1.15.2 validation
+
+Java 8 / Forge 13.20.1.2588 pass **377 mod tests and 28 compatibility tests**.
+The native pack converter verifies 2,542 exact atlas crops and 64 shulker material
+composites against mcps4155, plus archive/output hashes, original catalog image
+bytes, model UVs, valid 1.11.2 paths, required UI/HUD coverage and animation metadata.
+
+A real Forge client renders all five console packs and Default at 2560×1440,
+collecting **78 captures** of title/panorama, create, graphics, superflat, join,
+load and loading views, then world/HUD, creative, inventory, crafting, chest and
+furnace views in a disposable integrated flat world. Every pack switch verifies
+that the actual selected resource list matches options.txt. The run finishes
+with Default restored. The installer test also verifies that all five missing
+packs are added without overwriting existing customized copies.
+
+See `docs/validation/1.15.2/` for the client fixture, report, captures and final
+artifact hashes. A pack-only texture no longer used after a theme switch can
+produce Minecraft’s stale texture-map warning during reload; the active menus
+and return to Default are rendered in the fixture. OptiFine G5 and physical
+controllers were not rerun. Plastic v7 and LCE Look 1.1.3 are unchanged.
+
+## Previous 1.15.1 validation
+
 # Legacy Console 1.15.1 validation
 
 Java 8 / Forge 13.20.1.2588 pass **376 mod tests and 28 compatibility tests**.

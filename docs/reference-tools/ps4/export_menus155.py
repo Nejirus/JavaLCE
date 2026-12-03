@@ -109,6 +109,19 @@ class Exporter:
         _, first, count = struct.unpack_from('<3I', movie.b, shapes+index*28)
         bounds = struct.unpack_from('<4f', movie.b, shapes+index*28+12)
         result = dict(size=[bounds[1]-bounds[0], bounds[3]-bounds[2]], pieces=[])
+        from raster_fui import shape_records,tiles
+        _,records=shape_records(movie,index)
+        if any(row[0] not in (1,5) for row in records):
+            for i,(bitmap,rect) in enumerate(tiles(movie,index,grid)):
+                texture=movie.path.stem.lower()+'/'+name.lower()+'_'+str(i)
+                content=png(bitmap)
+                self.emit('assets/legacyconsole/textures/ps4/menus/'+texture+'.png',content,
+                    dict(source='Data/media.arc:'+movie.path.name,shape=index,
+                         adapter='Native FUI triangles, fill matrices, gradient pixels and scale grid; 4x coverage rasterization'))
+                result['pieces'].append(dict(rect=rect,texture=texture,size=bitmap.size,
+                                            sha256=hashlib.sha256(content).hexdigest()))
+            if grid and len(result['pieces'])==9:result['grid']=grid
+            return result
         if grid and count == 9:
             result['grid'] = grid
         for i in range(count):

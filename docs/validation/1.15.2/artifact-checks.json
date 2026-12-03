@@ -1,0 +1,60 @@
+{
+  "tests": {
+    "mod": {
+      "tests": 377,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "join_compatibility": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "artifacts": [
+    {
+      "file": "legacy-console-1.11.2-1.15.2.jar",
+      "bytes": 23987373,
+      "sha256": "70cddf6a4301f8d4156438bfb7450d6957b1bb9674f8c928c4c8d19254128a9d"
+    },
+    {
+      "file": "legacy-join-compat-1.11.2-1.3.22.jar",
+      "bytes": 8024,
+      "sha256": "2ecd4ea14ab281cfa04c9db53c08e295d6dc7431fdceab4494459dd34c68912b"
+    },
+    {
+      "file": "candy-1.11.2-v1.zip",
+      "bytes": 2507423,
+      "sha256": "cbc9ffda2fc4a77fb260b07dbf66bf4e225554013478e593eaef1f7bcc19203c"
+    },
+    {
+      "file": "festive-1.11.2-v1.zip",
+      "bytes": 2686399,
+      "sha256": "c274c4632937350b3360374b7cb63f039a094862ed410b17cdee383c50a93f4f"
+    },
+    {
+      "file": "plastic-1.11.2-v7.zip",
+      "bytes": 1898090,
+      "sha256": "b99e3c6e199ae575ac90179ff770713a6f71454e1ffbe0a7eab5af0dd98130fc"
+    },
+    {
+      "file": "littlebigplanet-1.11.2-v1.zip",
+      "bytes": 5286725,
+      "sha256": "aa832fd8bdd434b78476cd24df95168fa7298b6edd0a677c8f55e0d57acb61f9"
+    },
+    {
+      "file": "halloween2015-1.11.2-v1.zip",
+      "bytes": 2556964,
+      "sha256": "a6a6f882619f5c85c094c356c8450506bc67ff6edd2c44649629708f848a20c9"
+    }
+  ],
+  "source_branch": "1.11.2",
+  "java": 8,
+  "forge": "13.20.1.2588",
+  "qa_classes_excluded": true,
+  "native_atlas_crop_checks": 2542,
+  "shulker_composite_checks": 64,
+  "native_client_captures": 78
+}
