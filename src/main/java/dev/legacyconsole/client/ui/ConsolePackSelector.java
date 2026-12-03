@@ -59,7 +59,7 @@ final class ConsolePackSelector extends GuiButton {
     if(mx>=r[0]+r[2]-inset) {selection.move(1,count);return false;}
     int index=selection.first+(int)((mx-r[0]-inset)/30);
     if(index>=selection.size())return false;
-    selection.preview=index;
+    selection.select(index,count);
     return true;
   }
 

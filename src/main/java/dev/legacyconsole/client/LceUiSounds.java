@@ -2,13 +2,13 @@ package dev.legacyconsole.client;
 
 import java.util.Random;
 
-/** Active PS4 Miles focus cue; the remaining cues retain their LCE XAP settings. */
+/** Active PS4 Miles focus/pack-scroll cues; the remaining cues retain their LCE XAP settings. */
 final class LceUiSounds {
   private LceUiSounds() {}
 
   static float gain(String cue) {
     int hundredthsDb =
-        cue.equals("focus") ? 0 : cue.equals("confirm") || cue.equals("open") ? -1670 : -1200;
+        cue.equals("focus") || cue.equals("pack_scroll") ? 0 : cue.equals("confirm") || cue.equals("open") ? -1670 : -1200;
     return (float) Math.pow(10, hundredthsDb / 2000.0);
   }
 

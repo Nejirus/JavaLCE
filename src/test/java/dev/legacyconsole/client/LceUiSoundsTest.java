@@ -6,6 +6,10 @@ import java.util.Random;
 import org.junit.Test;
 
 public class LceUiSoundsTest {
+  @Test public void packScrollingUsesThePs4155MilesGainAndFixedPitch() {
+    assertEquals(1, LceUiSounds.gain("pack_scroll"), 0);
+    for (int i=0;i<100;i++) assertEquals(1, LceUiSounds.pitch("pack_scroll",new Random(i)), 0);
+  }
   @Test
   public void originalCueGainsReplaceArbitraryGlobalVolume() {
     assertEquals(Math.pow(10, -16.7 / 20), LceUiSounds.gain("open"), .000001);

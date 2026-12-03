@@ -1,0 +1,29 @@
+{
+  "bank_sound_index": 1096,
+  "bank_entry_offset": 166072,
+  "data_offset": 13410304,
+  "encoded_bytes": 970,
+  "channels": 2,
+  "sample_rate": 44100,
+  "frames": 1457,
+  "event_parameters": "9;4;1;Minecraft/UI/scroll:100:;;;;;Effect;;;0;0;0;0000;0000;80;01;;1.000000;1.000000;1.000000;1.000000;0.000000;3;0;",
+  "gain_range": [
+    1.0,
+    1.0
+  ],
+  "pitch_factor_range": [
+    1.0,
+    1.0
+  ],
+  "decoded_frames": 1457,
+  "pcm_sha256": "e5d2d89197312f1c47da643edcf26d20f66355d9aa1d75abd332b3ec4062686c",
+  "repository": "Nejirus/mcps4155",
+  "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
+  "source": "Sound/Minecraft.msscmp",
+  "bank_sha256": "1193863e130e02231feb816c5b8d5c51787e3893851ffac0a98a3a516d4b7c84",
+  "resource": "sounds/ui/pack_scroll.ogg",
+  "resource_sha256": "34fce3a9140bb2eace2514ab1860a0814523ebf381ed0b43df42033eb05bfacd",
+  "encoding": "Original decoded PCM16 WAV bytes, with the Minecraft sound-resource extension; UiSoundCodec centers UI playback",
+  "decoder": "vgmstream r2168, BCF1 Bink decoder",
+  "trigger": "Texture-pack selector preview changes; not initialization, focus restoration, or blocked end stops"
+}

@@ -126,10 +126,13 @@ final class ConsolePacks {
       focused=focus;
     }
     void move(int delta,int visible) {
-      int old=preview;preview=Math.max(0,Math.min(size()-1,preview+delta));
+      select(preview+delta,visible);
+    }
+    void select(int index,int visible) {
+      int old=preview;preview=Math.max(0,Math.min(size()-1,index));
       if(preview<first)first=preview;
       if(preview>=first+visible)first=preview-visible+1;
-      if(old!=preview)dev.legacyconsole.client.ConsoleAudio.play("focus");
+      if(old!=preview)dev.legacyconsole.client.ConsoleAudio.play("pack_scroll");
     }
     String name() {return nativeText("IDS_DISPLAY_NAME",preview==0?"Default":dev.legacyconsole.client.ConsoleBuiltinPacks.name(entries.get(preview-1)));}
     String description() {return nativeText("IDS_TP_DESCRIPTION",preview==0?"The classic Minecraft textures, icons and user interface!":entries.get(preview-1).getTexturePackDescription());}

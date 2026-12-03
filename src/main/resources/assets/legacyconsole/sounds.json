@@ -261,5 +261,10 @@
     "sounds": [
       "legacyconsole:world/endportal"
     ]
+  },
+  "ui.pack_scroll": {
+    "sounds": [
+      "legacyconsole:ui/pack_scroll"
+    ]
   }
 }

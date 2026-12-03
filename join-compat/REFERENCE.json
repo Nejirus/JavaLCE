@@ -1,6 +1,6 @@
 {
   "name": "Legacy Join Compatibility",
-  "version": "1.3.20",
+  "version": "1.3.21",
   "minecraft": "1.11.2",
   "forge": "13.20.1.2588",
   "inspiration": {
@@ -47,7 +47,8 @@
     "1.14.5",
     "1.14.6",
     "1.14.7",
-    "1.15.0"
+    "1.15.0",
+    "1.15.1"
   ],
   "legacy_console_jars": {
     "1.6.15": "ad04e6aa89d4296598997e9500d0fefb719615a6083ba6a6f13564060e972fe9",
@@ -74,7 +75,8 @@
     "1.14.5": "83b7b311de1211cfada6d4f1d4ac3242ea3484b25f75af2b4b10158706b95433",
     "1.14.6": "a2756f2d9cf0eb2976e5064fb21d5b67e1973350a187a715294e3090c81c088e",
     "1.14.7": "a976b4868cca88b44cddb3efe5196457970ec8ec7774e4b235c0c124dc704c20",
-    "1.15.0": "cb5f1d3ffac3fea654c28fa636dd5f942624fdd8a1ffb0269a66258ba7ec5274"
+    "1.15.0": "cb5f1d3ffac3fea654c28fa636dd5f942624fdd8a1ffb0269a66258ba7ec5274",
+    "1.15.1": "e0d0ce4c34c9c8414669e58c87218f7dc1b54604e5740e2b4e6d9735c228db62"
   },
   "baseline": {
     "version": "1.3.6",

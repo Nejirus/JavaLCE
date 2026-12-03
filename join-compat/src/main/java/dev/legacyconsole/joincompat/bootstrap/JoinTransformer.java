@@ -14,7 +14,7 @@ public final class JoinTransformer implements IClassTransformer, Opcodes {
     private static final List<String> SUPPORTED_VERSIONS = Arrays.asList(
         "1.6.15", "1.7.0", "1.7.1", "1.7.2", "1.7.3", "1.8.0", "1.8.1", "1.8.2", "1.8.3",
         "1.8.4", "1.9.0", "1.9.1", "1.9.2", "1.9.3", "1.9.4", "1.9.5", "1.9.6",
-        "1.13.2", "1.13.3", "1.13.4", "1.13.5", "1.13.6", "1.13.7", "1.14.0", "1.14.1", "1.14.2", "1.14.3", "1.14.4", "1.14.5", "1.14.6", "1.14.7", "1.15.0");
+        "1.13.2", "1.13.3", "1.13.4", "1.13.5", "1.13.6", "1.13.7", "1.14.0", "1.14.1", "1.14.2", "1.14.3", "1.14.4", "1.14.5", "1.14.6", "1.14.7", "1.15.0", "1.15.1");
 
     @Override public byte[] transform(String name, String transformedName, byte[] bytes) {
         if (bytes == null || !TARGET.equals(transformedName)) return bytes;

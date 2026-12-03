@@ -9,7 +9,7 @@ import org.junit.Test;
 public class ConsolePackInfoTest {
   @Test public void plasticCatalogUsesNativeLocalizedDescriptionAndOriginalComparison() throws Exception {
     Path file=Files.createTempFile("plastic-catalog-", ".zip");
-    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v6.zip")) {
+    try(InputStream in=getClass().getResourceAsStream("/assets/legacyconsole/packs/plastic-1.11.2-v7.zip")) {
       Files.copy(in,file,StandardCopyOption.REPLACE_EXISTING);
       FileResourcePack pack=new FileResourcePack(file.toFile());
       try {

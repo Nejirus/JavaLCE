@@ -60,12 +60,20 @@ public final class Ps4MenuArt implements IResourceManagerReloadListener {
   }
 
   Ps4MenuArt(String name, int width, int height, int size) {
+    this(name,width,height,size,height);
+  }
+
+  Ps4MenuArt(String name, int width, int height, int size, float safeBottom) {
     scene = data.scenes.get(name + "1080");
     if (scene == null) throw new IllegalArgumentException("Missing PS4 scene " + name);
     Ps4UiScale.Layout layout = Ps4UiScale.scene(width, height,
         size, 0, 0,
         scene.bounds[0], scene.bounds[1], scene.bounds[2], scene.bounds[3]);
-    x = layout.x(); y = layout.y(); scale = layout.scale();
+    float unit=layout.scale();
+    if(scene.bounds[3]>540 && layout.y()+scene.bounds[3]*unit>safeBottom)
+      unit=Math.min(unit,(safeBottom-height/2f)/(scene.bounds[3]-540));
+    scale=unit;
+    x=(width-1920*unit)/2; y=(height-1080*unit)/2;
   }
 
   private static Data read(InputStream stream) throws IOException {

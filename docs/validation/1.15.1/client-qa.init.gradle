@@ -1,0 +1,5 @@
+allprojects {afterEvaluate {
+ sourceSets {joinClientQa {java.srcDirs=['/workspace/scratch/join151/qa-src'];compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath}}
+ task joinClientQaJar(type:Jar){archiveName='join-client-qa.jar';from sourceSets.joinClientQa.output;finalizedBy 'reobfJoinClientQaJar'}
+ reobf {joinClientQaJar {}}
+}}

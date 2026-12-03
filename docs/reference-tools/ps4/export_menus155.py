@@ -17,7 +17,7 @@ REVISION = '95264b474a87a9eff55b2e0674a07c307a95f4d2'
 SCENES = ['MenuBackground1080', 'SettingsMenu1080', 'LoadCreateJoinMenu1080',
           'CreateWorldMenu1080', 'LoadMenu1080', 'LaunchMoreOptionsMenu1080',
           'CreativeMenu1080', 'SuperFlatMenu1080', 'SuperFlatEditLayerMenu1080',
-          'SuperFlatPresets1080', 'MessageBox1080', 'FullscreenProgress1080']
+          'SuperFlatPresets1080', 'MessageBox1080', 'FullscreenProgress1080', 'JoinMenu1080']
 IDENTITY = [1, 0, 0, 1, 0, 0]
 
 
@@ -197,7 +197,16 @@ class Exporter:
                        'LaunchMoreOptionsMenu1080':['BackTabs','TextPanelBackground','WorldOptions','GameOptions'],
                        'SuperFlatMenu1080':['Layers','Biomes','Properties'],
                        'MessageBox1080':['BackgroundPanel']}.get(filename, ['MainPanel'])
+            background = [leaf for n in f.geometry[:f.frames[0]['count']]
+                          if not n['name'] for leaf in self.expand(f, n)]
+            # JoinMenu authors its two panels directly on the root timeline.
             leaves = [n for name in visible for n in groups.get(name, [])]
+            if filename == 'JoinMenu1080':
+                leaves = background
+                owner = self.movies[2]
+                _, index = owner.exports[controls['GamePlayers']['symbol']]
+                groups['GamePlayersBackground'] = [leaf for n in self.nodes(owner,index)
+                    for leaf in self.expand(owner,n,controls['GamePlayers']['matrix'])]
             bounds = [1920, 1080, 0, 0]
             for n in leaves:
                 w = self.data['widgets'][n['widget']]
@@ -208,8 +217,7 @@ class Exporter:
                 bounds[3] = max(bounds[3],m[5]+w['size'][1]*m[3])
             if not leaves: bounds = [0,0,1920,1080]
             self.data['scenes'][filename] = dict(root=root, bounds=bounds, groups=groups, controls=controls,
-                background=[leaf for n in f.geometry[:f.frames[0]['count']]
-                            if not n['name'] for leaf in self.expand(f, n)],
+                background=background,
                 sha256=hashlib.sha256(f.b).hexdigest())
         # The source LargeTab timeline has distinct left, middle and right joins.
         # These are actual shape frames, not translations of the left-hand shape.

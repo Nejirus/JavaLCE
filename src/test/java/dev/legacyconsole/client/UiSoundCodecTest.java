@@ -12,6 +12,26 @@ import paulscode.sound.SoundBuffer;
 import paulscode.sound.codecs.CodecJOrbis;
 
 public class UiSoundCodecTest {
+  @Test public void packScrollIsThePs4155RecordingAndPlaysCentered() throws Exception {
+    URL url=sound("legacyconsole:sounds/ui/pack_scroll.ogg","ui/pack_scroll");
+    try(AudioInputStream source=AudioSystem.getAudioInputStream(url)) {
+      byte[] bytes=com.google.common.io.ByteStreams.toByteArray(source);
+      StringBuilder hash=new StringBuilder();
+      for(byte value:java.security.MessageDigest.getInstance("SHA-256").digest(bytes))
+        hash.append(String.format("%02x",value&255));
+      assertEquals("e5d2d89197312f1c47da643edcf26d20f66355d9aa1d75abd332b3ec4062686c",hash.toString());
+      assertEquals(1457,source.getFrameLength());
+      UiSoundCodec codec=new UiSoundCodec();assertTrue(codec.initialize(url));
+      try {
+        SoundBuffer decoded=codec.readAll();assertEquals(44100,decoded.audioFormat.getSampleRate(),0);
+        assertEquals(1457*4,decoded.audioData.length);
+        for(int i=0;i<decoded.audioData.length;i+=4) {
+          assertEquals(decoded.audioData[i],decoded.audioData[i+2]);
+          assertEquals(decoded.audioData[i+1],decoded.audioData[i+3]);
+        }
+      } finally {codec.cleanup();}
+    }
+  }
   @Test
   public void focusPcmMatchesTheNamedActivePs4BankRecording() throws Exception {
     try (AudioInputStream source =

@@ -11492,7 +11492,7 @@
     },
     "assets/legacyconsole/textures/ps4/workstations/v155/scrollup.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollUp",
+      "symbol": "Craft_Scroll_up",
       "piece": 0,
       "sha256": "949eef371d724d2f62f5145e805d73ef1162ad86452bf4cda31077bc2dfaa505"
     },
@@ -12392,7 +12392,7 @@
     },
     "assets/legacyconsole/textures/ps4/workstations/v155/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollDown",
+      "symbol": "Craft_Scroll_Down",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
@@ -12636,7 +12636,7 @@
     },
     "assets/legacyconsole/textures/lce/ps4/crafting/scrollup.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollUp",
+      "symbol": "Craft_Scroll_up",
       "piece": 0,
       "sha256": "949eef371d724d2f62f5145e805d73ef1162ad86452bf4cda31077bc2dfaa505"
     },
@@ -12822,13 +12822,13 @@
     },
     "assets/legacyconsole/textures/lce/ps4/crafting/scrolldown.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollDown",
+      "symbol": "Craft_Scroll_Down",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
     "assets/legacyconsole/textures/lce/play/hd/scroll_down.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollDown",
+      "symbol": "Craft_Scroll_Down",
       "piece": 0,
       "sha256": "fd4de58333d52c17dd946fb41172364f719b0ae54b592458a5ac6071f9e786c2"
     },
@@ -12840,7 +12840,7 @@
     },
     "assets/legacyconsole/textures/lce/play/hd/scroll_up.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "scrollUp",
+      "symbol": "Craft_Scroll_up",
       "piece": 0,
       "sha256": "949eef371d724d2f62f5145e805d73ef1162ad86452bf4cda31077bc2dfaa505"
     },
@@ -14122,7 +14122,7 @@
     },
     "assets/legacyconsole/ps4_menus155.json": {
       "source": "Original FUI display lists",
-      "sha256": "884afc03bef6fdb573e9f0c1ad4effac7586326e6d87a0c36ff2216b597a174b"
+      "sha256": "7a25c36502c1ed1e04c2e31e34d40a655ba4de2a560292995be998ed3c5c8d4d"
     },
     "assets/legacyconsole/textures/ps4/panorama/day.jpg": {
       "source": "Data/media.arc:skinHDOrbis.fui",

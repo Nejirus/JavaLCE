@@ -13,24 +13,28 @@ public final class ConsoleJoinGame extends ConsolePanelScreen
   private final ServerPinger pinger = new ServerPinger();
   private boolean started;
   private int playerOffset;
+  private Ps4MenuArt art;
+  private static final int PLAYER_ROWS = 5;
 
   public ConsoleJoinGame(ConsolePlayScreen play, ServerData server) {
     super(play, "Join Game");
     this.play = play;
     this.server = server;
-    panelW = 225;
-    panelH = 177;
+
   }
 
   @Override
   public void initGui() {
     super.initGui();
-    panelH = Math.min(177, height - 74);
-    panelW = 225;
-    panelX = (width - 409) / 2;
-    panelY = (height - panelH) / 2 + Math.min(34, Math.max(0, (height - panelH) / 2 - 17));
-    buttonList.add(new ConsoleButton(0, (width - 225) / 2, panelY - 25, 225, 20, "Join Game"));
-    buttonList.add(new ConsoleButton(1, panelX + 8, panelY + panelH - 26, panelW - 16, 20, "Back"));
+    LceGlyphLayout.Family glyphs=ConsoleTheme.glyphFamily();
+    float footerTop=glyphs.originY(height)+Math.min(glyphs.glyph("cross").bounds[2],
+        glyphs.glyph("circle").bounds[2])/glyphs.units;
+    art = new Ps4MenuArt("JoinMenu", width, height,
+        dev.legacyconsole.client.ClientConfig.consoleUiSize,
+        footerTop-30*Math.min(width/1920f,height/1080f));
+    ConsoleButton join=art.place(new ConsoleButton(0, 0, 0, 0, 0, "Join Game"), "JoinGame", 600, 60);
+    join.textScale=3*art.scale;
+    buttonList.add(join);
     if (!started) {
       started = true;
       Thread worker =
@@ -68,65 +72,54 @@ public final class ConsoleJoinGame extends ConsolePanelScreen
   @Override
   public void drawScreen(int mx, int my, float partial) {
     ConsoleTheme.background(width, height);
-    ConsoleTheme.sprite(
-        "gui/sprites/tiles/pointer_panel", panelX + panelW - 2, panelY + 5, 186, panelH - 10);
-    ConsoleTheme.panel(panelX, panelY, panelW, panelH);
-    ConsoleTheme.recess(panelX + 7, panelY + 9, panelW - 14, panelH - 42);
-    int side = panelX + panelW + 5;
-    ConsoleTheme.text(
-        ConsoleTheme.fit(server.serverName, 170), side, panelY + 13, ConsoleTheme.TEXT);
-    List<String> motd =
-        fontRendererObj.listFormattedStringToWidth(
-            server.serverMOTD == null ? "Connecting..." : server.serverMOTD, 169);
-    for (int i = 0; i < Math.min((panelH - 87) / 10, motd.size()); i++)
-      ConsoleTheme.text(motd.get(i), side, panelY + 32 + i * 10, ConsoleTheme.TEXT);
-    ConsoleTheme.text(
-        "Version: " + server.gameVersion, side, panelY + panelH - 43, ConsoleTheme.TEXT);
-    ConsoleTheme.text(
-        "Latency: " + (server.pingToServer < 0 ? "..." : server.pingToServer + " ms"),
-        side,
-        panelY + panelH - 31,
-        ConsoleTheme.TEXT);
-    ConsoleTheme.text(
-        "Players: " + (server.populationInfo == null ? "..." : server.populationInfo),
-        side,
-        panelY + panelH - 19,
-        ConsoleTheme.TEXT);
-    String names = server.playerList;
-    String[] players = names == null || names.isEmpty() ? new String[0] : names.split("\n");
-    int rows = Math.max(1, (panelH - 48) / 30);
-    playerOffset = Math.max(0, Math.min(playerOffset, Math.max(0, players.length - rows)));
-    if (players.length == 0)
-      fontRendererObj.drawSplitString(
-          server.populationInfo != null
-                  && net.minecraft.util.text.TextFormatting.getTextWithoutFormattingCodes(
-                          server.populationInfo)
-                      .startsWith("0/")
-              ? "No players online"
-              : "Player list not provided",
-          panelX + 15,
-          panelY + 21,
-          panelW - 30,
-          ConsoleTheme.DARK);
-    else
-      for (int i = 0; i < rows && playerOffset + i < players.length; i++) {
-        ConsoleButton player =
-            new ConsoleButton(
-                100 + i,
-                panelX + 8,
-                panelY + 15 + i * 30,
-                panelW - 16,
-                30,
-                players[playerOffset + i]);
-        player.drawButton(mc, mx, my);
+    art.background();
+    art.group("GamePlayersBackground");
+    // GameInfo is the native white HTML label beside FJ_PointerTextPanel.
+    // A Java status ping cannot supply the PS4 host-option bitfield, so retain
+    // the actual server's name, MOTD, version, latency and population here.
+    art.label(server.serverName, 1047, 399, 480, "FJ_Label_White", ConsoleTheme.TEXT);
+    List<String> motd = fontRendererObj.listFormattedStringToWidth(
+        server.serverMOTD == null ? "Connecting..." : server.serverMOTD, 160);
+    for (int i = 0; i < Math.min(8, motd.size()); i++)
+      art.label(motd.get(i), 1047, 453 + i * 30, 480, "FJ_Label_White", ConsoleTheme.TEXT);
+    art.label("Version: " + server.gameVersion, 1047, 747, 480, "FJ_Label_White", ConsoleTheme.TEXT);
+    art.label("Latency: " + (server.pingToServer < 0 ? "..." : server.pingToServer + " ms"),
+        1047, 783, 480, "FJ_Label_White", ConsoleTheme.TEXT);
+    art.label("Players: " + (server.populationInfo == null ? "..." : server.populationInfo),
+        1047, 819, 480, "FJ_Label_White", ConsoleTheme.TEXT);
+    String[] players = players();
+    playerOffset = Math.max(0, Math.min(playerOffset, Math.max(0, players.length - PLAYER_ROWS)));
+    if (players.length == 0) {
+      String empty = server.populationInfo != null
+          && net.minecraft.util.text.TextFormatting.getTextWithoutFormattingCodes(server.populationInfo).startsWith("0/")
+          ? "No players online" : "Player list not provided";
+      art.label(empty, 394, 406, 600, "FJ_Label_Black", ConsoleTheme.DARK);
+    } else {
+      float[] r = art.control("GamePlayers", 50, 50);
+      for (int i = 0; i < PLAYER_ROWS && playerOffset + i < players.length; i++) {
+        // The source normal ListButton is 600x90, centered in the 630x480 list.
+        // Its unused bottom strip contains the original 48x33 scroll arrows.
+        float[] row = {r[0]+15*art.scale, r[1]+i*90*art.scale, 600*art.scale, 90*art.scale};
+        art.listButton(row, false);
+        art.centeredLabel(players[playerOffset + i], 394, 376 + i * 90, 600, 90,
+            "FJ_Label_Black", ConsoleTheme.DARK);
       }
-    if (players.length > rows) {
-      ConsoleTheme.sprite("gui/sprites/widget/scroll_up", panelX + panelW - 11, panelY + 10, 7, 5);
-      ConsoleTheme.sprite(
-          "gui/sprites/widget/scroll_down", panelX + panelW - 11, panelY + panelH - 42, 7, 5);
     }
+    float[] list=art.control("GamePlayers",50,50);
+    if (playerOffset > 0) scrollArrow(list,true);
+    if (playerOffset + PLAYER_ROWS < players.length) scrollArrow(list,false);
     for (GuiButton button : buttonList) button.drawButton(mc, mx, my);
-    ConsoleTheme.footer(width, height, "cross", "Join / Select", "circle", "Back");
+    ConsoleTheme.footer(width, height, "cross", "Select", "circle", "Back");
+  }
+
+  private void scrollArrow(float[] list,boolean up) {
+    float[] r=Ps4PlayNavigation.arrowBounds(list,art.scale,up);
+    Ps4MenuArt.widgetAt("skinHDGraphics:"+(up?"scrollUp":"scrollDown"),r[0],r[1],r[2],r[3]);
+  }
+
+  private String[] players() {
+    String names = server.playerList;
+    return names == null || names.isEmpty() ? new String[0] : names.split("\\n");
   }
 
   @Override

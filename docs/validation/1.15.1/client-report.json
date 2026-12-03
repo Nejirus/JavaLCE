@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "version": "1.15.1",
+  "plastic_version": 7,
+  "captures": [
+    "default-join-0.png",
+    "default-join-1.png",
+    "default-join-2.png",
+    "default-join-3.png",
+    "default-join-4.png",
+    "default-join-5.png",
+    "plastic-join-0.png",
+    "plastic-join-1.png",
+    "plastic-join-2.png",
+    "plastic-join-3.png",
+    "plastic-join-4.png",
+    "plastic-join-5.png"
+  ],
+  "selector_cases": [
+    "default: controller, end stops, mouse icons, mouse arrows, focus restoration",
+    "plastic: controller, end stops, mouse icons, mouse arrows, focus restoration"
+  ],
+  "pack_scroll_events": 7,
+  "optifine_tested": false
+}

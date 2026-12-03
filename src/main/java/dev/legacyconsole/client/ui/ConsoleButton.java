@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiButton;
 public final class ConsoleButton extends GuiButton {
   public boolean selected;
   public boolean allowCheckbox;
+  float textScale = 1;
   boolean keyboardKey, keyboardControl;
   // Graphics resource reloads must finish before their activation sound opens a resource stream.
   boolean deferredPressSound;

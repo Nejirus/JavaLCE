@@ -1,3 +1,26 @@
+# Legacy Console 1.15.1 validation
+
+Java 8 / Forge 13.20.1.2588 pass **376 mod tests and 28 compatibility tests**.
+The original PS4 selector PCM hash, sample length, fixed gain/pitch and centered
+UI playback are verified. Menu reload tests include the new join scene and
+fallback when an older pack omits it.
+
+The exact release JAR is rendered in a real Forge client with Default and
+Plastic v7. The fixture covers 720p, 1080p, 1440p, 4K, 16:10 and 4:3; all
+three UI scale stops; empty/populated player lists; and scrolling. It checks
+that the panel clears the controller footer and captures the resulting screens.
+Controller callbacks, mouse icons and mouse arrows emit the PS4 pack-scroll
+cue only for changed selections. End stops and focus restoration stay silent.
+Default → Plastic → Default reloads without missing textures. The updated pack
+has the same texture/panorama bytes as v6; only its menu manifest changes.
+
+See `docs/validation/1.15.1/` for the client report, fixture, screenshots,
+test totals and final artifact hashes. OptiFine G5, live remote connections and
+physical controllers were not rerun for this UI/audio change. LCE Look 1.1.3 is
+unchanged. The previous Nether/server validation remains below.
+
+## Previous 1.15.0 validation
+
 # Legacy Console 1.15.0 validation
 
 Java 8 / Forge 13.20.1.2588 pass **374 mod tests and 28 compatibility add-on tests**.

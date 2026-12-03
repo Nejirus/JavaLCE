@@ -1205,6 +1205,23 @@
         0.0
       ]
     },
+    "skinHD:local_1_2": {
+      "size": [
+        65.0,
+        59.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            65.0,
+            59.0
+          ],
+          "color": 1073741823
+        }
+      ]
+    },
     "skinHDGraphics:LargeTab_TabOnLeft": {
       "size": [
         159.0,
@@ -4502,6 +4519,93 @@
       },
       "background": [],
       "sha256": "0d128a74f7b1b9ff2bc3cc4bbfc34a6e2b4c2dc5ad7076b8be60a6f4994e1160"
+    },
+    "JoinMenu1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        356.0,
+        350.0,
+        1563.0001831054688,
+        882.005615234375
+      ],
+      "groups": {
+        "GamePlayersBackground": [
+          {
+            "widget": "skinHD:local_1_2",
+            "matrix": [
+              9.692276705056429,
+              0.0,
+              0.0,
+              8.135613806778565,
+              379.0,
+              376.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "GamePlayers": {
+          "matrix": [
+            12.60003662109375,
+            0.0,
+            0.0,
+            9.600021362304688,
+            379.0,
+            376.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButton"
+        },
+        "JoinGame": {
+          "matrix": [
+            1.12664794921875,
+            0.0,
+            0.0,
+            0.9998626708984375,
+            622.0,
+            270.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "GameInfo": {
+          "matrix": [
+            1.992156982421875,
+            0.0,
+            0.0,
+            4.790008544921875,
+            1037.0,
+            379.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        }
+      },
+      "background": [
+        {
+          "widget": "skinHDGraphics:FJ_PointerTextPanel",
+          "matrix": [
+            15.166671752929688,
+            0.0,
+            0.0,
+            14.22222900390625,
+            1017.0,
+            366.0
+          ]
+        },
+        {
+          "widget": "skinHDGraphics:FJ_Panel9Grid",
+          "matrix": [
+            4.2454071044921875,
+            0.0,
+            0.0,
+            3.345947265625,
+            356.0,
+            350.0
+          ]
+        }
+      ],
+      "sha256": "ad477dbf714f328b62f5379895c07da97b0fbd0e40315fb1e0634d86edb1ab4e"
     }
   },
   "typography": {
