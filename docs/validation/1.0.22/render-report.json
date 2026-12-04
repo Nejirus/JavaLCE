@@ -1,0 +1,19 @@
+{
+  "mobs_rendered_per_pack": 16,
+  "status": "passed",
+  "captures": [
+    "Plastic-mobs-1.png",
+    "Plastic-mobs-2.png",
+    "LittleBigPlanet-mobs-1.png",
+    "LittleBigPlanet-mobs-2.png",
+    "Halloween2015-mobs-1.png",
+    "Halloween2015-mobs-2.png",
+    "Candy-mobs-1.png",
+    "Candy-mobs-2.png",
+    "Festive-mobs-1.png",
+    "Festive-mobs-2.png"
+  ],
+  "active_texture_hashes_verified": 982,
+  "packs": 5,
+  "chest_layouts_compared_pixel_for_pixel": 35
+}

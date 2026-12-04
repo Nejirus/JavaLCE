@@ -47,3 +47,31 @@ Smithing uses the native PS4 panel from the current skin, rather than the modern
 pack's panel bitmap. Modern smithing icons are imported separately. Invalid
 animation frame indices that point outside a supplied PNG are omitted and
 recorded in its supplement manifest. No missing image frames are synthesized.
+
+Revision 3 completes native entity filename registrations independently of the
+pixel-matched default-pack manifest (`entities.py`). This restores creepers,
+zombies, cows, pigs, sheep, spiders, wolves, squid and other native mob art.
+Legacy zombie/husk left limbs use Java's mirrored 64x32-to-64x64 UV extension.
+Normal, trapped and ender chests use the exact rectangle operations from
+Minecraft 1.17.1's PackResourcesAdapterV4; double chests split into left/right
+textures (`chest_uv.json`). The game itself is used as a pixel-for-pixel oracle
+for all seven chest layouts in each of the five packs.
+
+After native export, `supplement.py --entities` fills remaining compatible Java
+entity paths from the supplied archives, preserving every existing entry.
+This includes missing villager overlays and newer mobs. Source PNGs with a
+different UV aspect ratio are rejected and recorded, rather than stretched.
+`read7z.py --entities-only` avoids extracting unrelated assets. Native hashes
+are in `*_entities.json`; additional upload hashes and exclusions are in
+`*_entity_supplement.json`. Version 1/2 official pack selections upgrade to
+version 3, preserving overlay order and user-edited old files.
+
+`compat_entity_uv.py` selects the supplied, explicit `1_21_5` brown-mooshroom
+entry after the root image fails the layout check. That entry retains the
+1.17 CowModel UV chart. For Plastic and Festive, the lower canvas is entirely
+transparent and is cropped without shifting pixels; LittleBigPlanet's entry
+already has the correct aspect ratio and is copied verbatim. The provenance
+records that deliberate version-specific selection. A renderer/binding
+follow-up checks the resulting brown-mooshroom texture in all five packs.
+Jellie falls back to the native PS4 default in four packs with no corresponding
+replacement; it is not assigned another cat's skin.

@@ -8,6 +8,12 @@ public abstract class SoundBufferLibraryMixin {
  @Shadow @Final private Map<ResourceLocation,CompletableFuture<SoundBuffer>> cache;
  @Redirect(method="getStream",at=@At(value="INVOKE",target="Lnet/minecraft/Util;backgroundExecutor()Ljava/util/concurrent/Executor;"))
  private Executor legacy$introWorker(ResourceLocation file,boolean loop){return dev.legacyconsole.client.ConsoleAudio.streamExecutor(file);}
+ @Inject(method="getStream",at=@At("HEAD"),cancellable=true)
+ private void legacy$reloadSafeMusic(ResourceLocation file,boolean loop,CallbackInfoReturnable<CompletableFuture<net.minecraft.client.sounds.AudioStream>> ci){
+  if(dev.legacyconsole.client.ConsoleAudio.ownsMusicFile(file))ci.setReturnValue(CompletableFuture.supplyAsync(()->{
+   try{return dev.legacyconsole.client.ConsoleMusicStream.open(resourceManager,file,loop);}catch(java.io.IOException error){throw new CompletionException(error);}
+  },dev.legacyconsole.client.ConsoleAudio.streamExecutor(file)));
+ }
  @Inject(method="getCompleteBuffer",at=@At("HEAD"),cancellable=true)
  private void legacy$pcm(ResourceLocation id,CallbackInfoReturnable<CompletableFuture<SoundBuffer>> ci){if(dev.legacyconsole.client.UiSoundCodec.handles(id))ci.setReturnValue(cache.computeIfAbsent(id,key->CompletableFuture.supplyAsync(()->dev.legacyconsole.client.UiSoundCodec.load(resourceManager,key),net.minecraft.Util.backgroundExecutor())));}
 }

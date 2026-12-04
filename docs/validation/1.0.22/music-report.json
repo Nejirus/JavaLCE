@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "pack": "Plastic",
+  "before_fix": {
+    "reload_interrupted_music": true,
+    "silent_playlist_delay_observed": true
+  },
+  "after_fix": {
+    "same_track_through_intro_main_menu_and_reload": true,
+    "track": "legacyconsole:music.hal1",
+    "openal_playing_samples": 30,
+    "openal_gain": 0.55,
+    "playlist_delay_zero": true
+  },
+  "limits": "OpenAL null output backend: channel state/stream progress verified; no claim of listening to hardware output."
+}

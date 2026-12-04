@@ -10,10 +10,10 @@ public abstract class SoundEngineMixin implements dev.legacyconsole.port.SoundEn
  @Invoker("loadLibrary") public abstract void legacy$initialize();
  @Shadow @Final private SoundBufferLibrary soundBuffers;
  @Shadow @Final private List<Sound> preloadQueue;
- @Unique private boolean legacy$initialReload;
+ @Unique private boolean legacy$musicReload;
  @Redirect(method="reload",at=@At(value="INVOKE",target="Lnet/minecraft/client/sounds/SoundEngine;destroy()V"))
- private void legacy$keepIntroStream(SoundEngine engine){legacy$initialReload=loaded&&dev.legacyconsole.client.ConsoleAudio.preservesStartupLibrary();if(!legacy$initialReload)engine.destroy();}
- @Inject(method="reload",at=@At("RETURN"))private void legacy$preloadInitialSounds(CallbackInfo ci){if(legacy$initialReload){legacy$initialReload=false;soundBuffers.preload(preloadQueue).thenRun(preloadQueue::clear);}}
+ private void legacy$keepIntroStream(SoundEngine engine){legacy$musicReload=loaded&&dev.legacyconsole.client.ConsoleAudio.preservesMusicLibrary();if(legacy$musicReload){legacy$keepMusic(dev.legacyconsole.client.ConsoleAudio.music());soundBuffers.clear();}else engine.destroy();}
+ @Inject(method="reload",at=@At("RETURN"))private void legacy$preloadInitialSounds(CallbackInfo ci){if(legacy$musicReload){legacy$musicReload=false;soundBuffers.preload(preloadQueue).thenRun(preloadQueue::clear);}}
  @Shadow @Final private Map<SoundInstance,ChannelAccess.ChannelHandle> instanceToChannel;
  @Shadow @Final private Multimap<SoundSource,SoundInstance> instanceBySource;
  @Shadow @Final private List<TickableSoundInstance> tickingSounds;

@@ -18,7 +18,7 @@ SMITHING={
  'gui/sprites/container/smithing_hammer.png':'smithing_hammer.png',
  'gui/sprites/container/arrow.png':'arrow.png',
  'gui/sprites/container/error_cross.png':'error_cross.png'}
-def supplement(pack,supplied,vanilla,audit):
+def supplement(pack,supplied,vanilla,audit,entities=False):
  with zipfile.ZipFile(pack)as z:files={n:z.read(n)for n in z.namelist()}
  original={n:sha(b)for n,b in files.items()};proof=json.loads(audit.read_text())['textures'] if audit.exists() else {};rejected=[]
  with zipfile.ZipFile(supplied)as src,zipfile.ZipFile(vanilla)as v:
@@ -26,7 +26,7 @@ def supplement(pack,supplied,vanilla,audit):
   for name in src.namelist():
    if name in files or not name.startswith(prefix) or not name.endswith('.png')or name not in valid:continue
    tail=name[len(prefix):]
-   if not(tail.startswith(('block/','item/','models/armor/netherite_'))or tail.startswith('entity/')and tail[7:].startswith(NEW_MOBS)):continue
+   if not(tail.startswith(('block/','item/','models/armor/netherite_'))or tail.startswith('entity/')and (entities or tail[7:].startswith(NEW_MOBS))):continue
    data=src.read(name);image=Image.open(BytesIO(data));reference=Image.open(BytesIO(v.read(name)))
    animated= name+'.mcmeta'in src.namelist()
    # Animation frames use square UVs. Static entity UVs must have the same aspect ratio.
@@ -50,7 +50,7 @@ def supplement(pack,supplied,vanilla,audit):
        if available:animation['frames']=available
        else:animation.pop('frames')
      files[name+'.mcmeta']=json.dumps({'animation':animation},sort_keys=True).encode()
-  for relative,target in SMITHING.items():
+  for relative,target in ({} if entities else SMITHING).items():
    name='assets/legacy/textures/'+relative
    if name not in src.namelist():continue
    path='assets/legacyconsole/textures/modern/smithing/'+target;files[path]=src.read(name);proof[path]={'entry':name,'sha256':sha(files[path])}
@@ -65,4 +65,4 @@ def supplement(pack,supplied,vanilla,audit):
  audit.write_text(json.dumps({'uploaded_archive':supplied.name,'archive_sha256':sha(supplied.read_bytes()),'target':'Minecraft 1.17.1','preserved_native_entries':len(original),'textures':proof,'rejected':rejected},indent=2)+'\n')
  print(supplied.name,'added',len(proof),'rejected',len(rejected),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--pack',type=Path,required=True);p.add_argument('--supplied',type=Path,required=True);p.add_argument('--vanilla',type=Path,required=True);p.add_argument('--audit',type=Path,required=True);a=p.parse_args();supplement(a.pack,a.supplied,a.vanilla,a.audit)
+ p=argparse.ArgumentParser();p.add_argument('--pack',type=Path,required=True);p.add_argument('--supplied',type=Path,required=True);p.add_argument('--vanilla',type=Path,required=True);p.add_argument('--audit',type=Path,required=True);p.add_argument('--entities',action='store_true',help='Fill remaining compatible entity paths after native export');a=p.parse_args();supplement(a.pack,a.supplied,a.vanilla,a.audit,a.entities)

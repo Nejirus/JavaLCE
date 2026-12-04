@@ -4,9 +4,10 @@ import java.io.*;import java.nio.file.*;import java.util.*;
 import org.junit.Test;
 public class ConsoleBuiltinPacksTest {
  @Test public void officialSelectionsUpgradeWithoutLosingOverlayPriority() {
-  String old="file/LegacyConsole-Plastic-1.17.1-v1.zip",current=old.replace("v1","v2");
+  String old="file/LegacyConsole-Plastic-1.17.1-v1.zip",current="file/"+ConsoleBuiltinPacks.filename("Plastic");
   assertEquals(List.of("mod:forge",current,"file/overlay.zip"),ConsoleBuiltinPacks.upgradeSelection(List.of("mod:forge",old,"file/overlay.zip"),Set.of(old)));
   assertEquals(List.of("file/overlay.zip",current),ConsoleBuiltinPacks.upgradeSelection(List.of(old,"file/overlay.zip",current),Set.of(old)));
+  String v2=old.replace("v1","v2");assertEquals(List.of(current,"file/overlay.zip"),ConsoleBuiltinPacks.upgradeSelection(List.of(v2,"file/overlay.zip"),Set.of(v2)));
   assertEquals(List.of(old,"file/overlay.zip"),ConsoleBuiltinPacks.upgradeSelection(List.of(old,"file/overlay.zip"),Set.of()));
  }
  @Test public void packInstallationPreservesUserChangesAndChecksOriginalHash()throws Exception {

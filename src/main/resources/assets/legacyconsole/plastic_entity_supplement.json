@@ -1,0 +1,2071 @@
+{
+  "uploaded_archive": "Plastic Texture Pack.7z",
+  "archive_sha256": "63bfc353724d59b6e98623b1047a771b509a784ebcfb618e8fa60610e2d743b0",
+  "target": "Minecraft 1.17.1",
+  "preserved_native_entries": 2100,
+  "textures": {
+    "assets/minecraft/textures/entity/banner/base.png": {
+      "entry": "assets/minecraft/textures/entity/banner/base.png",
+      "sha256": "508e3cd2985c8dac121dd2371011b9f3eb69423d8de051e0122d14c590ddfa84",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/border.png": {
+      "entry": "assets/minecraft/textures/entity/banner/border.png",
+      "sha256": "ab9802a94420812c9a85423e0488b64351981b87fd4e97961796c710bbe44c72",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/bricks.png": {
+      "entry": "assets/minecraft/textures/entity/banner/bricks.png",
+      "sha256": "d67a70a906641f196963fd3d3e0f7f3815e58f00b65fc179f9aea41197aaf2e0",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/circle.png": {
+      "entry": "assets/minecraft/textures/entity/banner/circle.png",
+      "sha256": "8a8889994aeffeb9a02b697c186c42258c05f0c29965cc83c3856bfd5cf8e8b4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/creeper.png": {
+      "entry": "assets/minecraft/textures/entity/banner/creeper.png",
+      "sha256": "1801303697ddf1c6101ddac8107f200a9f03b14ef8159bf899c9806d6616e09c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/cross.png": {
+      "entry": "assets/minecraft/textures/entity/banner/cross.png",
+      "sha256": "4026cb5f8752359859f350818345a752566cd3c76a1a52e5082e55bc9bb67c80",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/curly_border.png": {
+      "entry": "assets/minecraft/textures/entity/banner/curly_border.png",
+      "sha256": "045655846abefe8fa9874594d5a4bb9b6391aa670d60d9aafe42f7f784f15c4e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_left.png": {
+      "entry": "assets/minecraft/textures/entity/banner/diagonal_left.png",
+      "sha256": "298c7f7e730e4c58888e04af4aaa7e84337b691c5048ff1d9334cda4419b57e7",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_right.png": {
+      "entry": "assets/minecraft/textures/entity/banner/diagonal_right.png",
+      "sha256": "841de5476ee24d02b9297d4dedf0fdc9abdf7cad25af61f28d9ffea46502ae39",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_up_left.png": {
+      "entry": "assets/minecraft/textures/entity/banner/diagonal_up_left.png",
+      "sha256": "7f4c87839c3fdee3a14fea83067ec4fdc16f2236bf3c8e18984f3f4ed5ca753a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_up_right.png": {
+      "entry": "assets/minecraft/textures/entity/banner/diagonal_up_right.png",
+      "sha256": "cb983ad84db978d95bddf6b6c637668ea598a9bc160aa105d618a708d7b14c5a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/flower.png": {
+      "entry": "assets/minecraft/textures/entity/banner/flower.png",
+      "sha256": "18c8faabbdf32815493c5a06f90b044d43dabf54a6fe605d8c2eb8b9d07fd83f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/globe.png": {
+      "entry": "assets/minecraft/textures/entity/banner/globe.png",
+      "sha256": "f2479bac94c4ea71030b0e3103a7e977ed9e4ba48a826c99e54b3e13b446fadd",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/gradient.png": {
+      "entry": "assets/minecraft/textures/entity/banner/gradient.png",
+      "sha256": "1e368e1ee7e2b30b682db994aea9d0c9a8b76fd9e8fab7e17650e9b7e6c9a871",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/gradient_up.png": {
+      "entry": "assets/minecraft/textures/entity/banner/gradient_up.png",
+      "sha256": "fc2462142bb7b4a4c1ec6e9e0f18430a838aec6a266ccd82d9e5fda977693793",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/half_horizontal.png": {
+      "entry": "assets/minecraft/textures/entity/banner/half_horizontal.png",
+      "sha256": "8a627f03922f2ce5b4dbad8321c96895f36c82b64b746eeba5d108c3dd38806a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/half_horizontal_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/banner/half_horizontal_bottom.png",
+      "sha256": "616c24a3dbe0c3e2bec4cc9df44a75044a4bbe9820fc818f7e3d1983dc543b07",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/half_vertical.png": {
+      "entry": "assets/minecraft/textures/entity/banner/half_vertical.png",
+      "sha256": "b6f6c566cf90f52f64c279075b64dced1f0580fa0b45591d33f2646fbd84f226",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/half_vertical_right.png": {
+      "entry": "assets/minecraft/textures/entity/banner/half_vertical_right.png",
+      "sha256": "d794b8379f7aeef68df6cc4d0cff12aea3291c9dbba5678191c3eb5ab4031511",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/mojang.png": {
+      "entry": "assets/minecraft/textures/entity/banner/mojang.png",
+      "sha256": "72b9f9a220c318a6b974f279621150c9b838fcf983ce23ffcb836c83e1dfb55a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/rhombus.png": {
+      "entry": "assets/minecraft/textures/entity/banner/rhombus.png",
+      "sha256": "502587aada2f062451a94748dd73bae0601df8ff17e37cfd96e4a4a06d0c4d2c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/skull.png": {
+      "entry": "assets/minecraft/textures/entity/banner/skull.png",
+      "sha256": "b4412b78930ebce51a6e5ad6ece08f1c34947fc9f29cc974b7b750bdfd2f2227",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/small_stripes.png": {
+      "entry": "assets/minecraft/textures/entity/banner/small_stripes.png",
+      "sha256": "1380610b537b792a0a18f2e8a3ea827f77fb6090c56f0f0b14599789a8f6258a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/square_bottom_left.png": {
+      "entry": "assets/minecraft/textures/entity/banner/square_bottom_left.png",
+      "sha256": "b9e185c9771ca6ac4b203812e13df8fc01402bb9e5d7cf93e408ccd4ea33ed3b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/square_bottom_right.png": {
+      "entry": "assets/minecraft/textures/entity/banner/square_bottom_right.png",
+      "sha256": "5a90c267e16ce06f222bb9dc591ddbba8a254d99e77c922187242f4840076baa",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/square_top_left.png": {
+      "entry": "assets/minecraft/textures/entity/banner/square_top_left.png",
+      "sha256": "c3f9f47b42b0242ee72ab1fd1fe860d5544df350096c13df7a895588f6682543",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/square_top_right.png": {
+      "entry": "assets/minecraft/textures/entity/banner/square_top_right.png",
+      "sha256": "31f9d8db6863e52fdab1caabc71545008d37d0fa72ac1171f236c4c195e3fa3b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/straight_cross.png": {
+      "entry": "assets/minecraft/textures/entity/banner/straight_cross.png",
+      "sha256": "1e63b3da99590d1a3b66d314a82637527f115454335d3048f9ca731fbb92a459",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_bottom.png",
+      "sha256": "54ebe96714bedf7f2f82c5eae2f1a39c0b62aba0a1ad0a8f864f73a460dcd533",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_center.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_center.png",
+      "sha256": "2281a8b8e65503b6fbc960d218ff48bfc0e3eda4eda08c08a0cf95bc6c0cbf78",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_downleft.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_downleft.png",
+      "sha256": "304766d536973731eea012c6b3b4abb2d8720c5eaf3ea0735ebdcfcd071b6cb0",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_downright.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_downright.png",
+      "sha256": "7b34f3fef8d556bedc2046e64781e0d04c84f7c18c5fd5515391bd89943ce220",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_left.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_left.png",
+      "sha256": "5d41392220a2e3f19f3da78d7e0dab355d34c9994b5ddae21dd382b45be0f0c3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_middle.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_middle.png",
+      "sha256": "c93a787a34b711e7cd42502b65b5d03ccb00562f80c1e97ead8d7617242ceb7f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_right.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_right.png",
+      "sha256": "8c37ba3143243c3fa8d2de464ba0c8460300e7ab8355de0d86fcba0bc300af41",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/stripe_top.png": {
+      "entry": "assets/minecraft/textures/entity/banner/stripe_top.png",
+      "sha256": "1ad6afdc7f9f6a983230520071cf118b55639f21c9e359db2075a3153eda0753",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/triangles_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/banner/triangles_bottom.png",
+      "sha256": "b6efc1c4e552ac936a77d59076d8454fa134369477d636cfbe0ae23d11c85535",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/triangles_top.png": {
+      "entry": "assets/minecraft/textures/entity/banner/triangles_top.png",
+      "sha256": "80f81d995af2ea2c41dffdddd1779e879141713277bf47f9bb2ac4750b339353",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/triangle_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/banner/triangle_bottom.png",
+      "sha256": "a3760c57c7d2479f57ff926e3491715c7640428b8a2c75e1f36bf3427aaa6bc6",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/banner/triangle_top.png": {
+      "entry": "assets/minecraft/textures/entity/banner/triangle_top.png",
+      "sha256": "a192f1c976bd5aa740ebba4b8e250dc01a048319d1f38acdf1d2e7705daa8264",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/black.png": {
+      "entry": "assets/minecraft/textures/entity/bed/black.png",
+      "sha256": "8480a53f785112e8666e298fa2bed681600b962a93b524d1908ee772813e572a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/blue.png": {
+      "entry": "assets/minecraft/textures/entity/bed/blue.png",
+      "sha256": "d7e2c2d1e75dfee16f88ff65a35dc1f0cbc9cdeae45bd6193534b42b6738cf20",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/brown.png": {
+      "entry": "assets/minecraft/textures/entity/bed/brown.png",
+      "sha256": "5364df5de75e1fdc5a2bb0932ab713b658abc90c7a251c1fad960546989a9a1b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/cyan.png": {
+      "entry": "assets/minecraft/textures/entity/bed/cyan.png",
+      "sha256": "d505412be3db47b5650aa4eef9e50cb3defeb0cdb0b90c52fc7e646e820da0ad",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/gray.png": {
+      "entry": "assets/minecraft/textures/entity/bed/gray.png",
+      "sha256": "f6f9f299393c7edb5b9cb6d1d8cce9514b7a36097ac4430426e9626619eecc54",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/green.png": {
+      "entry": "assets/minecraft/textures/entity/bed/green.png",
+      "sha256": "5591acce5ee823e5275da21111fee35f5e2c36c88022e00208ca64c690128f1c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/light_blue.png": {
+      "entry": "assets/minecraft/textures/entity/bed/light_blue.png",
+      "sha256": "7a91d23bda01d078a76a419019563c7c11c3e180f73cefdfb5acf804f298849e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/light_gray.png": {
+      "entry": "assets/minecraft/textures/entity/bed/light_gray.png",
+      "sha256": "546788a7aa7062fba35af8542df4ba9cb257c92a493b84875e200e24e0219f36",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/lime.png": {
+      "entry": "assets/minecraft/textures/entity/bed/lime.png",
+      "sha256": "96b0b1ac5e29a00ac08aa0113542938ec6d01b65f4d72907809563a1ce75634e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/magenta.png": {
+      "entry": "assets/minecraft/textures/entity/bed/magenta.png",
+      "sha256": "236ddffe17e175afc90e3652808a1a9f419c6a4936e8c94d1c654dfce0ffc530",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/orange.png": {
+      "entry": "assets/minecraft/textures/entity/bed/orange.png",
+      "sha256": "e470f9348415d7a07b77f604d86c5035d9d652f09b769df6cfdf87dcc996e8b1",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/pink.png": {
+      "entry": "assets/minecraft/textures/entity/bed/pink.png",
+      "sha256": "47c44920d5cefe3cca44524eec13e258c540f29cd55ebc48239d46b5ee3cbac8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/purple.png": {
+      "entry": "assets/minecraft/textures/entity/bed/purple.png",
+      "sha256": "7337ff6701ddeb8a2e0703135ae467e89ae890ad1427de867b2a14a7b4154629",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/red.png": {
+      "entry": "assets/minecraft/textures/entity/bed/red.png",
+      "sha256": "53732beee36e9aea4bd989620d3ece1d96b47fbcd303593e4ee036300492613f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/white.png": {
+      "entry": "assets/minecraft/textures/entity/bed/white.png",
+      "sha256": "461f92218efd50032f129e7e39ea1a8d8077bbdeba1652147717d60149f4909f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bed/yellow.png": {
+      "entry": "assets/minecraft/textures/entity/bed/yellow.png",
+      "sha256": "40904db7b00311992ba360f92844d1bb00fb66703c187237734ee298dcb058b6",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/bell/bell_body.png": {
+      "entry": "assets/minecraft/textures/entity/bell/bell_body.png",
+      "sha256": "7e15c3619d29aa513d2bd010bf313e2337da9397bc2634c509bcee3551bb5974",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/cat/cat_collar.png": {
+      "entry": "assets/minecraft/textures/entity/cat/cat_collar.png",
+      "sha256": "95120c3c5c96a4692a9d16dca1e0e0ea56f16a47483a535eb6f717584e6d2ec2",
+      "size": [
+        64,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/conduit/base.png": {
+      "entry": "assets/minecraft/textures/entity/conduit/base.png",
+      "sha256": "bb36e2ccc0f65cabb367d9d40500ea4e981b5aa4bb7197ef6771e582488aa551",
+      "size": [
+        32,
+        16
+      ]
+    },
+    "assets/minecraft/textures/entity/conduit/break_particle.png": {
+      "entry": "assets/minecraft/textures/entity/conduit/break_particle.png",
+      "sha256": "605bf8e645b0e5e23bc78c7355f9bb1540efb70787f6eb2539e1ad67f5c11087",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "assets/minecraft/textures/entity/conduit/closed_eye.png": {
+      "entry": "assets/minecraft/textures/entity/conduit/closed_eye.png",
+      "sha256": "63e021e7e807fd69a8a4ef2d083507c3a342d30656d347893e7c9e0312e35091",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "assets/minecraft/textures/entity/conduit/open_eye.png": {
+      "entry": "assets/minecraft/textures/entity/conduit/open_eye.png",
+      "sha256": "7e24a0b148e8e3204aecf9914e3fb89656301ce7d0f70c0605c4c6ba0a5f959f",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "assets/minecraft/textures/entity/creeper/creeper_armor.png": {
+      "entry": "assets/minecraft/textures/entity/creeper/creeper_armor.png",
+      "sha256": "27c8da8374018f528528629483d1b7097288238e1c07df575afe79b3035db89c",
+      "size": [
+        64,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/enderdragon/dragon_exploding.png": {
+      "entry": "assets/minecraft/textures/entity/enderdragon/dragon_exploding.png",
+      "sha256": "c1910357b114fd1ebe341f773592a2b74d52f1c04574d5e24706d3765c3ae8e4",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "assets/minecraft/textures/entity/enderdragon/dragon_fireball.png": {
+      "entry": "assets/minecraft/textures/entity/enderdragon/dragon_fireball.png",
+      "sha256": "2360a7a0fc961ce0cced2c03f2dabf10b21312ae32bde6fbbfc993c30b7b3669",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "assets/minecraft/textures/entity/end_gateway_beam.png": {
+      "entry": "assets/minecraft/textures/entity/end_gateway_beam.png",
+      "sha256": "8a8fe53e4bc47d096e125c477044af3988889bc3f5580a53f4205f81a4a14a6c",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "assets/minecraft/textures/entity/fishing_hook.png": {
+      "entry": "assets/minecraft/textures/entity/fishing_hook.png",
+      "sha256": "13db00d448e1c441d587e61093e56a64a562aceb4b4f3cf8f362b79c57ca4804",
+      "size": [
+        8,
+        8
+      ]
+    },
+    "assets/minecraft/textures/entity/fox/fox.png": {
+      "entry": "assets/minecraft/textures/entity/fox/fox.png",
+      "sha256": "cc64c2dc2c9dffc20569c5ad95d8a4af95411689cf7d53c867f01620687db17e",
+      "size": [
+        48,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/fox/fox_sleep.png": {
+      "entry": "assets/minecraft/textures/entity/fox/fox_sleep.png",
+      "sha256": "4f5599a8e3cb493024da861e52bea3ee019ef9243bc6455a25fce77d59e4dafe",
+      "size": [
+        48,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/fox/snow_fox.png": {
+      "entry": "assets/minecraft/textures/entity/fox/snow_fox.png",
+      "sha256": "23c66d578de665b4b62cb9f7121588ca0923eaf98c06ecc66c498a6a355897b0",
+      "size": [
+        48,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/fox/snow_fox_sleep.png": {
+      "entry": "assets/minecraft/textures/entity/fox/snow_fox_sleep.png",
+      "sha256": "1587448d8e5bd850d0b1acf65edde0600c24215146a2d70165c34a980f8d7002",
+      "size": [
+        48,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/horse/armor/horse_armor_leather.png": {
+      "entry": "assets/minecraft/textures/entity/horse/armor/horse_armor_leather.png",
+      "sha256": "0d871a6e7b339ee9c662c2364f12eabd2a488afe28b99e74bfc696150ccd6917",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/illager/illusioner.png": {
+      "entry": "assets/minecraft/textures/entity/illager/illusioner.png",
+      "sha256": "797b2929fa17d32c22632b9cde9bd9d8d9583d74fd72e5877caad174b8ea6a82",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_high.png": {
+      "entry": "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_high.png",
+      "sha256": "c6ef80531ca148a33e9e5c5d24f49127b8190b7f0bb5eef17ba99188e0a8983f",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_low.png": {
+      "entry": "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_low.png",
+      "sha256": "57b945e763914e22de82c2568d969f9c19a0d588c360437de9c8a0b65e79dd60",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_medium.png": {
+      "entry": "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_medium.png",
+      "sha256": "57861762cc1bee1783ad1a9f27cc42134865fd192e74c1ed6ebd0ec972f8119e",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/minecraft/textures/entity/phantom.png": {
+      "entry": "assets/minecraft/textures/entity/phantom.png",
+      "sha256": "b1406ce68594794ecf684e24b26e1ef5f1bb591046867d4f422abe312d98fca4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/phantom_eyes.png": {
+      "entry": "assets/minecraft/textures/entity/phantom_eyes.png",
+      "sha256": "f9bef249f9c232886c5f6b2f0063b706564c939da2c7447c46002cdd44cca0a0",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/projectiles/spectral_arrow.png": {
+      "entry": "assets/minecraft/textures/entity/projectiles/spectral_arrow.png",
+      "sha256": "079280b85378d55d8d8bc6ee2d880077856dbe9b1418b6354fa1db1d2abd0c1e",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/base.png": {
+      "entry": "assets/minecraft/textures/entity/shield/base.png",
+      "sha256": "2f570514a19ea3c933e60175dac6d89fa2ed7514f5dc14098304885f121cf4d8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/border.png": {
+      "entry": "assets/minecraft/textures/entity/shield/border.png",
+      "sha256": "4e832047b82317aae9a18e17abb2ffe20094869efac96bb40bb4db7d03eaa567",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/bricks.png": {
+      "entry": "assets/minecraft/textures/entity/shield/bricks.png",
+      "sha256": "2bac0ba6639d1653401bdfeae33bbd5581b1aca5952f3cc542fc86dbb920ac3f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/circle.png": {
+      "entry": "assets/minecraft/textures/entity/shield/circle.png",
+      "sha256": "963620e77a553b4618788f8f6b8b4b16fa1e827ea203312a46fa1bfddd4d418f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/creeper.png": {
+      "entry": "assets/minecraft/textures/entity/shield/creeper.png",
+      "sha256": "0ca515caae983618d4334a6dfc5099b0b6a1d3a5c931734ed6e9178dd9989d26",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/cross.png": {
+      "entry": "assets/minecraft/textures/entity/shield/cross.png",
+      "sha256": "629c6b72d9bf48b885340ad09ccd31d109e6d41db8f6aee7a5c5077e1ebb30b5",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/curly_border.png": {
+      "entry": "assets/minecraft/textures/entity/shield/curly_border.png",
+      "sha256": "998c551bd0838870bf2827e23eb575d43c05942c1dcc343c915f2cebb1425747",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_left.png": {
+      "entry": "assets/minecraft/textures/entity/shield/diagonal_left.png",
+      "sha256": "43e65dc1b8a10888d4146d129d63c7a2ce294ea544110050abbd1c3103d275c7",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_right.png": {
+      "entry": "assets/minecraft/textures/entity/shield/diagonal_right.png",
+      "sha256": "e3f67a34e27cb86360559e279561815008d3fa07335aa7d42578d16188f76bb5",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_up_left.png": {
+      "entry": "assets/minecraft/textures/entity/shield/diagonal_up_left.png",
+      "sha256": "f883533930456fd3f2f819d93de4bfb90a6295420e0947eebbcfdda243e4f495",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_up_right.png": {
+      "entry": "assets/minecraft/textures/entity/shield/diagonal_up_right.png",
+      "sha256": "9a16d44f132f2af45e46ed97b68030e58a8cd8464dfbfa0e0859a18406fc858e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/flower.png": {
+      "entry": "assets/minecraft/textures/entity/shield/flower.png",
+      "sha256": "4c11ee23f2843f45fccf834c90db9c62a8113934edd2ebe8f498ba2da5f6bc72",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/globe.png": {
+      "entry": "assets/minecraft/textures/entity/shield/globe.png",
+      "sha256": "bb61a312469a147a01f75ae88de1fb1fbf741d5e90f0afa69787f1faf59d90f5",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/gradient.png": {
+      "entry": "assets/minecraft/textures/entity/shield/gradient.png",
+      "sha256": "beac6e0825859e189c5c0f6c0cb46abb9b8a8e0194eb86aa3b3e8f13f4e2d4cc",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/gradient_up.png": {
+      "entry": "assets/minecraft/textures/entity/shield/gradient_up.png",
+      "sha256": "6650e4c57d360e58f1849d6d4930bdcec7511b80f40359601e4d88218d8dad85",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/half_horizontal.png": {
+      "entry": "assets/minecraft/textures/entity/shield/half_horizontal.png",
+      "sha256": "427beb1d28d5c4ec38f131ad0cf1a701f039c01defb5a736072750eb562d5c8b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/half_horizontal_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/shield/half_horizontal_bottom.png",
+      "sha256": "064575ec8ae2317fb276b802c53d2225631fd6d9fe5e2f273708c1832fd17f4b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/half_vertical.png": {
+      "entry": "assets/minecraft/textures/entity/shield/half_vertical.png",
+      "sha256": "92caadf95edccf426ebabfc3f18d045ac762798da9b342c02bb8580f0b43b703",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/half_vertical_right.png": {
+      "entry": "assets/minecraft/textures/entity/shield/half_vertical_right.png",
+      "sha256": "f95dc22ce08b1db504a5d4482f3a6ace259784673f0c78dc604afc238e6c27f2",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/mojang.png": {
+      "entry": "assets/minecraft/textures/entity/shield/mojang.png",
+      "sha256": "a58a4c2456c60d95c810829e39e30b34fc9fb147c3508bf1fc2e060548f148ce",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/rhombus.png": {
+      "entry": "assets/minecraft/textures/entity/shield/rhombus.png",
+      "sha256": "d9a86ff0f8a321055844554869f479ea8180fdae365ba16698740853b526fc16",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/skull.png": {
+      "entry": "assets/minecraft/textures/entity/shield/skull.png",
+      "sha256": "df902ab1787fa5edda7024dedb2df482a36bebea9bc234ef00c212d4715eef5d",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/small_stripes.png": {
+      "entry": "assets/minecraft/textures/entity/shield/small_stripes.png",
+      "sha256": "7e2622ac1200033c9de8cd563781ebed17e910b84a5b367d7f23e81bc5de4ee1",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/square_bottom_left.png": {
+      "entry": "assets/minecraft/textures/entity/shield/square_bottom_left.png",
+      "sha256": "20718dc6e89933b19dfc7c0a9dfdefa179ac09ccf0057ae3c4106e29700727b4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/square_bottom_right.png": {
+      "entry": "assets/minecraft/textures/entity/shield/square_bottom_right.png",
+      "sha256": "87b0ac91aaeff6f44039fec5e99032b1b96eefd9c298ca10dea462db1f82a1a9",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/square_top_left.png": {
+      "entry": "assets/minecraft/textures/entity/shield/square_top_left.png",
+      "sha256": "22d9fc06811e44e70acfe00e70533bc2dd29ecb31fb498c28a23e21beb0b4d85",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/square_top_right.png": {
+      "entry": "assets/minecraft/textures/entity/shield/square_top_right.png",
+      "sha256": "9be43c568781e47d42f1502684253a82ab51ccda91a0dbb5e52df3e579b108f1",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/straight_cross.png": {
+      "entry": "assets/minecraft/textures/entity/shield/straight_cross.png",
+      "sha256": "3646054e8c14ae569cdb5362b9e578fd3aedbe7f6cc85624ee64647c9c424c1a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_bottom.png",
+      "sha256": "afc22bd070568a5ab62f7dd4dc198184970a507536c8bfd10270cffcedc11d5a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_center.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_center.png",
+      "sha256": "be2d030eecb62c6c58b5f42c99f902e18e0217ffa71bd8d8d44c5dfacf21375b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_downleft.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_downleft.png",
+      "sha256": "a5ba2a1fbae4ef8a769e7769bc86256d6e7c039e33c119879640dacf4cfa921e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_downright.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_downright.png",
+      "sha256": "102ad51d9c1e6864ebf817473073a7af740785f3f648c205c240f85f7cb5d13b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_left.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_left.png",
+      "sha256": "f4043f0ff8de47c3fc6b4e1e006578190e77ca7c5b5eddde8679ff3a51eb9ef9",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_middle.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_middle.png",
+      "sha256": "ceed28c950cc05ab32a31a62942fa91bb22bc7b08261540ac1702fc9c15f6279",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_right.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_right.png",
+      "sha256": "7db8a903f9f6bb2bf7085826147950e481e8a3dbeccee5af776b5f9dcf1cbd94",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/stripe_top.png": {
+      "entry": "assets/minecraft/textures/entity/shield/stripe_top.png",
+      "sha256": "b793522cb6e4d3d88188debb1e73fcbf4cd6463ec882e2f40992895345f0b25c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/triangles_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/shield/triangles_bottom.png",
+      "sha256": "06154a842619939f6cb7619ab0a4745afa0edb6f0acde72e3301d85c8d4a6c18",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/triangles_top.png": {
+      "entry": "assets/minecraft/textures/entity/shield/triangles_top.png",
+      "sha256": "9ba0a6031035cfd90eab1a60a11baabb0cd69f13111d56ec8210d6a20931b44b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/triangle_bottom.png": {
+      "entry": "assets/minecraft/textures/entity/shield/triangle_bottom.png",
+      "sha256": "5a95b848cc8c2a8d1d43856b37c0ff2cee68053e1a116216e9320a42da47726b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield/triangle_top.png": {
+      "entry": "assets/minecraft/textures/entity/shield/triangle_top.png",
+      "sha256": "63d38c7ea20cd53b1d48cd2356e6b7f0c5e3d9ead345a0902a7b26f96bd0628c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shield_base.png": {
+      "entry": "assets/minecraft/textures/entity/shield_base.png",
+      "sha256": "9dfad3122a00042eecb2ed4dc262edbfec823adde6798ed86e5e427e59d04c63",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/shulker/shulker.png": {
+      "entry": "assets/minecraft/textures/entity/shulker/shulker.png",
+      "sha256": "45ac14ae64ec09b5c50466068da1e92e3a953926c81dc4bc9c7cf417d39ecfe9",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/signs/crimson.png": {
+      "entry": "assets/minecraft/textures/entity/signs/crimson.png",
+      "sha256": "d6cdde9a2d36c2c63e42a39cd993965608e08996b4093bdb3dbe29e0d43d7a16",
+      "size": [
+        64,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/signs/warped.png": {
+      "entry": "assets/minecraft/textures/entity/signs/warped.png",
+      "sha256": "916610490edbc0d1196790546e2bbedac670939369e1fa3b763f8fa9f1e2f389",
+      "size": [
+        64,
+        32
+      ]
+    },
+    "assets/minecraft/textures/entity/trident_riptide.png": {
+      "entry": "assets/minecraft/textures/entity/trident_riptide.png",
+      "sha256": "748656e5e0d5adf0f4ad15f9eb786988e80deeb987ffcfb952f98f3d748e5f9a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/armorer.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/armorer.png",
+      "sha256": "446a6a6bfcfebc55c0d3ca535fbb60ef0b7176fb310fde637b74dd2e8a0855e8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/butcher.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/butcher.png",
+      "sha256": "47f560c04ff43eb307f991a6854c1fb1d52611980b2663e9df525b98837e14f8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/cartographer.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/cartographer.png",
+      "sha256": "9a3309712a9818531b439edf44537903c3e3aa21ea8cc956487acf4b74ae8a3f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/cleric.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/cleric.png",
+      "sha256": "c59c6198795c2e88c1e2040d7610bddf030ca8c7c4e97218fff516b3c2fd5fd5",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/farmer.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/farmer.png",
+      "sha256": "4464822303e68319eb64a4ec46399ee1305b92782eaa37bbc20eff0b7f5edf89",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/fisherman.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/fisherman.png",
+      "sha256": "00f9a0b4782b134cf5e91568115c8d2c2b68c7de53a045728009666ab4e8613a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/fletcher.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/fletcher.png",
+      "sha256": "cdb3f8b47bab3050bb2cb5533ee5eddcd361f6e8776509d49997a3df4171334c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/leatherworker.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/leatherworker.png",
+      "sha256": "8cc721cfda51dc302f5571726bd6fe1bf20a85fdd9b15f7867a3e886cade814e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/librarian.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/librarian.png",
+      "sha256": "169246669470e78143d1de0cfa83972924e792788259c2d05f637034fd85ad0e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/mason.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/mason.png",
+      "sha256": "e2095349bcd627c4ed085360e6662558237f3f6fd94af27cf340798bf07d7771",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/nitwit.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/nitwit.png",
+      "sha256": "4aeef01cb7852482bc6b168bfb2cd7fbbd9b493b60a0375b7bf362da5d0a45ad",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/shepherd.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/shepherd.png",
+      "sha256": "5185152d71e17d3f0a5904e47cd29c3174105864b0d1667eddc2ee1444a565df",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/toolsmith.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/toolsmith.png",
+      "sha256": "9544747c51e83e5d70add76e4c1d1230a685f5e85adfaddef15fd3d885135dd8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession/weaponsmith.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession/weaponsmith.png",
+      "sha256": "6607a76c32184dcb7b18108cc7295e6672d35f456d89c9afbd3ff1a9e819b80d",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession_level/emerald.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession_level/emerald.png",
+      "sha256": "a0830850086eece21ae7ca4e61af083edf9d50e7da60a6b6cb50a824064f9c5d",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/villager/profession_level/stone.png": {
+      "entry": "assets/minecraft/textures/entity/villager/profession_level/stone.png",
+      "sha256": "74fd494392df50d99bce0e1aefa373435d49a982f52e71cc3166904a9b6f0784",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie/drowned.png": {
+      "entry": "assets/minecraft/textures/entity/zombie/drowned.png",
+      "sha256": "0a736cfde4bb625fe0bd2a8c5980cd6eac5bfeb609b9281d97b6504ae97df65b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie/drowned_outer_layer.png": {
+      "entry": "assets/minecraft/textures/entity/zombie/drowned_outer_layer.png",
+      "sha256": "b8b3babb3ccd272a99517b05c23d198d93e79efec84b7cfa8cfb163377bdce57",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/armorer.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/armorer.png",
+      "sha256": "bb24991428d63b3a2ae263b61e0804cfd551430d6405990265732065c0c15df7",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/butcher.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/butcher.png",
+      "sha256": "42ffefe62d4f1d5cc2c503d206e7d7a3c4664aeb3a1cde15f09236c6871bc6d4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/cartographer.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/cartographer.png",
+      "sha256": "1652b243dac8f4d9c9e4470450862f67ed3211b1e39f1c8b9f2a457896b741cf",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/cleric.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/cleric.png",
+      "sha256": "d24701e5410d5df3ef3c36031093b037bacb8390252ba3f74c4226cf71eed0dd",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/farmer.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/farmer.png",
+      "sha256": "83269d275abb2a83db4d7a0aaba5658025e850984748c88145092109f661ee39",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png",
+      "sha256": "edcc6c34ca1ef8f27c14c60a37662da3261928949e3a8bf2ad74bf8ffc3373ef",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png",
+      "sha256": "8d684119c5df139f42ad5c024cba0c18598667b9668831917f1204b0f8316564",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/leatherworker.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/leatherworker.png",
+      "sha256": "5e5d5fdda19358efc70e935480b028d49deb4aac5eef327ae1bc8ddbdaafb425",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/librarian.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/librarian.png",
+      "sha256": "cb2c2ce0038e1f04b6d2e48c8b09f6ab311ace5cea14bd54bb98b047ed406465",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/mason.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/mason.png",
+      "sha256": "85895c60bbc8496fd6f7ae2b2c1c90bfd109ed27c5f198985a4e67017bd15bcc",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/nitwit.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/nitwit.png",
+      "sha256": "8e8f2df7b99378a2ab3414aebb954b592aafa1ca075c828b09c8f72c7f96bd81",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png",
+      "sha256": "3131ec50d2473e26a086bd51158d4f1cb67c8f61bc3ede6bdd65d1a4b3dfb30f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/toolsmith.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/toolsmith.png",
+      "sha256": "d0d1feba3362789494b2b77b87ba79e5ead2f3622e337360efa16d5688a43480",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/weaponsmith.png": {
+      "entry": "assets/minecraft/textures/entity/zombie_villager/profession/weaponsmith.png",
+      "sha256": "8f9a5c1f7fde745755b512dd934739b59baead0af09500a7b2d47c4840b1c59b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "assets/minecraft/textures/entity/cow/brown_mooshroom.png": {
+      "entry": "1_21_5/assets/minecraft/textures/entity/cow/brown_mooshroom.png",
+      "sha256": "5e0f12e49275c8710312ab7850ceebfea3648f4e42e824eab574b4665d8bf00c",
+      "source_sha256": "69f84a2bd00a7680785db4bdeb20f782c4a91f93b774252b28b4a61f74347687",
+      "source_size": [
+        64,
+        64
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "adapter": "Crop only the unused transparent lower half of the explicit compatible cow atlas; retain the 64x32 UV coordinates and native pixel scale."
+    }
+  },
+  "rejected": [
+    {
+      "path": "assets/minecraft/textures/entity/end_crystal/end_crystal_beam.png",
+      "reason": "Different model UV aspect ratio",
+      "source_size": [
+        16,
+        16
+      ],
+      "target_size": [
+        16,
+        256
+      ]
+    }
+  ],
+  "archive_entries": {
+    "assets/minecraft/textures/entity/banner/base.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/base.png",
+      "sha256": "508e3cd2985c8dac121dd2371011b9f3eb69423d8de051e0122d14c590ddfa84",
+      "bytes": 378
+    },
+    "assets/minecraft/textures/entity/banner/border.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/border.png",
+      "sha256": "ab9802a94420812c9a85423e0488b64351981b87fd4e97961796c710bbe44c72",
+      "bytes": 380
+    },
+    "assets/minecraft/textures/entity/banner/bricks.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/bricks.png",
+      "sha256": "d67a70a906641f196963fd3d3e0f7f3815e58f00b65fc179f9aea41197aaf2e0",
+      "bytes": 544
+    },
+    "assets/minecraft/textures/entity/banner/circle.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/circle.png",
+      "sha256": "8a8889994aeffeb9a02b697c186c42258c05f0c29965cc83c3856bfd5cf8e8b4",
+      "bytes": 266
+    },
+    "assets/minecraft/textures/entity/banner/creeper.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/creeper.png",
+      "sha256": "1801303697ddf1c6101ddac8107f200a9f03b14ef8159bf899c9806d6616e09c",
+      "bytes": 414
+    },
+    "assets/minecraft/textures/entity/banner/cross.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/cross.png",
+      "sha256": "4026cb5f8752359859f350818345a752566cd3c76a1a52e5082e55bc9bb67c80",
+      "bytes": 482
+    },
+    "assets/minecraft/textures/entity/banner/curly_border.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/curly_border.png",
+      "sha256": "045655846abefe8fa9874594d5a4bb9b6391aa670d60d9aafe42f7f784f15c4e",
+      "bytes": 504
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/diagonal_left.png",
+      "sha256": "298c7f7e730e4c58888e04af4aaa7e84337b691c5048ff1d9334cda4419b57e7",
+      "bytes": 420
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/diagonal_right.png",
+      "sha256": "841de5476ee24d02b9297d4dedf0fdc9abdf7cad25af61f28d9ffea46502ae39",
+      "bytes": 376
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_up_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/diagonal_up_left.png",
+      "sha256": "7f4c87839c3fdee3a14fea83067ec4fdc16f2236bf3c8e18984f3f4ed5ca753a",
+      "bytes": 431
+    },
+    "assets/minecraft/textures/entity/banner/diagonal_up_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/diagonal_up_right.png",
+      "sha256": "cb983ad84db978d95bddf6b6c637668ea598a9bc160aa105d618a708d7b14c5a",
+      "bytes": 364
+    },
+    "assets/minecraft/textures/entity/banner/flower.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/flower.png",
+      "sha256": "18c8faabbdf32815493c5a06f90b044d43dabf54a6fe605d8c2eb8b9d07fd83f",
+      "bytes": 481
+    },
+    "assets/minecraft/textures/entity/banner/globe.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/globe.png",
+      "sha256": "f2479bac94c4ea71030b0e3103a7e977ed9e4ba48a826c99e54b3e13b446fadd",
+      "bytes": 513
+    },
+    "assets/minecraft/textures/entity/banner/gradient.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/gradient.png",
+      "sha256": "1e368e1ee7e2b30b682db994aea9d0c9a8b76fd9e8fab7e17650e9b7e6c9a871",
+      "bytes": 2256
+    },
+    "assets/minecraft/textures/entity/banner/gradient_up.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/gradient_up.png",
+      "sha256": "fc2462142bb7b4a4c1ec6e9e0f18430a838aec6a266ccd82d9e5fda977693793",
+      "bytes": 2250
+    },
+    "assets/minecraft/textures/entity/banner/half_horizontal.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/half_horizontal.png",
+      "sha256": "8a627f03922f2ce5b4dbad8321c96895f36c82b64b746eeba5d108c3dd38806a",
+      "bytes": 227
+    },
+    "assets/minecraft/textures/entity/banner/half_horizontal_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/half_horizontal_bottom.png",
+      "sha256": "616c24a3dbe0c3e2bec4cc9df44a75044a4bbe9820fc818f7e3d1983dc543b07",
+      "bytes": 222
+    },
+    "assets/minecraft/textures/entity/banner/half_vertical.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/half_vertical.png",
+      "sha256": "b6f6c566cf90f52f64c279075b64dced1f0580fa0b45591d33f2646fbd84f226",
+      "bytes": 293
+    },
+    "assets/minecraft/textures/entity/banner/half_vertical_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/half_vertical_right.png",
+      "sha256": "d794b8379f7aeef68df6cc4d0cff12aea3291c9dbba5678191c3eb5ab4031511",
+      "bytes": 282
+    },
+    "assets/minecraft/textures/entity/banner/mojang.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/mojang.png",
+      "sha256": "72b9f9a220c318a6b974f279621150c9b838fcf983ce23ffcb836c83e1dfb55a",
+      "bytes": 475
+    },
+    "assets/minecraft/textures/entity/banner/rhombus.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/rhombus.png",
+      "sha256": "502587aada2f062451a94748dd73bae0601df8ff17e37cfd96e4a4a06d0c4d2c",
+      "bytes": 315
+    },
+    "assets/minecraft/textures/entity/banner/skull.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/skull.png",
+      "sha256": "b4412b78930ebce51a6e5ad6ece08f1c34947fc9f29cc974b7b750bdfd2f2227",
+      "bytes": 640
+    },
+    "assets/minecraft/textures/entity/banner/small_stripes.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/small_stripes.png",
+      "sha256": "1380610b537b792a0a18f2e8a3ea827f77fb6090c56f0f0b14599789a8f6258a",
+      "bytes": 612
+    },
+    "assets/minecraft/textures/entity/banner/square_bottom_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/square_bottom_left.png",
+      "sha256": "b9e185c9771ca6ac4b203812e13df8fc01402bb9e5d7cf93e408ccd4ea33ed3b",
+      "bytes": 231
+    },
+    "assets/minecraft/textures/entity/banner/square_bottom_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/square_bottom_right.png",
+      "sha256": "5a90c267e16ce06f222bb9dc591ddbba8a254d99e77c922187242f4840076baa",
+      "bytes": 242
+    },
+    "assets/minecraft/textures/entity/banner/square_top_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/square_top_left.png",
+      "sha256": "c3f9f47b42b0242ee72ab1fd1fe860d5544df350096c13df7a895588f6682543",
+      "bytes": 222
+    },
+    "assets/minecraft/textures/entity/banner/square_top_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/square_top_right.png",
+      "sha256": "31f9d8db6863e52fdab1caabc71545008d37d0fa72ac1171f236c4c195e3fa3b",
+      "bytes": 215
+    },
+    "assets/minecraft/textures/entity/banner/straight_cross.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/straight_cross.png",
+      "sha256": "1e63b3da99590d1a3b66d314a82637527f115454335d3048f9ca731fbb92a459",
+      "bytes": 406
+    },
+    "assets/minecraft/textures/entity/banner/stripe_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_bottom.png",
+      "sha256": "54ebe96714bedf7f2f82c5eae2f1a39c0b62aba0a1ad0a8f864f73a460dcd533",
+      "bytes": 213
+    },
+    "assets/minecraft/textures/entity/banner/stripe_center.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_center.png",
+      "sha256": "2281a8b8e65503b6fbc960d218ff48bfc0e3eda4eda08c08a0cf95bc6c0cbf78",
+      "bytes": 338
+    },
+    "assets/minecraft/textures/entity/banner/stripe_downleft.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_downleft.png",
+      "sha256": "304766d536973731eea012c6b3b4abb2d8720c5eaf3ea0735ebdcfcd071b6cb0",
+      "bytes": 362
+    },
+    "assets/minecraft/textures/entity/banner/stripe_downright.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_downright.png",
+      "sha256": "7b34f3fef8d556bedc2046e64781e0d04c84f7c18c5fd5515391bd89943ce220",
+      "bytes": 395
+    },
+    "assets/minecraft/textures/entity/banner/stripe_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_left.png",
+      "sha256": "5d41392220a2e3f19f3da78d7e0dab355d34c9994b5ddae21dd382b45be0f0c3",
+      "bytes": 286
+    },
+    "assets/minecraft/textures/entity/banner/stripe_middle.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_middle.png",
+      "sha256": "c93a787a34b711e7cd42502b65b5d03ccb00562f80c1e97ead8d7617242ceb7f",
+      "bytes": 204
+    },
+    "assets/minecraft/textures/entity/banner/stripe_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_right.png",
+      "sha256": "8c37ba3143243c3fa8d2de464ba0c8460300e7ab8355de0d86fcba0bc300af41",
+      "bytes": 264
+    },
+    "assets/minecraft/textures/entity/banner/stripe_top.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/stripe_top.png",
+      "sha256": "1ad6afdc7f9f6a983230520071cf118b55639f21c9e359db2075a3153eda0753",
+      "bytes": 199
+    },
+    "assets/minecraft/textures/entity/banner/triangles_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/triangles_bottom.png",
+      "sha256": "b6efc1c4e552ac936a77d59076d8454fa134369477d636cfbe0ae23d11c85535",
+      "bytes": 232
+    },
+    "assets/minecraft/textures/entity/banner/triangles_top.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/triangles_top.png",
+      "sha256": "80f81d995af2ea2c41dffdddd1779e879141713277bf47f9bb2ac4750b339353",
+      "bytes": 239
+    },
+    "assets/minecraft/textures/entity/banner/triangle_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/triangle_bottom.png",
+      "sha256": "a3760c57c7d2479f57ff926e3491715c7640428b8a2c75e1f36bf3427aaa6bc6",
+      "bytes": 779
+    },
+    "assets/minecraft/textures/entity/banner/triangle_top.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/banner/triangle_top.png",
+      "sha256": "a192f1c976bd5aa740ebba4b8e250dc01a048319d1f38acdf1d2e7705daa8264",
+      "bytes": 312
+    },
+    "assets/minecraft/textures/entity/bed/black.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/black.png",
+      "sha256": "8480a53f785112e8666e298fa2bed681600b962a93b524d1908ee772813e572a",
+      "bytes": 771
+    },
+    "assets/minecraft/textures/entity/bed/blue.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/blue.png",
+      "sha256": "d7e2c2d1e75dfee16f88ff65a35dc1f0cbc9cdeae45bd6193534b42b6738cf20",
+      "bytes": 788
+    },
+    "assets/minecraft/textures/entity/bed/brown.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/brown.png",
+      "sha256": "5364df5de75e1fdc5a2bb0932ab713b658abc90c7a251c1fad960546989a9a1b",
+      "bytes": 783
+    },
+    "assets/minecraft/textures/entity/bed/cyan.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/cyan.png",
+      "sha256": "d505412be3db47b5650aa4eef9e50cb3defeb0cdb0b90c52fc7e646e820da0ad",
+      "bytes": 786
+    },
+    "assets/minecraft/textures/entity/bed/gray.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/gray.png",
+      "sha256": "f6f9f299393c7edb5b9cb6d1d8cce9514b7a36097ac4430426e9626619eecc54",
+      "bytes": 780
+    },
+    "assets/minecraft/textures/entity/bed/green.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/green.png",
+      "sha256": "5591acce5ee823e5275da21111fee35f5e2c36c88022e00208ca64c690128f1c",
+      "bytes": 773
+    },
+    "assets/minecraft/textures/entity/bed/light_blue.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/light_blue.png",
+      "sha256": "7a91d23bda01d078a76a419019563c7c11c3e180f73cefdfb5acf804f298849e",
+      "bytes": 787
+    },
+    "assets/minecraft/textures/entity/bed/light_gray.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/light_gray.png",
+      "sha256": "546788a7aa7062fba35af8542df4ba9cb257c92a493b84875e200e24e0219f36",
+      "bytes": 790
+    },
+    "assets/minecraft/textures/entity/bed/lime.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/lime.png",
+      "sha256": "96b0b1ac5e29a00ac08aa0113542938ec6d01b65f4d72907809563a1ce75634e",
+      "bytes": 774
+    },
+    "assets/minecraft/textures/entity/bed/magenta.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/magenta.png",
+      "sha256": "236ddffe17e175afc90e3652808a1a9f419c6a4936e8c94d1c654dfce0ffc530",
+      "bytes": 786
+    },
+    "assets/minecraft/textures/entity/bed/orange.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/orange.png",
+      "sha256": "e470f9348415d7a07b77f604d86c5035d9d652f09b769df6cfdf87dcc996e8b1",
+      "bytes": 776
+    },
+    "assets/minecraft/textures/entity/bed/pink.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/pink.png",
+      "sha256": "47c44920d5cefe3cca44524eec13e258c540f29cd55ebc48239d46b5ee3cbac8",
+      "bytes": 793
+    },
+    "assets/minecraft/textures/entity/bed/purple.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/purple.png",
+      "sha256": "7337ff6701ddeb8a2e0703135ae467e89ae890ad1427de867b2a14a7b4154629",
+      "bytes": 793
+    },
+    "assets/minecraft/textures/entity/bed/red.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/red.png",
+      "sha256": "53732beee36e9aea4bd989620d3ece1d96b47fbcd303593e4ee036300492613f",
+      "bytes": 773
+    },
+    "assets/minecraft/textures/entity/bed/white.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/white.png",
+      "sha256": "461f92218efd50032f129e7e39ea1a8d8077bbdeba1652147717d60149f4909f",
+      "bytes": 776
+    },
+    "assets/minecraft/textures/entity/bed/yellow.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bed/yellow.png",
+      "sha256": "40904db7b00311992ba360f92844d1bb00fb66703c187237734ee298dcb058b6",
+      "bytes": 782
+    },
+    "assets/minecraft/textures/entity/bell/bell_body.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/bell/bell_body.png",
+      "sha256": "7e15c3619d29aa513d2bd010bf313e2337da9397bc2634c509bcee3551bb5974",
+      "bytes": 254
+    },
+    "assets/minecraft/textures/entity/cat/cat_collar.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/cat/cat_collar.png",
+      "sha256": "95120c3c5c96a4692a9d16dca1e0e0ea56f16a47483a535eb6f717584e6d2ec2",
+      "bytes": 186
+    },
+    "assets/minecraft/textures/entity/conduit/base.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/conduit/base.png",
+      "sha256": "bb36e2ccc0f65cabb367d9d40500ea4e981b5aa4bb7197ef6771e582488aa551",
+      "bytes": 274
+    },
+    "assets/minecraft/textures/entity/conduit/break_particle.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/conduit/break_particle.png",
+      "sha256": "605bf8e645b0e5e23bc78c7355f9bb1540efb70787f6eb2539e1ad67f5c11087",
+      "bytes": 217
+    },
+    "assets/minecraft/textures/entity/conduit/closed_eye.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/conduit/closed_eye.png",
+      "sha256": "63e021e7e807fd69a8a4ef2d083507c3a342d30656d347893e7c9e0312e35091",
+      "bytes": 230
+    },
+    "assets/minecraft/textures/entity/conduit/open_eye.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/conduit/open_eye.png",
+      "sha256": "7e24a0b148e8e3204aecf9914e3fb89656301ce7d0f70c0605c4c6ba0a5f959f",
+      "bytes": 246
+    },
+    "assets/minecraft/textures/entity/creeper/creeper_armor.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/creeper/creeper_armor.png",
+      "sha256": "27c8da8374018f528528629483d1b7097288238e1c07df575afe79b3035db89c",
+      "bytes": 1768
+    },
+    "assets/minecraft/textures/entity/enderdragon/dragon_exploding.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/enderdragon/dragon_exploding.png",
+      "sha256": "c1910357b114fd1ebe341f773592a2b74d52f1c04574d5e24706d3765c3ae8e4",
+      "bytes": 4415
+    },
+    "assets/minecraft/textures/entity/enderdragon/dragon_fireball.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/enderdragon/dragon_fireball.png",
+      "sha256": "2360a7a0fc961ce0cced2c03f2dabf10b21312ae32bde6fbbfc993c30b7b3669",
+      "bytes": 181
+    },
+    "assets/minecraft/textures/entity/end_gateway_beam.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/end_gateway_beam.png",
+      "sha256": "8a8fe53e4bc47d096e125c477044af3988889bc3f5580a53f4205f81a4a14a6c",
+      "bytes": 293
+    },
+    "assets/minecraft/textures/entity/fishing_hook.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/fishing_hook.png",
+      "sha256": "13db00d448e1c441d587e61093e56a64a562aceb4b4f3cf8f362b79c57ca4804",
+      "bytes": 137
+    },
+    "assets/minecraft/textures/entity/fox/fox.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/fox/fox.png",
+      "sha256": "cc64c2dc2c9dffc20569c5ad95d8a4af95411689cf7d53c867f01620687db17e",
+      "bytes": 702
+    },
+    "assets/minecraft/textures/entity/fox/fox_sleep.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/fox/fox_sleep.png",
+      "sha256": "4f5599a8e3cb493024da861e52bea3ee019ef9243bc6455a25fce77d59e4dafe",
+      "bytes": 669
+    },
+    "assets/minecraft/textures/entity/fox/snow_fox.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/fox/snow_fox.png",
+      "sha256": "23c66d578de665b4b62cb9f7121588ca0923eaf98c06ecc66c498a6a355897b0",
+      "bytes": 583
+    },
+    "assets/minecraft/textures/entity/fox/snow_fox_sleep.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/fox/snow_fox_sleep.png",
+      "sha256": "1587448d8e5bd850d0b1acf65edde0600c24215146a2d70165c34a980f8d7002",
+      "bytes": 540
+    },
+    "assets/minecraft/textures/entity/horse/armor/horse_armor_leather.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/horse/armor/horse_armor_leather.png",
+      "sha256": "0d871a6e7b339ee9c662c2364f12eabd2a488afe28b99e74bfc696150ccd6917",
+      "bytes": 2092
+    },
+    "assets/minecraft/textures/entity/illager/illusioner.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/illager/illusioner.png",
+      "sha256": "797b2929fa17d32c22632b9cde9bd9d8d9583d74fd72e5877caad174b8ea6a82",
+      "bytes": 1331
+    },
+    "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_high.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_high.png",
+      "sha256": "c6ef80531ca148a33e9e5c5d24f49127b8190b7f0bb5eef17ba99188e0a8983f",
+      "bytes": 1954
+    },
+    "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_low.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_low.png",
+      "sha256": "57b945e763914e22de82c2568d969f9c19a0d588c360437de9c8a0b65e79dd60",
+      "bytes": 2179
+    },
+    "assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_medium.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_medium.png",
+      "sha256": "57861762cc1bee1783ad1a9f27cc42134865fd192e74c1ed6ebd0ec972f8119e",
+      "bytes": 2185
+    },
+    "assets/minecraft/textures/entity/phantom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/phantom.png",
+      "sha256": "b1406ce68594794ecf684e24b26e1ef5f1bb591046867d4f422abe312d98fca4",
+      "bytes": 1268
+    },
+    "assets/minecraft/textures/entity/phantom_eyes.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/phantom_eyes.png",
+      "sha256": "f9bef249f9c232886c5f6b2f0063b706564c939da2c7447c46002cdd44cca0a0",
+      "bytes": 126
+    },
+    "assets/minecraft/textures/entity/projectiles/spectral_arrow.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/projectiles/spectral_arrow.png",
+      "sha256": "079280b85378d55d8d8bc6ee2d880077856dbe9b1418b6354fa1db1d2abd0c1e",
+      "bytes": 242
+    },
+    "assets/minecraft/textures/entity/shield/base.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/base.png",
+      "sha256": "2f570514a19ea3c933e60175dac6d89fa2ed7514f5dc14098304885f121cf4d8",
+      "bytes": 245
+    },
+    "assets/minecraft/textures/entity/shield/border.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/border.png",
+      "sha256": "4e832047b82317aae9a18e17abb2ffe20094869efac96bb40bb4db7d03eaa567",
+      "bytes": 221
+    },
+    "assets/minecraft/textures/entity/shield/bricks.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/bricks.png",
+      "sha256": "2bac0ba6639d1653401bdfeae33bbd5581b1aca5952f3cc542fc86dbb920ac3f",
+      "bytes": 269
+    },
+    "assets/minecraft/textures/entity/shield/circle.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/circle.png",
+      "sha256": "963620e77a553b4618788f8f6b8b4b16fa1e827ea203312a46fa1bfddd4d418f",
+      "bytes": 222
+    },
+    "assets/minecraft/textures/entity/shield/creeper.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/creeper.png",
+      "sha256": "0ca515caae983618d4334a6dfc5099b0b6a1d3a5c931734ed6e9178dd9989d26",
+      "bytes": 202
+    },
+    "assets/minecraft/textures/entity/shield/cross.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/cross.png",
+      "sha256": "629c6b72d9bf48b885340ad09ccd31d109e6d41db8f6aee7a5c5077e1ebb30b5",
+      "bytes": 298
+    },
+    "assets/minecraft/textures/entity/shield/curly_border.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/curly_border.png",
+      "sha256": "998c551bd0838870bf2827e23eb575d43c05942c1dcc343c915f2cebb1425747",
+      "bytes": 275
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/diagonal_left.png",
+      "sha256": "43e65dc1b8a10888d4146d129d63c7a2ce294ea544110050abbd1c3103d275c7",
+      "bytes": 293
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/diagonal_right.png",
+      "sha256": "e3f67a34e27cb86360559e279561815008d3fa07335aa7d42578d16188f76bb5",
+      "bytes": 286
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_up_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/diagonal_up_left.png",
+      "sha256": "f883533930456fd3f2f819d93de4bfb90a6295420e0947eebbcfdda243e4f495",
+      "bytes": 267
+    },
+    "assets/minecraft/textures/entity/shield/diagonal_up_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/diagonal_up_right.png",
+      "sha256": "9a16d44f132f2af45e46ed97b68030e58a8cd8464dfbfa0e0859a18406fc858e",
+      "bytes": 265
+    },
+    "assets/minecraft/textures/entity/shield/flower.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/flower.png",
+      "sha256": "4c11ee23f2843f45fccf834c90db9c62a8113934edd2ebe8f498ba2da5f6bc72",
+      "bytes": 230
+    },
+    "assets/minecraft/textures/entity/shield/globe.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/globe.png",
+      "sha256": "bb61a312469a147a01f75ae88de1fb1fbf741d5e90f0afa69787f1faf59d90f5",
+      "bytes": 294
+    },
+    "assets/minecraft/textures/entity/shield/gradient.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/gradient.png",
+      "sha256": "beac6e0825859e189c5c0f6c0cb46abb9b8a8e0194eb86aa3b3e8f13f4e2d4cc",
+      "bytes": 401
+    },
+    "assets/minecraft/textures/entity/shield/gradient_up.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/gradient_up.png",
+      "sha256": "6650e4c57d360e58f1849d6d4930bdcec7511b80f40359601e4d88218d8dad85",
+      "bytes": 412
+    },
+    "assets/minecraft/textures/entity/shield/half_horizontal.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/half_horizontal.png",
+      "sha256": "427beb1d28d5c4ec38f131ad0cf1a701f039c01defb5a736072750eb562d5c8b",
+      "bytes": 232
+    },
+    "assets/minecraft/textures/entity/shield/half_horizontal_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/half_horizontal_bottom.png",
+      "sha256": "064575ec8ae2317fb276b802c53d2225631fd6d9fe5e2f273708c1832fd17f4b",
+      "bytes": 236
+    },
+    "assets/minecraft/textures/entity/shield/half_vertical.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/half_vertical.png",
+      "sha256": "92caadf95edccf426ebabfc3f18d045ac762798da9b342c02bb8580f0b43b703",
+      "bytes": 222
+    },
+    "assets/minecraft/textures/entity/shield/half_vertical_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/half_vertical_right.png",
+      "sha256": "f95dc22ce08b1db504a5d4482f3a6ace259784673f0c78dc604afc238e6c27f2",
+      "bytes": 215
+    },
+    "assets/minecraft/textures/entity/shield/mojang.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/mojang.png",
+      "sha256": "a58a4c2456c60d95c810829e39e30b34fc9fb147c3508bf1fc2e060548f148ce",
+      "bytes": 258
+    },
+    "assets/minecraft/textures/entity/shield/rhombus.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/rhombus.png",
+      "sha256": "d9a86ff0f8a321055844554869f479ea8180fdae365ba16698740853b526fc16",
+      "bytes": 242
+    },
+    "assets/minecraft/textures/entity/shield/skull.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/skull.png",
+      "sha256": "df902ab1787fa5edda7024dedb2df482a36bebea9bc234ef00c212d4715eef5d",
+      "bytes": 280
+    },
+    "assets/minecraft/textures/entity/shield/small_stripes.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/small_stripes.png",
+      "sha256": "7e2622ac1200033c9de8cd563781ebed17e910b84a5b367d7f23e81bc5de4ee1",
+      "bytes": 217
+    },
+    "assets/minecraft/textures/entity/shield/square_bottom_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/square_bottom_left.png",
+      "sha256": "20718dc6e89933b19dfc7c0a9dfdefa179ac09ccf0057ae3c4106e29700727b4",
+      "bytes": 218
+    },
+    "assets/minecraft/textures/entity/shield/square_bottom_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/square_bottom_right.png",
+      "sha256": "87b0ac91aaeff6f44039fec5e99032b1b96eefd9c298ca10dea462db1f82a1a9",
+      "bytes": 217
+    },
+    "assets/minecraft/textures/entity/shield/square_top_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/square_top_left.png",
+      "sha256": "22d9fc06811e44e70acfe00e70533bc2dd29ecb31fb498c28a23e21beb0b4d85",
+      "bytes": 217
+    },
+    "assets/minecraft/textures/entity/shield/square_top_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/square_top_right.png",
+      "sha256": "9be43c568781e47d42f1502684253a82ab51ccda91a0dbb5e52df3e579b108f1",
+      "bytes": 220
+    },
+    "assets/minecraft/textures/entity/shield/straight_cross.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/straight_cross.png",
+      "sha256": "3646054e8c14ae569cdb5362b9e578fd3aedbe7f6cc85624ee64647c9c424c1a",
+      "bytes": 236
+    },
+    "assets/minecraft/textures/entity/shield/stripe_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_bottom.png",
+      "sha256": "afc22bd070568a5ab62f7dd4dc198184970a507536c8bfd10270cffcedc11d5a",
+      "bytes": 236
+    },
+    "assets/minecraft/textures/entity/shield/stripe_center.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_center.png",
+      "sha256": "be2d030eecb62c6c58b5f42c99f902e18e0217ffa71bd8d8d44c5dfacf21375b",
+      "bytes": 199
+    },
+    "assets/minecraft/textures/entity/shield/stripe_downleft.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_downleft.png",
+      "sha256": "a5ba2a1fbae4ef8a769e7769bc86256d6e7c039e33c119879640dacf4cfa921e",
+      "bytes": 268
+    },
+    "assets/minecraft/textures/entity/shield/stripe_downright.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_downright.png",
+      "sha256": "102ad51d9c1e6864ebf817473073a7af740785f3f648c205c240f85f7cb5d13b",
+      "bytes": 268
+    },
+    "assets/minecraft/textures/entity/shield/stripe_left.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_left.png",
+      "sha256": "f4043f0ff8de47c3fc6b4e1e006578190e77ca7c5b5eddde8679ff3a51eb9ef9",
+      "bytes": 227
+    },
+    "assets/minecraft/textures/entity/shield/stripe_middle.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_middle.png",
+      "sha256": "ceed28c950cc05ab32a31a62942fa91bb22bc7b08261540ac1702fc9c15f6279",
+      "bytes": 233
+    },
+    "assets/minecraft/textures/entity/shield/stripe_right.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_right.png",
+      "sha256": "7db8a903f9f6bb2bf7085826147950e481e8a3dbeccee5af776b5f9dcf1cbd94",
+      "bytes": 224
+    },
+    "assets/minecraft/textures/entity/shield/stripe_top.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/stripe_top.png",
+      "sha256": "b793522cb6e4d3d88188debb1e73fcbf4cd6463ec882e2f40992895345f0b25c",
+      "bytes": 236
+    },
+    "assets/minecraft/textures/entity/shield/triangles_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/triangles_bottom.png",
+      "sha256": "06154a842619939f6cb7619ab0a4745afa0edb6f0acde72e3301d85c8d4a6c18",
+      "bytes": 250
+    },
+    "assets/minecraft/textures/entity/shield/triangles_top.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/triangles_top.png",
+      "sha256": "9ba0a6031035cfd90eab1a60a11baabb0cd69f13111d56ec8210d6a20931b44b",
+      "bytes": 230
+    },
+    "assets/minecraft/textures/entity/shield/triangle_bottom.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/triangle_bottom.png",
+      "sha256": "5a95b848cc8c2a8d1d43856b37c0ff2cee68053e1a116216e9320a42da47726b",
+      "bytes": 268
+    },
+    "assets/minecraft/textures/entity/shield/triangle_top.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield/triangle_top.png",
+      "sha256": "63d38c7ea20cd53b1d48cd2356e6b7f0c5e3d9ead345a0902a7b26f96bd0628c",
+      "bytes": 264
+    },
+    "assets/minecraft/textures/entity/shield_base.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shield_base.png",
+      "sha256": "9dfad3122a00042eecb2ed4dc262edbfec823adde6798ed86e5e427e59d04c63",
+      "bytes": 554
+    },
+    "assets/minecraft/textures/entity/shulker/shulker.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/shulker/shulker.png",
+      "sha256": "45ac14ae64ec09b5c50466068da1e92e3a953926c81dc4bc9c7cf417d39ecfe9",
+      "bytes": 683
+    },
+    "assets/minecraft/textures/entity/signs/crimson.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/signs/crimson.png",
+      "sha256": "d6cdde9a2d36c2c63e42a39cd993965608e08996b4093bdb3dbe29e0d43d7a16",
+      "bytes": 516
+    },
+    "assets/minecraft/textures/entity/signs/warped.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/signs/warped.png",
+      "sha256": "916610490edbc0d1196790546e2bbedac670939369e1fa3b763f8fa9f1e2f389",
+      "bytes": 523
+    },
+    "assets/minecraft/textures/entity/trident_riptide.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/trident_riptide.png",
+      "sha256": "748656e5e0d5adf0f4ad15f9eb786988e80deeb987ffcfb952f98f3d748e5f9a",
+      "bytes": 2797
+    },
+    "assets/minecraft/textures/entity/villager/profession/armorer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/armorer.png",
+      "sha256": "446a6a6bfcfebc55c0d3ca535fbb60ef0b7176fb310fde637b74dd2e8a0855e8",
+      "bytes": 825
+    },
+    "assets/minecraft/textures/entity/villager/profession/butcher.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/butcher.png",
+      "sha256": "47f560c04ff43eb307f991a6854c1fb1d52611980b2663e9df525b98837e14f8",
+      "bytes": 634
+    },
+    "assets/minecraft/textures/entity/villager/profession/cartographer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/cartographer.png",
+      "sha256": "9a3309712a9818531b439edf44537903c3e3aa21ea8cc956487acf4b74ae8a3f",
+      "bytes": 498
+    },
+    "assets/minecraft/textures/entity/villager/profession/cleric.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/cleric.png",
+      "sha256": "c59c6198795c2e88c1e2040d7610bddf030ca8c7c4e97218fff516b3c2fd5fd5",
+      "bytes": 720
+    },
+    "assets/minecraft/textures/entity/villager/profession/farmer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/farmer.png",
+      "sha256": "4464822303e68319eb64a4ec46399ee1305b92782eaa37bbc20eff0b7f5edf89",
+      "bytes": 545
+    },
+    "assets/minecraft/textures/entity/villager/profession/fisherman.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/fisherman.png",
+      "sha256": "00f9a0b4782b134cf5e91568115c8d2c2b68c7de53a045728009666ab4e8613a",
+      "bytes": 893
+    },
+    "assets/minecraft/textures/entity/villager/profession/fletcher.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/fletcher.png",
+      "sha256": "cdb3f8b47bab3050bb2cb5533ee5eddcd361f6e8776509d49997a3df4171334c",
+      "bytes": 599
+    },
+    "assets/minecraft/textures/entity/villager/profession/leatherworker.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/leatherworker.png",
+      "sha256": "8cc721cfda51dc302f5571726bd6fe1bf20a85fdd9b15f7867a3e886cade814e",
+      "bytes": 606
+    },
+    "assets/minecraft/textures/entity/villager/profession/librarian.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/librarian.png",
+      "sha256": "169246669470e78143d1de0cfa83972924e792788259c2d05f637034fd85ad0e",
+      "bytes": 583
+    },
+    "assets/minecraft/textures/entity/villager/profession/mason.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/mason.png",
+      "sha256": "e2095349bcd627c4ed085360e6662558237f3f6fd94af27cf340798bf07d7771",
+      "bytes": 521
+    },
+    "assets/minecraft/textures/entity/villager/profession/nitwit.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/nitwit.png",
+      "sha256": "4aeef01cb7852482bc6b168bfb2cd7fbbd9b493b60a0375b7bf362da5d0a45ad",
+      "bytes": 441
+    },
+    "assets/minecraft/textures/entity/villager/profession/shepherd.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/shepherd.png",
+      "sha256": "5185152d71e17d3f0a5904e47cd29c3174105864b0d1667eddc2ee1444a565df",
+      "bytes": 631
+    },
+    "assets/minecraft/textures/entity/villager/profession/toolsmith.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/toolsmith.png",
+      "sha256": "9544747c51e83e5d70add76e4c1d1230a685f5e85adfaddef15fd3d885135dd8",
+      "bytes": 604
+    },
+    "assets/minecraft/textures/entity/villager/profession/weaponsmith.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession/weaponsmith.png",
+      "sha256": "6607a76c32184dcb7b18108cc7295e6672d35f456d89c9afbd3ff1a9e819b80d",
+      "bytes": 773
+    },
+    "assets/minecraft/textures/entity/villager/profession_level/emerald.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession_level/emerald.png",
+      "sha256": "a0830850086eece21ae7ca4e61af083edf9d50e7da60a6b6cb50a824064f9c5d",
+      "bytes": 206
+    },
+    "assets/minecraft/textures/entity/villager/profession_level/stone.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/villager/profession_level/stone.png",
+      "sha256": "74fd494392df50d99bce0e1aefa373435d49a982f52e71cc3166904a9b6f0784",
+      "bytes": 220
+    },
+    "assets/minecraft/textures/entity/zombie/drowned.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie/drowned.png",
+      "sha256": "0a736cfde4bb625fe0bd2a8c5980cd6eac5bfeb609b9281d97b6504ae97df65b",
+      "bytes": 1675
+    },
+    "assets/minecraft/textures/entity/zombie/drowned_outer_layer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie/drowned_outer_layer.png",
+      "sha256": "b8b3babb3ccd272a99517b05c23d198d93e79efec84b7cfa8cfb163377bdce57",
+      "bytes": 1268
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/armorer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/armorer.png",
+      "sha256": "bb24991428d63b3a2ae263b61e0804cfd551430d6405990265732065c0c15df7",
+      "bytes": 875
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/butcher.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/butcher.png",
+      "sha256": "42ffefe62d4f1d5cc2c503d206e7d7a3c4664aeb3a1cde15f09236c6871bc6d4",
+      "bytes": 696
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/cartographer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/cartographer.png",
+      "sha256": "1652b243dac8f4d9c9e4470450862f67ed3211b1e39f1c8b9f2a457896b741cf",
+      "bytes": 529
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/cleric.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/cleric.png",
+      "sha256": "d24701e5410d5df3ef3c36031093b037bacb8390252ba3f74c4226cf71eed0dd",
+      "bytes": 779
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/farmer.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/farmer.png",
+      "sha256": "83269d275abb2a83db4d7a0aaba5658025e850984748c88145092109f661ee39",
+      "bytes": 580
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png",
+      "sha256": "edcc6c34ca1ef8f27c14c60a37662da3261928949e3a8bf2ad74bf8ffc3373ef",
+      "bytes": 1159
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png",
+      "sha256": "8d684119c5df139f42ad5c024cba0c18598667b9668831917f1204b0f8316564",
+      "bytes": 683
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/leatherworker.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/leatherworker.png",
+      "sha256": "5e5d5fdda19358efc70e935480b028d49deb4aac5eef327ae1bc8ddbdaafb425",
+      "bytes": 680
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/librarian.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/librarian.png",
+      "sha256": "cb2c2ce0038e1f04b6d2e48c8b09f6ab311ace5cea14bd54bb98b047ed406465",
+      "bytes": 628
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/mason.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/mason.png",
+      "sha256": "85895c60bbc8496fd6f7ae2b2c1c90bfd109ed27c5f198985a4e67017bd15bcc",
+      "bytes": 491
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/nitwit.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/nitwit.png",
+      "sha256": "8e8f2df7b99378a2ab3414aebb954b592aafa1ca075c828b09c8f72c7f96bd81",
+      "bytes": 789
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png",
+      "sha256": "3131ec50d2473e26a086bd51158d4f1cb67c8f61bc3ede6bdd65d1a4b3dfb30f",
+      "bytes": 585
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/toolsmith.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/toolsmith.png",
+      "sha256": "d0d1feba3362789494b2b77b87ba79e5ead2f3622e337360efa16d5688a43480",
+      "bytes": 662
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/weaponsmith.png": {
+      "entry": "Plastic Texture Pack/assets/minecraft/textures/entity/zombie_villager/profession/weaponsmith.png",
+      "sha256": "8f9a5c1f7fde745755b512dd934739b59baead0af09500a7b2d47c4840b1c59b",
+      "bytes": 814
+    },
+    "assets/minecraft/textures/entity/cow/brown_mooshroom.png": {
+      "entry": "Plastic Texture Pack/1_21_5/assets/minecraft/textures/entity/cow/brown_mooshroom.png",
+      "sha256": "69f84a2bd00a7680785db4bdeb20f782c4a91f93b774252b28b4a61f74347687",
+      "bytes": 765
+    }
+  }
+}

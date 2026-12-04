@@ -3,7 +3,7 @@ Version overlays and executable content are excluded; PNG bytes are preserved.
 """
 import ctypes as C,ctypes.util,json,zipfile,hashlib,argparse
 from pathlib import Path,PurePosixPath
-parser=argparse.ArgumentParser();parser.add_argument('source',type=Path);parser.add_argument('output',type=Path);args=parser.parse_args();src=args.source;out=args.output
+parser=argparse.ArgumentParser();parser.add_argument('source',type=Path);parser.add_argument('output',type=Path);parser.add_argument('--entities-only',action='store_true');parser.add_argument('--entry',help='Explicit PNG entry for a documented compatibility adapter');args=parser.parse_args();src=args.source;out=args.output;entities_only=args.entities_only;chosen_entry=args.entry
 
 a=C.CDLL(C.util.find_library('archive'))
 for name,args,result in [('archive_read_new',[],C.c_void_p),('archive_read_support_filter_all',[C.c_void_p],C.c_int),('archive_read_support_format_7zip',[C.c_void_p],C.c_int),('archive_read_open_filename',[C.c_void_p,C.c_char_p,C.c_size_t],C.c_int),('archive_read_next_header',[C.c_void_p,C.POINTER(C.c_void_p)],C.c_int),('archive_entry_pathname_utf8',[C.c_void_p],C.c_char_p),('archive_entry_filetype',[C.c_void_p],C.c_uint),('archive_read_data',[C.c_void_p,C.c_void_p,C.c_size_t],C.c_ssize_t),('archive_read_data_skip',[C.c_void_p],C.c_int),('archive_error_string',[C.c_void_p],C.c_char_p),('archive_read_free',[C.c_void_p],C.c_int)]:
@@ -23,6 +23,8 @@ try:
    if parts and parts[0] in ['Plastic Texture Pack','LittleBigPlanet Mash-up','Halloween Mash-up']:parts=parts[1:]
    normalized='/'.join(parts)
    keep=normalized.startswith(('assets/minecraft/textures/','assets/legacy/textures/gui/'))and normalized.endswith(('.png','.png.mcmeta'))
+   if entities_only:keep=keep and normalized.startswith('assets/minecraft/textures/entity/')
+   if chosen_entry is not None:keep=normalized==chosen_entry and normalized.endswith('.png')
    if not keep or a.archive_entry_filetype(entry)!=0o100000:
     check(a.archive_read_data_skip(handle));continue
    assert '..'not in PurePosixPath(normalized).parts

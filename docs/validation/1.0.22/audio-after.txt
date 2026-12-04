@@ -1,0 +1,61 @@
+0 intro=true assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 0 state=4114 gain=0.55 offset=0.07981859 queued=4
+1204 intro=true assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 1204 state=4114 gain=0.55 offset=0.21913832 queued=4
+2247 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 2247 state=4114 gain=0.55 offset=0.21913832 queued=4
+3257 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 3257 state=4114 gain=0.55 offset=0.21913832 queued=4
+4272 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 4272 state=4114 gain=0.55 offset=0.21913832 queued=4
+5279 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 5279 state=4114 gain=0.55 offset=0.19591837 queued=4
+6294 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 6294 state=4114 gain=0.55 offset=0.19591837 queued=4
+7302 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 7302 state=4114 gain=0.55 offset=0.17269841 queued=4
+8310 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 8310 state=4114 gain=0.55 offset=0.14947847 queued=4
+FORCED RESOURCE RELOAD
+9355 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 9355 state=4114 gain=0.55 offset=0.19591837 queued=4
+10367 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 10367 state=4114 gain=0.55 offset=0.17269841 queued=4
+11378 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 11378 state=4114 gain=0.55 offset=0.17269841 queued=4
+12395 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 12395 state=4114 gain=0.55 offset=0.17269841 queued=4
+13467 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 13467 state=4114 gain=0.55 offset=0.19591837 queued=4
+15168 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 15168 state=4114 gain=0.55 offset=0.89251703 queued=4
+16198 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 16198 state=4114 gain=0.55 offset=0.89251703 queued=4
+17205 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 17205 state=4114 gain=0.55 offset=0.89251703 queued=4
+18212 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 18212 state=4114 gain=0.55 offset=0.869297 queued=4
+19216 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 19216 state=4114 gain=0.55 offset=0.8460771 queued=4
+20242 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 20242 state=4114 gain=0.55 offset=0.869297 queued=4
+21251 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 21251 state=4114 gain=0.55 offset=0.8460771 queued=4
+22265 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 22265 state=4114 gain=0.55 offset=0.8460771 queued=4
+23280 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 23280 state=4114 gain=0.55 offset=0.82285714 queued=4
+24280 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 24280 state=4114 gain=0.55 offset=0.82285714 queued=4
+25294 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 25294 state=4114 gain=0.55 offset=0.7996372 queued=4
+26309 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 26309 state=4114 gain=0.55 offset=0.7996372 queued=4
+27318 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 27318 state=4114 gain=0.55 offset=0.7996372 queued=4
+28330 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 28330 state=4114 gain=0.55 offset=0.77641726 queued=4
+29342 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 29342 state=4114 gain=0.55 offset=0.75319725 queued=4
+30351 intro=false assets=true ready=true track=legacyconsole:music.hal1 file=minecraft:sounds/music/game/hal1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 30351 state=4114 gain=0.55 offset=0.75319725 queued=4

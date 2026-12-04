@@ -84,6 +84,28 @@ public class Ps4PackResourcesTest {
       assertFalse(ConsolePackPalette.active());assertEquals(123,ConsolePackPalette.color("FJ_Label_Black",123));assertNotNull(new Ps4MenuArt("CreateWorldMenu",640,360));
     } finally {palette.onResourceManagerReload(resources(null));art.onResourceManagerReload(resources(null));}
   }
+  @Test public void originalMobsAndAllChestShapesUseNativePackArtwork()throws Exception {
+    for(String slug:new String[]{"plastic","littlebigplanet","festive","candy","halloween2015"}) {
+      var files=pack(slug);
+      for(String path:new String[]{"creeper/creeper","zombie/zombie","zombie/husk","spider/spider","spider/cave_spider","cow/cow","cow/brown_mooshroom","pig/pig","sheep/sheep","sheep/sheep_fur","wolf/wolf","chicken","skeleton/skeleton","enderman/enderman","blaze","ghast/ghast","slime/slime","iron_golem/iron_golem","chest/normal","chest/normal_left","chest/normal_right","chest/trapped","chest/trapped_left","chest/trapped_right","chest/ender"})
+        assertNotNull(slug+":"+path,files.get("assets/minecraft/textures/entity/"+path+".png"));
+      JsonObject audit;try(var in=getClass().getResourceAsStream(ROOT+slug+"_entities.json")){audit=json(in.readAllBytes());}
+      for(var texture:audit.getAsJsonObject("textures").entrySet())
+        assertEquals(slug+":"+texture.getKey(),texture.getValue().getAsJsonObject().get("sha256").getAsString(),hex(MessageDigest.getInstance("SHA-256").digest(files.get(texture.getKey()))));
+      try(var in=getClass().getResourceAsStream(ROOT+slug+"_entity_supplement.json")) {
+        for(var texture:json(in.readAllBytes()).getAsJsonObject("textures").entrySet())
+          assertEquals(slug+":"+texture.getKey(),texture.getValue().getAsJsonObject().get("sha256").getAsString(),hex(MessageDigest.getInstance("SHA-256").digest(files.get(texture.getKey()))));
+      }
+      var brown=javax.imageio.ImageIO.read(new ByteArrayInputStream(files.get("assets/minecraft/textures/entity/cow/brown_mooshroom.png")));
+      assertEquals(brown.getWidth(),2*brown.getHeight());
+      var zombie=javax.imageio.ImageIO.read(new ByteArrayInputStream(files.get("assets/minecraft/textures/entity/zombie/zombie.png")));
+      assertEquals(zombie.getWidth(),zombie.getHeight());
+      int scale=zombie.getWidth()/64;
+      // The new left leg uses the original mirrored right leg, including HD packs.
+      for(int y=0;y<12*scale;y++)for(int x=0;x<4*scale;x++)
+        assertEquals(zombie.getRGB(4*scale+x,20*scale+y),zombie.getRGB(24*scale-1-x,52*scale+y));
+    }
+  }
   @Test public void suppliedModernContentIncludesNewBlocksItemsMobsAndIsolatedSmithingArt()throws Exception {
     for(String slug:new String[]{"candy","festive","plastic","littlebigplanet","halloween2015"}) {
       var files=pack(slug);

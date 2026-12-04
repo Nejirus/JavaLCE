@@ -1,0 +1,38 @@
+0 intro=true assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 0 state=4114 gain=0.55 offset=0.14947847 queued=4
+1092 intro=true assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 1092 state=4114 gain=0.55 offset=0.21913832 queued=4
+2190 intro=false assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 2190 state=4114 gain=0.55 offset=0.28879818 queued=4
+3190 intro=false assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 3190 state=4114 gain=0.55 offset=0.26557824 queued=4
+4190 intro=false assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 4190 state=4114 gain=0.55 offset=0.24235828 queued=4
+5190 intro=false assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 5190 state=4114 gain=0.55 offset=0.21913832 queued=4
+6217 intro=false assets=true ready=true track=legacyconsole:music.creative6 file=minecraft:sounds/music/game/creative/creative6.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 6217 state=4114 gain=0.55 offset=0.21913832 queued=4
+8246 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=1249 pack= screen=ConsoleMainMenu
+FORCED RESOURCE RELOAD
+9288 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=1189 pack= screen=ConsoleMainMenu
+10325 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=1125 pack= screen=ConsoleMainMenu
+11393 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=1061 pack= screen=ConsoleMainMenu
+12398 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=1000 pack= screen=ConsoleMainMenu
+13406 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=940 pack= screen=ConsoleMainMenu
+14406 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=880 pack= screen=ConsoleMainMenu
+15426 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=820 pack= screen=ConsoleMainMenu
+16431 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=759 pack= screen=ConsoleMainMenu
+19840 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=554 pack= screen=ConsoleMainMenu
+20901 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=491 pack= screen=ConsoleMainMenu
+21912 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=430 pack= screen=ConsoleMainMenu
+22916 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=370 pack= screen=ConsoleMainMenu
+23928 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=310 pack= screen=ConsoleMainMenu
+24933 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=250 pack= screen=ConsoleMainMenu
+25934 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=190 pack= screen=ConsoleMainMenu
+26949 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=127 pack= screen=ConsoleMainMenu
+27956 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=68 pack= screen=ConsoleMainMenu
+28964 intro=false assets=true ready=true track=null file=null playing=false started=21 delay=7 pack= screen=ConsoleMainMenu
+29979 intro=false assets=true ready=true track=legacyconsole:music.nuance1 file=minecraft:sounds/music/game/nuance1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 29979 state=4114 gain=0.55 offset=0.8126984 queued=4
+30994 intro=false assets=true ready=true track=legacyconsole:music.nuance1 file=minecraft:sounds/music/game/nuance1.ogg playing=true started=20 delay=0 pack= screen=ConsoleMainMenu
+AL 30994 state=4114 gain=0.55 offset=0.8097959 queued=4

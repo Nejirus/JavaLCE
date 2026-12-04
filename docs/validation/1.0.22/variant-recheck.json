@@ -1,0 +1,87 @@
+{
+  "chest_layouts_compared_pixel_for_pixel": 35,
+  "packs": 5,
+  "texture_bindings": [
+    {
+      "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+      "pack": "plastic",
+      "resource_pack": "LegacyConsole-Plastic-1.17.1-v3.zip",
+      "type": "minecraft:mooshroom",
+      "mob": "brown mooshroom"
+    },
+    {
+      "texture": "minecraft:textures/entity/cat/jellie.png",
+      "pack": "plastic",
+      "resource_pack": "Mod Resources",
+      "type": "minecraft:cat",
+      "mob": "Jellie cat"
+    },
+    {
+      "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+      "pack": "littlebigplanet",
+      "resource_pack": "LegacyConsole-LittleBigPlanet-1.17.1-v3.zip",
+      "type": "minecraft:mooshroom",
+      "mob": "brown mooshroom"
+    },
+    {
+      "texture": "minecraft:textures/entity/cat/jellie.png",
+      "pack": "littlebigplanet",
+      "resource_pack": "LegacyConsole-LittleBigPlanet-1.17.1-v3.zip",
+      "type": "minecraft:cat",
+      "mob": "Jellie cat"
+    },
+    {
+      "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+      "pack": "halloween2015",
+      "resource_pack": "LegacyConsole-Halloween2015-1.17.1-v3.zip",
+      "type": "minecraft:mooshroom",
+      "mob": "brown mooshroom"
+    },
+    {
+      "texture": "minecraft:textures/entity/cat/jellie.png",
+      "pack": "halloween2015",
+      "resource_pack": "Mod Resources",
+      "type": "minecraft:cat",
+      "mob": "Jellie cat"
+    },
+    {
+      "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+      "pack": "candy",
+      "resource_pack": "LegacyConsole-Candy-1.17.1-v3.zip",
+      "type": "minecraft:mooshroom",
+      "mob": "brown mooshroom"
+    },
+    {
+      "texture": "minecraft:textures/entity/cat/jellie.png",
+      "pack": "candy",
+      "resource_pack": "Mod Resources",
+      "type": "minecraft:cat",
+      "mob": "Jellie cat"
+    },
+    {
+      "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+      "pack": "festive",
+      "resource_pack": "LegacyConsole-Festive-1.17.1-v3.zip",
+      "type": "minecraft:mooshroom",
+      "mob": "brown mooshroom"
+    },
+    {
+      "texture": "minecraft:textures/entity/cat/jellie.png",
+      "pack": "festive",
+      "resource_pack": "Mod Resources",
+      "type": "minecraft:cat",
+      "mob": "Jellie cat"
+    }
+  ],
+  "status": "passed",
+  "samples_per_pack": 2,
+  "mob_types_per_pack": 2,
+  "active_texture_hashes_verified": 985,
+  "captures": [
+    "Plastic-variant-recheck-1.png",
+    "LittleBigPlanet-variant-recheck-1.png",
+    "Halloween2015-variant-recheck-1.png",
+    "Candy-variant-recheck-1.png",
+    "Festive-variant-recheck-1.png"
+  ]
+}

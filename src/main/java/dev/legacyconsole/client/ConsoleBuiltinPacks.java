@@ -13,7 +13,12 @@ public final class ConsoleBuiltinPacks {
   private static final Map<String,String> PREVIOUS_HASHES=Map.of(
       "LegacyConsole-Plastic-1.17.1-v1.zip","8e557e02ad485722a11f3236857a15eaa6a75e93e843007e28514640402491eb",
       "LegacyConsole-LittleBigPlanet-1.17.1-v1.zip","8752b725b258c18afac4e07dea1db85208e5862119c756821113f7dc4606fd4e",
-      "LegacyConsole-Halloween2015-1.17.1-v1.zip","130606fb741bf6fde63c9316d871578dbc706e5755b36d67bd7a84a0ed4bd194");
+      "LegacyConsole-Halloween2015-1.17.1-v1.zip","130606fb741bf6fde63c9316d871578dbc706e5755b36d67bd7a84a0ed4bd194",
+      "LegacyConsole-Plastic-1.17.1-v2.zip","caf2fba8f2e089ce2a131c4c5aa989cf5145eb250d4799f69746c62e63f70995",
+      "LegacyConsole-LittleBigPlanet-1.17.1-v2.zip","d92470c86498973f71d0e3ad67d11f3ffc098c204d5526ceeb6bbef949826740",
+      "LegacyConsole-Halloween2015-1.17.1-v2.zip","066155097efc3daa1465a49870186bb0d63c83f1173fb9c7f4c61bd22b15c83a",
+      "LegacyConsole-Candy-1.17.1-v1.zip","18a1328e1984db9ff101aefefa2af5ab41f950c57941d5ec783ec76af5e48c5a",
+      "LegacyConsole-Festive-1.17.1-v1.zip","e33b23ff5caf49a2ca257c66929db8c3bdf9276443ce6d0748149102fcfd627a");
   private static final Set<String> superseded=new HashSet<>();
   static {
     BUNDLES.put("Plastic","plastic");BUNDLES.put("LittleBigPlanet","littlebigplanet");
@@ -23,7 +28,7 @@ public final class ConsoleBuiltinPacks {
   private static boolean installed;
   private ConsoleBuiltinPacks() {}
   public static int revision(String slug) {
-    return Set.of("plastic","littlebigplanet","halloween2015").contains(slug)?2:1;
+    return 3;
   }
   public static String resource(String slug){return slug+"-1.17.1-v"+revision(slug)+".zip";}
   public static String filename(String title){return "LegacyConsole-"+title+"-1.17.1-v"+revision(BUNDLES.get(title))+".zip";}
@@ -40,7 +45,7 @@ public final class ConsoleBuiltinPacks {
       Set<String> official=new HashSet<>();
       for(var previous:PREVIOUS_HASHES.entrySet()) {
         Path old=directory.resolve(previous.getKey());
-        String current=previous.getKey().replace("-v1.zip","-v2.zip");
+        String current=replacement(previous.getKey());
         if(Files.isRegularFile(directory.resolve(current))&&(!Files.exists(old)||matches(old,previous.getValue()))) {
           official.add("file/"+previous.getKey());superseded.add("file/"+previous.getKey());
         }
@@ -61,10 +66,16 @@ public final class ConsoleBuiltinPacks {
       if(changed)mc.reloadResourcePacks();
     }catch(IOException error){LegacyConsole.log.error("Cannot install PS4 texture packs",error);}
   }
+  private static String replacement(String id) {
+    for(String title:BUNDLES.keySet())
+      if(id.equals("LegacyConsole-"+title+"-1.17.1-v1.zip")||id.equals("LegacyConsole-"+title+"-1.17.1-v2.zip"))return filename(title);
+      else if(id.equals("file/LegacyConsole-"+title+"-1.17.1-v1.zip")||id.equals("file/LegacyConsole-"+title+"-1.17.1-v2.zip"))return "file/"+filename(title);
+    return id;
+  }
   static List<String> upgradeSelection(Collection<String> input,Set<String> official) {
     LinkedHashSet<String> result=new LinkedHashSet<>();
     for(String id:input) {
-      String next=official.contains(id)?id.replace("-v1.zip","-v2.zip"):id;
+      String next=official.contains(id)?replacement(id):id;
       result.remove(next);result.add(next); // Preserve the last selected pack's override priority.
     }
     return new ArrayList<>(result);

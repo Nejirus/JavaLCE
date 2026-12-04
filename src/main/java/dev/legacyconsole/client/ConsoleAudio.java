@@ -24,7 +24,12 @@ public final class ConsoleAudio {
  public static SoundInstance music(){return current==null?null:current.music;}
  public static void vanillaMusicTick(MusicManager manager){ConsoleAudio audio=shared();if(ClientConfig.menuMusic){if(!audio.ownsVanillaMusic){manager.stopPlaying();audio.ownsVanillaMusic=true;}return;}audio.ownsVanillaMusic=false;manager.tick();}
  public static boolean startupAssetsReady(){return Minecraft.getInstance().getSoundManager().getSoundEvent(new ResourceLocation("legacyconsole","music.menu2"))!=null;}
- public static boolean preservesStartupLibrary(){return earlyLibrary&&dev.legacyconsole.client.loading.ConsoleStartup.active();}
+ public static boolean preservesMusicLibrary(){
+  ConsoleAudio audio=current;
+  return earlyLibrary&&dev.legacyconsole.client.loading.ConsoleStartup.active()
+      ||ClientConfig.menuMusic&&audio!=null&&audio.music!=null&&audio.playing();
+ }
+ public static boolean ownsMusicFile(ResourceLocation file){ConsoleAudio audio=current;SoundInstance track=audio==null?null:audio.music;return track!=null&&track.getSound()!=null&&file.equals(track.getSound().getPath());}
  public static java.util.concurrent.Executor streamExecutor(ResourceLocation file){ConsoleAudio audio=current;SoundInstance track=audio==null?null:audio.music;
   // Initial resource preparation saturates Minecraft's shared worker pool.
   // Decode only the intro's native music stream on its existing audio worker.
@@ -55,7 +60,7 @@ public final class ConsoleAudio {
  }
  private static final class MusicRecord extends SimpleSoundInstance implements TickableSoundInstance {
   MusicRecord(ResourceLocation id){super(id,SoundSource.MUSIC,ClientConfig.musicVolume,1,false,0,SoundInstance.Attenuation.NONE,0,0,0,true);}
-  @Override public WeighedSoundEvents resolve(SoundManager manager){if(manager.getSoundEvent(getLocation())!=null)return super.resolve(manager);
+  @Override public WeighedSoundEvents resolve(SoundManager manager){if(manager.getSoundEvent(getLocation())!=null||!getLocation().getPath().startsWith("music."))return super.resolve(manager);
    // The installed music files exist before sounds.json has finished applying.
    // Resolve that same original file for the rating-screen stream.
    String track=getLocation().getPath().substring("music.".length());sound=new Sound("minecraft:"+LceMusicPlaylist.asset(track),1,1,1,Sound.Type.FILE,true,false,16);WeighedSoundEvents event=new WeighedSoundEvents(getLocation(),null);event.addSound(sound);return event;
