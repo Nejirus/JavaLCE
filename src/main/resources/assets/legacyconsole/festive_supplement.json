@@ -236,14 +236,6 @@
         16
       ]
     },
-    "assets/minecraft/textures/block/tall_seagrass_top.png": {
-      "entry": "assets/minecraft/textures/block/tall_seagrass_top.png",
-      "sha256": "31d002b9eaa80c82c600408e06d727efa44070abc6af5ca2b41853fdfebd8624",
-      "size": [
-        16,
-        160
-      ]
-    },
     "assets/minecraft/textures/block/black_shulker_box.png": {
       "entry": "assets/minecraft/textures/block/black_shulker_box.png",
       "sha256": "a6bbdfb80f71ed9b9d31ea5fe1c27df39d9d1e74ec22ed7d8ea3d8e9a9540bdd",
@@ -378,14 +370,6 @@
       "size": [
         16,
         16
-      ]
-    },
-    "assets/minecraft/textures/block/tall_seagrass_bottom.png": {
-      "entry": "assets/minecraft/textures/block/tall_seagrass_bottom.png",
-      "sha256": "7d981573c6ec1d3e4b2022619aa797d64f6b957d978b01266bc78321d00731f3",
-      "size": [
-        16,
-        160
       ]
     },
     "assets/minecraft/textures/block/light_blue_shulker_box.png": {
@@ -692,14 +676,6 @@
         16
       ]
     },
-    "assets/minecraft/textures/block/kelp_plant.png": {
-      "entry": "assets/minecraft/textures/block/kelp_plant.png",
-      "sha256": "483893f8bae0a866c8e4685283b4993d779df1c5425e41d28559e16907a3bbfa",
-      "size": [
-        16,
-        192
-      ]
-    },
     "assets/minecraft/textures/block/deepslate_bricks.png": {
       "entry": "assets/minecraft/textures/block/deepslate_bricks.png",
       "sha256": "f2d1584bbb271431b61974ec2ed94a0aca5e740a18d2923932216d4052169890",
@@ -930,14 +906,6 @@
       "size": [
         16,
         16
-      ]
-    },
-    "assets/minecraft/textures/block/kelp.png": {
-      "entry": "assets/minecraft/textures/block/kelp.png",
-      "sha256": "73bf0d308c47ec3895af200f5e2cd6b52d90687963e08dc780e91fd232b73ce6",
-      "size": [
-        16,
-        192
       ]
     },
     "assets/minecraft/textures/block/basalt_side.png": {
@@ -1754,14 +1722,6 @@
       "size": [
         16,
         16
-      ]
-    },
-    "assets/minecraft/textures/block/nether_portal.png": {
-      "entry": "assets/minecraft/textures/block/nether_portal.png",
-      "sha256": "ba1968c367dfc1564a3b2d6ff32fcf3f05ee4c90f413813d2496b394e5264534",
-      "size": [
-        16,
-        512
       ]
     },
     "assets/minecraft/textures/block/warped_fungus.png": {

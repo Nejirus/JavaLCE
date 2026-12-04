@@ -69,7 +69,7 @@ import java.util.*;
 
 
 
-/** LCE ItemPickerMenu/TabSpec presentation with Minecraft's native creative transactions. */
+/** Native PS4 1.95 CreativeMenu1080 display list and Java creative transactions. */
 public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     implements ControllerScreen {
   private static final Method TAB =
@@ -84,6 +84,8 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
           int.class,
           int.class,
           ClickType.class);
+  private Ps4MenuArt art;
+  private float cellSize;
   private final GuiContainerCreative nativeGui;
   private final ConsoleCreativeContainer picker;
   private List<ConsoleCreativeCatalog.Tab> tabs;
@@ -113,12 +115,6 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     }
   }
 
-  @Override protected boolean consoleUiScaling(){return true;}
-  @Override protected float consoleUiTopInset(){return 36;}
-  @Override protected float consoleUiReferenceScale(){
-    return Ps4ItemGeometry.creativeReferenceScale(width,height,27);
-  }
-
   @Override
   public void initGui() {
     editingSearch = false;
@@ -130,12 +126,12 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     initialized = true;
     // Keep one authored layout; the shared transform fits the reference scale
     // to the window instead of substituting different-sized compact icons.
-    ySize = 212;
-    xSize = 321;
     super.initGui();
     mc.player.containerMenu = picker;
-    guiLeft = (width - xSize) / 2;
-    guiTop = Math.max(35, (height - ySize + 20) / 2);
+    art=new Ps4MenuArt("CreativeMenu",width,height);
+    xSize=Math.round(965*art.scale);ySize=Math.round(735*art.scale);
+    guiLeft=Math.round(art.rootX());guiTop=Math.round(art.rootY());
+    cellSize=81*art.scale;
     if (tabs == null) tabs = ConsoleCreativeCatalog.build();
     buttonList.clear();
     layout();
@@ -143,17 +139,13 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   }
 
   private void layout() {
-    int step = 27, firstY = 32;
-    for (int i = 0; i < CreativePage.SIZE; i++) {
-      Slot s = picker.getSlot(i);
-      s.x = 18 + i % 10 * step;
-      s.y = firstY + i / 10 * step;
-    }
-    int start = (xSize - 9 * step) / 2 + 5;
-    for (int i = 0; i < 9; i++) {
-      Slot s = picker.getSlot(CreativePage.SIZE + i);
-      s.x = start + i * step;
-      s.y = ySize - 29;
+    float[] catalog=art.control("containerList",50,50),hotbar=art.control("hotbarList",50,50);
+    for(int i=0;i<CreativePage.SIZE+9;i++) {
+      Slot slot=picker.getSlot(i);
+      float[] list=i<CreativePage.SIZE?catalog:hotbar;
+      int index=i<CreativePage.SIZE?i:i-CreativePage.SIZE;
+      slot.x=Math.round(list[0]-guiLeft+index%(i<CreativePage.SIZE?10:9)*cellSize+cellSize/20);
+      slot.y=Math.round(list[1]-guiTop+(i<CreativePage.SIZE?index/10:0)*cellSize+cellSize/20);
     }
   }
 
@@ -204,18 +196,18 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   }
 
   private int scrollTop() {
-    return guiTop + 25;
+    return Math.round(art.py(art.scene.root[1]+183));
   }
 
   private int scrollHeight() {
-    return 135;
+    return Math.round(405*art.scale);
   }
 
   private void scrollBar(int my) {
     // UIScene_CreativeMenu::ScrollBar rounds normalized pointer position to a tab page.
     page =
         CreativePage.at(
-            (my - scrollTop() - 8) / (float) (scrollHeight() - 16), displayItems.size());
+            (my - scrollTop() - 24*art.scale) / (scrollHeight() - 48*art.scale), displayItems.size());
     fill();
   }
 
@@ -234,46 +226,37 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   @Override
   protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
-    ConsoleTheme.portion("lce/creative_panel", guiLeft, guiTop - 34, xSize, 34, 0, 0, 643, 68);
-    ConsoleTheme.portion("lce/creative_panel", guiLeft, guiTop, xSize, ySize, 0, 68, 643, 422);
-    float scale = xSize / 643f;
-    ConsoleTheme.lceTab(
-        "lce/creative_tab_" + (tab == 0 ? "left" : tab == 7 ? "right" : "middle"),
-        guiLeft + tab * 80 * scale,
-        guiTop - 35.5f,
-        scale,
-        0);
-    for (int i = 0; i < tabs.size(); i++)
-      ConsoleTheme.sprite(
-          "gui/sprites/icon/" + tabs.get(i).icon,
-          guiLeft + i * xSize / 8 + (xSize / 8 - 24) / 2,
-          guiTop - 29,
-          24,
-          24);
-    ConsoleTheme.centered(
-        ConsoleTheme.fit(query.isEmpty() ? tabs.get(tab).title : "Search: " + query, xSize - 26),
-        guiLeft + xSize / 2,
-        guiTop + 9,
-        ConsoleTheme.DARK);
-    for (Slot s : picker.slots) {
-      ConsoleTheme.sprite(
-          "ps4/workstations/iconholder_1x1border", guiLeft + s.x - 5, guiTop + s.y - 5, 27, 27);
+    art.group("BackgroundPanel");
+    float rx=art.scene.root[0],ry=art.scene.root[1];
+    String[] icons={"structures","decoration","Redstone_and_Transport","Materials","food","tools","brewing","misc"};
+    art.widget("skinHDGraphicsInGame:Tab_Creative8_"+(tab==0?"L":tab==7?"R":"M"),
+        rx+tab*120,ry+(tab==0?-2:0),125,117);
+    art.widget("skinHDGraphicsInGame:icon_"+icons[tab],rx+tab*120+(tab==7?26:25),
+        ry+(tab==0?24:26),72,72);
+    art.label(query.isEmpty()?tabs.get(tab).title:"Search: "+query,rx+36,ry+132,850,"FJ_Label_Black",ConsoleTheme.DARK);
+    for(Slot slot:picker.slots) {
+      int[] r=controllerSlotBounds(slot);
+      Ps4MenuArt.widgetAt("skinHDGraphicsInGame:IconHolder_1x1border",
+          guiLeft+r[0],guiTop+r[1],cellSize,cellSize);
     }
-    int sx = guiLeft + xSize - 25, sy = scrollTop(), sh = scrollHeight();
-    ConsoleTheme.sprite("gui/sprites/tiles/square_recessed_panel", sx, sy, 13, sh);
-    int thumb = sy + (pages() > 1 ? Math.round(page * (sh - 16) / (float) (pages() - 1)) : 0);
-    ConsoleTheme.panel(sx - 1, thumb, 16, 16);
-    if (page > 0) ConsoleTheme.sprite("gui/sprites/widget/scroll_up", sx, sy - 10, 13, 7);
-    if (page < pages() - 1)
-      ConsoleTheme.sprite("gui/sprites/widget/scroll_down", sx, sy + sh + 4, 13, 7);
-    ConsoleTheme.text(
-        (page + 1) + "/" + pages(), guiLeft + 9, guiTop + ySize - 15, ConsoleTheme.DARK);
+    art.widget("skinHDGraphics:FJ_SquareRecessedPanel",rx+894,ry+186,32,403);
+    float thumb=pages()>1?page*(405-48f)/(pages()-1):0;
+    art.widget("skinHDGraphics:FJ_panel9Grid_16",rx+885,ry+183+thumb,48,48);
+    if(page>0)art.widget("skinHDGraphics:scrollUp",rx+910,ry+164,48,33);
+    if(page+1<pages())art.widget("skinHDGraphics:scrollDown",rx+910,ry+612,48,33);
+    art.label((page+1)+"/"+pages(),rx+717.4f,ry+595,180,"FJ_Label_Black_Small",ConsoleTheme.DARK);
     drawInventoryHighlight(mx, my);
   }
 
   @Override
   public int[] controllerSlotBounds(Slot slot) {
-    return new int[] {slot.x - 5, slot.y - 5, 27, 27};
+    int index=slot.index;
+    float[] list=art.control(index<CreativePage.SIZE?"containerList":"hotbarList",50,50);
+    int cell=index<CreativePage.SIZE?index:index-CreativePage.SIZE;
+    int columns=index<CreativePage.SIZE?10:9;
+    return new int[]{Math.round(list[0]-guiLeft+cell%columns*cellSize),
+        Math.round(list[1]-guiTop+(index<CreativePage.SIZE?cell/10:0)*cellSize),
+        Math.round(cellSize),Math.round(cellSize)};
   }
 
   @Override
@@ -284,23 +267,21 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   @Override
   protected float[] inventoryHighlightFace(Slot slot) {
     int[] bounds = controllerSlotBounds(slot);
-    // Original PS4 holder: 20-unit bitmap with an 18-unit highlight face.
-    float inset = bounds[2] / 20f, inner = bounds[2] * 18f / 20f;
-    return new float[] {bounds[0] + inset, bounds[1] + inset, inner, inner};
+    float border=Math.round(81/20f)*art.scale;
+    return new float[]{bounds[0]+border,bounds[1]+border,cellSize-2*border,cellSize-2*border};
   }
 
   @Override protected void highlightSprite(float width,float height) {
-    ConsoleTheme.spriteSize("ps4/workstations/slothighlight",0,0,width,height);
+    Ps4MenuArt.widgetAt("skinHDGraphicsInGame:SlotHighlight",0,0,width,height);
   }
 
   @Override
   protected float[] itemDisplayBounds(Slot slot) {
-    int[] bounds=controllerSlotBounds(slot);
-    return Ps4ItemGeometry.creativeViewport(bounds[0],bounds[1],bounds[2],slot.index>=CreativePage.SIZE);
+    return inventoryHighlightFace(slot);
   }
 
   @Override public float[] floatingItemBounds(int x,int y) {
-    return Ps4ItemGeometry.creativeCarried(x+8,y+8,27);
+    return Ps4ItemGeometry.creativeCarried(x+8,y+8,cellSize);
   }
 
   @Override
@@ -370,15 +351,15 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
 
   @Override
   protected void mouseClicked(int mx, int my, int button) throws IOException {
-    if (button == 0 && my >= guiTop - 35 && my < guiTop && mx >= guiLeft && mx < guiLeft + xSize) {
+    if (button == 0 && my >= guiTop && my < guiTop+117*art.scale && mx >= guiLeft && mx < guiLeft + xSize) {
       choose(Math.min(7, (mx - guiLeft) * 8 / xSize));
       return;
     }
     if (button == 0
-        && mx >= guiLeft + xSize - 29
-        && mx < guiLeft + xSize - 5
-        && my >= scrollTop() - 11
-        && my < scrollTop() + scrollHeight() + 12) {
+        && mx >= art.px(art.scene.root[0]+885)
+        && mx < art.px(art.scene.root[0]+958)
+        && my >= art.py(art.scene.root[1]+164)
+        && my < art.py(art.scene.root[1]+645)) {
       if (my < scrollTop()) scroll(-1);
       else if (my >= scrollTop() + scrollHeight()) scroll(1);
       else {
@@ -428,7 +409,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
         scrollBar(my);
       else draggingScroll = false;
     }
-    drawDefaultBackground();
+    Ps4MenuArt.backdrop(width,height);
     super.drawScreen(mx, my, partial);
     ConsoleTheme.footer(width,height,creativeActionPrompts(mx,my));
   }

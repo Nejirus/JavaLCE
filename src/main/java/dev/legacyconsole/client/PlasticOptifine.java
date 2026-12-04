@@ -5,10 +5,10 @@ import java.util.Collection;
 
 /** Plastic's authored blocks use one variant; OptiFine remains optional. */
 public final class PlasticOptifine {
-  public static final String PACK_ID="file/LegacyConsole-Plastic-1.17.1-v3.zip";
+  public static final String PACK_ID="file/LegacyConsole-Plastic-1.17.1-v4.zip";
   private PlasticOptifine() {}
   public static boolean apply(Object options,Collection<String> selected) {
-    if(!selected.contains(PACK_ID)&&!selected.contains(PACK_ID.replace("-v3.zip","-v1.zip"))&&!selected.contains(PACK_ID.replace("-v3.zip","-v2.zip")))return false;
+    if(!selected.contains(PACK_ID)&&!selected.contains(PACK_ID.replace("-v4.zip","-v1.zip"))&&!selected.contains(PACK_ID.replace("-v4.zip","-v2.zip"))&&!selected.contains(PACK_ID.replace("-v4.zip","-v3.zip")))return false;
     for(Class<?> type=options.getClass();type!=null;type=type.getSuperclass())try {
       Field field=type.getDeclaredField("ofAlternateBlocks");
       if(field.getType()!=boolean.class)return false;

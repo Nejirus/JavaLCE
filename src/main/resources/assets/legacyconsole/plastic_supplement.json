@@ -1003,24 +1003,6 @@
       ],
       "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/jigsaw_lock.png"
     },
-    "assets/minecraft/textures/block/kelp.png": {
-      "entry": "assets/minecraft/textures/block/kelp.png",
-      "sha256": "4cc205f448f84bd6f4fcb7041ee676f714c13c517791eab8cd3fdc49f138fe65",
-      "size": [
-        16,
-        160
-      ],
-      "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/kelp.png"
-    },
-    "assets/minecraft/textures/block/kelp_plant.png": {
-      "entry": "assets/minecraft/textures/block/kelp_plant.png",
-      "sha256": "28c1cdf475b67eca435ea4629c500d385c29981af9467e43ebdebdda61766d9c",
-      "size": [
-        16,
-        160
-      ],
-      "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/kelp_plant.png"
-    },
     "assets/minecraft/textures/block/large_amethyst_bud.png": {
       "entry": "assets/minecraft/textures/block/large_amethyst_bud.png",
       "sha256": "edfbc4c8d00512990a64823ca80bfeba9e0e32cc0da419b4f9f5385680e8bff3",
@@ -1200,15 +1182,6 @@
         16
       ],
       "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/nether_gold_ore.png"
-    },
-    "assets/minecraft/textures/block/nether_portal.png": {
-      "entry": "assets/minecraft/textures/block/nether_portal.png",
-      "sha256": "de834192ea3191939c1f21a20e8c8ac4fe836cc1ca12a20b4a5d81fafd188adc",
-      "size": [
-        16,
-        512
-      ],
-      "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/nether_portal.png"
     },
     "assets/minecraft/textures/block/nether_sprouts.png": {
       "entry": "assets/minecraft/textures/block/nether_sprouts.png",
@@ -1956,24 +1929,6 @@
         16
       ],
       "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/sweet_berry_bush_stage3.png"
-    },
-    "assets/minecraft/textures/block/tall_seagrass_bottom.png": {
-      "entry": "assets/minecraft/textures/block/tall_seagrass_bottom.png",
-      "sha256": "e13e62c420393931765be815b94cc8626eaff8590436c157b85724513ea53540",
-      "size": [
-        16,
-        160
-      ],
-      "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/tall_seagrass_bottom.png"
-    },
-    "assets/minecraft/textures/block/tall_seagrass_top.png": {
-      "entry": "assets/minecraft/textures/block/tall_seagrass_top.png",
-      "sha256": "3cc44c5ee93b5c4d5dae45597c7f27f1a5ad11929c1775b70d238ecce0f1358f",
-      "size": [
-        16,
-        160
-      ],
-      "archive_entry": "Plastic Texture Pack/assets/minecraft/textures/block/tall_seagrass_top.png"
     },
     "assets/minecraft/textures/block/target_side.png": {
       "entry": "assets/minecraft/textures/block/target_side.png",

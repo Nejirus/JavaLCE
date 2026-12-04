@@ -780,14 +780,6 @@
         16
       ]
     },
-    "assets/minecraft/textures/block/tall_seagrass_top.png": {
-      "entry": "assets/minecraft/textures/block/tall_seagrass_top.png",
-      "sha256": "f37a7aef1d17f61bb7fbe1795347fcbd4d7eece04cabd5416b70823881ee52a8",
-      "size": [
-        16,
-        160
-      ]
-    },
     "assets/minecraft/textures/block/dead_tube_coral.png": {
       "entry": "assets/minecraft/textures/block/dead_tube_coral.png",
       "sha256": "04ad3db7d03e595fa837ba66ec1b3a63a9261c2bf14ed30723a047e3d9399064",
@@ -1972,14 +1964,6 @@
         48
       ]
     },
-    "assets/minecraft/textures/block/kelp_plant.png": {
-      "entry": "assets/minecraft/textures/block/kelp_plant.png",
-      "sha256": "2c948a370dab76216538d81866504c80aee239002154cf2a49d23c24d9690edf",
-      "size": [
-        16,
-        160
-      ]
-    },
     "assets/minecraft/textures/block/crimson_roots_pot.png": {
       "entry": "assets/minecraft/textures/block/crimson_roots_pot.png",
       "sha256": "4ac189679ae03302fe05eda7786b156dda2cda928e40d4b38d80e142ed5d893d",
@@ -2074,14 +2058,6 @@
       "size": [
         16,
         16
-      ]
-    },
-    "assets/minecraft/textures/block/nether_portal.png": {
-      "entry": "assets/minecraft/textures/block/nether_portal.png",
-      "sha256": "fbbf5873c8dc02c55aa511a13c6bff9887067770b660b696c84dbda7361c6cdb",
-      "size": [
-        16,
-        512
       ]
     },
     "assets/minecraft/textures/block/light_blue_candle_lit.png": {
@@ -2396,14 +2372,6 @@
         16
       ]
     },
-    "assets/minecraft/textures/block/tall_seagrass_bottom.png": {
-      "entry": "assets/minecraft/textures/block/tall_seagrass_bottom.png",
-      "sha256": "3349f95a0ef836552034f331b63c6ab6cae8d8fe1954dcc800762797c13fe23a",
-      "size": [
-        16,
-        160
-      ]
-    },
     "assets/minecraft/textures/block/azalea_top.png": {
       "entry": "assets/minecraft/textures/block/azalea_top.png",
       "sha256": "6d5a602ba5ec5a228c7602ca018c5ab2cba6f887cc34eca5658c8b348535cd26",
@@ -2466,14 +2434,6 @@
       "size": [
         16,
         16
-      ]
-    },
-    "assets/minecraft/textures/block/kelp.png": {
-      "entry": "assets/minecraft/textures/block/kelp.png",
-      "sha256": "9f6919a719ea5cceadbdebedb19e85f17c32e3cad5e6b59bef4df6ee4a5f5aab",
-      "size": [
-        16,
-        160
       ]
     },
     "assets/minecraft/textures/block/deepslate_emerald_ore.png": {

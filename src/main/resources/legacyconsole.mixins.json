@@ -32,7 +32,8 @@
     "HeldMapBackgroundMixin",
     "HeldMapViewportMixin",
     "MapTextureMixin",
-    "PlayerNameTagBorderMixin"
+    "PlayerNameTagBorderMixin",
+    "VillagerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

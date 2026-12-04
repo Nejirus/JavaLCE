@@ -980,7 +980,9 @@
     },
     "assets/minecraft/textures/block/blast_furnace_front_on.png": {
       "source": "x16Data.pck:res/textures/blocks/blast_furnace_front_on.png",
-      "sha256": "0d96c7fa75977d7f0852cdcfc48aba4d7ca7d84fb8e296d9f2ad1a8ca2494639"
+      "sha256": "7a60cd7456752db0a5758e46bbc39e0dbe01171932cb0345ba18c6e139e3eb0b",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/blast_furnace_side.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -1706,8 +1708,9 @@
     },
     "assets/minecraft/textures/block/campfire_fire.png": {
       "source": "x16Data.pck:res/textures/blocks/campfire.png",
-      "mapping": "Identical visible pixels and dimensions in the Java texture catalog",
-      "sha256": "c85f6a98312b72266641dd9411ecd7134050dc59d469d4a70fc63d95ed4117d3"
+      "sha256": "1a49e0391126f18f8a620463d04c34f9f19c0fb4548bdae432f576749c8b9017",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/campfire_log.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -1730,7 +1733,9 @@
     },
     "assets/minecraft/textures/block/campfire_log_lit.png": {
       "source": "x16Data.pck:res/textures/blocks/campfire_log_lit.png",
-      "sha256": "cd1a8eb52037fff25533ed99d2100ba0f2491c443714c1cf1a382c44cffbe8f5"
+      "sha256": "07b6df9ce4243a5fa7efbc3056641034b6f4e07b17901c5fc32fd53190c8d816",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/carrots_stage0.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -4223,7 +4228,9 @@
     },
     "assets/minecraft/textures/block/glowstone.png": {
       "source": "x16Data.pck:res/textures/blocks/glowstone.png",
-      "sha256": "607ed37b9cea7986fca48c755ad8e5e159cdc416cce2bdc1cf5aa723e6a18f9c"
+      "sha256": "3be836a3daeccb4f621a00947cbc4e26acdda946b7a2e59c7d6e8ecfec59fa86",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/gold_block.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -5253,7 +5260,9 @@
     },
     "assets/minecraft/textures/block/lantern.png": {
       "source": "x16Data.pck:res/textures/blocks/lantern.png",
-      "sha256": "508696b3da8c47f76626426697716366cd0a35ed8960ef6ff21dad7b390ba430"
+      "sha256": "6a3f5b6e5f0d02e4376c9a608b466517bf07b79c3e65f942aa8b1c288230975d",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/lapis_block.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -7408,8 +7417,9 @@
     },
     "assets/minecraft/textures/block/prismarine.png": {
       "source": "x16Data.pck:res/textures/blocks/prismarine_rough.png",
-      "mapping": "Identical visible pixels and dimensions in the Java texture catalog",
-      "sha256": "4749b3f1d18abc929ea6259ed7021cc3e85562bce6e5ae339ebe07bef9afc95e"
+      "sha256": "356fda57ef7267edbbc20ac84930d49275074f800c193b8afb22e320b88050b4",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/prismarine_bricks.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -8135,7 +8145,9 @@
     },
     "assets/minecraft/textures/block/redstone_lamp_on.png": {
       "source": "x16Data.pck:res/textures/blocks/redstoneLight_lit.png",
-      "sha256": "6a24176b74f0dd484ce122a0248d626ea2a7c57d5f3f69c0a00247e43f3c879b"
+      "sha256": "0af8b608159a92e3db7148febfdccfe128aacb68a8bbf5ddeaf56e306249ee70",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/redstone_torch.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -8386,7 +8398,9 @@
     },
     "assets/minecraft/textures/block/sea_lantern.png": {
       "source": "x16Data.pck:res/textures/blocks/sea_lantern.png",
-      "sha256": "8ff8670acf3742f6dc11dcaec834d42017756d4c2ae339b86549f4b8310f9aa4"
+      "sha256": "9f20f053c857b6daa04a6c793b292a271bc8fb37a59817e8797313fd443c23c3",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/sea_pickle.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -8542,7 +8556,9 @@
     },
     "assets/minecraft/textures/block/smoker_front_on.png": {
       "source": "x16Data.pck:res/textures/blocks/smoker_front_on.png",
-      "sha256": "67a2a13455ac2e70d443304bcce72726f63532b7f30b0b9e7a8d49fae9e8a91f"
+      "sha256": "f90a417a15492f21efa7df389e369c302f8b9c3bcffdb10e33357b61d5c22483",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/smoker_side.png": {
       "source": "x16Data.pck:res/terrain.png",
@@ -16155,36 +16171,50 @@
     },
     "assets/minecraft/textures/models/armor/turtle_layer_1.png": {
       "source": "x16Data.pck:res/armor/turtle_1.png",
-      "mapping": "Identical visible pixels and dimensions in the Java texture catalog",
-      "sha256": "29240d6f365534d1c4135096e71d67cd5a5df549de84a83afae9bd0ee22c4d8a"
+      "sha256": "2e741bd6fdfa4a43fbb7e20358f08deda688018499807b50a9e61ccf4322df4f",
+      "provider": "mcps4"
     },
     "assets/minecraft/textures/block/fire_0.png": {
       "source": "x16Data.pck:res/textures/blocks/fire_0.png",
-      "sha256": "dfb5d2cdc31db64a449b3dae76a27c5879ba9f22d5b1097485510d4138a9d17d"
+      "sha256": "c493901509f7537eb74de98f959940559d36135f278b8b9bfcb2c3bc4499e45b",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/fire_1.png": {
       "source": "x16Data.pck:res/textures/blocks/fire_1.png",
-      "sha256": "dfb5d2cdc31db64a449b3dae76a27c5879ba9f22d5b1097485510d4138a9d17d"
+      "sha256": "c493901509f7537eb74de98f959940559d36135f278b8b9bfcb2c3bc4499e45b",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/lava_still.png": {
       "source": "x16Data.pck:res/textures/blocks/lava.png",
-      "sha256": "42ba800b9bf61f334be212b86cad244d11b6fb9bf0788aadde35919f13c26c47"
+      "sha256": "f7174acf934656ff618c89e7f39a83ee8224ca3271988b555942d5fc3a8f2a37",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/lava_flow.png": {
       "source": "x16Data.pck:res/textures/blocks/lava_flow.png",
-      "sha256": "fad2d23f9ef02f0f99b1b84ba5a88295acff7661c80818a7259876c4893159e8"
+      "sha256": "17814f5bc6f4c562084942abaf9c35bfede309a7218d40ef2b5931b0b88865e6",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/water_still.png": {
       "source": "x16Data.pck:res/textures/blocks/water.png",
-      "sha256": "6eb6985c8c10ccd88ba06d2d360ae58568b6ff78844c1b54a8dab7ea4b81165c"
+      "sha256": "d3cbf02c100ee02da518f0bc3416d2f35055d764a9312c01b51272ad6f4ee324",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/water_flow.png": {
       "source": "x16Data.pck:res/textures/blocks/water_flow.png",
-      "sha256": "074c3bd8fa3300e3559236a7d3bb0db1d0164e979a3749087246c51874cffe81"
+      "sha256": "847215f883e48fd2462dbd7197039de90f3ce419f34bda3edb3a559112cc797a",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/block/seagrass.png": {
       "source": "x16Data.pck:res/textures/blocks/seagrass.png",
-      "sha256": "fc55fd058b2c4391401131725273944a43cdc19a3e04bdcc303f20ff6095efe2"
+      "sha256": "2f5209cfde8db41680cd54800df2937c7abe662e0e7b0fa39a58414a4cfd9f70",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
     },
     "assets/minecraft/textures/item/clock_01.png": {
       "source": "x16Data.pck:res/textures/items/clock.png",

@@ -106,6 +106,22 @@ public class Ps4PackResourcesTest {
         assertEquals(zombie.getRGB(4*scale+x,20*scale+y),zombie.getRGB(24*scale-1-x,52*scale+y));
     }
   }
+  @Test public void nativeAnimationArmorAndVillagerLayersAreComplete()throws Exception {
+    for(String slug:new String[]{"plastic","littlebigplanet","festive","candy","halloween2015"}) {
+      var files=pack(slug);JsonObject audit;
+      try(var in=getClass().getResourceAsStream(ROOT+slug+"_completion23.json")){audit=json(in.readAllBytes());}
+      for(var patch:audit.getAsJsonObject("patches").entrySet())assertEquals(slug+":"+patch.getKey(),patch.getValue().getAsJsonObject().get("sha256").getAsString(),hex(MessageDigest.getInstance("SHA-256").digest(files.get(patch.getKey()))));
+      for(int layer=1;layer<=2;layer++)assertNotNull(files.get("assets/minecraft/textures/models/armor/netherite_layer_"+layer+".png"));
+      Set<String> skins=new HashSet<>();for(int i=0;i<6;i++)skins.add(hex(MessageDigest.getInstance("SHA-256").digest(files.get("assets/legacyconsole/textures/ps4/villager/base_"+i+".png"))));
+      if(slug.equals("littlebigplanet"))assertEquals(6,skins.size());
+      for(String crop:new String[]{"carrots","potatoes","beetroots"})for(int stage=0;stage<4;stage++) {
+        var image=javax.imageio.ImageIO.read(new ByteArrayInputStream(files.get("assets/minecraft/textures/block/"+crop+"_stage"+stage+".png")));boolean visible=false;
+        for(int y=0;y<image.getHeight();y++)for(int x=0;x<image.getWidth();x++)visible|=(image.getRGB(x,y)>>>24)>127;
+        assertTrue(slug+":"+crop+":"+stage,visible);
+      }
+      if(slug.equals("halloween2015"))for(String block:new String[]{"pink_wool","green_wool","poppy","dandelion","glowstone","cactus_side"})assertTrue(json(files.get("assets/minecraft/textures/block/"+block+".png.mcmeta")).getAsJsonObject("animation").getAsJsonArray("frames").size()>1);
+    }
+  }
   @Test public void suppliedModernContentIncludesNewBlocksItemsMobsAndIsolatedSmithingArt()throws Exception {
     for(String slug:new String[]{"candy","festive","plastic","littlebigplanet","halloween2015"}) {
       var files=pack(slug);

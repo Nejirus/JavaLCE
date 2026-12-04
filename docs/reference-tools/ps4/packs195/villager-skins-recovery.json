@@ -1,0 +1,24 @@
+{
+  "repository": "Nejirus/mcps4",
+  "revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "executable_sha256": "c6089834fe1372854eed8f9acf2cb307f7009aaeb32ee303ce5bf6a1160786c8",
+  "renderer_typeinfo": "0x13489b0",
+  "renderer_vtable": "0x1347148",
+  "texture_lookup": "0xd7b960",
+  "spawn": "0x7618f0",
+  "random_call": {
+    "argument": "0x761980 mov esi, 6",
+    "instruction": "0x761988 call 0x593950"
+  },
+  "nbt_key": "SkinId",
+  "nbt_read": "0x756100",
+  "layer_builder": "0x761310",
+  "skin_count": 6,
+  "layer_order": [
+    "base",
+    "biome",
+    "profession",
+    "level"
+  ],
+  "java_adaptation": "Java has no PS4 SkinId; UUID-seeded nextInt(6) retains a stable per-entity choice without new entity-data packets."
+}

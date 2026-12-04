@@ -1,0 +1,145 @@
+{
+  "version": "1.0.23",
+  "minecraft": "1.17.1",
+  "forge": "37.1.1",
+  "java": 17,
+  "source_branch": "main",
+  "native_reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "unit_tests": {
+    "tests": 511,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": "BUILD SUCCESSFUL",
+  "integration": {
+    "captures": [
+      "Plastic-creative-0.png",
+      "Plastic-creative-1.png",
+      "Plastic-creative-2.png",
+      "Plastic-creative-3.png",
+      "Plastic-creative-4.png",
+      "Plastic-creative-5.png",
+      "Plastic-creative-6.png",
+      "Plastic-creative-7.png",
+      "Plastic-smithing.png",
+      "Plastic-netherite.png",
+      "Plastic-crops.png",
+      "Plastic-villagers.png",
+      "LittleBigPlanet-creative-0.png",
+      "LittleBigPlanet-creative-1.png",
+      "LittleBigPlanet-creative-2.png",
+      "LittleBigPlanet-creative-3.png",
+      "LittleBigPlanet-creative-4.png",
+      "LittleBigPlanet-creative-5.png",
+      "LittleBigPlanet-creative-6.png",
+      "LittleBigPlanet-creative-7.png",
+      "LittleBigPlanet-smithing.png",
+      "LittleBigPlanet-netherite.png",
+      "LittleBigPlanet-crops.png",
+      "LittleBigPlanet-villagers.png",
+      "Halloween2015-creative-0.png",
+      "Halloween2015-creative-1.png",
+      "Halloween2015-creative-2.png",
+      "Halloween2015-creative-3.png",
+      "Halloween2015-creative-4.png",
+      "Halloween2015-creative-5.png",
+      "Halloween2015-creative-6.png",
+      "Halloween2015-creative-7.png",
+      "Halloween2015-smithing.png",
+      "Halloween2015-netherite.png",
+      "Halloween2015-crops.png",
+      "Halloween2015-villagers.png",
+      "Candy-creative-0.png",
+      "Candy-creative-1.png",
+      "Candy-creative-2.png",
+      "Candy-creative-3.png",
+      "Candy-creative-4.png",
+      "Candy-creative-5.png",
+      "Candy-creative-6.png",
+      "Candy-creative-7.png",
+      "Candy-smithing.png",
+      "Candy-netherite.png",
+      "Candy-crops.png",
+      "Candy-villagers.png",
+      "Festive-creative-0.png",
+      "Festive-creative-1.png",
+      "Festive-creative-2.png",
+      "Festive-creative-3.png",
+      "Festive-creative-4.png",
+      "Festive-creative-5.png",
+      "Festive-creative-6.png",
+      "Festive-creative-7.png",
+      "Festive-smithing.png",
+      "Festive-netherite.png",
+      "Festive-crops.png",
+      "Festive-villagers.png"
+    ],
+    "active_patch_hashes": 535,
+    "halloween_distinct_gpu_frames": {
+      "cactus_side": 5,
+      "poppy": 8,
+      "green_wool": 8,
+      "pink_wool": 8,
+      "glowstone": 10,
+      "dandelion": 6
+    },
+    "packs": 5,
+    "creative_inventory_transactions": true,
+    "crop_model_quads": 800,
+    "creative_tabs_rendered": 40,
+    "status": "passed",
+    "mount_prompt_suppressed": true,
+    "netherite_layers_rendered": 2,
+    "crop_invisibility_reproduced": false
+  },
+  "native_villager_recovery": "reference-tools/ps4/packs195/villager-skins-recovery.json",
+  "crop_art_comparison": "validation/1.0.23/crop-reference.json",
+  "pack_revision": 4,
+  "packs": {
+    "plastic": {
+      "sha256": "7321d1de9e6e1882b6394dbb60fab46b76aa05b316669b3533abe0e51c50d398",
+      "bytes": 1882209,
+      "completion_patch_count": 105
+    },
+    "littlebigplanet": {
+      "sha256": "44945372dd8727b3652bd4d359fd5704666ff3d7469ab0b43c692785b65e58f1",
+      "bytes": 51336369,
+      "completion_patch_count": 101
+    },
+    "halloween2015": {
+      "sha256": "91f6dbe510db990de3f044c21a64ce0724bafb8bf956870fd87b662e343005c1",
+      "bytes": 21922673,
+      "completion_patch_count": 113
+    },
+    "candy": {
+      "sha256": "b5bba88b6cf4411be90232a722d447550dcdf0bd92d7897b432a2c74309e0d99",
+      "bytes": 2430425,
+      "completion_patch_count": 107
+    },
+    "festive": {
+      "sha256": "9f35952c3cb74e065dd4ca7f2bfa5d56e740a900442835cebab25ce4b9629c0f",
+      "bytes": 22188029,
+      "completion_patch_count": 109
+    }
+  },
+  "includes_previous_release": "1.0.22 mob/chest texture and startup-music fixes",
+  "artifacts": [
+    {
+      "name": "legacy-console-1.17.1-1.0.23.jar",
+      "bytes": 124416839,
+      "sha256": "e2aa5f528d662138c3ccd42ecfc172ecfcb4718efdbe19ee7add074af97f6bb3"
+    },
+    {
+      "name": "legacy-join-compat-1.17.1-1.0.23.jar",
+      "bytes": 9861,
+      "sha256": "9cb6926906fd67ddc9aa66db960fb2efb4bf115988424c03f4d247b85981e9ae"
+    }
+  ],
+  "limits": [
+    "Reported invisible carrots not reproduced: all growth stages render in the Forge test client for all five packs. Shaderpack unchanged; pack and shader details needed for the remaining case.",
+    "Native PS4 saves SkinId; Java uses a UUID-seeded six-way skin choice for stable identity without new entity-data packets.",
+    "Integration client writes passing assertions before explicit stop; Gradle reports an abnormal client shutdown afterward. Release build and full automated suite succeed.",
+    "Previous music checks use OpenAL null output; hardware audio has not been auditioned."
+  ]
+}

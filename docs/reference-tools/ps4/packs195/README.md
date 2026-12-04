@@ -75,3 +75,25 @@ records that deliberate version-specific selection. A renderer/binding
 follow-up checks the resulting brown-mooshroom texture in all five packs.
 Jellie falls back to the native PS4 default in four packs with no corresponding
 replacement; it is not assigned another cat's skin.
+
+Revision 4 (`complete23.py`) restores native named animations whose old filenames
+no longer match Java 1.17: colored wool, flowers, magma, portal, kelp/seagrass,
+jungle logs and campfire fire. It preserves the original ANIM sequences and
+images rather than copying one atlas cell. Native armor paths are translated;
+supplied equipment/humanoid and humanoid_leggings netherite textures map to the
+unchanged 1.17 armor UV layouts. Villager TGA profession layers are converted
+losslessly, with their compatible hat metadata retained.
+
+`recover_villager_skins.py` verifies the native nextInt(6) at 0x761980 and the
+saved `SkinId`. `villager-skins-recovery.json` records the renderer/typeinfo,
+spawn and layer-builder addresses. Six native base skins are exported per pack.
+Java uses a UUID-seeded six-way draw, stable across loads without adding entity
+packets; a higher pack's replacement Java villager base takes precedence.
+
+CreativeMenu1080 already exists in the recovered 1.95 scene catalog. The creative
+screen now reads that scene, controls, tabs, skins, slot holders and scrollbar
+instead of the 7th-gen fixed panel bitmap. Pack 23 QA checks all eight tabs in
+five packs and native creative transactions. GPU atlas samples prove that the
+six characteristic Halloween animations advance. Native crop stages are also
+checked for visible texels, real baked geometry and world rendering; invisible
+carrots have not been reproduced in the Forge test client.

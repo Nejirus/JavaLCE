@@ -1,0 +1,570 @@
+{
+  "native_archive": "x32Data.pck",
+  "native_sha256": "bf0a7eb839b848831032406ca94298281f0c0c5bfc393b85b5afd1c37eae8ca6",
+  "supplied_archive": "lbp-entities.zip",
+  "supplied_sha256": "8eb17a5f68692aaecb6023ab46f36536483e11fa757ae3b15c6db90218fdaf0c",
+  "patches": {
+    "assets/minecraft/textures/block/fire_0.png": {
+      "source": "x32Data.pck:res/textures/blocks/fire_0.png",
+      "sha256": "39c3de5f7c7fc5b6d17434df4cd058b2fb916098dd651ae427fc421e9ebafe00",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/fire_0.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/fire_0.png:ANIM",
+      "sha256": "0b5b2734423b93f9c31fcfa1216bb98a5009aee9d8fe1754a76c544d1d72a34c",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/fire_1.png": {
+      "source": "x32Data.pck:res/textures/blocks/fire_1.png",
+      "sha256": "39c3de5f7c7fc5b6d17434df4cd058b2fb916098dd651ae427fc421e9ebafe00",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/fire_1.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/fire_1.png:ANIM",
+      "sha256": "0b5b2734423b93f9c31fcfa1216bb98a5009aee9d8fe1754a76c544d1d72a34c",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/lava_still.png": {
+      "source": "x32Data.pck:res/textures/blocks/lava.png",
+      "sha256": "7f0ee81ded248c48170be0c81ff000a965908b73f28e5a9e4287f87b2ebbefd3",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/lava_still.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/lava.png:ANIM",
+      "sha256": "d450ef04e73ca8d72cb41b04012503582d907b0e647581556d996d6492cb5834",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/lava_flow.png": {
+      "source": "x32Data.pck:res/textures/blocks/lava_flow.png",
+      "sha256": "bdf6d596c8dde9a94524e429b7c3f8ae4f28a1a812495167498a6e92b12ae7ac",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/lava_flow.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/lava_flow.png:ANIM",
+      "sha256": "4c9c704b171832be27c0b6dff5df33959f11ceb13ef57742d9eb07f4e876aca8",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/nether_portal.png": {
+      "source": "x32Data.pck:res/textures/blocks/portal.png",
+      "sha256": "391d0f59d49223b1957ae1dd47240924e94e67437dac419958c3d64dbc3bc2be",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/nether_portal.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/portal.png:ANIM",
+      "sha256": "0b5b2734423b93f9c31fcfa1216bb98a5009aee9d8fe1754a76c544d1d72a34c",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/water_still.png": {
+      "source": "x32Data.pck:res/textures/blocks/water.png",
+      "sha256": "83e98d68f1a559f699c365c0ba8f1ce3d0a3a14aedadfd31a003ff5bf8be63f5",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/water_still.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/water.png:ANIM",
+      "sha256": "d450ef04e73ca8d72cb41b04012503582d907b0e647581556d996d6492cb5834",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/water_flow.png": {
+      "source": "x32Data.pck:res/textures/blocks/water_flow.png",
+      "sha256": "a72c9f032e04571301efe83b184455f453d5babab6179ce8b781b6742ff118fa",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/water_flow.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/water_flow.png:ANIM",
+      "sha256": "956d956a0220b0f4f71f276d26a245769fb266a3042d94465fe9f6fd65123c94",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/prismarine.png": {
+      "source": "x32Data.pck:res/textures/blocks/prismarine_rough.png",
+      "sha256": "d4e3713fc0e1ce33155522fc62771c57b97a46fc5b19556e322896af529fe096",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/prismarine.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/prismarine_rough.png:ANIM",
+      "sha256": "cf5692733e54579e6a630e16d456edddbb34bf5625a92503f51d3881d7537ffd",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/sea_lantern.png": {
+      "source": "x32Data.pck:res/textures/blocks/sea_lantern.png",
+      "sha256": "36de63d9d900f88cf9c68c5574d16f9f13088d55476a8672d977c5e8293f8565",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/sea_lantern.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/sea_lantern.png:ANIM",
+      "sha256": "f1a24f5b3c0904352c2d2aa241f59efb710ea8c830919a6ca959650d646cc37e",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/kelp_plant.png": {
+      "source": "x32Data.pck:res/textures/blocks/kelp_a.png",
+      "sha256": "da07b5f46c9ff86ce9cbedaba7c39e9c4c2507271bf1995bbb5fbf2d72a3c465",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/kelp_plant.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/kelp_a.png:ANIM",
+      "sha256": "f162824ac1f6626567ef5592fe18b501c135d06d9adeed1bf36f34f18ff3a472",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/kelp.png": {
+      "source": "x32Data.pck:res/textures/blocks/kelp_top_a.png",
+      "sha256": "bf82d557b02437409c1177975f2ed097bf7269f4bb78de76540572b9d88aaaf5",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/kelp.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/kelp_top_a.png:ANIM",
+      "sha256": "f162824ac1f6626567ef5592fe18b501c135d06d9adeed1bf36f34f18ff3a472",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/seagrass.png": {
+      "source": "x32Data.pck:res/textures/blocks/seagrass.png",
+      "sha256": "ffbf3140bc31304810d2743c49270600cb817910232e4ab1cc9c7659b81bb044",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/seagrass.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/seagrass.png:ANIM",
+      "sha256": "fec56d98df025dd6dcd4b42dfd29f0ddcf3717315adf6b9b515549ab6b6c8079",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/tall_seagrass_bottom.png": {
+      "source": "x32Data.pck:res/textures/blocks/seagrass_doubletall_bottom.png",
+      "sha256": "044325233706cf1a084d1c4bef0dc2062d124aee499b1d1fad7cf9bc0ee491cf",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/tall_seagrass_bottom.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/seagrass_doubletall_bottom.png:ANIM",
+      "sha256": "ca7b3f7075963e052fbfd87ba26f1d86d25bebbc25ff74b8365583b083984b42",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/tall_seagrass_top.png": {
+      "source": "x32Data.pck:res/textures/blocks/seagrass_doubletall_top.png",
+      "sha256": "bab4058eced4eb5b4ec49f2250faed1f04c930950258bfa534edc2496f12739a",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/tall_seagrass_top.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/seagrass_doubletall_top.png:ANIM",
+      "sha256": "ca7b3f7075963e052fbfd87ba26f1d86d25bebbc25ff74b8365583b083984b42",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/lantern.png": {
+      "source": "x32Data.pck:res/textures/blocks/lantern.png",
+      "sha256": "99b09e8870fc51182005c67b242e5b75eccc6058506163cd087fd01b3f47a2f3",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/lantern.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/lantern.png:ANIM",
+      "sha256": "0e1e6482e27790e449ca3841afaf629d26eb5f2bf21cb9acb9f44b5c7f94175b",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/blast_furnace_front_on.png": {
+      "source": "x32Data.pck:res/textures/blocks/blast_furnace_front_on.png",
+      "sha256": "5838e82ecc826d989739b5a668ee6d70b2b275cebca4f05be3bf54654fda463a",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/blast_furnace_front_on.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/blast_furnace_front_on.png:ANIM",
+      "sha256": "e7a2ebd8badb44f38f0205cde8543fa1c6c0f63d998c186f3b8d1bb5ba34002a",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/campfire_fire.png": {
+      "source": "x32Data.pck:res/textures/blocks/campfire.png",
+      "sha256": "45b87d6588a21bf088f708eadcbc8df4bad05db6f731abef50c468a21d82397f",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/campfire_fire.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/campfire.png:ANIM",
+      "sha256": "d3d8ba4cbff2c53789d3ef6a732db5d31b0bdbfdb4561358e2aaa2b8cec2d192",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/campfire_log_lit.png": {
+      "source": "x32Data.pck:res/textures/blocks/campfire_log_lit.png",
+      "sha256": "265b5fb30049d59e95a550da4b59bcaad373beca9a9680acae68439e29903d41",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/campfire_log_lit.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/campfire_log_lit.png:ANIM",
+      "sha256": "47e4c4216fca94a66ca357b756360ed15eb1af98e00ba921c09f27cc3432c7d1",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/block/smoker_front_on.png": {
+      "source": "x32Data.pck:res/textures/blocks/smoker_front_on.png",
+      "sha256": "b9ebe669dfd718c5c474e8b7332b6e2012aac05643fa40075afef136c2e09d1a",
+      "provider": "mcps4",
+      "adapter": "Native named animation replaces static atlas cell"
+    },
+    "assets/minecraft/textures/block/smoker_front_on.png.mcmeta": {
+      "source": "x32Data.pck:res/textures/blocks/smoker_front_on.png:ANIM",
+      "sha256": "1ad7c0cdc506c0a728b8b381f5651519e48ac229ae08af8d4dfe0f0710e40c84",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/chainmail_layer_1.png": {
+      "source": "x32Data.pck:res/armor/chain_1.png",
+      "sha256": "3d0daab1a2c3cfa484a5c719e31565906d0c29697fb6d72185b95e440d180536",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/chainmail_layer_2.png": {
+      "source": "x32Data.pck:res/armor/chain_2.png",
+      "sha256": "43deb2ce140951fb1bc9b57514dc5b47c79e2e9519b9cff1028964a8e5e7362e",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/leather_layer_1.png": {
+      "source": "x32Data.pck:res/armor/cloth_1.png",
+      "sha256": "b6aefaf4d38fb176aee5dfc06ced9d57917adbc919b69688730e5056555991c3",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/leather_layer_1_overlay.png": {
+      "source": "x32Data.pck:res/armor/cloth_1_b.png",
+      "sha256": "f06563410b8f661c3451a37422838ce72fc0f8a2aecc580aa1ba089561d26e9f",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/leather_layer_2.png": {
+      "source": "x32Data.pck:res/armor/cloth_2.png",
+      "sha256": "7d868ed76a59445a8bf085da721da229fec53d87f0796cc07da214b661b6829f",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/leather_layer_2_overlay.png": {
+      "source": "x32Data.pck:res/armor/cloth_2_b.png",
+      "sha256": "be8546ed6912dcfb639cbee3ce87a082c9a49c16fd5c29b516606c9e0fdd415e",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/diamond_layer_1.png": {
+      "source": "x32Data.pck:res/armor/diamond_1.png",
+      "sha256": "963406402df3d76a134a0aea2827f37e1a6f6d01ff94f017a5b00f624d800706",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/diamond_layer_2.png": {
+      "source": "x32Data.pck:res/armor/diamond_2.png",
+      "sha256": "1c2851120dee5a64448da40e6a5a4969f8dbe2f37a62c21832f87b1dc1ed1819",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/gold_layer_1.png": {
+      "source": "x32Data.pck:res/armor/gold_1.png",
+      "sha256": "7bd323656bb283a0095b378a3684a65e32af5abc81e87c6d9e8667df8a8f54e2",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/gold_layer_2.png": {
+      "source": "x32Data.pck:res/armor/gold_2.png",
+      "sha256": "b7b58d86c66057d549fec9c8e5747f64194f1c1f1163f418ca3344a3d6e97bc2",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/iron_layer_1.png": {
+      "source": "x32Data.pck:res/armor/iron_1.png",
+      "sha256": "ac1409d28ce59de70988c6b3047b92ef549b9e368a7e9e6f2f6d45fc90e8418f",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/iron_layer_2.png": {
+      "source": "x32Data.pck:res/armor/iron_2.png",
+      "sha256": "a8f40d25f2dbe2b214b67b7a75c669851faeabfe71f9d19b35d4f06126ba9b6a",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/turtle_layer_1.png": {
+      "source": "x32Data.pck:res/armor/turtle_1.png",
+      "sha256": "1673cfb8f32f1edf0616995cda1521e8f7cfd98c7e27455cc0cadf302097149d",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/entity/villager/profession/armorer.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/armorer.tga",
+      "sha256": "d885211ee64f3a628bacf29888f5ae747d78327098fd2588aa51e16c3ad38087",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/butcher.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/butcher.tga",
+      "sha256": "cdf605783c148856d3ead211662396ce33dbd8b3e8e9a75682ce8ba178bb0cfb",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/cartographer.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/cartographer.tga",
+      "sha256": "96cc54f9e0f0b5ad3ba4e50b01f5d1b498cee035fe4c7d177106da624090fe8d",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/cleric.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/cleric.tga",
+      "sha256": "77fa985e0a8e507351c6d95918c2ad295a73437023ece537e6a1621ff37848ec",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/farmer.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/farmer.tga",
+      "sha256": "b8fc4a31878ebb4478e1d50d3f6a6964d2e061d92c8567513451cad48344b0d4",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/fisherman.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/fisherman.tga",
+      "sha256": "5a3e297b9d00591edcc7637433e294c11b42b1ccc2f7411b71692d8dcd0aa0e8",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/fletcher.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/fletcher.tga",
+      "sha256": "4e49fda74bb79bf7e9cccd2d10acba015543d7bed14a34e53da3a48308560e32",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/leatherworker.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/leatherworker.tga",
+      "sha256": "5916e3e32278fa00550bc012d9fa732256efb83a6b3301b43951cc22241b9318",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/librarian.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/librarian.tga",
+      "sha256": "a76befccda8b40422593dd10d1986df8651a46306f8befd42a40b86a34b8fbd8",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/nitwit.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/nitwit.tga",
+      "sha256": "e1d2b5c522009a1e9f5f89e31fe4d0d6b5bbbef47d0fbb0b264eb01d6d92d166",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/shepherd.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/shepherd.tga",
+      "sha256": "a4c9bc53547a2788350d4c845620e7ec7bc5dcc4b767d992b4c22aa56163d67f",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/mason.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/stonemason.tga",
+      "sha256": "fcae70077e8982e8025762ae0bc4936052297289685ac2aae6fafc4698ff6b32",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/toolsmith.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/toolsmith.tga",
+      "sha256": "82536029fb506c433f9990335d499170ba5f87ceb6966f0068ecd0584af3b4de",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/villager/profession/weaponsmith.png": {
+      "source": "x32Data.pck:res/mob/villager/professions/weaponsmith.tga",
+      "sha256": "e338b1f413404a6d028cecc5f3269780acd596711a456b0786c598f71a599913",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/armorer.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/armorer.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/butcher.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/butcher.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/cartographer.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/cartographer.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/cleric.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/cleric.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/farmer.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/farmer.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/fisherman.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/fletcher.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/leatherworker.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/leatherworker.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/librarian.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/librarian.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/nitwit.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/nitwit.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/shepherd.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/mason.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/stonemason.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/toolsmith.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/toolsmith.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/weaponsmith.png": {
+      "source": "x32Data.pck:res/mob/zombie_villager/professions/weaponsmith.tga",
+      "sha256": "45e07e0e29fc59278fa0b927e4452637c3e61f6cd09009582f66e9fa78641666",
+      "provider": "mcps4",
+      "adapter": "Lossless TGA-to-PNG container conversion"
+    },
+    "assets/legacyconsole/textures/ps4/villager/base_0.png": {
+      "source": "x32Data.pck:res/mob/villager/villagerBase1.png",
+      "sha256": "b01fb3f8e7f05f18c3a86ebef2f5546436016f0431f55fb4357a3b0128d4961e",
+      "provider": "mcps4"
+    },
+    "assets/legacyconsole/textures/ps4/villager/base_1.png": {
+      "source": "x32Data.pck:res/mob/villager/villagerBase2.png",
+      "sha256": "d1c7128ebc4e51c8f1d1c7f857eb7561434458b3e26c40cc4e3dd13eb1d2612a",
+      "provider": "mcps4"
+    },
+    "assets/legacyconsole/textures/ps4/villager/base_2.png": {
+      "source": "x32Data.pck:res/mob/villager/villagerBase3.png",
+      "sha256": "36a9062ced5cf76db2b252fab18f7a73dec88bb8b4ac286e3a40f44dad2f34da",
+      "provider": "mcps4"
+    },
+    "assets/legacyconsole/textures/ps4/villager/base_3.png": {
+      "source": "x32Data.pck:res/mob/villager/villagerBase4.png",
+      "sha256": "7bdec8cdd24e9e805fa70351f9da2f92626d78b27560ba77a6d5cf8443aad937",
+      "provider": "mcps4"
+    },
+    "assets/legacyconsole/textures/ps4/villager/base_4.png": {
+      "source": "x32Data.pck:res/mob/villager/villagerBase5.png",
+      "sha256": "201161bdf8fc623210fd483902433a9937c5d796dc4f81b4d063186c85eeeef5",
+      "provider": "mcps4"
+    },
+    "assets/legacyconsole/textures/ps4/villager/base_5.png": {
+      "source": "x32Data.pck:res/mob/villager/villagerBase6.png",
+      "sha256": "7c00e7b4329557552ceb7da851972307a94ea469b4f3b71a27daf6c9ffae2927",
+      "provider": "mcps4"
+    },
+    "assets/minecraft/textures/models/armor/netherite_layer_1.png": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/equipment/humanoid/netherite.png",
+      "sha256": "16b2ad487616a0c1db776f70dc47e579f324bfb3378aca5547bceb9d64dce80f",
+      "provider": "user upload",
+      "adapter": "Equipment namespace alias for the unchanged 1.17 armor UV chart"
+    },
+    "assets/minecraft/textures/models/armor/netherite_layer_2.png": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/equipment/humanoid_leggings/netherite.png",
+      "sha256": "120ef16ef3a1526bc9fc8f3ba5fb6ce5e98d3495da4183cda410d7a0702dd3ce",
+      "provider": "user upload",
+      "adapter": "Equipment namespace alias for the unchanged 1.17 armor UV chart"
+    },
+    "assets/minecraft/textures/entity/villager/profession/butcher.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/profession/butcher.png.mcmeta",
+      "sha256": "4e678143bb51be953ba6ebb0d91c29ccdcbbb597e5a1c902f557e5f86427ced7",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/profession/farmer.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/profession/farmer.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/profession/fisherman.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/profession/fisherman.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/profession/fletcher.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/profession/fletcher.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/profession/librarian.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/profession/librarian.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/profession/shepherd.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/profession/shepherd.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/type/desert.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/type/desert.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/villager/type/snow.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/villager/type/snow.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/butcher.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/zombie_villager/profession/butcher.png.mcmeta",
+      "sha256": "4e678143bb51be953ba6ebb0d91c29ccdcbbb597e5a1c902f557e5f86427ced7",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/farmer.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/zombie_villager/profession/farmer.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/zombie_villager/profession/fisherman.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/zombie_villager/profession/fletcher.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/librarian.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/zombie_villager/profession/librarian.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    },
+    "assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png.mcmeta": {
+      "source": "lbp-entities.zip:assets/minecraft/textures/entity/zombie_villager/profession/shepherd.png.mcmeta",
+      "sha256": "4d787f00634d7ded33202086ffa13f8919c41e9c61fb8695a5efc6a0e7f494ab",
+      "provider": "user upload"
+    }
+  },
+  "villager_skin_source": {
+    "spawn": "0x76196b nextInt(6)",
+    "save": "SkinId at 0x756146",
+    "layers": "0x761310 base / biome / profession / level",
+    "java_adapter": "UUID-seeded six-way draw because Java lacks the PS4 SkinId"
+  },
+  "uploaded_archive": "LittleBigPlanet Mash-up.7z",
+  "uploaded_sha256": "4943e3c4f138e601b63c240002aca998248fc5dd95b223c1d533ae13d8701eca"
+}

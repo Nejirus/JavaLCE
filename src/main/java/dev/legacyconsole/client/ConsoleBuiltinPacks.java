@@ -10,15 +10,20 @@ import net.minecraft.client.Minecraft;
 /** Installs versioned native packs, preserving the selected stack and user-edited files. */
 public final class ConsoleBuiltinPacks {
   private static final Map<String,String> BUNDLES=new LinkedHashMap<>();
-  private static final Map<String,String> PREVIOUS_HASHES=Map.of(
-      "LegacyConsole-Plastic-1.17.1-v1.zip","8e557e02ad485722a11f3236857a15eaa6a75e93e843007e28514640402491eb",
-      "LegacyConsole-LittleBigPlanet-1.17.1-v1.zip","8752b725b258c18afac4e07dea1db85208e5862119c756821113f7dc4606fd4e",
-      "LegacyConsole-Halloween2015-1.17.1-v1.zip","130606fb741bf6fde63c9316d871578dbc706e5755b36d67bd7a84a0ed4bd194",
-      "LegacyConsole-Plastic-1.17.1-v2.zip","caf2fba8f2e089ce2a131c4c5aa989cf5145eb250d4799f69746c62e63f70995",
-      "LegacyConsole-LittleBigPlanet-1.17.1-v2.zip","d92470c86498973f71d0e3ad67d11f3ffc098c204d5526ceeb6bbef949826740",
-      "LegacyConsole-Halloween2015-1.17.1-v2.zip","066155097efc3daa1465a49870186bb0d63c83f1173fb9c7f4c61bd22b15c83a",
-      "LegacyConsole-Candy-1.17.1-v1.zip","18a1328e1984db9ff101aefefa2af5ab41f950c57941d5ec783ec76af5e48c5a",
-      "LegacyConsole-Festive-1.17.1-v1.zip","e33b23ff5caf49a2ca257c66929db8c3bdf9276443ce6d0748149102fcfd627a");
+  private static final Map<String,String> PREVIOUS_HASHES=Map.ofEntries(
+      Map.entry("LegacyConsole-Plastic-1.17.1-v1.zip","8e557e02ad485722a11f3236857a15eaa6a75e93e843007e28514640402491eb"),
+      Map.entry("LegacyConsole-LittleBigPlanet-1.17.1-v1.zip","8752b725b258c18afac4e07dea1db85208e5862119c756821113f7dc4606fd4e"),
+      Map.entry("LegacyConsole-Halloween2015-1.17.1-v1.zip","130606fb741bf6fde63c9316d871578dbc706e5755b36d67bd7a84a0ed4bd194"),
+      Map.entry("LegacyConsole-Plastic-1.17.1-v2.zip","caf2fba8f2e089ce2a131c4c5aa989cf5145eb250d4799f69746c62e63f70995"),
+      Map.entry("LegacyConsole-LittleBigPlanet-1.17.1-v2.zip","d92470c86498973f71d0e3ad67d11f3ffc098c204d5526ceeb6bbef949826740"),
+      Map.entry("LegacyConsole-Halloween2015-1.17.1-v2.zip","066155097efc3daa1465a49870186bb0d63c83f1173fb9c7f4c61bd22b15c83a"),
+      Map.entry("LegacyConsole-Candy-1.17.1-v1.zip","18a1328e1984db9ff101aefefa2af5ab41f950c57941d5ec783ec76af5e48c5a"),
+      Map.entry("LegacyConsole-Festive-1.17.1-v1.zip","e33b23ff5caf49a2ca257c66929db8c3bdf9276443ce6d0748149102fcfd627a"),
+      Map.entry("LegacyConsole-Plastic-1.17.1-v3.zip","27fd90b6b2a58a0bb49ccfa82a1b13910798af910978da645317877c4f011f23"),
+      Map.entry("LegacyConsole-LittleBigPlanet-1.17.1-v3.zip","d7cefe65ee5abbed44914613c660c3d9fe14246112714bf676928d82ca835194"),
+      Map.entry("LegacyConsole-Festive-1.17.1-v3.zip","bc8ea4635a367a58aa30b4511461df6f2e2a2014b2ad3ac8402d9fcc40d8eef2"),
+      Map.entry("LegacyConsole-Candy-1.17.1-v3.zip","e3bc8d312bffd670f44faa816907bd63148eaa4dadd20e82aef44db98a85d3f2"),
+      Map.entry("LegacyConsole-Halloween2015-1.17.1-v3.zip","0db33fdfe5e3dfc4205bb18b77f713ff03f17f123b7210fbf9715c9ea12dc7ce"));
   private static final Set<String> superseded=new HashSet<>();
   static {
     BUNDLES.put("Plastic","plastic");BUNDLES.put("LittleBigPlanet","littlebigplanet");
@@ -28,7 +33,7 @@ public final class ConsoleBuiltinPacks {
   private static boolean installed;
   private ConsoleBuiltinPacks() {}
   public static int revision(String slug) {
-    return 3;
+    return 4;
   }
   public static String resource(String slug){return slug+"-1.17.1-v"+revision(slug)+".zip";}
   public static String filename(String title){return "LegacyConsole-"+title+"-1.17.1-v"+revision(BUNDLES.get(title))+".zip";}
@@ -67,9 +72,11 @@ public final class ConsoleBuiltinPacks {
     }catch(IOException error){LegacyConsole.log.error("Cannot install PS4 texture packs",error);}
   }
   private static String replacement(String id) {
-    for(String title:BUNDLES.keySet())
-      if(id.equals("LegacyConsole-"+title+"-1.17.1-v1.zip")||id.equals("LegacyConsole-"+title+"-1.17.1-v2.zip"))return filename(title);
-      else if(id.equals("file/LegacyConsole-"+title+"-1.17.1-v1.zip")||id.equals("file/LegacyConsole-"+title+"-1.17.1-v2.zip"))return "file/"+filename(title);
+    for(String title:BUNDLES.keySet())for(int revision=1;revision<revision(BUNDLES.get(title));revision++) {
+      String old="LegacyConsole-"+title+"-1.17.1-v"+revision+".zip";
+      if(id.equals(old))return filename(title);
+      if(id.equals("file/"+old))return "file/"+filename(title);
+    }
     return id;
   }
   static List<String> upgradeSelection(Collection<String> input,Set<String> official) {

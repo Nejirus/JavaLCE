@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GuiMessageMixin {
   @Inject(method="setOverlayMessage",at=@At("HEAD"),cancellable=true)
   private void legacy$bedNotice(Component message,boolean animateColor,CallbackInfo ci) {
+    if(ClientConfig.consoleHud&&LceHudMessages.isMountNotice(message)){ci.cancel();return;}
     if(ClientConfig.consoleHud&&LceHudMessages.isBedNotice(message)) {
       ((Gui)(Object)this).getChat().addMessage(message);
       ci.cancel();
