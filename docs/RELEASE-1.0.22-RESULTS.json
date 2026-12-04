@@ -1,0 +1,220 @@
+{
+  "version": "1.0.22",
+  "minecraft": "1.17.1",
+  "forge": "37.1.1",
+  "java": 17,
+  "source_branch": "main",
+  "native_reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "unit_tests": {
+    "tests": 507,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_asset_regression_checks": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": "BUILD SUCCESSFUL",
+  "integration": {
+    "mobs_rendered_per_pack": 16,
+    "status": "passed",
+    "captures": [
+      "Plastic-mobs-1.png",
+      "Plastic-mobs-2.png",
+      "LittleBigPlanet-mobs-1.png",
+      "LittleBigPlanet-mobs-2.png",
+      "Halloween2015-mobs-1.png",
+      "Halloween2015-mobs-2.png",
+      "Candy-mobs-1.png",
+      "Candy-mobs-2.png",
+      "Festive-mobs-1.png",
+      "Festive-mobs-2.png"
+    ],
+    "active_texture_hashes_verified": 982,
+    "packs": 5,
+    "chest_layouts_compared_pixel_for_pixel": 35
+  },
+  "expanded_mob_audit": {
+    "samples_per_pack": 200,
+    "mob_types_per_pack": 73,
+    "active_texture_hashes_verified": 982,
+    "chest_layouts_compared_pixel_for_pixel": 35,
+    "packs": 5,
+    "status": "passed"
+  },
+  "variant_follow_up": {
+    "chest_layouts_compared_pixel_for_pixel": 35,
+    "packs": 5,
+    "texture_bindings": [
+      {
+        "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+        "pack": "plastic",
+        "resource_pack": "LegacyConsole-Plastic-1.17.1-v3.zip",
+        "type": "minecraft:mooshroom",
+        "mob": "brown mooshroom"
+      },
+      {
+        "texture": "minecraft:textures/entity/cat/jellie.png",
+        "pack": "plastic",
+        "resource_pack": "Mod Resources",
+        "type": "minecraft:cat",
+        "mob": "Jellie cat"
+      },
+      {
+        "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+        "pack": "littlebigplanet",
+        "resource_pack": "LegacyConsole-LittleBigPlanet-1.17.1-v3.zip",
+        "type": "minecraft:mooshroom",
+        "mob": "brown mooshroom"
+      },
+      {
+        "texture": "minecraft:textures/entity/cat/jellie.png",
+        "pack": "littlebigplanet",
+        "resource_pack": "LegacyConsole-LittleBigPlanet-1.17.1-v3.zip",
+        "type": "minecraft:cat",
+        "mob": "Jellie cat"
+      },
+      {
+        "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+        "pack": "halloween2015",
+        "resource_pack": "LegacyConsole-Halloween2015-1.17.1-v3.zip",
+        "type": "minecraft:mooshroom",
+        "mob": "brown mooshroom"
+      },
+      {
+        "texture": "minecraft:textures/entity/cat/jellie.png",
+        "pack": "halloween2015",
+        "resource_pack": "Mod Resources",
+        "type": "minecraft:cat",
+        "mob": "Jellie cat"
+      },
+      {
+        "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+        "pack": "candy",
+        "resource_pack": "LegacyConsole-Candy-1.17.1-v3.zip",
+        "type": "minecraft:mooshroom",
+        "mob": "brown mooshroom"
+      },
+      {
+        "texture": "minecraft:textures/entity/cat/jellie.png",
+        "pack": "candy",
+        "resource_pack": "Mod Resources",
+        "type": "minecraft:cat",
+        "mob": "Jellie cat"
+      },
+      {
+        "texture": "minecraft:textures/entity/cow/brown_mooshroom.png",
+        "pack": "festive",
+        "resource_pack": "LegacyConsole-Festive-1.17.1-v3.zip",
+        "type": "minecraft:mooshroom",
+        "mob": "brown mooshroom"
+      },
+      {
+        "texture": "minecraft:textures/entity/cat/jellie.png",
+        "pack": "festive",
+        "resource_pack": "Mod Resources",
+        "type": "minecraft:cat",
+        "mob": "Jellie cat"
+      }
+    ],
+    "status": "passed",
+    "samples_per_pack": 2,
+    "mob_types_per_pack": 2,
+    "active_texture_hashes_verified": 985
+  },
+  "music": {
+    "status": "passed",
+    "pack": "Plastic",
+    "before_fix": {
+      "reload_interrupted_music": true,
+      "silent_playlist_delay_observed": true
+    },
+    "after_fix": {
+      "same_track_through_intro_main_menu_and_reload": true,
+      "track": "legacyconsole:music.hal1",
+      "openal_playing_samples": 30,
+      "openal_gain": 0.55,
+      "playlist_delay_zero": true
+    },
+    "limits": "OpenAL null output backend: channel state/stream progress verified; no claim of listening to hardware output."
+  },
+  "packs": {
+    "plastic": {
+      "sha256": "27fd90b6b2a58a0bb49ccfa82a1b13910798af910978da645317877c4f011f23",
+      "native_entity_additions": 51,
+      "supplied_additions": 157,
+      "unsupported_upload_layouts": [
+        {
+          "path": "assets/minecraft/textures/entity/end_crystal/end_crystal_beam.png",
+          "reason": "Different model UV aspect ratio",
+          "source_size": [
+            16,
+            16
+          ],
+          "target_size": [
+            16,
+            256
+          ]
+        }
+      ]
+    },
+    "littlebigplanet": {
+      "sha256": "d7cefe65ee5abbed44914613c660c3d9fe14246112714bf676928d82ca835194",
+      "native_entity_additions": 51,
+      "supplied_additions": 156,
+      "unsupported_upload_layouts": []
+    },
+    "halloween2015": {
+      "sha256": "0db33fdfe5e3dfc4205bb18b77f713ff03f17f123b7210fbf9715c9ea12dc7ce",
+      "native_entity_additions": 51,
+      "supplied_additions": 158,
+      "unsupported_upload_layouts": []
+    },
+    "candy": {
+      "sha256": "e3bc8d312bffd670f44faa816907bd63148eaa4dadd20e82aef44db98a85d3f2",
+      "native_entity_additions": 51,
+      "supplied_additions": 156,
+      "unsupported_upload_layouts": [
+        {
+          "path": "assets/minecraft/textures/entity/end_crystal/end_crystal_beam.png",
+          "reason": "Different model UV aspect ratio",
+          "source_size": [
+            16,
+            16
+          ],
+          "target_size": [
+            16,
+            256
+          ]
+        }
+      ]
+    },
+    "festive": {
+      "sha256": "bc8ea4635a367a58aa30b4511461df6f2e2a2014b2ad3ac8402d9fcc40d8eef2",
+      "native_entity_additions": 51,
+      "supplied_additions": 103,
+      "unsupported_upload_layouts": []
+    }
+  },
+  "artifacts": [
+    {
+      "name": "legacy-join-compat-1.17.1-1.0.22.jar",
+      "bytes": 9698,
+      "sha256": "4ac8d9e8584f2e159f4aa72da60f0528bbea2bb484642caa8ffe1792ba56aded"
+    },
+    {
+      "name": "legacy-console-1.17.1-1.0.22.jar",
+      "bytes": 124214602,
+      "sha256": "002344dfbabffc9edf002176088ec109a5642e0fcee0b5757e2f055ac5f8276c"
+    }
+  ],
+  "limits": [
+    "73 registered mob types and 200 selected type/variant cases per pack; not every possible pose or tint combination.",
+    "Jellie retains native PS4 default art in four packs with no replacement.",
+    "Audio stream/channel behavior verified with OpenAL null output; hardware audio not auditioned.",
+    "Development-client Gradle shutdown is abnormal after explicit stop; checks write passing reports before shutdown. Release build succeeds."
+  ]
+}
