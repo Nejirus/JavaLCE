@@ -68,4 +68,13 @@ public class LceMusicPlaylistTest {
     assertEquals("the_end_dragon_alive", pool.next(1));
     assertEquals("music/game/end/boss", LceMusicPlaylist.asset(pool.next(1)));
   }
+  @Test public void dlcPoolsKeepIndependentBoundedHeardFlagsAndResetDelays() {
+    Scripted random=new Scripted(0);LceMusicPlaylist pool=new LceMusicPlaylist(random);
+    String[] tracks={"one","two","three","four"};
+    assertEquals("one",pool.next("festive:0",tracks));
+    assertEquals("one",pool.next("festive:0",tracks));
+    assertEquals(3,random.calls);
+    assertEquals("one",pool.next("festive:1",tracks));assertEquals(4,random.calls);
+    pool.completed();pool.changedDimension();assertTrue(pool.ready());
+  }
 }

@@ -70,7 +70,7 @@ final class Ps4UiArt {
   }
   float[] matrix(String control) { return scene.controls.get(control).matrix; }
   static String text(String key){return DATA.labels.get(key);}
-  static int textColor(String style){return Integer.rotateRight((int)DATA.typography.get(style).color,8);}
+  static int textColor(String style){return ConsolePackPalette.color(style,Integer.rotateRight((int)DATA.typography.get(style).color,8));}
   void styledText(String text,String style,float px,float py) {
     Label label=DATA.typography.get(style);
     Rect r=rect(px+label.matrix[4]+label.bounds[0],py+label.matrix[5]+label.bounds[2],
@@ -164,6 +164,14 @@ final class Ps4UiArt {
     ConsoleTheme.spriteAt("ps4/workstations/"+texture, r.x, r.y, r.w, r.h);
   }
   void panel(String symbol, float px, float py, float sx, float sy) {
+    if(ConsolePackPalette.active()) {
+      String widget=(symbol.equals("FJ_Panel9Grid")||symbol.equals("FJ_PanelRecess")?"skinHDGraphics:":"skinHDGraphicsInGame:")+symbol;
+      if(Ps4MenuArt.hasWidget(widget)) {
+        Panel original=DATA.panels.get(symbol);float[] end=original.pieces.get(8).rect;
+        Rect r=rect(px,py,(end[0]+end[2])*sx,(end[1]+end[3])*sy);
+        Ps4MenuArt.widgetAt(widget,r.x(),r.y(),r.w(),r.h(),scale);return;
+      }
+    }
     Panel p = DATA.panels.get(symbol);
     float[] last = p.pieces.get(8).rect;
     float w = last[0]+last[2], h = last[1]+last[3];

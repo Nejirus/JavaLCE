@@ -17,6 +17,8 @@ public final class PackRepositoryBridge {
   final Pack pack;private ResourceLocation icon;
   Entry(Pack pack){this.pack=pack;}
   public String getResourcePackName(){return pack.getId();}public String getTexturePackDescription(){return pack.getDescription().getString();}
+  public net.minecraft.server.packs.PackResources open(){return pack.open();}
+  public String getDisplayName(){return pack.getTitle().getString();}
   public int getPackFormat(){return pack.getCompatibility().isCompatible()?7:0;}
   public void bindTexturePackIcon(TextureManager textures){if(icon==null)try(var resources=pack.open();InputStream stream=resources.getRootResource("pack.png")){icon=textures.register("legacy_pack_icon",new DynamicTexture(com.mojang.blaze3d.platform.NativeImage.read(stream)));}catch(IOException e){icon=new ResourceLocation("textures/misc/unknown_pack.png");}PortGraphics.bind(icon);}
  }

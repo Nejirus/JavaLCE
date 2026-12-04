@@ -45,7 +45,7 @@ public final class ConsoleLoadingView {
       float y=panel.y()+20*scale;
       for(var line:lines) {
         if(y+font.lineHeight>panel.y()+panel.height()-10*scale)break;
-        font.drawShadow(new PoseStack(),line,(width-font.width(line))/2f,y,0xffffffff);
+        font.drawShadow(new PoseStack(),line,(width-font.width(line))/2f,y,ConsolePackPalette.loadingTipText());
         y+=font.lineHeight+1;
       }
     }

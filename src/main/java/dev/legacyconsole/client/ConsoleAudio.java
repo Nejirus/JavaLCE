@@ -7,7 +7,7 @@ import dev.legacyconsole.port.*;
 public final class ConsoleAudio {
  private static volatile ConsoleAudio current;private volatile SoundInstance music;private SoundInstance record;private int started,recordStarted;private volatile Runnable streamPump;
  private static boolean earlyAttempted,earlyLibrary;
- private boolean ownsVanillaMusic;private int musicDimension;
+ private boolean ownsVanillaMusic;private int musicDimension;private String musicPack="";private int packPool;
  private final java.util.concurrent.ScheduledExecutorService streamer;
  public static synchronized ConsoleAudio shared(){if(current==null)new ConsoleAudio();return current;}
  private final LceMusicPlaylist playlist=new LceMusicPlaylist(new Random());private final LceAudioClock clock=new LceAudioClock();
@@ -42,10 +42,12 @@ public final class ConsoleAudio {
   int dimension=mc.level==null?0:mc.level.dimension()==Level.NETHER?-1:mc.level.dimension()==Level.END?1:0;
   // Menu and Overworld share the existing pool. A dimension-specific track
   // must be replaced before the active-channel early return below.
-  if(music!=null&&musicDimension!=dimension){streamPump=null;sounds.stop(music);music=null;started=0;}
+  int pool=Ps4PackMusic.pool(mc.level==null,dimension);String pack=Ps4PackMusic.id();
+  if(music!=null&&(musicDimension!=dimension||!musicPack.equals(pack)||!pack.isEmpty()&&packPool!=pool)){streamPump=null;sounds.stop(music);music=null;started=0;playlist.changedDimension();}
   if(music!=null&&playing()){if(streamPump==null)streamPump=((SoundEngineAccess)((SoundManagerAccess)sounds).legacy$engine()).legacy$musicPump(music);started=20;return;}if(music!=null&&++started<20)return;if(music!=null){streamPump=null;music=null;playlist.completed();}if(!playlist.ready(frames))return;
-  String track=mc.level==null&&ClientConfig.musicMode!=0?(ClientConfig.musicMode==1?"menu2":"menu3"):playlist.next(dimension);
-  musicDimension=dimension;music=new MusicRecord(new ResourceLocation("legacyconsole","music."+track));sounds.play(music);streamPump=((SoundEngineAccess)((SoundManagerAccess)sounds).legacy$engine()).legacy$musicPump(music);started=0;
+  boolean menuOverride=mc.level==null&&ClientConfig.musicMode!=0;String[] packTracks=menuOverride?null:Ps4PackMusic.tracks(pool);
+  String track=menuOverride?(ClientConfig.musicMode==1?"menu2":"menu3"):packTracks==null?playlist.next(dimension):playlist.next(pack+":"+pool,packTracks);
+  musicDimension=dimension;musicPack=pack;packPool=pool;music=new MusicRecord(new ResourceLocation("legacyconsole",packTracks==null?"music."+track:track));sounds.play(music);streamPump=((SoundEngineAccess)((SoundManagerAccess)sounds).legacy$engine()).legacy$musicPump(music);started=0;
  }
  @SubscribeEvent public void sound(PlaySoundEvent event){SoundInstance sound=event.getSound();if(sound==null)return;ResourceLocation id=sound.getLocation();if(ClientConfig.menuSounds&&id.getNamespace().equals("minecraft")&&id.getPath().equals("ui.button.click")){event.setResultSound(ui("confirm"));return;}if(!ClientConfig.menuMusic)return;
   if(sound.getSource()==SoundSource.RECORDS&&id.getPath().startsWith("music_disc.")){streamPump=null;if(music!=null)Minecraft.getInstance().getSoundManager().stop(music);music=null;record=sound;recordStarted=0;}

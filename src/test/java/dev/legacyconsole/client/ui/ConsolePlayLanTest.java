@@ -44,7 +44,7 @@ public class ConsolePlayLanTest {
         set(servers, "serverList", new ArrayList<ServerData>());
         ConsolePlayScreen play = new ConsolePlayScreen(null, 2);
         set(play, "servers", servers);
-        set(play, "layout", new LcePlayLayout(640, 360, 1080));
+        set(play,"art",new Ps4MenuArt("LoadCreateJoinMenu",640,360));
         LanServerDetection.LanServerList discovered = new LanServerDetection.LanServerList();
         set(play, "lanList", discovered);
         discovered.addServer("[MOTD]LAN World[/MOTD][AD]25565[/AD]", InetAddress.getByName("127.0.0.1"));
@@ -59,12 +59,12 @@ public class ConsolePlayLanTest {
             assertFalse(discovered.isDirty());
             call(play, "syncLanServers", new Class<?>[0]);
             call(play, "rebuild", new Class<?>[0]);
-            assertEquals("Saved Server", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 1, 0));
-            assertEquals("LAN World", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 1, 1));
-            LcePlayNavigation navigation = (LcePlayNavigation) get(play, "navigation");
-            assertEquals(2, navigation.count[1]);
-            assertTrue(play.buttonList.stream().anyMatch(b -> b.id == LcePlayNavigation.id(1,1)));
-            assertTrue(navigation.select(1,1));
+            assertEquals("Saved Server", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 2, 0));
+            assertEquals("LAN World", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 2, 1));
+            Ps4PlayNavigation navigation = (Ps4PlayNavigation) get(play, "navigation");
+            assertEquals(2, navigation.count[2]);
+            assertTrue(play.buttonList.stream().anyMatch(b -> b.id == 101));
+            assertTrue(navigation.select(1));
             assertEquals("127.0.0.1:25565",
                     ((ServerData) call(play, "server", new Class<?>[]{int.class}, 1)).ip);
 
@@ -72,9 +72,9 @@ public class ConsolePlayLanTest {
             discovered.addServer("[MOTD]Second LAN World[/MOTD][AD]25566[/AD]", InetAddress.getByName("127.0.0.1"));
             for (int i=0;i<servers.size();i++) servers.get(i).pinged=true;
             play.updateScreen();
-            assertEquals(3, navigation.count[1]);
-            assertEquals("Second LAN World", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 1, 2));
-            assertEquals("Saved Server", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 1, 0));
+            assertEquals(3, navigation.count[2]);
+            assertEquals("Second LAN World", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 2, 2));
+            assertEquals("Saved Server", call(play, "rowTitle", new Class<?>[]{int.class,int.class}, 2, 0));
             assertFalse(discovered.isDirty());
         } finally {
             play.onGuiClosed();

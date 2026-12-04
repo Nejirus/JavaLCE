@@ -99,6 +99,7 @@ public final class LceMusicPlaylist {
   private final boolean[] heard = new boolean[TRACKS.length];
   private final Random random;
   private int delay;
+  private final java.util.Map<String,boolean[]> packHeard=new java.util.HashMap<>();
 
   public LceMusicPlaylist(Random random) {
     this.random = random;
@@ -125,6 +126,28 @@ public final class LceMusicPlaylist {
       }
     }
     return TRACKS[track];
+  }
+
+  /** The same bounded GetRandomishTrack retry over a DLC catalog range. */
+  public String next(String key,String[] tracks) {
+    if(tracks.length==0)throw new IllegalArgumentException("Empty music range");
+    boolean[] heard=packHeard.get(key);
+    if(heard==null || heard.length!=tracks.length) {
+      heard=new boolean[tracks.length];packHeard.put(key,heard);
+    }
+    boolean all=true;
+    for(boolean value:heard)if(!value){all=false;break;}
+    if(all)java.util.Arrays.fill(heard,false);
+    int index=0;
+    for(int i=0;i<=(tracks.length-1)/2;i++) {
+      index=random.nextInt(tracks.length);
+      if(!heard[index]){heard[index]=true;break;}
+    }
+    return tracks[index];
+  }
+
+  public void changedDimension() {
+    delay = 0;
   }
 
   public void completed() {

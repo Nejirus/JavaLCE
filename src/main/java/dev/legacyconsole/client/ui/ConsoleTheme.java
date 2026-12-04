@@ -80,17 +80,7 @@ public final class ConsoleTheme extends Gui {
   private ConsoleTheme() {}
 
   public static void lcePanel(int x, int y, int w, int h) {
-    String[] rows = {"top", "mid", "bot"}, cols = {"l", "m", "r"};
-    int[] widths = {8, w - 16, 8}, heights = {8, h - 16, 8};
-    int dy = y;
-    for (int i = 0; i < 3; i++) {
-      int dx = x;
-      for (int j = 0; j < 3; j++) {
-        sprite("lce/panel_" + rows[i] + "_" + cols[j], dx, dy, widths[j], heights[i]);
-        dx += widths[j];
-      }
-      dy += heights[i];
-    }
+    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_Panel9Grid",x,y,w,h);
   }
 
   private static final class Sprite {
@@ -366,11 +356,11 @@ public final class ConsoleTheme extends Gui {
   }
 
   public static void panel(int x, int y, int w, int h) {
-    sprite("gui/sprites/tiles/small_panel", x, y, w, h);
+    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_Panel9Grid", x, y, w, h);
   }
 
   public static void recess(int x, int y, int w, int h) {
-    sprite("gui/sprites/tiles/panel_recess", x, y, w, h);
+    Ps4MenuArt.widgetAt("skinHDGraphics:FJ_PanelRecess", x, y, w, h);
   }
 
   public static void slot(int x, int y, int size, boolean selected) {
@@ -424,8 +414,11 @@ public final class ConsoleTheme extends Gui {
   }
 
   public static void text(String value, int x, int y, int color) {
-    FontCompat.get().drawString(value, x, y, color);
+    rawText(value,x,y,ConsolePackPalette.common(color));
   }
+
+  static void invalidateSprites(){SPRITES.clear();}
+  static void rawText(String value,int x,int y,int color){FontCompat.get().drawString(value,x,y,color);}
 
   public static void centered(String value, int x, int y, int color) {
     text(value, x - FontCompat.get().getStringWidth(value) / 2, y, color);
@@ -468,6 +461,7 @@ public final class ConsoleTheme extends Gui {
 
   /** Runtime CFontData alpha masks retain their cell bearings and exact advances. */
   public static void promptLabel(String text, float x, float y, int colour, boolean shadow) {
+    colour=ConsolePackPalette.common(colour);
     LcePromptFont font = LcePromptFont.INSTANCE;
     TextureManager textures = Minecraft.getInstance().getTextureManager();
     ResourceLocation atlas = new ResourceLocation("legacyconsole", "textures/" + font.atlas + ".png");

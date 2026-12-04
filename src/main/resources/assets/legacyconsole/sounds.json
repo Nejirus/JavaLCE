@@ -249,5 +249,10 @@
         "stream": true
       }
     ]
+  },
+  "ui.pack_scroll": {
+    "sounds": [
+      "legacyconsole:ui/pack_scroll"
+    ]
   }
 }

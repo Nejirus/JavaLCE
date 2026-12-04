@@ -1092,3 +1092,25 @@ pass for all 27 slot/carried pairs. Captures read the completed framebuffer
 before changing cursor state. Physical controllers, hardware Retina displays
 and every possible item model are outside this check. See
 `docs/RELEASE-1.0.16-RESULTS.json` and `docs/PS4-CREATIVE-GEOMETRY-116.md`.
+
+
+## 1.0.20 — PS4 1.95 pack-aware menus
+
+`test jar joinAddonJar` passes with Java 17 and Forge 37.1.1: 503 tests,
+zero failures/errors. New coverage verifies all five nested format-7 packs,
+native menu-image references, source hashes, music catalog references,
+per-pack label colors, restoring Default, supplied modern textures,
+resource-pack stack precedence, native launch matrices, saved-server/LAN rows,
+and Plastic's optional OptiFine field change.
+
+A disposable Forge client rendered 72 menu states across Default and all five
+packs. Selected captures and the harness report are in
+`docs/validation/1.0.20/`. The harness completed before its Gradle launcher
+lost the daemon at shutdown; this is recorded separately from the passing
+release build. Physical controllers and the OptiFine H1 runtime were not tested.
+The original mcps4 panorama files and renderer remain byte-for-byte unchanged.
+
+Modern uploaded Candy/Festive block, item, mob, armor and smithing textures were
+allowlisted against 1.17.1 resources. The other three modern uploads exceeded
+the 32 MiB transfer limit and still need smaller archives. Their native 1.95
+packs are included. See `docs/RELEASE-1.0.20-RESULTS.json`.

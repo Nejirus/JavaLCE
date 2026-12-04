@@ -115,16 +115,22 @@ final class LceMenuButton {
         :(focused?0xffffffa0:0xffcccccc);
     if(button.enabled && button instanceof ConsoleButton console && console.textColor!=null)color=console.textColor;
     String label=ChatFormatting.stripFormatting(button.displayString);
+    float textScale=button instanceof ConsoleButton?((ConsoleButton)button).textScale:1;
+    GlStateManager.pushMatrix();
+    GlStateManager.translate(r[0],r[1],0);
+    GlStateManager.scale(textScale,textScale,1);
+    float textWidth=r[2]/textScale,textHeight=r[3]/textScale;
     LcePromptFont font=LcePromptFont.INSTANCE;
-    label=font.fit(label,Math.max(0,(int)r[2]-8));
+    label=font.fit(label,Math.max(0,(int)textWidth-8));
     // FJ_MenuButton::Init requests centered labels; use the installed runtime bitmap font.
     float[] ink=font.ink(label);
-    float x=r[0]+(r[2]-ink[0]-ink[1])/2;
-    float y=r[1]+(r[3]-7)/2-4;
+    float x=(textWidth-ink[0]-ink[1])/2;
+    float y=(textHeight-7)/2-4;
     float units=mc.getWindow().getHeight()>=1080?3:2;
     // FJ_Label's zero-blur, black DropShadowFilter: distance 1, angle 0.785385.
     ConsoleTheme.promptLabel(label,x+(float)Math.cos(.7853851318359375)/units,
         y+(float)Math.sin(.7853851318359375)/units,0xff000000,false);
     ConsoleTheme.promptLabel(label,x,y,color,false);
+    GlStateManager.popMatrix();
   }
 }

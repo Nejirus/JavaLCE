@@ -109,7 +109,7 @@ final class ConsoleSlider extends GuiButton {
         ConsoleTheme.fit(displayString, (int)r[2] - 8),
         xPosition + width / 2,
         (int)(r[1] + (r[3] - 8) / 2),
-        enabled ? (focus ? 0xffffff00 : ConsoleTheme.TEXT) : ConsoleTheme.MUTED);
+        ConsolePackPalette.color(!enabled?"FJ_Label_Disabled":focus?"FJ_Label_Selected":"FJ_Label",enabled?(focus?0xffffff00:ConsoleTheme.TEXT):ConsoleTheme.MUTED));
   }
 
   private void update(int mx) {

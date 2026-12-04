@@ -72,7 +72,12 @@ import javax.imageio.ImageIO;
 
 
 
-/** Create World, Play Tutorial and saves on the left; available games on the right. */
+
+import net.minecraft.server.packs.resources.*;
+import net.minecraft.server.packs.*;
+import com.google.gson.*;
+import java.nio.charset.StandardCharsets;
+/** PS4 Load/Create/Join scene, reached from Play Game on the title screen. */
 public final class ConsolePlayScreen extends ConsolePanelScreen implements ControllerScreen {
   private static final ExecutorService PINGS=Executors.newFixedThreadPool(3,r->{
     Thread thread=new Thread(r,"Legacy server status");thread.setDaemon(true);return thread;
@@ -80,32 +85,27 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   private final List<LevelSummary> worlds=new ArrayList<>();
   private final List<ServerData> lanServers=new ArrayList<>();
   private final Map<String,ResourceLocation> icons=new HashMap<>();
-  private final LcePlayNavigation navigation;
+  private final Ps4PlayNavigation navigation;
   private final ServerStatusPinger pinger=new ServerStatusPinger();
   private ServerList servers;
   private LanServerDetection.LanServerList lanList;
   private LanServerDetection.LanServerDetector lanThread;
-  private LcePlayLayout layout;
-  private boolean entered,switched;
-  private int lastColumn,pendingJoinSelection=-1;
-  private long fadeStarted;
+  private Ps4MenuArt art;
+  private float[] list;
+  private int pendingJoinSelection=-1;
   private String error="";
 
   public ConsolePlayScreen(Screen parent,int previousTab) {
     super(parent,"Play Game");
-
-    navigation=new LcePlayNavigation(5,previousTab==2?1:0);
+    navigation=new Ps4PlayNavigation(previousTab);
   }
 
   @Override public void initGui() {
-    layout=new LcePlayLayout(width,height,mc.getWindow().getHeight());
+    art=new Ps4MenuArt("LoadCreateJoinMenu",width,height);
     loadData();startLan();syncLanServers();
-    navigation.update(worlds.size(),servers.size()+lanServers.size());
+    navigation.update(worlds.size(),2,servers.size()+lanServers.size());
     if(pendingJoinSelection>=0) {
-      navigation.select(1,pendingJoinSelection);pendingJoinSelection=-1;
-    }
-    if(!entered) {
-      lastColumn=navigation.column;fadeStarted=System.nanoTime();entered=true;
+      navigation.tab=2;navigation.select(pendingJoinSelection);pendingJoinSelection=-1;
     }
     rebuild();
   }
@@ -143,22 +143,32 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     return index<servers.size()?servers.get(index):lanServers.get(index-servers.size());
   }
 
-  private String rowTitle(int column,int index) {
-    if(column==1)return server(index).name;
-    if(index==LcePlayNavigation.CREATE_WORLD)return LcePlayLayout.label("IDS_CREATE_NEW_WORLD");
-    if(index==LcePlayNavigation.PLAY_TUTORIAL)return "Play Tutorial";
-    return worlds.get(index-LcePlayNavigation.FIRST_SAVED_WORLD).getLevelName();
+  private String rowTitle(int tab,int index) {
+    if(tab==0)return worlds.get(index).getLevelName();
+    if(tab==2)return server(index).name;
+    // Keep the 1.95 tutorial shipped by this branch in the native Create list.
+    return index==0?"Create New World":"Play Tutorial";
   }
 
   private void rebuild() {
-    navigation.update(worlds.size(),servers.size()+lanServers.size());
+    String control=new String[]{"LoadGameList","NewGameList","JoinGameGamesList"}[navigation.tab];
+    list=art.control(control,50,50);
+    // Match the native 30-source-pixel side inset above the first row as well.
+    list[1]=art.py(247);
+    list[3]=620*art.scale;
+    navigation.rows=Math.max(1,(int)(list[3]/(90*art.scale)));
+    navigation.update(worlds.size(),2,servers.size()+lanServers.size());
     buttonList.clear();
-    for(int c=0;c<2;c++)for(int i=navigation.first[c];i<Math.min(navigation.count[c],navigation.first[c]+layout.rows);i++)
-      buttonList.add(layout.place(new EntryButton(c,i),c,i-navigation.first[c]));
-    if(lastColumn!=navigation.column) {
-      lastColumn=navigation.column;fadeStarted=System.nanoTime();switched=true;
+    int first=navigation.first[navigation.tab];
+    for(int i=first;i<Math.min(navigation.count[navigation.tab],first+navigation.rows);i++) {
+      EntryButton button=new EntryButton(navigation.tab,i);
+      buttonList.add(LceWidgets.place(button,list[0],list[1]+(i-first)*90*art.scale,list[2],90*art.scale));
     }
     MenuFocus.set(this,navigation.id());
+  }
+
+  private void switchTab(int delta) {
+    navigation.switchTab(delta);rebuild();ControllerMenus.focus(this,navigation.id());ConsoleAudio.play("tab");
   }
 
   private void moved(boolean changed) {
@@ -166,22 +176,22 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     if(changed)ConsoleAudio.play("focus");
   }
 
-  private void activate(int column,int index) {
-    if(index<0 || index>=navigation.count[column])return;
-    navigation.select(column,index);
-    if(column==1)mc.setScreen(new ConsoleJoinGame(this,server(index)));
-    else if(index==LcePlayNavigation.CREATE_WORLD)mc.setScreen(new ConsoleCreateWorld(this));
-    else if(index==LcePlayNavigation.PLAY_TUTORIAL)ConsoleTutorialWorld.launch(this);
-    else mc.setScreen(new ConsoleLoadWorld(this,worlds.get(index-LcePlayNavigation.FIRST_SAVED_WORLD)));
+  private void activate(int tab,int index) {
+    if(index<0 || index>=navigation.count[tab])return;
+    navigation.tab=tab;navigation.select(index);
+    if(tab==0)mc.setScreen(new ConsoleLoadWorld(this,worlds.get(index)));
+    else if(tab==2)mc.setScreen(new ConsoleJoinGame(this,server(index)));
+    else if(index==0)mc.setScreen(new ConsoleCreateWorld(this));
+    else ConsoleTutorialWorld.launch(this);
   }
 
   private void options() {
-    int index=navigation.selected[navigation.column];
-    if(navigation.column==0) {
-      if(index>=LcePlayNavigation.FIRST_SAVED_WORLD)mc.setScreen(new ConsoleWorldOptions(this,worlds.get(index-LcePlayNavigation.FIRST_SAVED_WORLD)));
-    } else if(index<servers.size())
+    int index=navigation.selected[navigation.tab];
+    if(navigation.tab==0 && index<worlds.size())
+      mc.setScreen(new ConsoleWorldOptions(this,worlds.get(index)));
+    else if(navigation.tab==2 && index<servers.size())
       mc.setScreen(new ConsoleServerOptions(this,servers,index));
-    else activate(1,index);
+    else if(navigation.tab==2)activate(2,index);
   }
 
   private void refresh() {pinger.removeAll();loadData();rebuild();}
@@ -206,15 +216,6 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     }
   }
 
-  @Override protected void mouseClicked(int x,int y,int button) throws IOException {
-    for(GuiButton row:buttonList)if(ConsoleTheme.buttonHover(row,x,y)) {
-      EntryButton entry=(EntryButton)row;
-      navigation.select(entry.column,entry.index);MenuFocus.set(this,navigation.id());
-      if(button==1) {options();return;}
-    }
-    super.mouseClicked(x,y,button);
-  }
-
   @Override public void handleMouseInput() throws IOException {
     super.handleMouseInput();int wheel=Mouse.getEventDWheel();
     if(wheel!=0)moved(navigation.move(wheel>0?-1:1));
@@ -222,9 +223,9 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
 
   @Override protected void keyTyped(char c,int key) throws IOException {
     if(key==Keyboard.KEY_UP || key==Keyboard.KEY_DOWN)moved(navigation.move(key==Keyboard.KEY_UP?-1:1));
-    else if(key==Keyboard.KEY_LEFT || key==Keyboard.KEY_RIGHT || key==Keyboard.KEY_TAB)moved(navigation.switchColumn());
+    else if(key==Keyboard.KEY_LEFT || key==Keyboard.KEY_RIGHT || key==Keyboard.KEY_TAB)switchTab(key==Keyboard.KEY_LEFT?-1:1);
     else if(key==Keyboard.KEY_PRIOR || key==Keyboard.KEY_NEXT)moved(navigation.page(key==Keyboard.KEY_PRIOR?-1:1));
-    else if(key==Keyboard.KEY_RETURN)activate(navigation.column,navigation.selected[navigation.column]);
+    else if(key==Keyboard.KEY_RETURN)activate(navigation.tab,navigation.selected[navigation.tab]);
     else if(key==Keyboard.KEY_F5)refresh();
     else if(key==Keyboard.KEY_DELETE)options();
     else if(key==Keyboard.KEY_J)mc.setScreen(new JoinOptions());
@@ -256,100 +257,106 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     icons.clear();
   }
 
-  private void label(String text,float x,float y,int color) {
-    GlStateManager.pushMatrix();GlStateManager.translate(x,y,0);GlStateManager.scale(layout.scale,layout.scale,1);
-    fontRendererObj.drawString(text,0,0,color,false);GlStateManager.popMatrix();
-  }
-
   @Override public void drawScreen(int mx,int my,float partial) {
-    ConsoleTheme.background(width,height);ConsoleMenuLayout.logo(width,height);
-    // Unnamed depth-one FJ_Panel9Grid from LoadOrJoinMenu720/1080.
-    // Recess fades composite against this opaque frame, as in the original scene.
-    float[] backing=layout.background;
-    LceWidgets.panel("panel",backing[0],backing[1],backing[2],backing[3]);
+    Ps4MenuArt.backdrop(width,height);
+    String[] off={"TabOff_Load","TabOff_Create","TabOff_Join"};
+    for(int i=0;i<3;i++)if(i!=navigation.tab)art.group(off[i]);
+    art.groupExcept(new String[]{"LoadGame","NewGame","JoinGame"}[navigation.tab],"FJ_PanelRecess");
+    // The PS4 Load tab reserves a bottom strip for platform save-space information.
+    // Java has no such bar; use Create/Join's uniform bottom inset on all three tabs.
+    art.widget("skinHDGraphics:FJ_PanelRecess",525,217,873,680);
+    String[] titles={"Load","Create","Join"};
+    for(int i=0;i<3;i++)art.centeredLabel(titles[i],495+i*310,navigation.tab==i?110:118,
+        310,navigation.tab==i?76:68,"FJ_Label_Black",ConsoleTheme.DARK);
     if(!ControllerCursor.active())for(GuiButton button:buttonList)if(ConsoleTheme.buttonHover(button,mx,my)) {
       EntryButton entry=(EntryButton)button;
-      if(navigation.select(entry.column,entry.index))moved(false);
+      if(navigation.select(entry.index))moved(false);
       break;
     }
-    long elapsed=System.nanoTime()-fadeStarted;
-    for(int c=0;c<2;c++) {
-      float[] r=layout.panels[c];
-      float alpha=c==navigation.column?layout.alpha(true,elapsed):(switched?layout.alpha(false,elapsed):.5f);
-      LceWidgets.panel("recess",r[0],r[1],r[2],r[3],alpha);
-      float[] title=layout.titles[c];
-      label(LcePlayLayout.label(c==0?"IDS_START_GAME":"IDS_JOIN_GAME"),title[0],title[1],ConsoleTheme.DARK);
-    }
     for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
-    if(navigation.count[1]==0) {
-      String text=LcePlayLayout.label("IDS_NO_GAMES_FOUND");
-      label(text,layout.lists[1][0]+(layout.lists[1][2]-fontRendererObj.getStringWidth(text)*layout.scale)/2,
-          layout.noGames[1],ConsoleTheme.DARK);
-    }
-    if(!error.isEmpty())label(ConsoleTheme.fit(error,200),layout.lists[0][0],layout.lists[0][1]+layout.rowHeight,0xffb03030);
-    for(int c=0;c<2;c++) {
-      float right=layout.lists[c][0]+layout.lists[c][2];
-      float y=layout.lists[c][1]+layout.rows*layout.rowHeight+3*layout.scale;
-      if(navigation.first[c]>0)ConsoleTheme.spriteAt(layout.image("scroll_up"),right-32*layout.scale,y,16*layout.scale,11*layout.scale);
-      if(navigation.first[c]+layout.rows<navigation.count[c])ConsoleTheme.spriteAt(layout.image("scroll_down"),right-16*layout.scale,y,16*layout.scale,11*layout.scale);
-    }
+    if(navigation.count[navigation.tab]==0)
+      art.label(navigation.tab==0?"No saved worlds":"No games found",555,255,780,"FJ_Label_Black",ConsoleTheme.DARK);
+    if(!error.isEmpty())art.label(error,555,850,780,"FJ_Label_Red",0xffb03030);
+    if(navigation.canScrollDown())scrollArrow(false);
+    if(navigation.canScrollUp())scrollArrow(true);
     List<String> hints=new ArrayList<>(Arrays.asList("cross","Select","circle","Back"));
-    if(navigation.column==1 || navigation.selected[0]>=LcePlayNavigation.FIRST_SAVED_WORLD)Collections.addAll(hints,"square","Options");
-    Collections.addAll(hints,"triangle","Join Options");
+    if(navigation.tab!=1 && navigation.count[navigation.tab]>0)Collections.addAll(hints,"square","Options");
+    if(navigation.tab==2)Collections.addAll(hints,"triangle","Join Options");
+    Collections.addAll(hints,"left_bumper","","right_bumper","Select Tab");
     ConsoleTheme.footer(width,height,hints.toArray(new String[0]));
   }
 
-  @Override public void controllerOpened() {rebuild();ControllerMenus.focus(this,navigation.id());}
+  private void scrollArrow(boolean up) {
+    float[] r=Ps4PlayNavigation.arrowBounds(list,art.scale,up);
+    Ps4MenuArt.widgetAt("skinHDGraphics:"+(up?"scrollUp":"scrollDown"),r[0],r[1],r[2],r[3]);
+  }
+
+  @Override protected void mouseClicked(int x,int y,int button) throws IOException {
+    if(button==0 && y>=art.py(110) && y<art.py(186) && x>=art.px(495) && x<art.px(1425)) {
+      int next=Math.min(2,(int)((x-art.px(495))/(310*art.scale)));
+      navigation.tab=next;rebuild();return;
+    }
+    for(GuiButton row:buttonList)if(ConsoleTheme.buttonHover(row,x,y)) {
+      EntryButton entry=(EntryButton)row;navigation.select(entry.index);MenuFocus.set(this,navigation.id());
+      if(button==1){options();return;}
+    }
+    super.mouseClicked(x,y,button);
+  }
+
+  @Override public void controllerOpened(){rebuild();ControllerMenus.focus(this,navigation.id());}
   @Override public boolean controllerDirection(int direction) {
-    moved(direction==PadState.UP || direction==PadState.DOWN
-        ?navigation.move(direction==PadState.UP?-1:1):navigation.switchColumn());return true;
+    if(direction==PadState.UP || direction==PadState.DOWN)moved(navigation.move(direction==PadState.UP?-1:1));
+    else switchTab(direction==PadState.LEFT?-1:1);
+    return true;
   }
   @Override public boolean controllerButton(int button) {
-    if(button==PadState.CROSS) {activate(navigation.column,navigation.selected[navigation.column]);return true;}
-    if(button==PadState.SQUARE || button==PadState.R1) {options();return true;}
-    if(button==PadState.TRIANGLE) {mc.setScreen(new JoinOptions());return true;}
-    if(button==PadState.L2 || button==PadState.R2) {moved(navigation.page(button==PadState.L2?-1:1));return true;}
-    return button==PadState.L1;
+    if(button==PadState.CROSS){activate(navigation.tab,navigation.selected[navigation.tab]);return true;}
+    if(button==PadState.SQUARE){options();return true;}
+    if(button==PadState.TRIANGLE && navigation.tab==2){mc.setScreen(new JoinOptions());return true;}
+    if(button==PadState.L2 || button==PadState.R2){moved(navigation.page(button==PadState.L2?-1:1));return true;}
+    if(button==PadState.L1 || button==PadState.R1){switchTab(button==PadState.L1?-1:1);return true;}
+    return false;
   }
 
   private final class EntryButton extends GuiButton {
     final int column,index;
-    EntryButton(int column,int index) {
-      super(LcePlayNavigation.id(column,index),0,0,200,30,rowTitle(column,index));
-      this.column=column;this.index=index;
-    }
+    EntryButton(int column,int index){super(100+index,0,0,200,30,rowTitle(column,index));this.column=column;this.index=index;}
     @Override public void drawButton(Minecraft game,int mx,int my) {
       hovered=ConsoleTheme.buttonHover(this,mx,my);
-      boolean focus=ControllerCursor.active()?navigation.column==column && navigation.selected[column]==index:hovered;
-      float[] r=LceWidgets.bounds(this);
-      // Both states use the source's 60/90-pixel list-button art, including its bevel.
-      LceWidgets.listButton(r,focus);
-      ResourceLocation icon=icon(column,index);
-      if(icon!=null) {
-        PortGraphics.bind(icon);GlStateManager.color(1,1,1,1);
-        GlStateManager.pushMatrix();GlStateManager.translate(r[0]+layout.iconX(column),r[1]+layout.iconY(),0);
-        GlStateManager.scale(layout.iconSize,layout.iconSize,1);
-        drawModalRectWithCustomSizedTexture(0,0,0,0,1,1,1,1);GlStateManager.popMatrix();
-      } else if(column==1)ConsoleTheme.spriteAt("lce/widgets/default_pack_icon",r[0]+layout.iconX(column),r[1]+layout.iconY(),layout.iconSize,layout.iconSize);
-      float textX=layout.textX(column);
-      label(ConsoleTheme.fit(rowTitle(column,index),(int)((r[2]-textX)/layout.scale)-4),r[0]+textX,
-          r[1]+(r[3]-fontRendererObj.lineHeight*layout.scale)/2,focus?0xffffff00:ConsoleTheme.TEXT);
+      boolean focus=ControllerCursor.active()?navigation.selected[column]==index:hovered;
+      float[] r=LceWidgets.bounds(this);art.listButton(r,focus);
+      ResourceLocation texture=column==1?(index==1?new ResourceLocation("legacyconsole","textures/ps4/tutorial/icon.png"):null):icon(column,index);
+      if(column==1&&index==0) {
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(r[0]+15*art.scale,r[1]+13*art.scale,0);
+        GlStateManager.scale(4*art.scale,4*art.scale,1);
+        ConsoleTheme.item(new ItemStack(Blocks.GRASS_BLOCK),0,0);
+        GlStateManager.popMatrix();
+      } else if(texture!=null)PortGraphics.bind(texture);
+      else PortGraphics.bind(new ResourceLocation("textures/misc/unknown_server.png"));
+      if(column!=1||index==1) {
+        GlStateManager.color(1,1,1,1);
+        GlStateManager.pushMatrix();GlStateManager.translate(r[0]+15*art.scale,r[1]+13*art.scale,0);
+        GlStateManager.scale(64*art.scale,64*art.scale,1);drawModalRectWithCustomSizedTexture(0,0,0,0,1,1,1,1);GlStateManager.popMatrix();
+      }
+      GlStateManager.pushMatrix();GlStateManager.translate(r[0]+95*art.scale,
+          r[1]+(90-FontCompat.get().FONT_HEIGHT*3)/2*art.scale,0);
+      GlStateManager.scale(3*art.scale,3*art.scale,1);
+      ConsoleTheme.rawText(ConsoleTheme.fit(rowTitle(column,index),(int)((r[2]-110*art.scale)/(3*art.scale))),0,0,
+          ConsolePackPalette.color(focus?"FJ_Label_Selected":"FJ_Label",focus?0xffffff00:ConsoleTheme.TEXT));
+      GlStateManager.popMatrix();
     }
-    @Override public boolean mousePressed(Minecraft game,int x,int y) {
-      return enabled && visible && ConsoleTheme.buttonHover(this,x,y);
-    }
-    @Override public void playPressSound(SoundManager sounds) {ConsoleAudio.play("confirm");}
+    @Override public boolean mousePressed(Minecraft game,int x,int y){return enabled&&visible&&ConsoleTheme.buttonHover(this,x,y);}
+    @Override public void playPressSound(SoundManager sounds){ConsoleAudio.play("confirm");}
   }
 
   private ResourceLocation icon(int column,int index) {
-    if(column==0 && index==LcePlayNavigation.CREATE_WORLD)return null; // Source AddDefaultButtons passes an empty texture name.
-    if(column==0 && index==LcePlayNavigation.PLAY_TUTORIAL)return new ResourceLocation(LegacyConsole.ID,"textures/ps4/tutorial/icon.png");
-    String key=column==0?"world:"+worlds.get(index-LcePlayNavigation.FIRST_SAVED_WORLD).getLevelId():"server:"+server(index).ip;
+    String key=column==0?"world:"+worlds.get(index).getLevelId():"server:"+server(index).ip;
     if(icons.containsKey(key))return icons.get(key);
     try {
       BufferedImage image=null;
       if(column==0) {
-        File file=worlds.get(index-LcePlayNavigation.FIRST_SAVED_WORLD).getIcon();
+        File file=worlds.get(index).getIcon();
         if(file.isFile())image=ImageIO.read(file);
       } else if(server(index).getIconB64()!=null)
         image=ImageIO.read(new ByteArrayInputStream(Base64.getDecoder().decode(server(index).getIconB64())));
@@ -369,7 +376,7 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
     }
     @Override protected void actionPerformed(GuiButton button) {
       if(button.id==0 || button.id==1) {
-        pendingJoinSelection=button.id==0?servers.size():navigation.selected[1];
+        pendingJoinSelection=button.id==0?servers.size():navigation.selected[2];
         mc.setScreen(new ConsoleServerEditor(ConsolePlayScreen.this,servers,button.id==0?-1:-2));
       } else if(button.id==2) {
         refresh();mc.setScreen(ConsolePlayScreen.this);

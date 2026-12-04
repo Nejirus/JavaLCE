@@ -1,0 +1,85 @@
+package dev.legacyconsole.client.ui;
+
+import static org.junit.Assert.*;
+import com.google.gson.*;
+import java.io.*;
+import java.lang.reflect.Proxy;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.zip.*;
+import net.minecraft.server.packs.resources.*;
+import net.minecraft.resources.ResourceLocation;
+import org.junit.Test;
+
+public class Ps4PackResourcesTest {
+  static final String ROOT="/assets/legacyconsole/";
+  static Map<String,byte[]> pack(String name)throws Exception {
+    Map<String,byte[]> files=new HashMap<>();
+    try(ZipInputStream zip=new ZipInputStream(Ps4PackResourcesTest.class.getResourceAsStream(ROOT+"packs/"+name+"-1.17.1-v1.zip"))) {
+      ZipEntry entry;while((entry=zip.getNextEntry())!=null)assertNull(entry.getName(),files.put(entry.getName(),zip.readAllBytes()));
+    }
+    return files;
+  }
+  static String hex(byte[] data){StringBuilder out=new StringBuilder();for(byte b:data)out.append(String.format("%02x",b&255));return out.toString();}
+  static JsonObject json(byte[] bytes){return new JsonParser().parse(new String(bytes,StandardCharsets.UTF_8)).getAsJsonObject();}
+  static ResourceManager resources(byte[] bytes) {
+    return (ResourceManager)Proxy.newProxyInstance(Ps4PackResourcesTest.class.getClassLoader(),new Class<?>[]{ResourceManager.class},(proxy,method,args)->{
+      if(!method.getName().equals("getResource"))throw new AssertionError(method);
+      if(bytes==null)throw new FileNotFoundException("Default pack");
+      return new SimpleResource("fixture",(ResourceLocation)args[0],new ByteArrayInputStream(bytes),null);
+    });
+  }
+  @Test public void allFivePacksUse195ArtAndResolvableNativeMenuSkins()throws Exception {
+    for(String slug:new String[]{"plastic","littlebigplanet","festive","candy","halloween2015"}) {
+      Map<String,byte[]> files=pack(slug);
+      assertEquals(7,json(files.get("pack.mcmeta")).getAsJsonObject("pack").get("pack_format").getAsInt());
+      assertFalse(files.keySet().stream().anyMatch(s->s.contains("panorama")||s.contains("shaders/")));
+      JsonObject menu=json(files.get("assets/legacyconsole/ps4_pack_menus.json"));
+      assertEquals("Nejirus/mcps4",menu.get("repository").getAsString());
+      assertEquals("37e258085773f11599cf0ffe29119926769554b7",menu.get("revision").getAsString());
+      for(var scene:new String[]{"LoadCreateJoinMenu1080","CreateWorldMenu1080","LoadMenu1080","LaunchMoreOptionsMenu1080","JoinMenu1080"})assertTrue(scene,menu.getAsJsonObject("scenes").has(scene));
+      for(var entry:menu.getAsJsonObject("widgets").entrySet())checkTextures(entry.getValue(),files);
+      JsonObject audit;try(InputStream in=getClass().getResourceAsStream(ROOT+slug+"_pack.json")){audit=json(in.readAllBytes());}
+      for(var texture:audit.getAsJsonObject("textures").entrySet()) {
+        String path=texture.getKey();assertNotNull(path,files.get(path));
+        String digest=hex(MessageDigest.getInstance("SHA-256").digest(files.get(path)));
+        assertEquals(path,texture.getValue().getAsJsonObject().get("sha256").getAsString(),digest);
+      }
+      if(slug.equals("littlebigplanet")||slug.equals("festive")||slug.equals("halloween2015")) {
+        JsonObject information=json(files.get("assets/legacyconsole/pack_information.json"));
+        JsonObject sounds=json(files.get("assets/legacyconsole/sounds.json"));
+        for(var pool:information.getAsJsonObject("music").getAsJsonObject("pools").entrySet())for(JsonElement track:pool.getValue().getAsJsonArray()) {
+          JsonObject event=sounds.getAsJsonObject(track.getAsString());assertNotNull(track.toString(),event);
+          String asset=event.getAsJsonArray("sounds").get(0).getAsJsonObject().get("name").getAsString().replace("legacyconsole:","assets/legacyconsole/sounds/")+".ogg";
+          assertNotNull(asset,files.get(asset));
+        }
+      }
+    }
+  }
+  static void checkTextures(JsonElement node,Map<String,byte[]> files) {
+    if(node.isJsonObject())for(var entry:node.getAsJsonObject().entrySet()) {
+      if(entry.getKey().equals("texture"))assertNotNull(entry.getValue().getAsString(),files.get("assets/legacyconsole/textures/ps4/menus/"+entry.getValue().getAsString()+".png"));
+      else checkTextures(entry.getValue(),files);
+    } else if(node.isJsonArray())for(var entry:node.getAsJsonArray())checkTextures(entry,files);
+  }
+  @Test public void nativePackLabelsAndDefaultRestorationFollowResourceReload()throws Exception {
+    ConsolePackPalette palette=new ConsolePackPalette();Ps4MenuArt art=new Ps4MenuArt();
+    try {
+      int i=0;for(String slug:new String[]{"festive","littlebigplanet","halloween2015"}) {
+        Map<String,byte[]> files=pack(slug);palette.onResourceManagerReload(resources(files.get("assets/legacyconsole/plastic_ui_style.json")));art.onResourceManagerReload(resources(files.get("assets/legacyconsole/ps4_pack_menus.json")));
+        assertEquals(new int[]{0xffb9c6e8,0xff92d143,0xff0f0f0f}[i++],ConsolePackPalette.color("FJ_Label_Black",0));
+        assertTrue(ConsolePackPalette.active());assertNotNull(new Ps4MenuArt("JoinMenu",640,360));
+      }
+      palette.onResourceManagerReload(resources(null));art.onResourceManagerReload(resources(null));
+      assertFalse(ConsolePackPalette.active());assertEquals(123,ConsolePackPalette.color("FJ_Label_Black",123));assertNotNull(new Ps4MenuArt("CreateWorldMenu",640,360));
+    } finally {palette.onResourceManagerReload(resources(null));art.onResourceManagerReload(resources(null));}
+  }
+  @Test public void suppliedModernContentIncludesNewBlocksItemsMobsAndIsolatedSmithingArt()throws Exception {
+    for(String slug:new String[]{"candy","festive"}) {
+      var files=pack(slug);
+      for(String path:new String[]{"block/copper_block.png","block/amethyst_block.png","item/netherite_ingot.png","item/spyglass.png","entity/axolotl/axolotl_blue.png","entity/piglin/piglin.png","entity/piglin/zombified_piglin.png"})assertNotNull(slug+":"+path,files.get("assets/minecraft/textures/"+path));
+      assertNotNull(files.get("assets/legacyconsole/textures/modern/smithing/panel.png"));assertNotNull(files.get("assets/legacyconsole/textures/modern/smithing/slot.png"));
+    }
+  }
+}

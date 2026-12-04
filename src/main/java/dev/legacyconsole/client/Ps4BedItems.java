@@ -25,7 +25,7 @@ public final class Ps4BedItems {
     }catch(Exception failure){throw new ExceptionInInitializerError(failure);}
   }
   private Ps4BedItems() {}
-  public static int color(int id,int layer){return layer==0?DATA.colors.get(id>=0&&id<16?id:0).rgb:-1;}
+  public static int color(int id,int layer){Color color=DATA.colors.get(id>=0&&id<16?id:0);return layer==0?dev.legacyconsole.client.ui.ConsolePackPalette.color("Bed_"+color.name,color.rgb):-1;}
   @SubscribeEvent public static void register(ColorHandlerEvent.Item event){
     Item[] items=DATA.colors.stream().map(c->Registry.ITEM.get(new ResourceLocation("minecraft",c.name+"_bed"))).toArray(Item[]::new);
     event.getItemColors().register((stack,layer)->stack.getItem() instanceof BedItem bed&&bed.getBlock() instanceof BedBlock block?color(block.getColor().getId(),layer):-1,items);

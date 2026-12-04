@@ -1,0 +1,6922 @@
+{
+  "repository": "Nejirus/mcps4",
+  "revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "sources": {
+    "skinHDGraphics.fui": "b6f0cf187e24d7751690bdfe3b4a98f37c10b73334b1f9f3bd689719039b50c8",
+    "skinHDGraphicsInGame.fui": "4fd014d618f881b18231f1b5eadf2044f033ea0358edac2fd1b16fac2985b695",
+    "skinHD.fui": "02ff06efe071be31f88a4ad95c99a8df0041440d367315cf7ac1342c001660e2",
+    "skinHDInGame.fui": "7f23ceea63283bb054ee2f21e2d559d90783da80cf04a2e6e839c0ee92e6fc7f"
+  },
+  "widgets": {
+    "MenuBackground1080:local_1_0": {
+      "size": [
+        1.0,
+        561.9500122070312
+      ],
+      "pieces": []
+    },
+    "skinHDGraphics:MenuBackground720": {
+      "size": [
+        1280.0,
+        720.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            1280.0,
+            720.0
+          ],
+          "color": 3221225472
+        }
+      ],
+      "matrix": [
+        1.5,
+        0.0,
+        0.0,
+        1.5,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:LargeTabOff": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b89ce1e94608a0a1886f38ff904f8a7340d37ca58f926b337c0cc1db10e5be61"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "59948850c92ab6b168f21ba852b083b73ade5dba4cdce93ef00fe79a962cc401"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "e97de099c5bbd2efc9396bf77492245ce0d95d40ba8b0c545f986b5e24e6b331"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "4c3ae14968a0e0e79a5332b15e0c9a3945045f46f5baf5b5e17070dc067b0e9c"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "79c1420189cb4e5f3aee142a5ce73f88718b30178ed767336221b8ffb530a0d3"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7d3685721058c50ac3c490ce351eeb46de88aa066f5915db9d6243664aa47d06"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "f05b3fa9a60bddb1fc60bcff16c078e16b0d60619abf5c10c646f1a2aa3cbd6c"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "a9b4708061a68685a6d3b6887ddb8cea39b9bca0491ca2c332db9c21b4656030"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetaboff_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7fadb8a58404f745fe40d4f7e7022a48203811ed0f75b532e49085f38bb37361"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:FJ_Panel9Grid": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "61278188294ae8abf9269d56bfa980d12f98dea71bcf3aa340b91561cddb29f9"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "929b94373a1ab5274ccf2f237109c152655709c23b1e48de79882b771ee165ec"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "9704ba31559bcdea49ced265b1c5d82bff49669f6c398bc92b9fee13c9054772"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:LargeTab": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "e2e6669386befe4725bb11abc2dbcd2f7f3bb31b2ffb06166660db7b709e3faf"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:FJ_PanelRecess": {
+      "size": [
+        66.0,
+        66.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_0",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "882c6b115b730e5137dc0aba36c6b702f42667c7387a996d4d422f596c4e34e7"
+        },
+        {
+          "rect": [
+            22.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_1",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "42d0ba28d067d6c869663325867874dcb0a4f0aabfbb9ddedf2941cda9602c63"
+        },
+        {
+          "rect": [
+            44.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_2",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "a8e3809e78786bee33f0e8b8f4fa5b18e888ab28f021d24d3879d442810ae2e9"
+        },
+        {
+          "rect": [
+            0.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_3",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "bbc8e8113f512b1978fb31220c12e79ff015724fa19daa88ddac24aea0aa22ed"
+        },
+        {
+          "rect": [
+            22.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_4",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "4fd60793632deaa4525b493d720fbbc5b7036d290ff4d296985b4eb022f48032"
+        },
+        {
+          "rect": [
+            44.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_5",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "603ecb6e36f5d17da6b0cc15cae4fdbbd84cb7b7db4d296ddaadede7aaf29f12"
+        },
+        {
+          "rect": [
+            0.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_6",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "c46caa4dca4e0c72cc63e7f1582e7f9d6f8c98c5117dc32b93120a2b0c8bc86c"
+        },
+        {
+          "rect": [
+            22.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_7",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "ac86b0e41569149e8492ec35eccc4151a7c29e679c7afad488232e0d57769626"
+        },
+        {
+          "rect": [
+            44.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_panelrecess_8",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "35f3c4405979b30ef18adfcc0605a3105ec81d878aa7ee8392646228f913022d"
+        }
+      ],
+      "grid": [
+        22.0,
+        44.0,
+        22.0,
+        44.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:FJ_PointerTextPanel": {
+      "size": [
+        36.0,
+        36.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_0",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "9f61e0d672ff90d0bb001426dca30baed3f6214697d76d0fc8de00adbb2aad16"
+        },
+        {
+          "rect": [
+            12.0,
+            0.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_1",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "5b88caaed9642ea93e7090dd2fbd751013e7b724eca97c11a25c457db6514fb1"
+        },
+        {
+          "rect": [
+            24.0,
+            0.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_2",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "d8508526aed3534302a29137f283c679af6e5ca7f8c24ebadf490461b96709de"
+        },
+        {
+          "rect": [
+            0.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_3",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "0d0b953430410fe5d71d62c6bda74dd0484c37af6d9690c8b8f692c5c5350da7"
+        },
+        {
+          "rect": [
+            12.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_4",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "0bf5f1752019378431fa7ac8823e6c369651f23cb07be6e5fe818ac892499a4b"
+        },
+        {
+          "rect": [
+            24.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_5",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "f693eb87c1f1a090c056299c59bc858a0102910ab34d18472fd7976711f68765"
+        },
+        {
+          "rect": [
+            0.0,
+            24.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_6",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "0397ff3d566b9d32f7cf651bb8969e0ad8372e35325afb6c33968d055afae655"
+        },
+        {
+          "rect": [
+            12.0,
+            24.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_7",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "cd988aa8e0de3eca869ef8b5c73a9175d54b5c83f52bd2b8961bd7f18bc38f84"
+        },
+        {
+          "rect": [
+            24.0,
+            24.0,
+            12.0,
+            12.0
+          ],
+          "texture": "skinhdgraphics/fj_pointertextpanel_8",
+          "size": [
+            12,
+            12
+          ],
+          "sha256": "0853ed97f167ef981b890b0da5628b34b99887671d70cce4f6a93c016c9145df"
+        }
+      ],
+      "grid": [
+        12.0,
+        24.0,
+        12.0,
+        24.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:FJ_SquareRecessedPanel": {
+      "size": [
+        66.0,
+        66.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_0",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "e79c49e9c3882c32ef950fb3d58a617bb54cb793021396144bbc6036e49ad01f"
+        },
+        {
+          "rect": [
+            22.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_1",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "2dfa26843c45b1d1436e4f05b62120f190d1658fbc6d09bcbb48821ee2261a98"
+        },
+        {
+          "rect": [
+            44.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_2",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "d313f79338af8fb8b019550d8e2222a9a71e19896f41a3e4764f06ff1f8e95ce"
+        },
+        {
+          "rect": [
+            0.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_3",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "484c00f674a10c0f040cd7652609b0e69a0ebdd494bd7537a3ce99a1f9afbfd2"
+        },
+        {
+          "rect": [
+            22.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_4",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "5ff6fb1e0d11166af357cc1f5cf186263e862fea3ed91583a3d911656f35cd04"
+        },
+        {
+          "rect": [
+            44.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_5",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "ed9c7fcd32d028c88f28762f0049811f8371fe60284465447b5bc0b5d48d3085"
+        },
+        {
+          "rect": [
+            0.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_6",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "bb91368358227cb51044db32506973e0008c7621ada1c92e92c1e20561513889"
+        },
+        {
+          "rect": [
+            22.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_7",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "8499b20a385e0f1f2016dea76e5586bf9c36df5c6a3f4b2e9a11876b26c5e704"
+        },
+        {
+          "rect": [
+            44.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphics/fj_squarerecessedpanel_8",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "0fda97a7251e109b862c96683f8fb8305c86df2dd00fd95a29b552aa869387e8"
+        }
+      ],
+      "grid": [
+        22.0,
+        44.0,
+        22.0,
+        44.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LaunchMoreOptionsMenu1080:local_3_1": {
+      "texture": "launchmoreoptionsmenu1080/local_3_1",
+      "size": [
+        373,
+        83
+      ],
+      "sha256": "0a264ea852b09d3b8485ca5e49daf331b8f49f44522b0f79a7cc74ec3a00ac63"
+    },
+    "skinHDGraphics:FJ_panel9Grid_16": {
+      "size": [
+        72.0,
+        72.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_0",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "2f42cdffe73ac3a259adad0169dfe930a6a1cde87e5350069cdd38ce9cb39cf0"
+        },
+        {
+          "rect": [
+            24.0,
+            0.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_1",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "6cd8cff62aa77d46efe51e113b1bf5916bea7357459ff1f7c0a647cb8b28156d"
+        },
+        {
+          "rect": [
+            48.0,
+            0.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_2",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "6746f730b75b78483ef39f7430ce182eb4824a6aa5ca1bdb79eeb093c9d13c0f"
+        },
+        {
+          "rect": [
+            0.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_3",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "330a10e0c8d675dfed427464211c4fcd92ae40b58bf6e3aee12109af330259ac"
+        },
+        {
+          "rect": [
+            24.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_4",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "480950ebe2c23c44b9dee7d5342098f92a58771926bfa1fb80fc4217b1ff2eaf"
+        },
+        {
+          "rect": [
+            48.0,
+            24.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_5",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "fc5ad16ac42a9b03748a24714293ca93164d0210ff52ea31d63d8479e85d1cbb"
+        },
+        {
+          "rect": [
+            0.0,
+            48.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_6",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "e5f3062e09dcf3825a2f7448bb0f37c018b7308e405786d46c18b00f7bc1d1e8"
+        },
+        {
+          "rect": [
+            24.0,
+            48.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_7",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "3ef5bd38bdfe03ca0e0b5b4d0f459c27bd19cdf7d0dae34ee0883cb2afff3c52"
+        },
+        {
+          "rect": [
+            48.0,
+            48.0,
+            24.0,
+            24.0
+          ],
+          "texture": "skinhdgraphics/fj_panel9grid_16_8",
+          "size": [
+            24,
+            24
+          ],
+          "sha256": "660325798a8afba92ec6a22f1da7a01c59b02262b04330f7b49bdbb5d0b85ac7"
+        }
+      ],
+      "grid": [
+        24.0,
+        48.0,
+        24.0,
+        48.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDGraphics:MoreOptionsTabWorld": {
+      "texture": "skinhdgraphics/moreoptionstabworld",
+      "size": [
+        373,
+        90
+      ],
+      "sha256": "3a5fc20bf14014fbac319b751d51f9559bbcc3a32813d3401bfbb0ce64abdba2"
+    },
+    "skinHDGraphics:MoreOptionsTabGame": {
+      "texture": "skinhdgraphics/moreoptionstabgame",
+      "size": [
+        373,
+        90
+      ],
+      "sha256": "8af79054573f45202adc4c9c635e3dd9bfc42dd9f94b0e0e33161d965f661c8a"
+    },
+    "skinHDGraphicsInGame:Creative_Panel_8": {
+      "texture": "skinhdgraphicsingame/creative_panel_8",
+      "size": [
+        965,
+        735
+      ],
+      "sha256": "032bcd6d160e9d8a5202429222a1ffd1f0a8ea2ea2bfca9fe0cccfbdfeab50da"
+    },
+    "skinHDGraphicsInGame:icon_decoration": {
+      "texture": "skinhdgraphicsingame/icon_decoration",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "60eba446823be06c18f55f3d11d8027dc5dc71ace7d75f415b6827453329dbd3"
+    },
+    "skinHDGraphicsInGame:icon_Redstone_and_Transport": {
+      "texture": "skinhdgraphicsingame/icon_redstone_and_transport",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "9a49d6c6c841362e76c493aeff4a89ad237ee673403f06224f73156235129135"
+    },
+    "skinHDGraphicsInGame:icon_Materials": {
+      "texture": "skinhdgraphicsingame/icon_materials",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "1ded81d892e317a44615e78470f7734d349e02ed4f8944a907f6ddc2aa17b04f"
+    },
+    "skinHDGraphicsInGame:icon_food": {
+      "texture": "skinhdgraphicsingame/icon_food",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "326583cb9551b1067310123718d03dbfc48b448500c10389c1c5368cc9c58a3c"
+    },
+    "skinHDGraphicsInGame:icon_tools": {
+      "texture": "skinhdgraphicsingame/icon_tools",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "81fadb76bb05d926736b0b53c80cfdce09406605111339a0d6bfdcbde74ddfa0"
+    },
+    "skinHDGraphicsInGame:icon_brewing": {
+      "texture": "skinhdgraphicsingame/icon_brewing",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "f9b39679f68ec773ace9f446f9fdbe613770be98473bdc5215bd91820d6a37e8"
+    },
+    "skinHDGraphicsInGame:icon_misc": {
+      "texture": "skinhdgraphicsingame/icon_misc",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "c9fa53a61bbbf1939f775cd374265d00ba745c52240faef07011d81146fb4238"
+    },
+    "skinHDGraphicsInGame:icon_structures": {
+      "texture": "skinhdgraphicsingame/icon_structures",
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "d18136951b0e53d3cbdfa71e19f7689572ec02805fe090884fc45f9e874b1fcf"
+    },
+    "skinHDGraphicsInGame:Tab_Creative8_L": {
+      "texture": "skinhdgraphicsingame/tab_creative8_l",
+      "size": [
+        125,
+        117
+      ],
+      "sha256": "a719be0ec55a1880bc62b2bd241aa999a1a3a30fad1fb4937380a4441f1b0c1b"
+    },
+    "skinHD:FJ_SlotControl": {
+      "size": [
+        24.0,
+        24.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            24.0,
+            24.0
+          ],
+          "color": 2130732748
+        }
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHD:local_1_2": {
+      "size": [
+        65.0,
+        59.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            65.0,
+            59.0
+          ],
+          "color": 1073741823
+        }
+      ]
+    },
+    "skinHDGraphics:LargeTab_TabOnLeft": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonleft_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "e2e6669386befe4725bb11abc2dbcd2f7f3bb31b2ffb06166660db7b709e3faf"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "timeline_frame": "TabOnLeft"
+    },
+    "skinHDGraphics:LargeTab_TabOnMiddle": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "dfaea3e673371b417924f163129e77b831fa0ab964bf28483100002fa916a67a"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonmiddle_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "e2e6669386befe4725bb11abc2dbcd2f7f3bb31b2ffb06166660db7b709e3faf"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "timeline_frame": "TabOnMiddle"
+    },
+    "skinHDGraphics:LargeTab_TabOnRight": {
+      "size": [
+        159.0,
+        159.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_0",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "7f25f4e24c1afa62b6c027e2334b545e3b88ddc4d38e4467abff5548838b5aaf"
+        },
+        {
+          "rect": [
+            53.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_1",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "d041acc2f254a4079386a981b0b5c1bbd350f1304243097ce800526805a9da46"
+        },
+        {
+          "rect": [
+            106.0,
+            0.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_2",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "af395aab1f0192e4eb9368d8643f568b6a3bff3983560aa4210c7df885c1f3e6"
+        },
+        {
+          "rect": [
+            0.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_3",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "b3357a3b617f1587414eec74556627a23118d8e3d7eb1e68fa0d5d753384d168"
+        },
+        {
+          "rect": [
+            53.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_4",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            53.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_5",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        },
+        {
+          "rect": [
+            0.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_6",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "dfaea3e673371b417924f163129e77b831fa0ab964bf28483100002fa916a67a"
+        },
+        {
+          "rect": [
+            53.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_7",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "94484db6aa2788575165fcd5d3abcf4d6a1519b0ef539734ff9b5b2451fbbb9e"
+        },
+        {
+          "rect": [
+            106.0,
+            106.0,
+            53.0,
+            53.0
+          ],
+          "texture": "skinhdgraphics/largetab_tabonright_8",
+          "size": [
+            53,
+            53
+          ],
+          "sha256": "c1c0987e11aae185ac57e54d28a7b595aee91fe3956c01dc98fa140fe4dc34db"
+        }
+      ],
+      "grid": [
+        53.0,
+        106.0,
+        53.0,
+        106.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "timeline_frame": "TabOnRight"
+    },
+    "skinHDGraphics:ListButton_Norm": {
+      "texture": "skinhdgraphics/listbutton_norm",
+      "size": [
+        600,
+        90
+      ],
+      "sha256": "36f015fc477b30d85be9a444d3132e69516281f73c6603c29198dc221495cfb7"
+    },
+    "skinHDGraphics:ListButton_Over": {
+      "texture": "skinhdgraphics/listbutton_over",
+      "size": [
+        600,
+        90
+      ],
+      "sha256": "46adfddc70ae826ecf72b84df4f985ff471cd58c8b0914516b77521390e1d703"
+    },
+    "skinHDGraphics:ListButton_Outline": {
+      "texture": "skinhdgraphics/listbutton_outline",
+      "size": [
+        606,
+        96
+      ],
+      "sha256": "0c0948758e4534d84bc735e0344a4dadc3545e961f64e540c8699ab03a17a919"
+    },
+    "skinHDGraphics:MoreOptionsTabOff": {
+      "texture": "skinhdgraphics/moreoptionstaboff",
+      "size": [
+        373,
+        83
+      ],
+      "sha256": "0a264ea852b09d3b8485ca5e49daf331b8f49f44522b0f79a7cc74ec3a00ac63"
+    },
+    "skinHDGraphicsInGame:Tab_Creative8_M": {
+      "texture": "skinhdgraphicsingame/tab_creative8_m",
+      "size": [
+        125,
+        117
+      ],
+      "sha256": "bc2175a5831c6914a03a8465c77a7024b66c64f3b2c6f4b9341087249dc4990d"
+    },
+    "skinHDGraphicsInGame:Tab_Creative8_R": {
+      "texture": "skinhdgraphicsingame/tab_creative8_r",
+      "size": [
+        125,
+        117
+      ],
+      "sha256": "6ad70c2dcb8f949ee75ee51e88968aac81fe6c861fb7935582c8386dcca5ea75"
+    },
+    "skinHDGraphics:scrollUp": {
+      "texture": "skinhdgraphics/scrollup",
+      "size": [
+        48,
+        33
+      ],
+      "sha256": "3a04469d733423df5b0aab7d11703dd05dc12e7b58cfe84b0192367cf1640746"
+    },
+    "skinHDGraphics:scrollDown": {
+      "texture": "skinhdgraphics/scrolldown",
+      "size": [
+        48,
+        33
+      ],
+      "sha256": "539f30ebd29564b6774e9a903a1ce851d145e61af2c658f392818069fe2ff764"
+    },
+    "skinHDGraphics:IconHolder_1x1border": {
+      "texture": "skinhdgraphics/iconholder_1x1border",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "99fe7db40f7fe8cb7abfe4bf0ce17a04b84bbe9bfc3592f22728782f7d66a424"
+    },
+    "skinHDGraphicsInGame:SlotHighlight": {
+      "texture": "skinhdgraphicsingame/slothighlight",
+      "size": [
+        18,
+        18
+      ],
+      "sha256": "bb04d70c577e2dc259e290dce8766cede59110398a7e615ed90bd942ca97419b"
+    },
+    "skinHDGraphics:ProgressbarBG": {
+      "texture": "skinhdgraphics/progressbarbg",
+      "size": [
+        960,
+        30
+      ],
+      "sha256": "2f45fc3bf519267b0d8ea19bb7d9fd3c0be4ff9cb1951241484893b6153baf00"
+    },
+    "skinHDGraphics:Progressbarfiller": {
+      "texture": "skinhdgraphics/progressbarfiller",
+      "size": [
+        954,
+        24
+      ],
+      "sha256": "c2ca2c7a1b5b064c97efa712d017e1078edcca60ccf566b0141965377ddc0006"
+    },
+    "skinHDGraphics:FJ_Tickbox_Background": {
+      "texture": "skinhdgraphics/fj_tickbox_background",
+      "size": [
+        36,
+        36
+      ],
+      "sha256": "1c83036b8a2ed7066aa426f6eca5f392f1e65f90bead189acb9020347f92cd7a"
+    },
+    "skinHDGraphics:Tickbox_Over": {
+      "texture": "skinhdgraphics/tickbox_over",
+      "size": [
+        36,
+        36
+      ],
+      "sha256": "c3b0d669e9843feabf1c051d74a9abf3bb054c462940d124fd3b453dc95aabe7"
+    },
+    "skinHDGraphics:Tick": {
+      "texture": "skinhdgraphics/tick",
+      "size": [
+        42,
+        36
+      ],
+      "sha256": "731af5312d059907b8098b56d17532f15ddda014a27650227eeb83feeb702909"
+    },
+    "skinHDGraphics:MapIcon0": {
+      "texture": "skinhdgraphics/mapicon0",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "f2c4ef95664134d06056b30c888cf2adcfada639c2716795b4711939bba07ade"
+    },
+    "skinHDGraphics:MapIcon1": {
+      "texture": "skinhdgraphics/mapicon1",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "3b18bc6f7c1340acf2a41117db4230a883ba981bc0127690f2ecd30d65048981"
+    },
+    "skinHDGraphics:MapIcon2": {
+      "texture": "skinhdgraphics/mapicon2",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "3d94ac84da6ca9e6a08fc505394a5ca3087a6d82ddea3a135002ee4610976509"
+    },
+    "skinHDGraphics:MapIcon3": {
+      "texture": "skinhdgraphics/mapicon3",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "5640993a5a0914bc9f77a535c42734c0d03ad7172e7224d04c322e5ca6486bb3"
+    },
+    "skinHDGraphics:MapIcon4": {
+      "texture": "skinhdgraphics/mapicon4",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "0d88d774359a6168bbef0aa65e64d8175c70b5589607e089a37728cfcd22c044"
+    },
+    "skinHDGraphics:MapIcon5": {
+      "texture": "skinhdgraphics/mapicon5",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "cc825f95822290cf13a5efb7fcfa0690dc9730577142bbd72595704943048c29"
+    },
+    "skinHDGraphics:MapIcon6": {
+      "texture": "skinhdgraphics/mapicon6",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "8f480ba63929713039b5f79293db50725c270dfc9940fe242b70d1f0a8c534c3"
+    },
+    "skinHDGraphics:MapIcon7": {
+      "texture": "skinhdgraphics/mapicon7",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "cc9c661b832127d854ec207936cdccb26bb49b38df2d1fc917fa9e7350078470"
+    },
+    "skinHDGraphics:MapIcon8": {
+      "texture": "skinhdgraphics/mapicon8",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "8634d0733407cd27e3960cd718be39707a6b824a8bf56b79f27093ac20146fdc"
+    },
+    "skinHDGraphics:MapIcon9": {
+      "texture": "skinhdgraphics/mapicon9",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "7d3aac855ec25235e0f6f0737b8adddaf5a4eed84d5a3cb74c4d09842aad12ea"
+    },
+    "skinHDGraphics:MapIcon10": {
+      "texture": "skinhdgraphics/mapicon10",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "18ab34bb48299e62145edb43a4aa2eef3530d861119c232f6f062a30cb510107"
+    },
+    "skinHDGraphics:MapIcon11": {
+      "texture": "skinhdgraphics/mapicon11",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "71f918cc80000529f7c48acf0958a6aba29640aa517f13d22b9f0464204db44e"
+    },
+    "skinHDGraphics:MapIcon12": {
+      "texture": "skinhdgraphics/mapicon12",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "97f3bffb3d3e28244c3af943fc8a07377f55c79dac49e9880dd4072f2ad26523"
+    },
+    "skinHDGraphics:MapIcon13": {
+      "texture": "skinhdgraphics/mapicon13",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "11e6aa96c82aba2bd3bd492e3db6825bc96cfda30c3e1ab5f5b667587167d9df"
+    },
+    "skinHDGraphics:MapIcon14": {
+      "texture": "skinhdgraphics/mapicon14",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "be0505dc8e7a307d16b2dc887abdfc8c2e8f0f7eae6928b91f787f985cd35814"
+    },
+    "skinHDGraphics:MapIcon15": {
+      "texture": "skinhdgraphics/mapicon15",
+      "size": [
+        60,
+        60
+      ],
+      "sha256": "8957ff31b0125377f2976983d5346f62eb8d255e9434df3ad4aa6de5c2e77b24"
+    },
+    "skinHDGraphicsInGame:IconHolder_1x1border": {
+      "texture": "skinhdgraphicsingame/iconholder_1x1border",
+      "size": [
+        20,
+        20
+      ],
+      "sha256": "99fe7db40f7fe8cb7abfe4bf0ce17a04b84bbe9bfc3592f22728782f7d66a424"
+    },
+    "skinHDGraphicsInGame:FJ_SquareRecessedPanel": {
+      "size": [
+        66.0,
+        66.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_0",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "e79c49e9c3882c32ef950fb3d58a617bb54cb793021396144bbc6036e49ad01f"
+        },
+        {
+          "rect": [
+            22.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_1",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "2dfa26843c45b1d1436e4f05b62120f190d1658fbc6d09bcbb48821ee2261a98"
+        },
+        {
+          "rect": [
+            44.0,
+            0.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_2",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "d313f79338af8fb8b019550d8e2222a9a71e19896f41a3e4764f06ff1f8e95ce"
+        },
+        {
+          "rect": [
+            0.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_3",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "484c00f674a10c0f040cd7652609b0e69a0ebdd494bd7537a3ce99a1f9afbfd2"
+        },
+        {
+          "rect": [
+            22.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_4",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "5ff6fb1e0d11166af357cc1f5cf186263e862fea3ed91583a3d911656f35cd04"
+        },
+        {
+          "rect": [
+            44.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_5",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "ed9c7fcd32d028c88f28762f0049811f8371fe60284465447b5bc0b5d48d3085"
+        },
+        {
+          "rect": [
+            0.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_6",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "bb91368358227cb51044db32506973e0008c7621ada1c92e92c1e20561513889"
+        },
+        {
+          "rect": [
+            22.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_7",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "8499b20a385e0f1f2016dea76e5586bf9c36df5c6a3f4b2e9a11876b26c5e704"
+        },
+        {
+          "rect": [
+            44.0,
+            44.0,
+            22.0,
+            22.0
+          ],
+          "texture": "skinhdgraphicsingame/fj_squarerecessedpanel_8",
+          "size": [
+            22,
+            22
+          ],
+          "sha256": "0fda97a7251e109b862c96683f8fb8305c86df2dd00fd95a29b552aa869387e8"
+        }
+      ],
+      "grid": [
+        22.0,
+        44.0,
+        22.0,
+        44.0
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "skinHDInGame:FJ_SlotControl": {
+      "size": [
+        24.0,
+        24.0
+      ],
+      "pieces": [
+        {
+          "rect": [
+            0.0,
+            0.0,
+            24.0,
+            24.0
+          ],
+          "color": 2130732748
+        }
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scenes": {
+    "MenuBackground1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "groups": {},
+      "controls": {},
+      "background": [
+        {
+          "widget": "MenuBackground1080:local_1_0",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "widget": "skinHDGraphics:MenuBackground720",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "42d8dbf0b7c1a8bf2913e8ebbca42e453efa99ae000966b75440562cedefc6a5"
+    },
+    "SettingsMenu1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "groups": {},
+      "controls": {
+        "Button1": {
+          "matrix": [
+            1.1233367919921875,
+            0.0,
+            0.0,
+            1.0,
+            623.0,
+            375.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button2": {
+          "matrix": [
+            1.1233367919921875,
+            0.0,
+            0.0,
+            1.0,
+            623.0,
+            450.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button3": {
+          "matrix": [
+            1.1233367919921875,
+            0.0,
+            0.0,
+            1.0,
+            623.0,
+            525.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button4": {
+          "matrix": [
+            1.1233367919921875,
+            0.0,
+            0.0,
+            1.0,
+            623.0,
+            600.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button5": {
+          "matrix": [
+            1.1233367919921875,
+            0.0,
+            0.0,
+            1.0,
+            623.0,
+            675.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button6": {
+          "matrix": [
+            1.1233367919921875,
+            0.0,
+            0.0,
+            1.0,
+            623.0,
+            750.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        }
+      },
+      "background": [],
+      "sha256": "d3a820c871015591e92744ee89829c205881a7b25498ddb8115c7df86cca149d"
+    },
+    "LoadCreateJoinMenu1080": {
+      "root": [
+        495.0,
+        110.0
+      ],
+      "bounds": [
+        495.0,
+        110.0,
+        1425.0151062011719,
+        926.0234985351562
+      ],
+      "groups": {
+        "TabOff_Load": [
+          {
+            "widget": "skinHDGraphics:LargeTabOff",
+            "matrix": [
+              1.94952392578125,
+              0.0,
+              0.0,
+              1.0,
+              495.0,
+              120.0
+            ]
+          }
+        ],
+        "TabOff_Create": [
+          {
+            "widget": "skinHDGraphics:LargeTabOff",
+            "matrix": [
+              1.94952392578125,
+              0.0,
+              0.0,
+              1.0,
+              805.0,
+              120.0
+            ]
+          }
+        ],
+        "TabOff_Join": [
+          {
+            "widget": "skinHDGraphics:LargeTabOff",
+            "matrix": [
+              1.94952392578125,
+              0.0,
+              0.0,
+              1.0,
+              1115.0,
+              120.0
+            ]
+          }
+        ],
+        "LoadGame": [
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.84906005859375,
+              0.0,
+              0.0,
+              4.65399169921875,
+              495.0,
+              186.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
+            "matrix": [
+              1.955902099609375,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              495.0,
+              110.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.22735595703125,
+              0.0,
+              0.0,
+              9.2274169921875,
+              525.0,
+              217.0
+            ]
+          }
+        ],
+        "NewGame": [
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.84906005859375,
+              0.0,
+              0.0,
+              4.65399169921875,
+              495.0,
+              186.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
+            "matrix": [
+              1.955902099609375,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              805.0,
+              110.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.227462768554688,
+              0.0,
+              0.0,
+              10.30328369140625,
+              525.0,
+              217.0
+            ]
+          }
+        ],
+        "JoinGame": [
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.849151611328125,
+              0.0,
+              0.0,
+              4.65423583984375,
+              495.0,
+              186.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
+            "matrix": [
+              1.9434051513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              1116.0,
+              110.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.227264404296875,
+              0.0,
+              0.0,
+              10.3031005859375,
+              525.0,
+              217.0
+            ]
+          }
+        ],
+        "TabLeft": [
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
+            "matrix": [
+              1.955902099609375,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              495.0,
+              110.0
+            ]
+          }
+        ],
+        "LoadGameListRecessPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.22735595703125,
+              0.0,
+              0.0,
+              9.2274169921875,
+              525.0,
+              217.0
+            ]
+          }
+        ],
+        "TabMiddle": [
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
+            "matrix": [
+              1.955902099609375,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              805.0,
+              110.0
+            ]
+          }
+        ],
+        "NewGameListRecessPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.227462768554688,
+              0.0,
+              0.0,
+              10.30328369140625,
+              525.0,
+              217.0
+            ]
+          }
+        ],
+        "TabRight": [
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
+            "matrix": [
+              1.9434051513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              1116.0,
+              110.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "JoinGameTabTitle": {
+          "matrix": [
+            1.1027069091796875,
+            0.0,
+            0.0,
+            1.0,
+            1142.0,
+            141.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Blink_Normal"
+        },
+        "NewGameTabTitle": {
+          "matrix": [
+            1.1027069091796875,
+            0.0,
+            0.0,
+            1.0,
+            830.0,
+            141.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "LoadGameTabTitle": {
+          "matrix": [
+            1.1027069091796875,
+            0.0,
+            0.0,
+            1.0,
+            522.0,
+            133.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "LoadGameList": {
+          "matrix": [
+            16.23980712890625,
+            0.0,
+            0.0,
+            11.48046875,
+            60.0,
+            120.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButtonIconLeft"
+        },
+        "SaveSizeBar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            36.0,
+            733.1500244140625
+          ],
+          "symbol": "fourj.Base.FJ_SpaceIndicatorBar"
+        },
+        "LoadGameTimer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            353.0,
+            291.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        },
+        "NewGameList": {
+          "matrix": [
+            16.23980712890625,
+            0.0,
+            0.0,
+            13.199951171875,
+            60.0,
+            120.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButtonIconLeft"
+        },
+        "NewGameTimer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            353.0,
+            348.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        },
+        "JoinGameGamesList": {
+          "matrix": [
+            16.240005493164062,
+            0.0,
+            0.0,
+            13.199798583984375,
+            60.0,
+            120.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButtonIconLeft"
+        },
+        "JoinGamesTimer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            353.0,
+            348.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        }
+      },
+      "background": [],
+      "sha256": "69dbf6c2643732e3aeb38198cbcd121353ab384909c79a833a79a0e00e3220fb"
+    },
+    "CreateWorldMenu1080": {
+      "root": [
+        358.0,
+        225.0
+      ],
+      "bounds": [
+        358.0,
+        225.0,
+        1569.0034790039062,
+        900.012451171875
+      ],
+      "groups": {
+        "MainPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              13.916763305664062,
+              0.0,
+              0.0,
+              18.000289916992188,
+              1068.0,
+              237.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              4.6226806640625,
+              0.0,
+              0.0,
+              4.245361328125,
+              358.0,
+              225.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              9.99993896484375,
+              0.0,
+              0.0,
+              1.605499267578125,
+              394.0,
+              548.0499877929688
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "Icon": {
+          "matrix": [
+            1.92022705078125,
+            0.0,
+            0.0,
+            1.9200286865234375,
+            749.0,
+            33.0
+          ],
+          "symbol": "fourj.FJ_BitmapIcon"
+        },
+        "TexturePackName": {
+          "matrix": [
+            1.4925537109375,
+            0.0,
+            0.0,
+            1.0,
+            854.0,
+            33.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "ComparisonPic": {
+          "matrix": [
+            8.699981689453125,
+            0.0,
+            0.0,
+            4.3199462890625,
+            749.0,
+            419.0
+          ],
+          "symbol": "fourj.FJ_BitmapIcon"
+        },
+        "TexturePackDescription": {
+          "matrix": [
+            1.73333740234375,
+            0.0,
+            0.0,
+            2.850006103515625,
+            746.0,
+            131.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "GameModeToggle": {
+          "matrix": [
+            0.728485107421875,
+            0.0,
+            0.0,
+            1.0,
+            36.0,
+            146.0
+          ],
+          "symbol": "fourj.FJ_Slider_Normal"
+        },
+        "MoreOptions": {
+          "matrix": [
+            1.1000213623046875,
+            0.0,
+            0.0,
+            1.0,
+            36.0,
+            501.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "NewWorld": {
+          "matrix": [
+            1.1000213623046875,
+            0.0,
+            0.0,
+            1.0,
+            36.0,
+            578.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Difficulty": {
+          "matrix": [
+            0.72845458984375,
+            0.0,
+            0.0,
+            1.0,
+            38.0,
+            221.0
+          ],
+          "symbol": "fourj.FJ_Slider_Normal"
+        },
+        "TexturePackSelector": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996185302734375,
+            36.0,
+            324.0
+          ],
+          "symbol": "fourj.listClasses.FJ_TexturePackList"
+        },
+        "EditWorldName": {
+          "matrix": [
+            0.990997314453125,
+            0.0,
+            0.0,
+            1.0,
+            38.0,
+            69.0
+          ],
+          "symbol": "fourj.TextInput.FJ_TextInput_Normal"
+        },
+        "WorldName": {
+          "matrix": [
+            2.91461181640625,
+            0.0,
+            0.0,
+            1.0,
+            35.04999923706055,
+            31.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "CheckboxOnline": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            41.0,
+            447.0
+          ],
+          "symbol": "fourj.Checkbox.FJ_CheckBox_Normal"
+        }
+      },
+      "background": [],
+      "sha256": "b25a472d9c898931d2347b9d53fb9ce875065f036da90a0dc5db29e591fc62af"
+    },
+    "LoadMenu1080": {
+      "root": [
+        358.0,
+        255.0
+      ],
+      "bounds": [
+        358.0,
+        255.0,
+        1569.0001831054688,
+        936.9973297119141
+      ],
+      "groups": {
+        "MainPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              13.916671752929688,
+              0.0,
+              0.0,
+              18.333465576171875,
+              1068.0,
+              268.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              4.6227264404296875,
+              0.0,
+              0.0,
+              4.2892913818359375,
+              358.0,
+              255.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              10.00006103515625,
+              0.0,
+              0.0,
+              1.6060638427734375,
+              395.0,
+              610.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_SquareRecessedPanel",
+            "matrix": [
+              1.4542481396347284,
+              0.0,
+              0.0,
+              1.4542481396347284,
+              396.0,
+              282.0
+            ]
+          }
+        ],
+        "TextPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              13.916671752929688,
+              0.0,
+              0.0,
+              18.333465576171875,
+              1068.0,
+              268.0
+            ]
+          }
+        ],
+        "ComparisonPicBG": [],
+        "Background": [
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              4.6227264404296875,
+              0.0,
+              0.0,
+              4.2892913818359375,
+              358.0,
+              255.0
+            ]
+          }
+        ],
+        "TexturePackSelectorBackground": [
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              10.00006103515625,
+              0.0,
+              0.0,
+              1.6060638427734375,
+              395.0,
+              610.0
+            ]
+          }
+        ],
+        "LevelIconSlot": [
+          {
+            "widget": "skinHDGraphics:FJ_SquareRecessedPanel",
+            "matrix": [
+              1.4542481396347284,
+              0.0,
+              0.0,
+              1.4542481396347284,
+              396.0,
+              282.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "Icon": {
+          "matrix": [
+            1.91998291015625,
+            0.0,
+            0.0,
+            1.91998291015625,
+            749.0,
+            28.0
+          ],
+          "symbol": "fourj.FJ_BitmapIcon"
+        },
+        "TexturePackName": {
+          "matrix": [
+            1.51995849609375,
+            0.0,
+            0.0,
+            1.0,
+            854.0,
+            28.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "TexturePackDescription": {
+          "matrix": [
+            1.7490234375,
+            0.0,
+            0.0,
+            3.159881591796875,
+            746.0,
+            126.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "ComparisonPic": {
+          "matrix": [
+            8.699981689453125,
+            0.0,
+            0.0,
+            4.3199462890625,
+            749.0,
+            444.0
+          ],
+          "symbol": "fourj.FJ_BitmapIcon"
+        },
+        "MultiList": {
+          "matrix": [
+            13.199996948242188,
+            0.0,
+            0.0,
+            10.3800048828125,
+            36.79999923706055,
+            130.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_MultiList"
+        },
+        "GameName": {
+          "matrix": [
+            2.464202880859375,
+            0.0,
+            0.0,
+            1.18182373046875,
+            139.0,
+            26.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "CreatedMode": {
+          "matrix": [
+            2.4686279296875,
+            0.0,
+            0.0,
+            1.18182373046875,
+            139.0,
+            77.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "Seed": {
+          "matrix": [
+            2.914642333984375,
+            0.0,
+            0.0,
+            1.18182373046875,
+            37.0,
+            130.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "GameModeToggle": {
+          "matrix": [
+            0.72845458984375,
+            0.0,
+            0.0,
+            1.0002288818359375,
+            39.0,
+            185.0
+          ],
+          "symbol": "fourj.FJ_Slider_Normal"
+        },
+        "Difficulty": {
+          "matrix": [
+            0.728485107421875,
+            0.0,
+            0.0,
+            0.9999542236328125,
+            39.0,
+            258.0
+          ],
+          "symbol": "fourj.FJ_Slider_Normal"
+        },
+        "MoreOptions": {
+          "matrix": [
+            1.0999755859375,
+            0.0,
+            0.0,
+            1.0002288818359375,
+            37.0,
+            519.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "LoadSettings": {
+          "matrix": [
+            1.0999755859375,
+            0.0,
+            0.0,
+            1.0002288818359375,
+            37.0,
+            589.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "CheckboxOnline": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            42.0,
+            472.0
+          ],
+          "symbol": "fourj.Checkbox.FJ_CheckBox_Normal"
+        },
+        "TexturePackSelector": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            37.0,
+            356.0
+          ],
+          "symbol": "fourj.listClasses.FJ_TexturePackList"
+        },
+        "LevelIcon": {
+          "matrix": [
+            1.7599945068359375,
+            0.0,
+            0.0,
+            1.7599945068359375,
+            42.0,
+            31.0
+          ],
+          "symbol": "fourj.FJ_BitmapIcon"
+        }
+      },
+      "background": [],
+      "sha256": "418ac1c5e8f93977df8c6305edc317a8fbd1c72ac1e0786c6130e44a877a9912"
+    },
+    "LaunchMoreOptionsMenu1080": {
+      "root": [
+        333.0,
+        180.0
+      ],
+      "bounds": [
+        333.0,
+        180.0,
+        1628.0055541992188,
+        904.991455078125
+      ],
+      "groups": {
+        "BackTabs": [
+          {
+            "widget": "LaunchMoreOptionsMenu1080:local_3_1",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0002288818359375,
+              333.0,
+              191.0
+            ]
+          },
+          {
+            "widget": "LaunchMoreOptionsMenu1080:local_3_1",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0002288818359375,
+              706.0,
+              191.0
+            ]
+          }
+        ],
+        "TextPanelBackground": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              15.555709838867188,
+              0.0,
+              0.0,
+              15.555343627929688,
+              1068.0,
+              273.0
+            ]
+          }
+        ],
+        "GameOptions": [
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              10.361343383789062,
+              0.0,
+              0.0,
+              8.985992431640625,
+              333.0,
+              258.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:MoreOptionsTabWorld",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              706.0,
+              180.0
+            ]
+          }
+        ],
+        "WorldOptions": [
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              10.361343383789062,
+              0.0,
+              0.0,
+              8.985992431640625,
+              333.0,
+              258.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:MoreOptionsTabGame",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              333.0,
+              180.0
+            ]
+          }
+        ],
+        "BackTabOffWorldOptions": [
+          {
+            "widget": "LaunchMoreOptionsMenu1080:local_3_1",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0002288818359375,
+              333.0,
+              191.0
+            ]
+          }
+        ],
+        "BackTabOffGameOptions": [
+          {
+            "widget": "LaunchMoreOptionsMenu1080:local_3_1",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0002288818359375,
+              706.0,
+              191.0
+            ]
+          }
+        ],
+        "BackgroundPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              10.361343383789062,
+              0.0,
+              0.0,
+              8.985992431640625,
+              333.0,
+              258.0
+            ]
+          }
+        ],
+        "Tab": [
+          {
+            "widget": "skinHDGraphics:MoreOptionsTabGame",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              333.0,
+              180.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "LabelWorld": {
+          "matrix": [
+            1.567657470703125,
+            0.0,
+            0.0,
+            1.0006256103515625,
+            342.0,
+            203.0500030517578
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "LabelGame": {
+          "matrix": [
+            1.567657470703125,
+            0.0,
+            0.0,
+            1.0006256103515625,
+            715.0,
+            214.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "Description_GameOptions": {
+          "matrix": [
+            2.0588226318359375,
+            0.0,
+            0.0,
+            5.3299560546875,
+            753.0,
+            105.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "GameOptionsList": {
+          "matrix": [
+            13.960006713867188,
+            0.0,
+            0.0,
+            12.199996948242188,
+            24.0,
+            95.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_MultiList"
+        },
+        "Description_WorldOptions": {
+          "matrix": [
+            2.0588226318359375,
+            0.0,
+            0.0,
+            5.33001708984375,
+            753.0,
+            105.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "WorldOptionsList": {
+          "matrix": [
+            13.960006713867188,
+            0.0,
+            0.0,
+            12.199966430664062,
+            24.0,
+            95.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_MultiList"
+        }
+      },
+      "background": [],
+      "sha256": "ffc6669da7b9bed88a6622797ea2ebd8b9dded6f2838f4a991d2b1c16eccfe59"
+    },
+    "CreativeMenu1080": {
+      "root": [
+        477.0,
+        172.0
+      ],
+      "bounds": [
+        477.0,
+        170.0,
+        1442.0,
+        910.0
+      ],
+      "groups": {
+        "MainPanel": [
+          {
+            "widget": "skinHDGraphicsInGame:Creative_Panel_8",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              477.0,
+              175.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_decoration",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              622.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_Redstone_and_Transport",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              742.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_Materials",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              862.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_food",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              982.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_tools",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1102.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_brewing",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1222.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_misc",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1342.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_structures",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              502.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:Tab_Creative8_L",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              477.0,
+              170.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_structures",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              502.0,
+              196.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_SquareRecessedPanel",
+            "matrix": [
+              0.4850311279296875,
+              0.0,
+              0.0,
+              6.1058807373046875,
+              1371.0,
+              358.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              0.6666717529296875,
+              0.0,
+              0.0,
+              0.6666717529296875,
+              1362.0,
+              355.0
+            ]
+          }
+        ],
+        "BackgroundPanel": [
+          {
+            "widget": "skinHDGraphicsInGame:Creative_Panel_8",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              477.0,
+              175.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_decoration",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              622.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_Redstone_and_Transport",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              742.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_Materials",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              862.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_food",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              982.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_tools",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1102.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_brewing",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1222.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_misc",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1342.0,
+              200.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_structures",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              502.0,
+              200.0
+            ]
+          }
+        ],
+        "CreativeTabs": [
+          {
+            "widget": "skinHDGraphicsInGame:Tab_Creative8_L",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              477.0,
+              170.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphicsInGame:icon_structures",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              502.0,
+              196.0
+            ]
+          }
+        ],
+        "Scrollbar": [
+          {
+            "widget": "skinHDGraphics:FJ_SquareRecessedPanel",
+            "matrix": [
+              0.4850311279296875,
+              0.0,
+              0.0,
+              6.1058807373046875,
+              1371.0,
+              358.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              0.6666717529296875,
+              0.0,
+              0.0,
+              0.6666717529296875,
+              1362.0,
+              355.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "ScrollBarTrack": {
+          "matrix": [
+            0.4850311279296875,
+            0.0,
+            0.0,
+            6.1058807373046875,
+            9.0,
+            0.0
+          ],
+          "symbol": "FJ_SquareRecessedPanel"
+        },
+        "ScrollBarButton": {
+          "matrix": [
+            0.6666717529296875,
+            0.0,
+            0.0,
+            0.6666717529296875,
+            0.0,
+            -3.0
+          ],
+          "symbol": "FJ_panel9Grid_16"
+        },
+        "ScrollUpArrow": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            25.0,
+            -22.0
+          ],
+          "symbol": "fourj.FJ_ScrollArrow"
+        },
+        "ScrollDownArrow": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            25.0,
+            426.0
+          ],
+          "symbol": "fourj.FJ_ScrollArrow"
+        },
+        "inventoryLabel": {
+          "matrix": [
+            3.93023681640625,
+            0.0,
+            0.0,
+            1.0,
+            36.0,
+            132.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "containerList": {
+          "matrix": [
+            16.199966430664062,
+            0.0,
+            0.0,
+            8.100021362304688,
+            55.0,
+            186.0
+          ],
+          "symbol": "fourj.listClasses.FJ_SlotList"
+        },
+        "hotbarList": {
+          "matrix": [
+            14.58001708984375,
+            0.0,
+            0.0,
+            1.6199951171875,
+            95.5,
+            621.0
+          ],
+          "symbol": "fourj.listClasses.FJ_SlotList"
+        },
+        "PageNumber": {
+          "matrix": [
+            0.6800537109375,
+            0.0,
+            0.0,
+            1.0,
+            717.4000244140625,
+            595.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_SmallBlack"
+        },
+        "cursor": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            171.5500030517578,
+            375.95001220703125
+          ],
+          "symbol": "fourj.Cursor.FJ_Cursor_Normal"
+        },
+        "TouchPanel_0": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            2.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_1": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            122.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_2": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            242.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_3": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            362.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_4": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            482.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_5": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            602.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_6": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            722.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_7": {
+          "matrix": [
+            4.800018310546875,
+            0.0,
+            0.0,
+            4.1199951171875,
+            842.0,
+            3.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        },
+        "TouchPanel_Slider": {
+          "matrix": [
+            1.920013427734375,
+            0.0,
+            0.0,
+            16.119888305664062,
+            885.0,
+            186.0
+          ],
+          "symbol": "fourj.FJ_TouchControl"
+        }
+      },
+      "background": [],
+      "sha256": "ab9e7f72d8a7bcf70e78e48107b6bb3aaf925b83bcf201da7f05c4309c6a8234"
+    },
+    "SuperFlatMenu1080": {
+      "root": [
+        180.0,
+        135.0
+      ],
+      "bounds": [
+        180.0,
+        135.0,
+        1733.0034790039062,
+        950.9846801757812
+      ],
+      "groups": {
+        "Layers": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              17.666763305664062,
+              0.0,
+              0.0,
+              19.666351318359375,
+              1097.0,
+              226.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.84906005859375,
+              0.0,
+              0.0,
+              4.65399169921875,
+              180.0,
+              211.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.181854248046875,
+              0.0,
+              0.0,
+              10.303192138671875,
+              210.0,
+              242.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
+            "matrix": [
+              1.949676513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              180.0,
+              135.0
+            ]
+          }
+        ],
+        "Biomes": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              17.666763305664062,
+              0.0,
+              0.0,
+              19.666305541992188,
+              1097.0,
+              226.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.84906005859375,
+              0.0,
+              0.0,
+              4.65399169921875,
+              180.0,
+              211.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
+            "matrix": [
+              1.949676513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              490.0,
+              135.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.181854248046875,
+              0.0,
+              0.0,
+              10.303192138671875,
+              210.0,
+              242.0
+            ]
+          }
+        ],
+        "Properties": [
+          {
+            "widget": "skinHDGraphics:FJ_PointerTextPanel",
+            "matrix": [
+              17.666763305664062,
+              0.0,
+              0.0,
+              19.666351318359375,
+              1097.0,
+              226.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.84906005859375,
+              0.0,
+              0.0,
+              4.65399169921875,
+              180.0,
+              211.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
+            "matrix": [
+              1.949676513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              800.0,
+              135.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.181854248046875,
+              0.0,
+              0.0,
+              10.302947998046875,
+              210.0,
+              242.0
+            ]
+          }
+        ],
+        "TabLeft": [
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnLeft",
+            "matrix": [
+              1.949676513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              180.0,
+              135.0
+            ]
+          }
+        ],
+        "TabMiddle": [
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnMiddle",
+            "matrix": [
+              1.949676513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              490.0,
+              135.0
+            ]
+          }
+        ],
+        "TabRight": [
+          {
+            "widget": "skinHDGraphics:LargeTab_TabOnRight",
+            "matrix": [
+              1.949676513671875,
+              0.0,
+              0.0,
+              0.6443634033203125,
+              800.0,
+              135.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "PropertiesTabTitle": {
+          "matrix": [
+            1.279144287109375,
+            0.0,
+            0.0,
+            1.0,
+            810.0,
+            166.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "BiomesTabTitle": {
+          "matrix": [
+            1.279144287109375,
+            0.0,
+            0.0,
+            1.0,
+            500.0,
+            166.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "LayersTabTitle": {
+          "matrix": [
+            1.2791290283203125,
+            0.0,
+            0.0,
+            1.0,
+            192.0,
+            158.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "LayersHelpTitle": {
+          "matrix": [
+            2.78009033203125,
+            0.0,
+            0.0,
+            1.0,
+            940.0,
+            102.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "LayersHelpHtml": {
+          "matrix": [
+            2.3450927734375,
+            0.0,
+            0.0,
+            6.060089111328125,
+            940.0,
+            176.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "LayersList": {
+          "matrix": [
+            16.999969482421875,
+            0.0,
+            0.0,
+            13.239990234375,
+            40.0,
+            116.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButtonLayerIcon"
+        },
+        "LayersTimer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            352.0,
+            346.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        },
+        "BiomesHelpTitle": {
+          "matrix": [
+            2.78009033203125,
+            0.0,
+            0.0,
+            1.0,
+            940.0,
+            102.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "BiomesHelpHtml": {
+          "matrix": [
+            2.3450927734375,
+            0.0,
+            0.0,
+            6.060028076171875,
+            940.0,
+            176.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "BiomesList": {
+          "matrix": [
+            16.999847412109375,
+            0.0,
+            0.0,
+            13.239501953125,
+            40.0,
+            116.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButtonCheckbox"
+        },
+        "BiomesTimer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            352.0,
+            346.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        },
+        "PropertiesHelpTitle": {
+          "matrix": [
+            2.78009033203125,
+            0.0,
+            0.0,
+            1.0,
+            940.0,
+            102.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "PropertiesHelpHtml": {
+          "matrix": [
+            2.3450927734375,
+            0.0,
+            0.0,
+            6.0601806640625,
+            940.0,
+            176.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        },
+        "PropertiesList": {
+          "matrix": [
+            16.99993896484375,
+            0.0,
+            0.0,
+            13.239837646484375,
+            40.0,
+            116.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_MultiList"
+        },
+        "PropertiesTimer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            352.0,
+            346.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        }
+      },
+      "background": [
+        {
+          "widget": "skinHDGraphics:LargeTabOff",
+          "matrix": [
+            1.9495391845703125,
+            0.0,
+            0.0,
+            1.0,
+            180.0,
+            145.0
+          ]
+        },
+        {
+          "widget": "skinHDGraphics:LargeTabOff",
+          "matrix": [
+            1.9495391845703125,
+            0.0,
+            0.0,
+            1.0,
+            490.0,
+            145.0
+          ]
+        },
+        {
+          "widget": "skinHDGraphics:LargeTabOff",
+          "matrix": [
+            1.9495391845703125,
+            0.0,
+            0.0,
+            1.0,
+            800.0,
+            145.0
+          ]
+        }
+      ],
+      "sha256": "40ada87b1d1c6124dd316bfe54a8897f6b4ca552ed5b4b355fcca7f249dfe91a"
+    },
+    "SuperFlatEditLayerMenu1080": {
+      "root": [
+        489.0,
+        96.0
+      ],
+      "bounds": [
+        489.0,
+        96.0,
+        1438.999282836914,
+        850.9952545166016
+      ],
+      "groups": {
+        "MainPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              5.9748382568359375,
+              0.0,
+              0.0,
+              4.7483978271484375,
+              489.0,
+              96.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_SquareRecessedPanel",
+            "matrix": [
+              0.4850311279296875,
+              0.0,
+              0.0,
+              6.1058807373046875,
+              1361.0,
+              185.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              0.6666717529296875,
+              0.0,
+              0.0,
+              0.6666717529296875,
+              1352.0,
+              182.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_PanelRecess",
+            "matrix": [
+              13.07568359375,
+              0.0,
+              0.0,
+              1.212127685546875,
+              530.0,
+              674.0
+            ]
+          },
+          {
+            "widget": "skinHD:FJ_SlotControl",
+            "matrix": [
+              2.6668701171875,
+              0.0,
+              0.0,
+              2.666778564453125,
+              619.0,
+              682.0
+            ]
+          }
+        ],
+        "Scrollbar": [
+          {
+            "widget": "skinHDGraphics:FJ_SquareRecessedPanel",
+            "matrix": [
+              0.4850311279296875,
+              0.0,
+              0.0,
+              6.1058807373046875,
+              1361.0,
+              185.0
+            ]
+          },
+          {
+            "widget": "skinHDGraphics:FJ_panel9Grid_16",
+            "matrix": [
+              0.6666717529296875,
+              0.0,
+              0.0,
+              0.6666717529296875,
+              1352.0,
+              182.0
+            ]
+          }
+        ],
+        "SlotControl": [
+          {
+            "widget": "skinHD:FJ_SlotControl",
+            "matrix": [
+              2.6668701171875,
+              0.0,
+              0.0,
+              2.666778564453125,
+              619.0,
+              682.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "ScrollBarTrack": {
+          "matrix": [
+            0.4850311279296875,
+            0.0,
+            0.0,
+            6.1058807373046875,
+            9.0,
+            0.0
+          ],
+          "symbol": "FJ_SquareRecessedPanel"
+        },
+        "ScrollBarButton": {
+          "matrix": [
+            0.6666717529296875,
+            0.0,
+            0.0,
+            0.6666717529296875,
+            0.0,
+            -3.0
+          ],
+          "symbol": "FJ_panel9Grid_16"
+        },
+        "ScrollUpArrow": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            25.0,
+            -22.0
+          ],
+          "symbol": "fourj.FJ_ScrollArrow"
+        },
+        "ScrollDownArrow": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            25.0,
+            426.0
+          ],
+          "symbol": "fourj.FJ_ScrollArrow"
+        },
+        "LayerHeight": {
+          "matrix": [
+            0.7847747802734375,
+            0.0,
+            0.0,
+            1.0,
+            121.0,
+            519.0
+          ],
+          "symbol": "fourj.FJ_Slider_Normal"
+        },
+        "containerList": {
+          "matrix": [
+            16.199966430664062,
+            0.0,
+            0.0,
+            8.100021362304688,
+            41.0,
+            90.0
+          ],
+          "symbol": "fourj.listClasses.FJ_SlotList"
+        },
+        "EditLayerTitle": {
+          "matrix": [
+            4.1905517578125,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            31.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "ConfirmLayer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            175.0,
+            667.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "LayerTypeLabel": {
+          "matrix": [
+            3.207916259765625,
+            0.0,
+            0.0,
+            1.0,
+            196.0,
+            600.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "LayerHeightLabel": {
+          "matrix": [
+            0.371917724609375,
+            0.0,
+            0.0,
+            1.0,
+            48.0,
+            600.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_White"
+        },
+        "cursor": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            84.5,
+            135.0
+          ],
+          "symbol": "fourj.Cursor.FJ_Cursor_Normal"
+        }
+      },
+      "background": [],
+      "sha256": "f17ca31696e5cc4b348eb9ab41eefa86fca8c30d371c6c884236be7cfda126ad"
+    },
+    "SuperFlatPresets1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "groups": {},
+      "controls": {
+        "PresetsTitle": {
+          "matrix": [
+            4.0626220703125,
+            0.0,
+            0.0,
+            0.9999847412109375,
+            500.0,
+            170.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "PresetsList": {
+          "matrix": [
+            16.99993896484375,
+            0.0,
+            0.0,
+            13.239837646484375,
+            535.5,
+            229.10000610351562
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButtonIconLeft"
+        }
+      },
+      "background": [
+        {
+          "widget": "skinHDGraphics:FJ_Panel9Grid",
+          "matrix": [
+            5.79241943359375,
+            0.0,
+            0.0,
+            4.924530029296875,
+            500.0,
+            145.0
+          ]
+        },
+        {
+          "widget": "skinHDGraphics:FJ_PanelRecess",
+          "matrix": [
+            13.181777954101562,
+            0.0,
+            0.0,
+            10.3031005859375,
+            525.5,
+            220.0
+          ]
+        }
+      ],
+      "sha256": "09ce2b871fb517d425e201e192957be7d741143ca63830864fc7f9a5384f635d"
+    },
+    "MessageBox1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        615.0,
+        238.0,
+        1304.9745025634766,
+        842.9889831542969
+      ],
+      "groups": {
+        "BackgroundPanel": [
+          {
+            "widget": "skinHDGraphics:FJ_Panel9Grid",
+            "matrix": [
+              4.3394622802734375,
+              0.0,
+              0.0,
+              3.804962158203125,
+              615.0,
+              238.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "Button1": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            618.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button2": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            687.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Button0": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            549.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "Title": {
+          "matrix": [
+            2.646575927734375,
+            0.0,
+            0.0,
+            1.0,
+            660.0,
+            260.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "Content": {
+          "matrix": [
+            2.646575927734375,
+            0.0,
+            0.0,
+            1.0,
+            660.0,
+            312.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_Black"
+        },
+        "Button3": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.9996795654296875,
+            660.0,
+            756.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        }
+      },
+      "background": [],
+      "sha256": "38e220a1c077135293da09ac064a34dc02dc72ff9c74599ad0d2323b4962b924"
+    },
+    "FullscreenProgress1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "groups": {
+        "GMIcon": []
+      },
+      "controls": {
+        "Tip": {
+          "matrix": [
+            3.9999847412109375,
+            0.0,
+            0.0,
+            1.10009765625,
+            360.0,
+            765.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WithPanel_Normal"
+        },
+        "Confirm": {
+          "matrix": [
+            0.79998779296875,
+            0.0,
+            0.0,
+            1.25,
+            720.0499877929688,
+            660.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "ProgressBar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            960.0,
+            600.0
+          ],
+          "symbol": "fourj.ProgressBars.FJ_ProgressBar_Loading"
+        },
+        "Title": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            733.0,
+            450.0
+          ],
+          "symbol": "fourj.Labels.FJ_Label_OutlineTitle"
+        },
+        "Timer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            848.0,
+            532.0
+          ],
+          "symbol": "fourj.FJ_Timer"
+        },
+        "MG_Logo": {
+          "matrix": [
+            0.6400146484375,
+            0.0,
+            0.0,
+            0.6399993896484375,
+            0.0,
+            0.0
+          ],
+          "symbol": "fourj.FJ_BitmapIcon"
+        },
+        "ProgressBarBackground": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            480.0,
+            585.0
+          ]
+        },
+        "ProgressBarFiller": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            483.0,
+            588.0
+          ]
+        },
+        "FJ_TextContainer": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            480.0,
+            548.0
+          ]
+        },
+        "TipPanel": {
+          "matrix": [
+            3.9999847412109375,
+            0.0,
+            0.0,
+            1.10009765625,
+            360.0,
+            765.0
+          ]
+        }
+      },
+      "background": [],
+      "sha256": "98626b9058855ec8f5294ff46bf733970ec4c8bd9cf5424d1d8babbb6260eacb"
+    },
+    "JoinMenu1080": {
+      "root": [
+        0,
+        0
+      ],
+      "bounds": [
+        356.0,
+        350.0,
+        1563.0001831054688,
+        882.005615234375
+      ],
+      "groups": {
+        "GamePlayersBackground": [
+          {
+            "widget": "skinHD:local_1_2",
+            "matrix": [
+              9.692276705056429,
+              0.0,
+              0.0,
+              8.135613806778565,
+              379.0,
+              376.0
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "GamePlayers": {
+          "matrix": [
+            12.60003662109375,
+            0.0,
+            0.0,
+            9.600021362304688,
+            379.0,
+            376.0
+          ],
+          "symbol": "fourj.listClasses.FJ_List_ListButton"
+        },
+        "JoinGame": {
+          "matrix": [
+            1.12664794921875,
+            0.0,
+            0.0,
+            0.9998626708984375,
+            622.0,
+            270.0
+          ],
+          "symbol": "fourj.Buttons.FJ_MenuButton_Normal"
+        },
+        "GameInfo": {
+          "matrix": [
+            1.992156982421875,
+            0.0,
+            0.0,
+            4.790008544921875,
+            1037.0,
+            379.0
+          ],
+          "symbol": "fourj.HtmlText.FJ_HtmlText_WhiteNormal"
+        }
+      },
+      "background": [
+        {
+          "widget": "skinHDGraphics:FJ_PointerTextPanel",
+          "matrix": [
+            15.166671752929688,
+            0.0,
+            0.0,
+            14.22222900390625,
+            1017.0,
+            366.0
+          ]
+        },
+        {
+          "widget": "skinHDGraphics:FJ_Panel9Grid",
+          "matrix": [
+            4.2454071044921875,
+            0.0,
+            0.0,
+            3.345947265625,
+            356.0,
+            350.0
+          ]
+        }
+      ],
+      "sha256": "479f88d52b4ff4c510ffa1309271fef455f3c002ac3b7dfce9a415408f6989de"
+    }
+  },
+  "typography": {
+    "FJ_Label_Selected": {
+      "bounds": [
+        -2.0,
+        272.75,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294902015,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffff00\" letterSpacing=\"0.00\" kerning=\"1\">FJ_LabelSelected</font></p>"
+    },
+    "FJ_Label_Inactive": {
+      "bounds": [
+        -2.0,
+        261.54998779296875,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294942975,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffa0\" letterSpacing=\"0.00\" kerning=\"1\">FJ_LabelInactive</font></p>"
+    },
+    "FJ_Label": {
+      "bounds": [
+        -2.0,
+        140.5500030517578,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label</font></p>"
+    },
+    "FJ_Label_Small": {
+      "bounds": [
+        -2.0,
+        158.14999389648438,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_Small</font></p>"
+    },
+    "FJ_Label_Black": {
+      "bounds": [
+        -2.0,
+        303.54998779296875,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 858993663,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Html_LabelBlack</font></p>"
+    },
+    "FJ_Label_Leaderboard": {
+      "bounds": [
+        -2.0,
+        38.79999923706055,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">00</font></p>"
+    },
+    "FJ_Label_Leaderboard_Selected": {
+      "bounds": [
+        -2.0,
+        38.0,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294902015,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffff00\" letterSpacing=\"0.00\" kerning=\"1\">00</font></p>"
+    },
+    "FJ_Label_Leaderboard_Header": {
+      "bounds": [
+        -2.0,
+        110.05000305175781,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 858993663,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">Header</font></p>"
+    },
+    "FJ_Label_Selected_Small": {
+      "bounds": [
+        -2.0,
+        161.8000030517578,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294902015,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffff00\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_Small</font></p>"
+    },
+    "FJ_Label_Inactive_Small": {
+      "bounds": [
+        -2.0,
+        249.35000610351562,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294942975,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffffa0\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_SmallInactive</font></p>"
+    },
+    "FJ_Label_Black_Small": {
+      "bounds": [
+        -2.0,
+        269.6499938964844,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 858993663,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Html_Label_SmallBlack</font></p>"
+    },
+    "FJ_Label_ToolTip_Small": {
+      "bounds": [
+        -2.0,
+        242.89999389648438,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_ToolTip_Small</font></p>"
+    },
+    "FJ_Label_ToolTip": {
+      "bounds": [
+        -2.0,
+        266.95001220703125,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_ToolTip</font></p>"
+    },
+    "FJ_Label_Disabled": {
+      "bounds": [
+        -2.0,
+        287.29998779296875,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 3435973887,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#cccccc\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_Disabled</font></p>"
+    },
+    "FJ_Label_Disabled_Small": {
+      "bounds": [
+        -2.0,
+        270.25,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 3435973887,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#cccccc\" letterSpacing=\"0.00\" kerning=\"1\">FJ_Label_Disabled_Small</font></p>"
+    },
+    "FJ_Label_CheckBoxBlack": {
+      "bounds": [
+        -2.0,
+        213.5,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 858993663,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_Black</font></p>"
+    },
+    "FJ_Label_CheckBoxGrey": {
+      "bounds": [
+        -2.0,
+        204.4499969482422,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 1145324799,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#444444\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_Grey</font></p>"
+    },
+    "FJ_Label_CheckBoxBlack_Small": {
+      "bounds": [
+        -2.0,
+        193.6999969482422,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 858993663,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#333333\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_SmallBlack</font></p>"
+    },
+    "FJ_Label_CheckBoxGrey_Small": {
+      "bounds": [
+        -2.0,
+        185.39999389648438,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 1145324799,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#444444\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_SmallGrey</font></p>"
+    },
+    "FJ_Label_CheckBoxSelected": {
+      "bounds": [
+        -2.0,
+        263.6000061035156,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294902015,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffff00\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_Selected</font></p>"
+    },
+    "FJ_Label_CheckBoxSelected_Small": {
+      "bounds": [
+        -2.0,
+        243.9499969482422,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294902015,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffff00\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_Selected_Small</font></p>"
+    },
+    "FJ_Label_CheckBoxInactive": {
+      "bounds": [
+        -2.0,
+        251.1999969482422,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 4294942975,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"30\" color=\"#ffffa0\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_Inactive</font></p>"
+    },
+    "FJ_Label_CheckBoxInactive_Small": {
+      "bounds": [
+        -2.0,
+        217.0,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294942975,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffffa0\" letterSpacing=\"0.00\" kerning=\"1\">FJ_cbx_SmallInactive</font></p>"
+    },
+    "FJ_Label_Enchanting": {
+      "bounds": [
+        13.100000381469727,
+        89.0999984741211,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 2162893055,
+      "alignment": 1,
+      "markup": "999"
+    },
+    "FJ_Label_MobEffectName": {
+      "bounds": [
+        -2.0,
+        190.35000610351562,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">FJ_MobEffectName</font></p>"
+    },
+    "FJ_Label_MobEffectTime": {
+      "bounds": [
+        -2.0,
+        182.0,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 2576980479,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles7\" size=\"20\" color=\"#999999\" letterSpacing=\"0.00\" kerning=\"1\">FJ_MobEffectTime</font></p>"
+    },
+    "FJ_Label_Enchanting_Small": {
+      "bounds": [
+        26.850000381469727,
+        79.0999984741211,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 2162893055,
+      "alignment": 1,
+      "markup": "999"
+    },
+    "FJ_Label_MobEffectNameSmall": {
+      "bounds": [
+        -2.0,
+        166.0500030517578,
+        -2.0,
+        16.299999237060547
+      ],
+      "font_size": 13.0,
+      "color": 4294967295,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles11\" size=\"13\" color=\"#ffffff\" letterSpacing=\"0.00\" kerning=\"1\">FJ_MobEffectsNameSmall</font></p>"
+    },
+    "FJ_Label_MobEffectTimeSmall": {
+      "bounds": [
+        -2.0,
+        134.64999389648438,
+        -2.0,
+        16.299999237060547
+      ],
+      "font_size": 13.0,
+      "color": 2576980479,
+      "alignment": 0,
+      "markup": "<p align=\"left\"><font face=\"Mojangles11\" size=\"13\" color=\"#999999\" letterSpacing=\"0.00\" kerning=\"1\">FJ_MobEffectsSmall</font></p>"
+    },
+    "FJ_Label_Enchanting_Inactive": {
+      "bounds": [
+        13.100000381469727,
+        89.0999984741211,
+        -2.0,
+        35.0
+      ],
+      "font_size": 30.0,
+      "color": 3323006975,
+      "alignment": 1,
+      "markup": "999"
+    },
+    "FJ_Label_Enchanting_Inactive_Small": {
+      "bounds": [
+        26.850000381469727,
+        79.0999984741211,
+        -2.0,
+        24.0
+      ],
+      "font_size": 20.0,
+      "color": 3323006975,
+      "alignment": 1,
+      "markup": "999"
+    }
+  },
+  "loading_timer": {
+    "fps": 30,
+    "frames": [
+      [
+        [
+          0.0,
+          81.0,
+          42.0,
+          42.0,
+          0.66015625
+        ],
+        [
+          0.0,
+          0.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.6015625
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.890625
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.8203125
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.7890625
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.3984375
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.71875
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.6796875
+        ],
+        [
+          81.0,
+          0.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.6484375
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.30078125
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.62109375
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.26171875
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.578125
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.8984375
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.23046875
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.55078125
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.51171875
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.16015625
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.48046875
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.80078125
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.44140625
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.41015625
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.37109375
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.69921875
+        ]
+      ],
+      [
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.33984375
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          162.0,
+          0.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.30859375
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.26953125
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.6015625
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.23828125
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.8984375
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.171875
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.5
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.80078125
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.3984375
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.69921875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          162.0,
+          81.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.30078125
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.26171875
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.6015625
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.23046875
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.8984375
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.16015625
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.5
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.80078125
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.3984375
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.69921875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          162.0,
+          162.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.30078125
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.26171875
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.6015625
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.23046875
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.8984375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.16015625
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.5
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.80078125
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.3984375
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          0.0,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.69921875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          81.0,
+          162.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.30078125
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.26171875
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.6015625
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.23046875
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.8984375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.16015625
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.5
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.80078125
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.3984375
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.69921875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          0.0,
+          162.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.30078125
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.26171875
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.6015625
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.23046875
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.890625
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.16015625
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.5
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.7890625
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.3984375
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          161.9499969482422,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.69140625
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          0.0,
+          81.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.30078125
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.62890625
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.9609375
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.26171875
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.58984375
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.9296875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.23046875
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.55859375
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.8984375
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.19921875
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.53125
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.859375
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.16015625
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.48828125
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.828125
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.12890625
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.4609375
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.80078125
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.1015625
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.4296875
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.76171875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.05859375
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.390625
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.73046875
+        ]
+      ],
+      [
+        [
+          80.94999694824219,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.03125
+        ],
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.359375
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.69921875
+        ]
+      ],
+      [
+        [
+          0.0,
+          161.9499969482422,
+          41.9991455078125,
+          41.9991455078125,
+          0.328125
+        ],
+        [
+          0.0,
+          80.94999694824219,
+          41.9991455078125,
+          41.9991455078125,
+          0.66015625
+        ],
+        [
+          0.0,
+          0.0,
+          42.0,
+          42.0,
+          1
+        ]
+      ]
+    ]
+  }
+}

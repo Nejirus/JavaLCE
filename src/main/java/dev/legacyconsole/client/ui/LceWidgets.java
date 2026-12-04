@@ -129,7 +129,7 @@ public final class LceWidgets {
     if (state.checked) ConsoleTheme.spriteAt(path("tick"),x,y,14,12);
     FontCompat.get().drawString(ConsoleTheme.fit(state.label,(int)bounds[2]-16),
         bounds[0]+13,bounds[1]+(bounds[3]-8)/2,
-        button.enabled ? (focus ? 0xffffff00 : ConsoleTheme.DARK) : 0xff777777,false);
+        ConsolePackPalette.color(button.enabled?(focus?"FJ_Label_Selected":"FJ_LabelBlack"):"FJ_Label_Disabled",button.enabled ? (focus ? 0xffffff00 : ConsoleTheme.DARK) : 0xff777777),false);
   }
 
   static void button(GuiButton button,float[] r,boolean focus) {
@@ -172,11 +172,11 @@ public final class LceWidgets {
     ConsoleTheme.spriteAt(path("text_border"),x,y,w,h);
     ConsoleTheme.spriteAt(path("text_background"),x+1,y+1,w-2,h-2);
     FontCompat.get().drawString(ConsoleTheme.fit(text,(int)w-6),x+3,y+(h-8)/2,
-        enabled ? 0xffffffff : 0xff777777,false);
+        ConsolePackPalette.color(enabled?"FJ_TextInput":"FJ_Label_Inactive",enabled?0xffffffff:0xff777777),false);
   }
 
   static void label(String text,float x,float y,int color) {
-    FontCompat.get().drawString(text,x,y,color,false);
+    FontCompat.get().drawString(text,x,y,ConsolePackPalette.common(color),false);
   }
 
   /** The exact source DefineScalingGrid caps, in source pixels. */

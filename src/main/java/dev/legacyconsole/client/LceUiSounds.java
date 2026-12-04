@@ -71,7 +71,7 @@ final class LceUiSounds {
 
   static float gain(String cue) {
     int hundredthsDb =
-        cue.equals("focus") ? 0 : cue.equals("confirm") || cue.equals("open") ? -1670 : -1200;
+        cue.equals("focus") || cue.equals("pack_scroll") ? 0 : cue.equals("confirm") || cue.equals("open") ? -1670 : -1200;
     return (float) Math.pow(10, hundredthsDb / 2000.0);
   }
 

@@ -1,0 +1,88 @@
+{
+  "version": "1.0.20",
+  "minecraft": "1.17.1",
+  "forge": "37.1.1",
+  "java": 17,
+  "tests": {
+    "total": 503,
+    "failures": 0,
+    "errors": 0
+  },
+  "reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "preserved_panorama": {
+    "day": "5bb73c79e9972e467234f55103d7e04079bf4418ceba6b210b184b79b44ff31c",
+    "night": "78ca4e8d54659d7feab8be93a77f25bff6448b8e66fe56351e9d96481740ff84"
+  },
+  "bundled_packs": {
+    "plastic-1.17.1-v1.zip": {
+      "bytes": 1465298,
+      "sha256": "8e557e02ad485722a11f3236857a15eaa6a75e93e843007e28514640402491eb"
+    },
+    "candy-1.17.1-v1.zip": {
+      "bytes": 2079590,
+      "sha256": "18a1328e1984db9ff101aefefa2af5ab41f950c57941d5ec783ec76af5e48c5a"
+    },
+    "littlebigplanet-1.17.1-v1.zip": {
+      "bytes": 49712177,
+      "sha256": "8752b725b258c18afac4e07dea1db85208e5862119c756821113f7dc4606fd4e"
+    },
+    "festive-1.17.1-v1.zip": {
+      "bytes": 21855266,
+      "sha256": "e33b23ff5caf49a2ca257c66929db8c3bdf9276443ce6d0748149102fcfd627a"
+    },
+    "halloween2015-1.17.1-v1.zip": {
+      "bytes": 21218389,
+      "sha256": "130606fb741bf6fde63c9316d871578dbc706e5755b36d67bd7a84a0ed4bd194"
+    }
+  },
+  "supplements": {
+    "candy": {
+      "textures": 337,
+      "source": "Candy Texture Pack.zip",
+      "rejected": []
+    },
+    "festive": {
+      "textures": 337,
+      "source": "Festive Mash-up.zip",
+      "rejected": []
+    }
+  },
+  "limitations": [
+    "Plastic, LittleBigPlanet and Halloween supplied modern ZIPs exceeded the executor 32 MiB transfer limit; 1.95 packs are included, newer uploaded content pending smaller archives.",
+    "OptiFine H1 and physical controllers were not exercised. Alternate Blocks was verified with present/absent field and stacked-pack tests.",
+    "The in-game capture harness completed; its Gradle launcher lost its daemon during shutdown."
+  ],
+  "rendered_screens": {
+    "status": "passed",
+    "count": 72,
+    "families": [
+      "Default",
+      "Plastic",
+      "LittleBigPlanet",
+      "Festive",
+      "Candy",
+      "Halloween2015"
+    ]
+  },
+  "jars": [
+    {
+      "name": "legacy-join-compat-1.17.1-1.0.20.jar",
+      "bytes": 9697,
+      "sha256": "fdeec007e60ce983ab3739fedfb8ce30bde77226c67af925976bb3a049701640"
+    },
+    {
+      "name": "legacy-console-1.17.1-1.0.20.jar",
+      "bytes": 121278720,
+      "sha256": "d52f1f90e5424d64219a038129defa368342bf637c342a92fb3a77c4729ee8da"
+    }
+  ],
+  "client_capture_environment": {
+    "window": [
+      1280,
+      720
+    ],
+    "gui_scale": 2,
+    "renderer": "Mesa software",
+    "optifine": false
+  }
+}

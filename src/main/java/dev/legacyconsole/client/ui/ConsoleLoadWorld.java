@@ -104,7 +104,7 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
     panelX=Math.round(layout.x);panelY=Math.round(layout.y);
     panelW=Math.round(layout.w);panelH=Math.round(layout.h);
     if(packs==null)packs=new ConsolePacks.Selection();
-    ConsoleButton mode=layout.place(new ConsoleButton(2,0,0,220,20,"Game Mode: "+modeName()),"mode");
+    ConsoleSlider mode=layout.place(new ConsoleSlider(2,0,0,220,()->info!=null&&info.getGameType()==GameType.CREATIVE?1:0,value->{if(info!=null&&(value>=.5)!=(info.getGameType()==GameType.CREATIVE))cycleMode();},()->"Game Mode: "+modeName()),"mode");
     mode.enabled=info!=null && !info.isHardcoreModeEnabled() && !survivalLocked();
     buttonList.add(mode);
     ConsoleSlider difficulty=layout.place(new ConsoleSlider(3,0,0,220,
@@ -121,6 +121,8 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
     buttonList.add(layout.place(new ConsoleButton(4,0,0,220,20,"More World Options..."),"more"));
     buttonList.add(layout.place(new ConsoleButton(0,0,0,220,20,"Load Game"),"launch"));
   }
+
+  @Override public void onGuiClosed(){if(packs!=null)packs.close();if(icon!=null){mc.getTextureManager().release(icon);icon=null;}super.onGuiClosed();}
 
   private String modeName() {
     return info == null
@@ -173,7 +175,7 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
     packs.focus(packSelector.focused(mx,my));
     layout.render(packs);
     float x=layout.x,y=layout.y;
-    LceWidgets.panel("square_recess",x+38f/3,y+9,31.5f,31.5f);
+    layout.art.widget("skinHDGraphicsInGame:FJ_SquareRecessedPanel",layout.art.scene.root[0]+38,layout.art.scene.root[1]+27,94.5f,94.5f);
     if(icon==null)try {
       java.io.File file=level.getIcon();
       if(file.isFile())icon=mc.getTextureManager().register("legacy_launch_world",
@@ -183,16 +185,14 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
       PortGraphics.bind(icon);
       GlStateManager.color(1,1,1,1);
       GlStateManager.pushMatrix();
-      GlStateManager.translate(x+14,y+31f/3,0);
-      GlStateManager.scale(88f/3,88f/3,1);
+      GlStateManager.translate(layout.art.px(layout.art.scene.root[0]+42),layout.art.py(layout.art.scene.root[1]+31),0);
+      GlStateManager.scale(88*layout.art.scale,88*layout.art.scale,1);
       drawModalRectWithCustomSizedTexture(0,0,0,0,1,1,1,1);
       GlStateManager.popMatrix();
-    } else ConsoleTheme.spriteAt("lce/widgets/default_pack_icon",x+14,y+31f/3,88f/3,88f/3);
-    LceWidgets.label(ConsoleTheme.fit(level.getLevelName(),180),x+139f/3,y+26f/3,ConsoleTheme.DARK);
-    LceWidgets.label("Created in "+(origin==null?level.getGameMode():origin.createdMode()).getName(),
-        x+139f/3,y+77f/3,ConsoleTheme.DARK);
-    LceWidgets.label(ConsoleTheme.fit("Seed: "+(info==null?"Unknown":info.getSeed()),220),
-        x+37f/3,y+130f/3,ConsoleTheme.DARK);
+    } else ConsoleTheme.spriteAt("lce/widgets/default_pack_icon",layout.art.px(layout.art.scene.root[0]+42),layout.art.py(layout.art.scene.root[1]+31),88*layout.art.scale,88*layout.art.scale);
+    layout.art.label(level.getLevelName(),layout.art.scene.root[0]+139,layout.art.scene.root[1]+26,540,"FJ_Label_Black",ConsoleTheme.DARK);
+    layout.art.label("Created in "+(origin==null?level.getGameMode():origin.createdMode()).getName(),layout.art.scene.root[0]+139,layout.art.scene.root[1]+77,540,"FJ_Label_Black",ConsoleTheme.DARK);
+    layout.art.label("Seed: "+(info==null?"Unknown":info.getSeed()),layout.art.scene.root[0]+37,layout.art.scene.root[1]+130,660,"FJ_Label_Black",ConsoleTheme.DARK);
     for(GuiButton button:buttonList)if(button.id==2)button.displayString="Game Mode: "+modeName();
     for (GuiButton b : buttonList) b.drawButton(mc, mx, my);
     ConsoleTheme.footer(width, height, "cross", "Select", "circle", "Back");
