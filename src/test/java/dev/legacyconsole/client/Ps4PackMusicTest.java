@@ -19,7 +19,7 @@ public class Ps4PackMusicTest {
   }
   private byte[] information(String slug) throws Exception {
     try(ZipInputStream zip=new ZipInputStream(getClass().getResourceAsStream(
-        "/assets/legacyconsole/packs/"+slug+"-1.11.2-v2.zip"))) {
+        "/assets/legacyconsole/packs/"+slug+"-1.11.2-v"+(slug.equals("littlebigplanet")?3:2)+".zip"))) {
       ZipEntry entry;
       while((entry=zip.getNextEntry())!=null)if(entry.getName().equals("assets/legacyconsole/pack_information.json")) {
         ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;

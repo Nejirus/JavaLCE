@@ -44,6 +44,7 @@ class Exporter:
             for name,value in f.exports.items():
                 self.symbols.setdefault(name,(f,*value))
         self.native_tab_images = {}
+        self.inherited_tab_images = {}
         original = Fui(scenes/'skinHDGraphics.fui')
         installed = self.movies[0]
         for symbol in ['MoreOptionsTabWorld','MoreOptionsTabGame','MoreOptionsTabOff']:
@@ -51,7 +52,13 @@ class Exporter:
             if symbol in installed.exports and installed.path.parent!=scenes:
                 new_kind,new_index=installed.exports[symbol]
                 if kind==new_kind==3 and original.images[index]['size']==installed.images[new_index]['size']:
-                    self.native_tab_images[hashlib.sha256(original.images[index]['bytes']).digest()]=(installed,new_index,symbol)
+                    digest=hashlib.sha256(original.images[index]['bytes']).digest()
+                    if original.images[index]['bytes']==installed.images[new_index]['bytes']:
+                        # Some DLC skins retain copies of the stock gray tabs.
+                        # Use the same native-material adapter as embedded scene copies.
+                        self.inherited_tab_images[digest]='off' if symbol.endswith('Off') else 'on'
+                    else:
+                        self.native_tab_images[digest]=(installed,new_index,symbol)
         self.tab_palettes = {}
         self.tab_bitmap_roles = {}
         if skins != scenes:
@@ -91,10 +98,11 @@ class Exporter:
         texture = movie.path.stem.lower() + '/' + name.lower()
         bitmap = rgba(image['bytes'])
         role = None
-        if movie.path.parent == self.scene_dir and self.tab_palettes:
+        digest=hashlib.sha256(image['bytes']).digest()
+        if self.tab_palettes and (movie.path.parent == self.scene_dir or digest in self.inherited_tab_images):
             if name.startswith(('LargeTabOff','MoreOptionsTabOff')): role = 'off'
             elif name.startswith(('LargeTab','MoreOptionsTab')): role = 'on'
-            else: role = self.tab_bitmap_roles.get(hashlib.sha256(image['bytes']).digest())
+            else: role = self.tab_bitmap_roles.get(digest)
         adapter = None
         if role:
             palette = self.tab_palettes[role]

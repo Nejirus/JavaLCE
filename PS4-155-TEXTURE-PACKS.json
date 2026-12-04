@@ -2,15 +2,15 @@
   "repository": "Nejirus/mcps4155",
   "revision": "95264b474a87a9eff55b2e0674a07c307a95f4d2",
   "minecraft": "1.11.2",
-  "mod_version": "1.15.3",
+  "mod_version": "1.15.4",
   "packs": [
     {
       "slug": "littlebigplanet",
       "title": "LittleBigPlanet",
-      "download": "LegacyConsole-LittleBigPlanet-1.11.2-v2.zip",
-      "bundled_resource": "packs/littlebigplanet-1.11.2-v2.zip",
-      "sha256": "74b020d42e836a2c5005e1033ec1b59032fbb8f029095fef49719025b7d42103",
-      "bytes": 5288165,
+      "download": "LegacyConsole-LittleBigPlanet-1.11.2-v3.zip",
+      "bundled_resource": "packs/littlebigplanet-1.11.2-v3.zip",
+      "sha256": "8fa7816faee7c046264fbc2380b3a91d22a446f6f385530feeeb0f68c157a1f4",
+      "bytes": 5287974,
       "source_directory": "Orbis/DLC/LittleBigPlanet",
       "sources": {
         "Data/x32Data.pck": "4c957e15ffa4acc44fc43897dd3548549056e104a5c26c760f4b8bc7ea23f1b5",
@@ -18,7 +18,7 @@
         "TexturePack.pck": "ac2c855fa8d46b7fe66feb9af89eb1767504794ad502a023949e427b51e52717"
       },
       "native_resolution": 32,
-      "provenanced_textures": 1646,
+      "provenanced_textures": 1650,
       "audit": "src/main/resources/assets/legacyconsole/littlebigplanet_pack.json"
     },
     {

@@ -36,6 +36,16 @@ public final class ConsolePackPalette implements IResourceManagerReloadListener 
     return value == null ? fallback : value.intValue();
   }
 
+  /** The native pointer-panel HTML label differs from ordinary menu labels. */
+  public static int loadingTipText() {
+    return color("FJ_Html_Label", 0xffffffff);
+  }
+
+  /** Message-box body text uses the skin's normal dark-label role. */
+  public static int confirmationText() {
+    return color("FJ_LabelBlack", ConsoleTheme.DARK);
+  }
+
   static int common(int value) {
     if (value == ConsoleTheme.DARK || value == 0xff333333) return color("FJ_LabelBlack", value);
     if (value == 0xffffffff) return color("FJ_Label", value);

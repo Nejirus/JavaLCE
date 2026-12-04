@@ -13,7 +13,7 @@ public class ConsoleBuiltinPacksTest {
           "LegacyConsole-Plastic-1.11.2-v1.zip"),
           java.util.Collections.singleton("LegacyConsole-Plastic-1.11.2-v1.zip")));
     java.util.List<String> selected=java.util.Arrays.asList("Base.zip",
-        "LegacyConsole-LittleBigPlanet-1.11.2-v1.zip","LegacyConsole-Festive-1.11.2-v1.zip",
+        "LegacyConsole-LittleBigPlanet-1.11.2-v2.zip","LegacyConsole-Festive-1.11.2-v1.zip",
         "LegacyConsole-Halloween2015-1.11.2-v1.zip","Overlay.zip");
     assertEquals(java.util.Arrays.asList("Base.zip",ConsoleBuiltinPacks.LITTLEBIGPLANET_FILE,
         "LegacyConsole-Festive-1.11.2-v1.zip",ConsoleBuiltinPacks.HALLOWEEN_FILE,"Overlay.zip"),

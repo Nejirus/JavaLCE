@@ -9,7 +9,7 @@ import net.minecraft.client.resources.ResourcePackRepository;
 /** Installs the versioned bundled console pack into the native resource-pack repository. */
 public final class ConsoleBuiltinPacks {
   public static final String PLASTIC_FILE = "LegacyConsole-Plastic-1.11.2-v7.zip";
-  public static final String LITTLEBIGPLANET_FILE="LegacyConsole-LittleBigPlanet-1.11.2-v2.zip";
+  public static final String LITTLEBIGPLANET_FILE="LegacyConsole-LittleBigPlanet-1.11.2-v3.zip";
   public static final String FESTIVE_FILE="LegacyConsole-Festive-1.11.2-v2.zip";
   public static final String CANDY_FILE="LegacyConsole-Candy-1.11.2-v2.zip";
   public static final String HALLOWEEN_FILE="LegacyConsole-Halloween2015-1.11.2-v2.zip";
@@ -17,7 +17,7 @@ public final class ConsoleBuiltinPacks {
   private static final java.util.Map<String,String> NAMES=new java.util.LinkedHashMap<>();
   static {
     bundle(PLASTIC_FILE,"plastic-1.11.2-v7.zip","Plastic");
-    bundle(LITTLEBIGPLANET_FILE,"littlebigplanet-1.11.2-v2.zip","LittleBigPlanet");
+    bundle(LITTLEBIGPLANET_FILE,"littlebigplanet-1.11.2-v3.zip","LittleBigPlanet");
     bundle(FESTIVE_FILE,"festive-1.11.2-v2.zip","Festive");
     bundle(CANDY_FILE,"candy-1.11.2-v2.zip","Candy");
     bundle(HALLOWEEN_FILE,"halloween2015-1.11.2-v2.zip","Halloween 2015");
@@ -40,6 +40,7 @@ public final class ConsoleBuiltinPacks {
   private static final java.util.Map<String,String> REPLACEMENTS=new java.util.HashMap<>();
   static {
     for(String name:PREVIOUS.keySet())REPLACEMENTS.put(name,PLASTIC_FILE);
+    PREVIOUS.put("LegacyConsole-LittleBigPlanet-1.11.2-v2.zip","74b020d42e836a2c5005e1033ec1b59032fbb8f029095fef49719025b7d42103");REPLACEMENTS.put("LegacyConsole-LittleBigPlanet-1.11.2-v2.zip",LITTLEBIGPLANET_FILE);
     PREVIOUS.put("LegacyConsole-LittleBigPlanet-1.11.2-v1.zip","aa832fd8bdd434b78476cd24df95168fa7298b6edd0a677c8f55e0d57acb61f9");REPLACEMENTS.put("LegacyConsole-LittleBigPlanet-1.11.2-v1.zip",LITTLEBIGPLANET_FILE);
     PREVIOUS.put("LegacyConsole-Festive-1.11.2-v1.zip","c274c4632937350b3360374b7cb63f039a094862ed410b17cdee383c50a93f4f");REPLACEMENTS.put("LegacyConsole-Festive-1.11.2-v1.zip",FESTIVE_FILE);
     PREVIOUS.put("LegacyConsole-Candy-1.11.2-v1.zip","cbc9ffda2fc4a77fb260b07dbf66bf4e225554013478e593eaef1f7bcc19203c");REPLACEMENTS.put("LegacyConsole-Candy-1.11.2-v1.zip",CANDY_FILE);

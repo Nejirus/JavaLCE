@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "version": "1.15.4",
+  "captures": [
+    "littlebigplanet-menu-0.png",
+    "littlebigplanet-menu-1.png",
+    "littlebigplanet-menu-2.png",
+    "festive-menu-0.png",
+    "festive-menu-1.png",
+    "festive-menu-2.png",
+    "halloween2015-menu-0.png",
+    "halloween2015-menu-1.png",
+    "halloween2015-menu-2.png",
+    "default-menu-0.png",
+    "default-menu-1.png",
+    "default-menu-2.png",
+    "littlebigplanet-world-0.png",
+    "littlebigplanet-world-1.png",
+    "festive-world-0.png",
+    "festive-world-1.png",
+    "halloween2015-world-0.png",
+    "halloween2015-world-1.png",
+    "default-world-0.png",
+    "default-world-1.png"
+  ],
+  "native_catalog_names": [
+    "LittleBigPlanet\u2122",
+    "Festive",
+    "Halloween 2015",
+    "LittleBigPlanet\u2122",
+    "Festive",
+    "Halloween 2015"
+  ],
+  "pack_count": 3,
+  "optifine_tested": false,
+  "mod_jar_sha256": "703671a28f504c45c69b507a13f976e590741a90d4b732aa042ffd0d3913df65",
+  "framebuffer": [
+    2560,
+    1440
+  ],
+  "forge": "13.20.1.2588",
+  "audio_backend": "LWJGL OpenAL, ALSOFT_DRIVERS=null",
+  "limits": [
+    "No listening test or real PS4 framebuffer capture",
+    "No physical controller or OptiFine G5 rerun"
+  ]
+}

@@ -4386,7 +4386,7 @@
       ],
       "sha256": "2c1986491bd949686ff776cd6f519a7d685a644235e767c2b969b357c3b9c235"
     },
-    "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": {
+    "assets/minecraft/textures/blocks/melon_stem_connected.png": {
       "source": "Data/x32Data.pck:res/terrain.png",
       "native_name": "stem_bent",
       "native_pc": "0xae08a3",
@@ -4398,7 +4398,7 @@
       ],
       "sha256": "4ff500297e97cc998c3f711903f5d0947e11e6ddee04a65db3f449441c4f303d"
     },
-    "assets/minecraft/textures/blocks/melon_stem_connected.png": {
+    "assets/minecraft/textures/blocks/pumpkin_stem_connected.png": {
       "source": "Data/x32Data.pck:res/terrain.png",
       "native_name": "stem_bent",
       "native_pc": "0xae08a3",
@@ -9965,10 +9965,36 @@
       "sha256": "96051099d516930864c45d95704d01b3f9106b51d89ac331ff5959c4e80d21f2"
     },
     "assets/legacyconsole/textures/ps4/menus/launchmoreoptionsmenu1080/local_3_1.png": {
-      "source": "Data/media.arc:skinHDGraphics.fui",
-      "symbol": "MoreOptionsTabOff",
-      "piece": 0,
-      "sha256": "0a264ea852b09d3b8485ca5e49daf331b8f49f44522b0f79a7cc74ec3a00ac63"
+      "source": "Common/Media/MediaOrbis.arc:LaunchMoreOptionsMenu1080.fui",
+      "bitmap": 1,
+      "source_sha256": "83dca68d6ac1498915369c264e35a0844c1532610506baddd64eda8c460326df",
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "off",
+        "palette": {
+          "0,0,0": [
+            49,
+            76,
+            81
+          ],
+          "209,209,209": [
+            49,
+            76,
+            81
+          ],
+          "155,155,155": [
+            49,
+            76,
+            81
+          ],
+          "84,84,84": [
+            49,
+            76,
+            81
+          ]
+        }
+      },
+      "sha256": "99eb8cc1cffe4a441a43aefad6466cb52c4ee3aa0cd89b33a131783a1c662a58"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panelrecess_8.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10027,8 +10053,33 @@
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 182,
       "source_sha256": "424a1231161044177ee209ba592d09f6b994185139bbd879b6e34e4acdb756a0",
-      "adapter": null,
-      "sha256": "3a5fc20bf14014fbac319b751d51f9559bbcc3a32813d3401bfbb0ce64abdba2"
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            106,
+            163,
+            96
+          ],
+          "255,255,255": [
+            106,
+            163,
+            96
+          ],
+          "198,198,198": [
+            106,
+            163,
+            96
+          ],
+          "85,85,85": [
+            50,
+            77,
+            82
+          ]
+        }
+      },
+      "sha256": "1c4dd935ab85ffb355e0047adf278fb91a1763f241aacf664937a6ca012d7476"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/progressbarfiller.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10615,8 +10666,33 @@
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 183,
       "source_sha256": "83dca68d6ac1498915369c264e35a0844c1532610506baddd64eda8c460326df",
-      "adapter": null,
-      "sha256": "0a264ea852b09d3b8485ca5e49daf331b8f49f44522b0f79a7cc74ec3a00ac63"
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "off",
+        "palette": {
+          "0,0,0": [
+            49,
+            76,
+            81
+          ],
+          "209,209,209": [
+            49,
+            76,
+            81
+          ],
+          "155,155,155": [
+            49,
+            76,
+            81
+          ],
+          "84,84,84": [
+            49,
+            76,
+            81
+          ]
+        }
+      },
+      "sha256": "99eb8cc1cffe4a441a43aefad6466cb52c4ee3aa0cd89b33a131783a1c662a58"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_panel9grid_5.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -10777,8 +10853,33 @@
       "source": "Data/media.arc:skinHDGraphics.fui",
       "bitmap": 184,
       "source_sha256": "a2e7454b85b5dc63446f2d73fe94ad0493f44bfbbbb3577f75ee35f48de34934",
-      "adapter": null,
-      "sha256": "8af79054573f45202adc4c9c635e3dd9bfc42dd9f94b0e0e33161d965f661c8a"
+      "adapter": {
+        "kind": "Native frontend silhouette and alpha; original skin material palette",
+        "state": "on",
+        "palette": {
+          "0,0,0": [
+            106,
+            163,
+            96
+          ],
+          "255,255,255": [
+            106,
+            163,
+            96
+          ],
+          "198,198,198": [
+            106,
+            163,
+            96
+          ],
+          "85,85,85": [
+            50,
+            77,
+            82
+          ]
+        }
+      },
+      "sha256": "d115e36d08a68bf98b11a135f190c1e97e300d33b7f44407448850e49911f7c0"
     },
     "assets/legacyconsole/textures/ps4/menus/skinhdgraphics/fj_pointertextpanel_3.png": {
       "source": "Data/media.arc:skinHDGraphics.fui",
@@ -14092,7 +14193,7 @@
     },
     "assets/legacyconsole/ps4_menus155.json": {
       "source": "Original FUI display lists",
-      "sha256": "c2716b2f316c3636d623f2e906fb881d4714e6feb0dddcb1edf654d372a817a4"
+      "sha256": "1b68ddf514c6a0a497eb6f7ed1896162fe23681ed987805dba377315aa48a6cf"
     },
     "assets/legacyconsole/textures/ps4/panorama/day.jpg": {
       "source": "Data/media.arc:skinHDOrbis.fui",

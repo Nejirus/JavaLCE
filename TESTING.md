@@ -1,3 +1,18 @@
+## Legacy Console 1.15.4 — panel text and LittleBigPlanet tabs
+
+The full mod and compatibility suites, native DLC validator and LittleBigPlanet
+source-texture validator pass. Native checks preserve all three inherited tab
+alpha masks/dimensions and require themed colors; Festive's custom tabs remain
+byte-derived from its source images. Palette regressions cover loading-tip and
+confirmation colors and restoring Default. The live Forge fixture opens both
+world-options tab states, loading tips, the actual Exit Game confirmation and
+inventory for LittleBigPlanet, Festive, Halloween 2015 and Default.
+
+Exact artifact hashes, source checks, client captures and fixture source are in
+[docs/validation/1.15.4](docs/validation/1.15.4). Music and shader content are
+unchanged. OptiFine, physical controllers and an actual PS4 capture were not
+rerun for this patch.
+
 ## Legacy Console 1.15.3 — DLC UI and audio
 
 The four updated v2 packs use native label imports, Festive More World Options

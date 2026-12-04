@@ -58,7 +58,7 @@ public final class ConsoleLoadingView {
       float y = 0;
       for (String line : font.listFormattedStringToWidth(tip, textWidth)) {
         if ((y + font.FONT_HEIGHT) * fontScale > textHeight) break;
-        font.drawStringWithShadow(line, 0, y, 0xffffffff);
+        font.drawString(line, 0, y, ConsolePackPalette.loadingTipText(), false);
         y += font.FONT_HEIGHT + 1;
       }
       GlStateManager.popMatrix();

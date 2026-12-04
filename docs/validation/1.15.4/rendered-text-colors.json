@@ -1,0 +1,32 @@
+[
+  {
+    "file": "festive-world-0.png",
+    "region": [
+      784,
+      560,
+      1776,
+      704
+    ],
+    "native_font_rgb": [
+      185,
+      198,
+      232
+    ],
+    "pixels": 4784
+  },
+  {
+    "file": "littlebigplanet-menu-2.png",
+    "region": [
+      500,
+      1035,
+      2010,
+      1110
+    ],
+    "native_font_rgb": [
+      51,
+      51,
+      51
+    ],
+    "pixels": 11120
+  }
+]

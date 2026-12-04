@@ -116,3 +116,27 @@ Run `validate_dlc_revision.py --project <repo> --source <prepared-packs-parent>
 against the native FUI, validate catalog/event wiring, and probe all 28 output
 streams. The real Forge client also opens the affected menus and containers,
 switches packs, and plays all 28 events through the actual OpenAL engine.
+
+## Native panel text and inherited tabs in 1.15.4
+
+LittleBigPlanet's MoreOptionsTabWorld, MoreOptionsTabGame and MoreOptionsTabOff
+PNG payloads are byte-for-byte copies of Default's. A named export alone is
+therefore insufficient to identify custom DLC artwork. Identical copies now
+use the existing source silhouette/native-material palette adapter, preserving
+the original alpha and dimensions. Festive's genuinely different tab payloads
+continue to be exported directly. LittleBigPlanet v3 is the only pack ZIP
+changed by this patch; other current packs stay v2.
+
+Loading tips use the native `FJ_Html_Label` style: LittleBigPlanet supplies
+0xff333333 without an added shadow on its white pointer panel. This differs from its green ordinary
+menu-label style. Confirmation bodies such as “Save and exit to the main
+menu?” use `FJ_LabelBlack`; Festive supplies 0xffb9c6e8. These colors pass to
+the font renderer directly, avoiding Java's hardcoded gray/white or a second
+palette remap. Default restores its previous colors on resource reload.
+
+Evidence is under `docs/validation/1.15.4`. The source validator compares all
+three inherited tab alpha masks against Default, requires actual native theme
+adapters, and preserves the direct native Festive tab comparisons. The client
+fixture opens both world-options tabs, a loading view with a fixed readable
+tip, the actual Exit Game confirmation via ConsolePauseMenu.actionPerformed,
+and inventory for LittleBigPlanet, Festive, Halloween 2015 and Default.

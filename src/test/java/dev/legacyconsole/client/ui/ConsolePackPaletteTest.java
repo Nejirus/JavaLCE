@@ -17,7 +17,7 @@ public class ConsolePackPaletteTest {
       for(int i=0;i<packs.length;i++) {
         String json=null;
         try(java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(getClass().getResourceAsStream(
-            "/assets/legacyconsole/packs/"+packs[i]+"-1.11.2-v2.zip"))) {
+            "/assets/legacyconsole/packs/"+packs[i]+"-1.11.2-v"+(packs[i].equals("littlebigplanet")?3:2)+".zip"))) {
           java.util.zip.ZipEntry entry;
           while((entry=zip.getNextEntry())!=null)if(entry.getName().equals("assets/legacyconsole/plastic_ui_style.json")) {
             ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;
@@ -26,7 +26,15 @@ public class ConsolePackPaletteTest {
         }
         assertNotNull(json);listener.onResourceManagerReload(resources(json));
         assertEquals(packs[i],expected[i],ConsolePackPalette.color("FJ_Label_Black",0));
-        if(packs[i].equals("littlebigplanet"))assertEquals(0xff94d143,ConsolePackPalette.color("FJ_Label_White",0));
+        if(packs[i].equals("littlebigplanet")) {
+          assertEquals(0xff94d143,ConsolePackPalette.color("FJ_Label_White",0));
+          assertEquals(0xff333333,ConsolePackPalette.loadingTipText());
+          assertEquals(0xff92d143,ConsolePackPalette.confirmationText());
+        }
+        if(packs[i].equals("festive")) {
+          assertEquals(0xffffffff,ConsolePackPalette.loadingTipText());
+          assertEquals(0xffb9c6e8,ConsolePackPalette.confirmationText());
+        }
       }
     } finally {listener.onResourceManagerReload(resources(null));}
   }
@@ -61,6 +69,8 @@ public class ConsolePackPaletteTest {
           ConsolePackPalette.color("v155:FJ_LabelBlack", 123));
       assertEquals(321, ConsolePackPalette.color("Unspecified", 321));
       palette.onResourceManagerReload(resources(null));
+      assertEquals(0xffffffff,ConsolePackPalette.loadingTipText());
+      assertEquals(ConsoleTheme.DARK,ConsolePackPalette.confirmationText());
       assertEquals(123, ConsolePackPalette.color("FJ_LabelBlack", 123));
       assertEquals(321, ConsolePackPalette.color("v155:FJ_LabelBlack", 321));
     } finally {

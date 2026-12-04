@@ -36,6 +36,6 @@ public final class ConsoleConfirmScreen extends ConsolePanelScreen {
   public void drawScreen(int mx, int my, float partial) {
     super.drawScreen(mx, my, partial);
     fontRendererObj.drawSplitString(
-        message, panelX + 18, panelY + 36, panelW - 36, ConsoleTheme.DARK);
+        message, panelX + 18, panelY + 36, panelW - 36, ConsolePackPalette.confirmationText());
   }
 }
