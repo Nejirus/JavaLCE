@@ -1,0 +1,82 @@
+{
+  "version": "1.0.21",
+  "minecraft": "1.17.1",
+  "forge": "37.1.1",
+  "java": 17,
+  "unit_tests": {
+    "tests": 506,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integration": {
+    "native_smithing_recipe_verified": true,
+    "captures": [
+      "Plastic-smithing.png",
+      "LittleBigPlanet-smithing.png",
+      "Halloween2015-smithing.png",
+      "Festive-smithing.png",
+      "Candy-smithing.png",
+      "Default-smithing.png"
+    ],
+    "migrated_saved_plastic": true,
+    "active_uploaded_textures_verified": true,
+    "status": "passed"
+  },
+  "new_supplements": {
+    "plastic": {
+      "source": "Plastic Texture Pack.7z",
+      "source_sha256": "63bfc353724d59b6e98623b1047a771b509a784ebcfb618e8fa60610e2d743b0",
+      "textures": 343,
+      "rejected": [],
+      "animation_adapters": {}
+    },
+    "littlebigplanet": {
+      "source": "LittleBigPlanet Mash-up.7z",
+      "source_sha256": "4943e3c4f138e601b63c240002aca998248fc5dd95b223c1d533ae13d8701eca",
+      "textures": 337,
+      "rejected": [],
+      "animation_adapters": {}
+    },
+    "halloween2015": {
+      "source": "Halloween Mash-up.7z",
+      "source_sha256": "e951ce3bbf46894d2b5402f49db68f7d332b0021bb0069597a5aae219c9d7261",
+      "textures": 337,
+      "rejected": [],
+      "animation_adapters": {
+        "assets/minecraft/textures/block/crimson_stem.png": {
+          "missing_source_frame_indices": [
+            5,
+            6,
+            7
+          ],
+          "behavior": "Retain source frames present in the image; omit references to absent frames."
+        },
+        "assets/minecraft/textures/block/warped_stem.png": {
+          "missing_source_frame_indices": [
+            5,
+            6,
+            7
+          ],
+          "behavior": "Retain source frames present in the image; omit references to absent frames."
+        }
+      }
+    }
+  },
+  "jars": [
+    {
+      "name": "legacy-console-1.17.1-1.0.21.jar",
+      "bytes": 122228107,
+      "sha256": "497637ce43119ca0693e550e56eaa08e8de08dd3536d01ddc2d90a650c742029"
+    },
+    {
+      "name": "legacy-join-compat-1.17.1-1.0.21.jar",
+      "bytes": 9698,
+      "sha256": "b25e0e3290a838fb37f73a55adc1f63ba03c72f6659feddd719725f93b89df56"
+    }
+  ],
+  "limitations": [
+    "Physical controllers and OptiFine H1 runtime were not exercised.",
+    "The disposable Forge capture harness completed, while its Gradle launcher lost its daemon at shutdown; the release build completed successfully."
+  ]
+}

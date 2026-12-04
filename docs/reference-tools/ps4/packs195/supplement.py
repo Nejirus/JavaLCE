@@ -10,7 +10,7 @@ from io import BytesIO
 from PIL import Image
 
 def sha(b):return hashlib.sha256(b).hexdigest()
-NEW_MOBS=('bee/','piglin/','hoglin/','axolotl/','goat/','strider/','squid/glow_squid.png','banner/piglin.png','shield/piglin.png')
+NEW_MOBS=('bee/','piglin/','hoglin/','axolotl/','goat/','strider/','squid/glow_squid.png','banner/piglin.png','shield/piglin.png','spyglass.png')
 SMITHING={
  'gui/sprites/tiles/small_panel.png':'panel.png',
  'gui/sprites/container/icon_holder.png':'slot.png',
@@ -36,9 +36,19 @@ def supplement(pack,supplied,vanilla,audit):
    if animated:
     metadata=json.loads(src.read(name+'.mcmeta'))
     if 'animation'in metadata:
-     animation=metadata['animation'];count=image.height//image.width
-     for frame in animation.get('frames',range(count)):
-      index=frame if isinstance(frame,int)else frame['index'];assert 0<=index<count,(name,frame)
+     animation=metadata['animation'];frame_width=animation.get('width',min(image.width,image.height));frame_height=animation.get('height',min(image.width,image.height))
+     assert frame_width>0 and frame_height>0 and image.width%frame_width==0 and image.height%frame_height==0,name
+     count=(image.width//frame_width)*(image.height//frame_height)
+     if 'frames' in animation:
+      available=[];missing=[]
+      for frame in animation['frames']:
+       index=frame if isinstance(frame,int) else frame['index']
+       if 0<=index<count:available.append(frame)
+       else:missing.append(index)
+      if missing:
+       proof[name]['animation_adapter']={'missing_source_frame_indices':sorted(set(missing)),'behavior':'Retain source frames present in the image; omit references to absent frames.'}
+       if available:animation['frames']=available
+       else:animation.pop('frames')
      files[name+'.mcmeta']=json.dumps({'animation':animation},sort_keys=True).encode()
   for relative,target in SMITHING.items():
    name='assets/legacy/textures/'+relative

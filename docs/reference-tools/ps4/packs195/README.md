@@ -35,3 +35,15 @@ registries, models, shaders, overlays, menus and panoramas. Smithing-only art is
 renamed under `textures/modern/smithing/`, leaving all PS4 menus intact.
 The original PNG bytes and individual source hashes are recorded. This does
 not claim a complete model port for source packs that change entity geometry.
+
+`read7z.py` streams the root texture entries from the supplied 7z archives using
+system libarchive. It preserves original PNG bytes, excludes version overlays,
+and records the original archive and per-entry SHA-256 values. Revision 2 of
+Plastic, LittleBigPlanet and Halloween includes those additions. Their previous
+official pack IDs are migrated without changing resource-pack override order;
+modified old files remain available.
+
+Smithing uses the native PS4 panel from the current skin, rather than the modern
+pack's panel bitmap. Modern smithing icons are imported separately. Invalid
+animation frame indices that point outside a supplied PNG are omitted and
+recorded in its supplement manifest. No missing image frames are synthesized.

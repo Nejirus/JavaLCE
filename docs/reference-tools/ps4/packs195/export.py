@@ -139,7 +139,7 @@ def export(source,base,project,vanilla,slug):
  files['pack.png']=info['icon.png'][0]
  if 'res/misc/grasscolor.png'in payload:
   for src,dest in [('grasscolor','grass'),('foliagecolor','foliage')]:emit('assets/minecraft/textures/colormap/'+dest+'.png',payload['res/misc/'+src+'.png'][0],{'source':archive.name+':res/misc/'+src+'.png'})
- out=root/'packs'/(slug+'-1.17.1-v1.zip');out.parent.mkdir(exist_ok=True)
+ out=root/'packs'/(slug+'-1.17.1-v'+('2' if slug in ['plastic','littlebigplanet','halloween2015'] else '1')+'.zip');out.parent.mkdir(exist_ok=True)
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED)as z:
   for name,data in sorted(files.items()):
    entry=zipfile.ZipInfo(name,(1980,1,1,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED;z.writestr(entry,data)

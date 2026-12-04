@@ -16,7 +16,7 @@ public class Ps4PackResourcesTest {
   static final String ROOT="/assets/legacyconsole/";
   static Map<String,byte[]> pack(String name)throws Exception {
     Map<String,byte[]> files=new HashMap<>();
-    try(ZipInputStream zip=new ZipInputStream(Ps4PackResourcesTest.class.getResourceAsStream(ROOT+"packs/"+name+"-1.17.1-v1.zip"))) {
+    try(ZipInputStream zip=new ZipInputStream(Ps4PackResourcesTest.class.getResourceAsStream(ROOT+"packs/"+dev.legacyconsole.client.ConsoleBuiltinPacks.resource(name)))) {
       ZipEntry entry;while((entry=zip.getNextEntry())!=null)assertNull(entry.getName(),files.put(entry.getName(),zip.readAllBytes()));
     }
     return files;
@@ -38,6 +38,15 @@ public class Ps4PackResourcesTest {
       JsonObject menu=json(files.get("assets/legacyconsole/ps4_pack_menus.json"));
       assertEquals("Nejirus/mcps4",menu.get("repository").getAsString());
       assertEquals("37e258085773f11599cf0ffe29119926769554b7",menu.get("revision").getAsString());
+      for(var metadata:files.entrySet())if(metadata.getKey().endsWith(".png.mcmeta")) {
+        JsonObject info=json(metadata.getValue());if(!info.has("animation"))continue;
+        JsonObject animation=info.getAsJsonObject("animation");if(!animation.has("frames"))continue;
+        byte[] png=files.get(metadata.getKey().substring(0,metadata.getKey().length()-7));assertNotNull(metadata.getKey(),png);
+        var header=java.nio.ByteBuffer.wrap(png);int width=header.getInt(16),height=header.getInt(20);
+        int fw=animation.has("width")?animation.get("width").getAsInt():Math.min(width,height),fh=animation.has("height")?animation.get("height").getAsInt():Math.min(width,height);
+        int count=(width/fw)*(height/fh);
+        for(JsonElement frame:animation.getAsJsonArray("frames")) {int index=frame.isJsonPrimitive()?frame.getAsInt():frame.getAsJsonObject().get("index").getAsInt();assertTrue(slug+":"+metadata.getKey()+":"+index,index>=0&&index<count);}
+      }
       for(var scene:new String[]{"LoadCreateJoinMenu1080","CreateWorldMenu1080","LoadMenu1080","LaunchMoreOptionsMenu1080","JoinMenu1080"})assertTrue(scene,menu.getAsJsonObject("scenes").has(scene));
       for(var entry:menu.getAsJsonObject("widgets").entrySet())checkTextures(entry.getValue(),files);
       JsonObject audit;try(InputStream in=getClass().getResourceAsStream(ROOT+slug+"_pack.json")){audit=json(in.readAllBytes());}
@@ -76,10 +85,10 @@ public class Ps4PackResourcesTest {
     } finally {palette.onResourceManagerReload(resources(null));art.onResourceManagerReload(resources(null));}
   }
   @Test public void suppliedModernContentIncludesNewBlocksItemsMobsAndIsolatedSmithingArt()throws Exception {
-    for(String slug:new String[]{"candy","festive"}) {
+    for(String slug:new String[]{"candy","festive","plastic","littlebigplanet","halloween2015"}) {
       var files=pack(slug);
       for(String path:new String[]{"block/copper_block.png","block/amethyst_block.png","item/netherite_ingot.png","item/spyglass.png","entity/axolotl/axolotl_blue.png","entity/piglin/piglin.png","entity/piglin/zombified_piglin.png"})assertNotNull(slug+":"+path,files.get("assets/minecraft/textures/"+path));
-      assertNotNull(files.get("assets/legacyconsole/textures/modern/smithing/panel.png"));assertNotNull(files.get("assets/legacyconsole/textures/modern/smithing/slot.png"));
+      assertTrue(json(files.get("assets/legacyconsole/ps4_pack_menus.json")).getAsJsonObject("widgets").has("skinHDGraphics:FJ_Panel9Grid"));assertNotNull(files.get("assets/legacyconsole/textures/modern/smithing/slot.png"));
     }
   }
 }

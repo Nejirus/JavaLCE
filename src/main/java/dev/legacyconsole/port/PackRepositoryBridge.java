@@ -9,7 +9,7 @@ public final class PackRepositoryBridge {
  public static PackRepositoryBridge get(){return new PackRepositoryBridge();}
  public void updateRepositoryEntriesAll(){repository.reload();for(Entry e:CACHE.values())if(e.icon!=null&&e.icon.getNamespace().equals("minecraft")&&e.icon.getPath().startsWith("dynamic/legacy_pack_icon"))Minecraft.getInstance().getTextureManager().release(e.icon);CACHE.clear();}
  private Entry entry(Pack pack){return CACHE.computeIfAbsent(pack.getId(),id->new Entry(pack));}
- private boolean userPack(Pack pack){return !pack.isRequired()&&!pack.getId().equals("vanilla")&&!pack.getId().startsWith("mod:");}
+ private boolean userPack(Pack pack){return !dev.legacyconsole.client.ConsoleBuiltinPacks.superseded(pack.getId())&&!pack.isRequired()&&!pack.getId().equals("vanilla")&&!pack.getId().startsWith("mod:");}
  public List<Entry> getRepositoryEntriesAll(){return repository.getAvailablePacks().stream().filter(this::userPack).map(this::entry).toList();}
  public List<Entry> getRepositoryEntries(){return repository.getSelectedPacks().stream().filter(this::userPack).map(this::entry).toList();}
  public void setRepositories(List<Entry> entries){List<String> ids=new ArrayList<>();for(Pack p:repository.getSelectedPacks())if(!userPack(p))ids.add(p.getId());for(Entry e:entries)ids.add(e.pack.getId());repository.setSelected(ids);}

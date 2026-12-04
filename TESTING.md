@@ -1114,3 +1114,20 @@ Modern uploaded Candy/Festive block, item, mob, armor and smithing textures were
 allowlisted against 1.17.1 resources. The other three modern uploads exceeded
 the 32 MiB transfer limit and still need smaller archives. Their native 1.95
 packs are included. See `docs/RELEASE-1.0.20-RESULTS.json`.
+
+
+## 1.0.21 — remaining modern pack content and PS4 smithing backgrounds
+
+`test jar joinAddonJar` passes: 506 tests, zero failures/errors. New tests cover
+revision migration preserving overlay priority, protecting edited pack files,
+old/current Plastic OptiFine IDs, and all five packs' newer texture/animation
+resources.
+
+A disposable Forge world verified revision-1 Plastic upgrades to revision 2,
+saves that selection, hides the old official entry, and resolves uploaded
+modern PNG bytes through Minecraft's actual resource manager. A real server
+smithing menu successfully upgrades a diamond sword to netherite while rendering
+Default and all five pack skins. Captures and the report are in
+`docs/validation/1.0.21/`; original archive/texture hashes are in the supplement
+manifests. The capture harness finishes before the Gradle wrapper loses its
+daemon at shutdown. The separate release build completes successfully.

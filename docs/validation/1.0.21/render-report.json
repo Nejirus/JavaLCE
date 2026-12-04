@@ -1,0 +1,14 @@
+{
+  "native_smithing_recipe_verified": true,
+  "captures": [
+    "Plastic-smithing.png",
+    "LittleBigPlanet-smithing.png",
+    "Halloween2015-smithing.png",
+    "Festive-smithing.png",
+    "Candy-smithing.png",
+    "Default-smithing.png"
+  ],
+  "migrated_saved_plastic": true,
+  "active_uploaded_textures_verified": true,
+  "status": "passed"
+}
