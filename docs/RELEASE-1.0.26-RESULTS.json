@@ -1,0 +1,254 @@
+{
+  "version": "1.0.26",
+  "minecraft": "1.17.1",
+  "forge": "37.1.1",
+  "java": 17,
+  "source_branch": "main",
+  "native_reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "native_executable_sha256": "c6089834fe1372854eed8f9acf2cb307f7009aaeb32ee303ce5bf6a1160786c8",
+  "unit_tests": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unit_test_scope": [
+    "LegacyNetherTest",
+    "LegacyNetherWartTest",
+    "ConsoleNetherResetTest"
+  ],
+  "previous_full_suite": {
+    "version": "1.0.24",
+    "tests": 523,
+    "failures": 0
+  },
+  "native_reset": {
+    "status": "passed",
+    "reference": "mcps4 PS4 1.95",
+    "create_chunk_storage": "0x44ffb0",
+    "reset_flag_getter": "0xafa490",
+    "player_reset_wrapper": "0x2054a0",
+    "cases": [
+      {
+        "seed": 0,
+        "reset": false,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": 0,
+        "reset": true,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "list_regions",
+            "dimension": 1
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 4096
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 8192
+          },
+          {
+            "operation": "list_prefix",
+            "prefix": "data/Fortress"
+          },
+          {
+            "operation": "delete_fortress_index"
+          },
+          {
+            "operation": "relocate_players",
+            "dimension": -1
+          },
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": 12345,
+        "reset": false,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": 12345,
+        "reset": true,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "list_regions",
+            "dimension": 1
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 4096
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 8192
+          },
+          {
+            "operation": "list_prefix",
+            "prefix": "data/Fortress"
+          },
+          {
+            "operation": "delete_fortress_index"
+          },
+          {
+            "operation": "relocate_players",
+            "dimension": -1
+          },
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": -23456,
+        "reset": false,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": -23456,
+        "reset": true,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "list_regions",
+            "dimension": 1
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 4096
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 8192
+          },
+          {
+            "operation": "list_prefix",
+            "prefix": "data/Fortress"
+          },
+          {
+            "operation": "delete_fortress_index"
+          },
+          {
+            "operation": "relocate_players",
+            "dimension": -1
+          },
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": 82944867,
+        "reset": false,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      },
+      {
+        "seed": 82944867,
+        "reset": true,
+        "level_metadata_unchanged": true,
+        "events": [
+          {
+            "operation": "list_regions",
+            "dimension": 1
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 4096
+          },
+          {
+            "operation": "zero_region",
+            "bytes": 8192
+          },
+          {
+            "operation": "list_prefix",
+            "prefix": "data/Fortress"
+          },
+          {
+            "operation": "delete_fortress_index"
+          },
+          {
+            "operation": "relocate_players",
+            "dimension": -1
+          },
+          {
+            "operation": "open_chunk_storage",
+            "metadata_unchanged": true
+          }
+        ]
+      }
+    ],
+    "scope": "Original reset control flow; synthetic file services, player-NBT worker and chunk-storage constructor; no game startup."
+  },
+  "java_reset_seed_preservation": {
+    "seeds": 4,
+    "resets_per_seed": 2,
+    "world_seed_preserved": true,
+    "complete_world_gen_settings_preserved": true
+  },
+  "reset_policy": "Retained: clear Nether and fortress storage; keep the current world/generator seeds and settings. No random seed or structure reshuffle.",
+  "soul_sand_valley_wart": {
+    "previous_denominator": 16,
+    "denominator": 40,
+    "only_new_chunks": true,
+    "soil": "soul_sand",
+    "initial_age": 0
+  },
+  "ps4_nether_wastes_wart_denominator": 16,
+  "native_regressions": {
+    "complete_chunks": 192,
+    "candidate_grids": 16,
+    "fortress_assemblies": 48,
+    "fortress_pieces": 6148
+  },
+  "build": "BUILD SUCCESSFUL",
+  "artifacts": [
+    {
+      "name": "legacy-console-1.17.1-1.0.26.jar",
+      "bytes": 124466074,
+      "sha256": "835e6c7876664c18a9c8f6fd5563e7863e3a92b2627ef8c9acb15fd81073a154"
+    },
+    {
+      "name": "legacy-join-compat-1.17.1-1.0.26.jar",
+      "bytes": 10087,
+      "sha256": "cfa6cb14e82b722890817b47e9970e53aa98d7cdf4bc80b23c0b82229c00fb5a"
+    }
+  ],
+  "limits": [
+    "PS4 1.95 had no Soul Sand Valleys. One in 40 is the requested adaptation; the original Nether Wastes surface draw remains unchanged.",
+    "The original reset branch runs against synthetic file services, a stubbed player-NBT worker and chunk-storage constructor. No full PS4 game startup or complete gameplay simulation is performed.",
+    "New targeted tests and the release build pass. Previous 1.0.25 server generation/save-reload evidence is retained without repeating that runtime run."
+  ]
+}

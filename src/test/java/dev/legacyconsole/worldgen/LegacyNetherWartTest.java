@@ -13,7 +13,7 @@ public class LegacyNetherWartTest {
  @BeforeClass public static void boot(){net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();}
  private static ProtoChunk chunk(int x,int z){return new ProtoChunk(new ChunkPos(x,z),UpgradeData.EMPTY,dev.legacyconsole.worldgen.ps4.structure.Ps4Structures.HEIGHT);}
  private static void floor(ProtoChunk chunk,int y){for(int x=0;x<16;x++)for(int z=0;z<16;z++)chunk.setBlockState(new BlockPos(chunk.getPos().getMinBlockX()+x,y,chunk.getPos().getMinBlockZ()+z),Blocks.SOUL_SAND.defaultBlockState(),false);}
- @Test public void valleyUsesPs4DrawAtBothLowAndHighSurfacesWithoutOverwriting(){
+ @Test public void valleyUsesReducedOneInFortyDrawWithoutOverwriting(){
   var registry=RegistryAccess.builtin().registryOrThrow(Registry.BIOME_REGISTRY);var valley=registry.getOrThrow(Biomes.SOUL_SAND_VALLEY);
   int total=0;
   for(int[] position:new int[][]{{0,0},{-3,7},{12,-14}}){
@@ -22,11 +22,11 @@ public class LegacyNetherWartTest {
    var soil=occupied.offset(1,-1,0);chunk.setBlockState(soil,Blocks.SOUL_SOIL.defaultBlockState(),false);
    var existing=occupied.offset(2,0,0);chunk.setBlockState(existing,Blocks.NETHER_WART.defaultBlockState().setValue(NetherWartBlock.AGE,3),false);
    Ps4Random random=new Ps4Random(position[0]*341873128712L+position[1]*132897987541L);int expected=0;
-   // Independently replay the original nextInt(16)==0 draw in native column order.
+   // Independently replay the requested one-in-40 draw in native column order.
    boolean[][][] plants=new boolean[16][16][2];
    for(int x=0;x<16;x++)for(int z=0;z<16;z++)for(int a=1;a>=0;a--){
     if(a==1&&z==0&&x<3)continue;
-    if(random.nextInt(16)==0){plants[x][z][a]=true;expected++;}
+    if(random.nextInt(40)==0){plants[x][z][a]=true;expected++;}
    }
    assertEquals(expected,LegacyNetherWart.place(chunk,new FixedBiomeSource(valley),valley));total+=expected;
    for(int x=0;x<16;x++)for(int z=0;z<16;z++)for(int a=0;a<2;a++){

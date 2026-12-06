@@ -29,8 +29,10 @@ and loaded boundary chunks have their solid outer faces checked. Survival and
 creative left-click/break events cannot mine this dimension's bedrock. The
 client hides Java's visible world-border wall for Legacy Nether profiles.
 
-From 1.0.25, the PS4 `nextInt(16) == 0` wart draw also applies to exposed soul
-sand in Soul Sand Valleys after their modern surface pass. It uses the original
+From 1.0.25, natural wart also applies to exposed soul sand in Soul Sand Valleys
+after their modern surface pass. The Valley draw is reduced to `nextInt(40) == 0`
+in 1.0.26 as requested; the original PS4 Nether Wastes draw remains one in 16.
+The Valley pass uses the original
 coordinate seed and X/Z column traversal, scanning downward through the 128-high
 terrain. Plants start at age zero and require air above soul sand; soul soil,
 occupied spaces and other biomes are excluded. Existing native plants remain.
@@ -87,6 +89,25 @@ Load a save, choose **More World Options**, enable **Reset Nether**, then choose
 **Load Game**. The original two-choice warning offers **Don't Reset Nether**
 and **Reset Nether**; Back cancels launch. It is off by default and applies once.
 The checkbox, panel and warning text use the existing PS4 pack-aware widgets.
+
+Reset does **not** choose a new seed or shuffle fortress locations. PS4 1.95's
+`McRegionLevelStorage::createChunkStorage` at `0x44ffb0` tests the app flag through
+`0xafa490`, zeros dimension-1 region files, deletes the `data/Fortress` index,
+relocates Nether players and reopens chunk storage with the existing metadata.
+The getter's only direct callers are that storage path and the player-reset
+wrapper at `0x2054a0`. The corresponding C++ implementation is
+`Minecraft.World/McRegionLevelStorage.cpp` at LCE revision
+`acff48c2c7e18406fd6000b56945746ca9a6eb69`.
+
+The current mod already follows this policy. With the same generator version
+and settings, the intended terrain and structure placement repeat. Regeneration
+can differ after generator updates; that does not imply a new random seed.
+`reference-tools/ps4/native_reset_nether195.py` executes the original reset branch
+against explicit synthetic storage services. Eight cases verify enabled/disabled
+reset behavior and unchanged metadata. It stubs the player-NBT worker and chunk
+storage constructor and never starts the game. Additional Java tests preserve
+all generation settings and seed fields through repeated resets. See
+`validation/1.0.26` for these checks.
 
 Reset runs only with the world closed and its session lock held. `DIM-1`
 (including regions, entities, POIs and dimension data) and any old fortress

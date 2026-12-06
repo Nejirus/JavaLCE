@@ -58,4 +58,18 @@ public class ConsoleNetherResetTest {
     Path root=Files.createTempDirectory("legacy-missing-world-");write(root.resolve("level.dat"),new CompoundTag());Files.createDirectory(root.resolve("DIM-1"));
     try{ConsoleNetherReset.reset(root);fail("Missing world header accepted");}catch(IOException expected){}assertTrue(Files.isDirectory(root.resolve("DIM-1")));assertFalse(Files.exists(root.resolve("legacy-nether-backups")));
   }
+  @Test public void repeatedResetPreservesSeedsAndGenerationSettings()throws Exception{
+    for(long seed:new long[]{0,12345,-23456,82944867}){
+      Path root=Files.createTempDirectory("legacy-nether-seed-");level(root);CompoundTag level=read(root.resolve("level.dat")),data=level.getCompound("Data"),settings=new CompoundTag();
+      data.putLong("RandomSeed",seed);settings.putLong("seed",seed);settings.putBoolean("generate_features",true);
+      CompoundTag dimensions=new CompoundTag(),nether=new CompoundTag(),generator=new CompoundTag();
+      generator.putString("type","legacyconsole:legacy_nether");generator.putLong("seed",seed);generator.putString("size","classic");generator.putString("biome_scale","small");generator.putBoolean("structures",true);
+      nether.put("generator",generator);dimensions.put("minecraft:the_nether",nether);settings.put("dimensions",dimensions);data.put("WorldGenSettings",settings);write(root.resolve("level.dat"),level);
+      for(int reset=0;reset<2;reset++){
+        Path region=root.resolve("DIM-1/region/r.0.0.mca");Files.createDirectories(region.getParent());Files.write(region,new byte[]{1,2,3});
+        assertNotNull(ConsoleNetherReset.reset(root));CompoundTag after=read(root.resolve("level.dat")).getCompound("Data");
+        assertEquals(seed,after.getLong("RandomSeed"));assertEquals(settings,after.getCompound("WorldGenSettings"));
+      }
+    }
+  }
 }

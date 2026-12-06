@@ -1,0 +1,190 @@
+{
+  "status": "passed",
+  "reference": "mcps4 PS4 1.95",
+  "create_chunk_storage": "0x44ffb0",
+  "reset_flag_getter": "0xafa490",
+  "player_reset_wrapper": "0x2054a0",
+  "cases": [
+    {
+      "seed": 0,
+      "reset": false,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": 0,
+      "reset": true,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "list_regions",
+          "dimension": 1
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 4096
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 8192
+        },
+        {
+          "operation": "list_prefix",
+          "prefix": "data/Fortress"
+        },
+        {
+          "operation": "delete_fortress_index"
+        },
+        {
+          "operation": "relocate_players",
+          "dimension": -1
+        },
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": 12345,
+      "reset": false,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": 12345,
+      "reset": true,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "list_regions",
+          "dimension": 1
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 4096
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 8192
+        },
+        {
+          "operation": "list_prefix",
+          "prefix": "data/Fortress"
+        },
+        {
+          "operation": "delete_fortress_index"
+        },
+        {
+          "operation": "relocate_players",
+          "dimension": -1
+        },
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": -23456,
+      "reset": false,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": -23456,
+      "reset": true,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "list_regions",
+          "dimension": 1
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 4096
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 8192
+        },
+        {
+          "operation": "list_prefix",
+          "prefix": "data/Fortress"
+        },
+        {
+          "operation": "delete_fortress_index"
+        },
+        {
+          "operation": "relocate_players",
+          "dimension": -1
+        },
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": 82944867,
+      "reset": false,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    },
+    {
+      "seed": 82944867,
+      "reset": true,
+      "level_metadata_unchanged": true,
+      "events": [
+        {
+          "operation": "list_regions",
+          "dimension": 1
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 4096
+        },
+        {
+          "operation": "zero_region",
+          "bytes": 8192
+        },
+        {
+          "operation": "list_prefix",
+          "prefix": "data/Fortress"
+        },
+        {
+          "operation": "delete_fortress_index"
+        },
+        {
+          "operation": "relocate_players",
+          "dimension": -1
+        },
+        {
+          "operation": "open_chunk_storage",
+          "metadata_unchanged": true
+        }
+      ]
+    }
+  ],
+  "scope": "Original reset control flow; synthetic file services, player-NBT worker and chunk-storage constructor; no game startup."
+}
