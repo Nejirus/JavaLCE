@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "populated": {
+    "ANIMAL": 50,
+    "AMBIENT": 20,
+    "WATER": 20,
+    "SQUID": 0,
+    "WOLF": 0,
+    "CHICKEN": 8,
+    "MOOSHROOM": 0
+  },
+  "after_removal": {
+    "ANIMAL": 25,
+    "AMBIENT": 20,
+    "WATER": 20,
+    "SQUID": 0,
+    "WOLF": 0,
+    "CHICKEN": 8,
+    "MOOSHROOM": 0
+  },
+  "replenished": {
+    "ANIMAL": 50,
+    "AMBIENT": 20,
+    "WATER": 20,
+    "SQUID": 0,
+    "WOLF": 0,
+    "CHICKEN": 8,
+    "MOOSHROOM": 0
+  },
+  "gamerule_respected": true,
+  "forest": [
+    -512,
+    -416
+  ],
+  "native_mixin_boot": true
+}

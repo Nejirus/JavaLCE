@@ -140,3 +140,27 @@ Reproduce native fixtures using `reference-tools/ps4/native_nether195.py` and
 `reference-tools/ps4/native_nether_fortresses195.py`. Both isolate original kernels
 against explicit synthetic services; neither runs game/module startup. Runtime
 and release evidence is under `validation/1.0.24` and `RELEASE-1.0.24-RESULTS.json`.
+
+## 1.0.27 coordinate correction
+
+The literal 1.95 surface routine reads patch arrays and writes filler with
+transposed X/Z indices. In the Java mixed-biome adapter this can fill base air
+in a different column, producing rectangular shelves terminating at chunk
+edges. Runtime surface generation now samples and writes the current world
+column consistently. The literal overload is kept solely for original-binary
+fixture comparison; those original hashes do not assert identity of corrected
+runtime surfaces. Both generation and bedrock-mask reconstruction use the
+corrected pass.
+
+The native/modern surface boundary also uses the modern builder's block-level,
+height-aware biome lookup, instead of the unjittered quart-biome grid. This
+avoids square restore boundaries between Nether Wastes and the newer biomes.
+The original density lattice/interpolation, cave kernel, finite walls, structure
+rules and wart rates remain in use.
+
+Seed `foo` (101574), Large world, Large biomes was regenerated and compared over
+128 by 64 by 128 blocks, including (53,35,-2) and (-32,34,-30). Slice images and
+before/after hashes are recorded under `validation/1.0.27`. Tests cover 96 chunks
+across three seeds and all four finite wall sizes. The original literal kernel
+still passes its separate 192-chunk fixture suite. The corrected generator
+affects newly generated chunks; use Reset Nether to replace explored terrain.

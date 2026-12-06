@@ -1,5 +1,6 @@
 {
   "generator.legacy": "Legacy",
+  "legacyconsole.generator.infinite": "Infinite",
   "legacyconsole.ps4.map_name": "Map Name",
   "legacyconsole.ps4.ingredient": "Ingredient",
   "legacyconsole.ps4.fuel": "Fuel",

@@ -57,13 +57,19 @@ public final class LegacyNetherChunkGenerator extends ChunkGenerator {
  @Override public int getBaseHeight(int x,int z,Heightmap.Types type,LevelHeightAccessor height){byte[] b=base(x>>4,z>>4);int o=((x&15)*16+(z&15))*128;for(int y=127;y>=0;y--)if(type.isOpaque().test(state(b[o+y]&255)))return y+1;return 0;}
  @Override public NoiseColumn getBaseColumn(int x,int z,LevelHeightAccessor height){byte[] b=base(x>>4,z>>4);int o=((x&15)*16+(z&15))*128;BlockState[] column=new BlockState[128];for(int y=0;y<128;y++)column[y]=state(b[o+y]&255);return new NoiseColumn(0,column);}
  @Override public void buildSurfaceAndBedrock(WorldGenRegion region,ChunkAccess chunk){
-  int cx=chunk.getPos().x,cz=chunk.getPos().z;byte[] b=base(cx,cz).clone();terrain.buildSurfaces(cx,cz,b);
+  int cx=chunk.getPos().x,cz=chunk.getPos().z;byte[] b=base(cx,cz).clone();terrain.buildSurfaces(cx,cz,b,true);
   BlockPos.MutableBlockPos p=new BlockPos.MutableBlockPos();
   for(int x=0;x<16;x++)for(int z=0;z<16;z++)for(int y=0;y<128;y++)chunk.setBlockState(p.set(cx*16+x,y,cz*16+z),state(b[(x*16+z)*128+y]&255),false);
   if(region!=null&&size.containsNetherChunk(cx,cz)){
+   boolean[] nativeColumns=new boolean[256];
+   for(int x=0;x<16;x++)for(int z=0;z<16;z++){
+    // Use the same block-level biome lookup and height as the modern surface builder.
+    p.set(cx*16+x,chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG,x,z)+1,cz*16+z);
+    nativeColumns[x*16+z]=region.getBiome(p)==source.registry().getOrThrow(Biomes.NETHER_WASTES);
+   }
    modernSurfaces.buildSurfaceAndBedrock(region,chunk);
    for(int x=0;x<16;x++)for(int z=0;z<16;z++){
-    boolean wastes=source.getNoiseBiome((cx*16+x)>>2,0,(cz*16+z)>>2)==source.registry().getOrThrow(Biomes.NETHER_WASTES);
+    boolean wastes=nativeColumns[x*16+z];
     for(int y=0;y<128;y++){int id=b[(x*16+z)*128+y]&255;p.set(cx*16+x,y,cz*16+z);if(wastes||id==7||chunk.getBlockState(p).is(Blocks.BEDROCK))chunk.setBlockState(p,state(id),false);}
    }
    LegacyNetherWart.place(chunk,source,source.registry().getOrThrow(Biomes.SOUL_SAND_VALLEY));
@@ -77,7 +83,7 @@ public final class LegacyNetherChunkGenerator extends ChunkGenerator {
   for(int cx=center.x-1;cx<=center.x+1;cx++)for(int cz=center.z-1;cz<=center.z+1;cz++){
    if(!size.containsNetherChunk(cx,cz))continue;
    final int x=cx,z=cz;long key=ChunkPos.asLong(cx,cz);
-   BitSet mask=bedrock.computeIfAbsent(key,k->{byte[] b=terrain.baseChunk(x,z);terrain.buildSurfaces(x,z,b);return bedrockMask(b);});
+   BitSet mask=bedrock.computeIfAbsent(key,k->{byte[] b=terrain.baseChunk(x,z);terrain.buildSurfaces(x,z,b,true);return bedrockMask(b);});
    ChunkAccess chunk=region.getChunk(cx,cz);if(chunk instanceof ImposterProtoChunk wrapped)chunk=wrapped.getWrapped();
    for(int i=mask.nextSetBit(0);i>=0;i=mask.nextSetBit(i+1)){
     pos.set(cx*16+i/2048,i%128,cz*16+(i/128)%16);

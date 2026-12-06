@@ -9,7 +9,7 @@ public class GuiCreateWorld extends LegacyScreen {
  private GuiTextField worldNameField,worldSeedField;
  private String worldName="New World",worldSeed="",gameMode="survival",saveDirName="New World";
  private boolean inMoreWorldOptionsDisplay,generateStructures=true,bonusChest,allowCheats;
- private int selectedIndex;
+ private int selectedIndex=WorldPreset.LEGACY.getWorldTypeID();
  protected dev.legacyconsole.worldgen.Ps4WorldSize legacySize=dev.legacyconsole.worldgen.Ps4WorldSize.LARGE;
  protected dev.legacyconsole.worldgen.Ps4BiomeScale legacyScale=dev.legacyconsole.worldgen.Ps4BiomeScale.SMALL;
  public String chunkProviderSettingsJson="";
@@ -40,7 +40,7 @@ public class GuiCreateWorld extends LegacyScreen {
   updateModels();if(b.id==0)create();
  }
  private void calcSaveDirName(){try{saveDirName=FileUtil.findAvailableName(mc.getLevelSource().getBaseDir(),worldNameField.getText().trim().isEmpty()?"World":worldNameField.getText().trim(),"");}catch(IOException e){throw new IllegalStateException("Cannot choose save folder",e);}}
- public void recreateFromExistingWorld(WorldInfo info){worldName="Copy of "+info.getWorldName();worldSeed=Long.toString(info.getSeed());gameMode=info.isHardcoreModeEnabled()?"hardcore":info.getGameType()==GameType.CREATIVE?"creative":"survival";allowCheats=info.areCommandsAllowed();dev.legacyconsole.client.ui.ConsoleCreateWorld.selectedDifficulty=info.getDifficulty();var ops=net.minecraft.resources.RegistryReadOps.createAndLoad(net.minecraft.nbt.NbtOps.INSTANCE,mc.getResourceManager(),registries);recreated=WorldGenSettings.CODEC.parse(ops,info.generatorTag()).getOrThrow(false,message->{throw new IllegalStateException("Cannot recreate generator: "+message);});if(recreated.overworld() instanceof dev.legacyconsole.worldgen.LegacyChunkGenerator legacy){selectedIndex=WorldPreset.LEGACY.getWorldTypeID();legacySize=legacy.size();legacyScale=legacy.scale();generateStructures=legacy.structures();}else if(recreated.isFlatWorld())selectedIndex=1;}
+ public void recreateFromExistingWorld(WorldInfo info){worldName="Copy of "+info.getWorldName();worldSeed=Long.toString(info.getSeed());gameMode=info.isHardcoreModeEnabled()?"hardcore":info.getGameType()==GameType.CREATIVE?"creative":"survival";allowCheats=info.areCommandsAllowed();dev.legacyconsole.client.ui.ConsoleCreateWorld.selectedDifficulty=info.getDifficulty();var ops=net.minecraft.resources.RegistryReadOps.createAndLoad(net.minecraft.nbt.NbtOps.INSTANCE,mc.getResourceManager(),registries);recreated=WorldGenSettings.CODEC.parse(ops,info.generatorTag()).getOrThrow(false,message->{throw new IllegalStateException("Cannot recreate generator: "+message);});selectedIndex=WorldPreset.DEFAULT.getWorldTypeID();if(recreated.overworld() instanceof dev.legacyconsole.worldgen.LegacyChunkGenerator legacy){selectedIndex=WorldPreset.LEGACY.getWorldTypeID();legacySize=legacy.size();legacyScale=legacy.scale();generateStructures=legacy.structures();}else if(recreated.isFlatWorld())selectedIndex=1;}
  private void create(){
   calcSaveDirName();boolean hardcore=gameMode.equals("hardcore");GameType mode=gameMode.equals("creative")?GameType.CREATIVE:GameType.SURVIVAL;
   long seed=new Random().nextLong();String text=worldSeedField.getText();if(!text.isEmpty())try{long parsed=Long.parseLong(text);seed=parsed;}catch(NumberFormatException e){seed=text.hashCode();}

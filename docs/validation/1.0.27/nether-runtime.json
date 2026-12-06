@@ -1,0 +1,45 @@
+{
+  "seed": "foo",
+  "numeric_seed": 101574,
+  "world_size": "Large",
+  "biome_size": "Large",
+  "volume": {
+    "x": [
+      -48,
+      79
+    ],
+    "z": [
+      -48,
+      15
+    ],
+    "y": [
+      0,
+      127
+    ]
+  },
+  "before_sha256": "2f66a5689cf4bb99b6bbf51c6d22e8b5d7034687f9ef0e3fc096b5fcc253e02c",
+  "after_sha256": "6bb26f7808509b57a1e5a540ee6936e133d17a1c79e0e0b6e1486bada282fb9c",
+  "changed_cells": 19403,
+  "reported_points": [
+    {
+      "xyz": [
+        53,
+        35,
+        -2
+      ],
+      "nearby_changed_cells": 315,
+      "base_air_filled_before": 154,
+      "base_air_filled_after": 20
+    },
+    {
+      "xyz": [
+        -32,
+        34,
+        -30
+      ],
+      "nearby_changed_cells": 111,
+      "base_air_filled_before": 64,
+      "base_air_filled_after": 1
+    }
+  ]
+}

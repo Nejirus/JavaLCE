@@ -228,11 +228,10 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
   protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
     art.group("BackgroundPanel");
     float rx=art.scene.root[0],ry=art.scene.root[1];
-    String[] icons={"structures","decoration","Redstone_and_Transport","Materials","food","tools","brewing","misc"};
+    float[] selected=Ps4CreativeTabs.selected(art.scene,tab);
     art.widget("skinHDGraphicsInGame:Tab_Creative8_"+(tab==0?"L":tab==7?"R":"M"),
-        rx+tab*120,ry+(tab==0?-2:0),125,117);
-    art.widget("skinHDGraphicsInGame:icon_"+icons[tab],rx+tab*120+(tab==7?26:25),
-        ry+(tab==0?24:26),72,72);
+        selected[0],selected[1],125,117);
+    art.widget("skinHDGraphicsInGame:icon_"+Ps4CreativeTabs.ICONS[tab],selected[2],selected[3],72,72);
     art.label(query.isEmpty()?tabs.get(tab).title:"Search: "+query,rx+36,ry+132,850,"FJ_Label_Black",ConsoleTheme.DARK);
     for(Slot slot:picker.slots) {
       int[] r=controllerSlotBounds(slot);

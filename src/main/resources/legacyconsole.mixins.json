@@ -55,6 +55,8 @@
     "Ps4StructureSaveMixin",
     "Ps4VillageReferencesMixin",
     "HostExhaustionMixin",
-    "LegacyNetherPortalMixin"
+    "LegacyNetherPortalMixin",
+    "PassiveSpawnMixin",
+    "SpawnSettingsAccess"
   ]
 }

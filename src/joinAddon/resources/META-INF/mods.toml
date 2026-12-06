@@ -3,13 +3,13 @@ loaderVersion="[37,)"
 license="See LICENSE"
 [[mods]]
 modId="legacyjoincompat"
-version="1.0.26"
+version="1.0.27"
 displayName="Legacy Join Compatibility"
 description="Allows Minecraft 1.17.1 clients without Legacy Console to join a Legacy Console server."
 [[dependencies.legacyjoincompat]]
 modId="legacyconsole"
 mandatory=true
-versionRange="[1.0.26]"
+versionRange="[1.0.27]"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.legacyjoincompat]]
