@@ -1,0 +1,70 @@
+{
+  "version": "1.0.25",
+  "minecraft": "1.17.1",
+  "forge": "37.1.1",
+  "java": 17,
+  "source_branch": "main",
+  "native_reference": "Nejirus/mcps4@37e258085773f11599cf0ffe29119926769554b7",
+  "placement_source": "NetherLevelSource::buildSurfaces at 0x4b6c40; nextInt(16) == 0, coordinate seed and traversal reused",
+  "unit_tests": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unit_test_scope": "LegacyNetherTest and LegacyNetherWartTest",
+  "previous_full_suite": {
+    "version": "1.0.24",
+    "tests": 523,
+    "failures": 0
+  },
+  "native_regressions": {
+    "complete_chunks": 192,
+    "candidate_grids": 16,
+    "fortress_assemblies": 48,
+    "fortress_pieces": 6148
+  },
+  "runtime": {
+    "seed": 12345,
+    "all_new_plants_supported": true,
+    "biome_scale": "small",
+    "chunks": [
+      {
+        "x": -6,
+        "z": 1,
+        "outside_native_band": 4,
+        "valley_wart": 7
+      },
+      {
+        "x": -6,
+        "z": 2,
+        "outside_native_band": 7,
+        "valley_wart": 14
+      }
+    ],
+    "status": "passed",
+    "outside_native_band": 11,
+    "new_plants_age": 0,
+    "size": "classic",
+    "full_valley_chunks": 2,
+    "valley_wart": 21
+  },
+  "build": "BUILD SUCCESSFUL",
+  "artifacts": [
+    {
+      "name": "legacy-console-1.17.1-1.0.25.jar",
+      "bytes": 124466096,
+      "sha256": "789da0f3dabb351f92aa9b05eb369452ffd808301ac593ca0dab54b0a7e8c45b"
+    },
+    {
+      "name": "legacy-join-compat-1.17.1-1.0.25.jar",
+      "bytes": 10087,
+      "sha256": "98207e2d36bbdd764e0d4ee58081ba6f46476d36a857e1629cd5c8812bf29817"
+    }
+  ],
+  "limits": [
+    "PS4 1.95 did not include Soul Sand Valleys. This applies its wart draw to exposed soul sand on the modern biome surface at all legacy terrain heights. Existing native plants remain.",
+    "Only newly generated chunks receive this change.",
+    "The server harness writes passing assertions before explicitly stopping; Gradle reports an abnormal shutdown afterward. Targeted tests and the independent release build succeed."
+  ]
+}

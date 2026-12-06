@@ -99,7 +99,7 @@ public strictfp final class Ps4NetherTerrain {
               if (stone) top = 13;
               if (sand) {
                 top = 88;fill = 88;
-                if (random.nextInt(16) == 0) {int above=(x*16+z)*128+Math.min(127,y+1);if(out[above]!=7)out[above]=115;}
+                if (naturalWart(random)) {int above=(x*16+z)*128+Math.min(127,y+1);if(out[above]!=7)out[above]=115;}
               }
             }
             if (y < 64 && top == 0) top = 11;
@@ -113,4 +113,7 @@ public strictfp final class Ps4NetherTerrain {
       }
     }
   }
+
+  /** NetherLevelSource::buildSurfaces, PS4 1.95: one draw per eligible surface. */
+  public static boolean naturalWart(Ps4Random random) {return random.nextInt(16) == 0;}
 }

@@ -66,6 +66,7 @@ public final class LegacyNetherChunkGenerator extends ChunkGenerator {
     boolean wastes=source.getNoiseBiome((cx*16+x)>>2,0,(cz*16+z)>>2)==source.registry().getOrThrow(Biomes.NETHER_WASTES);
     for(int y=0;y<128;y++){int id=b[(x*16+z)*128+y]&255;p.set(cx*16+x,y,cz*16+z);if(wastes||id==7||chunk.getBlockState(p).is(Blocks.BEDROCK))chunk.setBlockState(p,state(id),false);}
    }
+   LegacyNetherWart.place(chunk,source,source.registry().getOrThrow(Biomes.SOUL_SAND_VALLEY));
   }
   nativeChunks.add(chunk.getPos().toLong());
   bedrock.put(chunk.getPos().toLong(),bedrockMask(b));

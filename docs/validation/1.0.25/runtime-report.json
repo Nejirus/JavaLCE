@@ -1,0 +1,25 @@
+{
+  "seed": 12345,
+  "all_new_plants_supported": true,
+  "biome_scale": "small",
+  "chunks": [
+    {
+      "x": -6,
+      "z": 1,
+      "outside_native_band": 4,
+      "valley_wart": 7
+    },
+    {
+      "x": -6,
+      "z": 2,
+      "outside_native_band": 7,
+      "valley_wart": 14
+    }
+  ],
+  "status": "passed",
+  "outside_native_band": 11,
+  "new_plants_age": 0,
+  "size": "classic",
+  "full_valley_chunks": 2,
+  "valley_wart": 21
+}

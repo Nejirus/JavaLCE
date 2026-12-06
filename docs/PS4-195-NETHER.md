@@ -29,6 +29,15 @@ and loaded boundary chunks have their solid outer faces checked. Survival and
 creative left-click/break events cannot mine this dimension's bedrock. The
 client hides Java's visible world-border wall for Legacy Nether profiles.
 
+From 1.0.25, the PS4 `nextInt(16) == 0` wart draw also applies to exposed soul
+sand in Soul Sand Valleys after their modern surface pass. It uses the original
+coordinate seed and X/Z column traversal, scanning downward through the 128-high
+terrain. Plants start at age zero and require air above soul sand; soul soil,
+occupied spaces and other biomes are excluded. Existing native plants remain.
+This extends the native surface rule to the modern biome's floors at other
+heights; PS4 1.95 did not have Soul Sand Valleys. The original terrain fixture
+hashes remain unchanged.
+
 The existing biome-size selection also controls Nether biome noise. Large is
 exactly Java 1.17.1's Nether sampler. Medium samples at twice the horizontal
 frequency and Small at four times. The biome membership, climate parameters
