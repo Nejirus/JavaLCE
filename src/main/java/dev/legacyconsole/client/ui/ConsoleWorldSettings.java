@@ -152,7 +152,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
               + (load.hostPrivileges() ? "On" : "Off")
               + (load.hostLocked() ? " (Locked)" : ""),
           !load.hostLocked());
-
+      add(15,39,192,220,12,"Reset Nether: "+(load.resetNether()?"On":"Off"),true);
       return;
     }
     if (section == 0 && create.legacyWorld()) {
@@ -226,6 +226,7 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
     if (load != null) {
       if (button.id == 6) load.toggleHostPrivileges();
       else if (button.id == 11) load.toggleFireSpreads();
+      else if (button.id == 15) load.toggleResetNether();
       rebuild();
       ControllerMenus.focus(this, button.id);
       return;
@@ -259,6 +260,10 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
       art.group("TextPanelBackground");
       art.group("WorldOptions");
       tabLabel("World Options",left,true);
+      int focused=MenuFocus.id(this);
+      for(GuiButton button:buttonList)if(!ControllerCursor.active()&&ConsoleTheme.buttonHover(button,mx,my))focused=button.id;
+      String help=focused==15?"RESET_NETHER":focused==6?"HOST_PRIVILEGES":focused==11?"FIRE_SPREADS":null;
+      if(help!=null)description(LceActionPrompts.source("IDS_GAMEOPTION_"+help));
       for(GuiButton button:buttonList)button.drawButton(mc,mx,my);
       ConsoleTheme.footer(width,height,"cross","Select","circle","Back");return;
     }
@@ -287,20 +292,13 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
                     ? "SUPERFLAT"
                     : id == 6 ? "HOST_PRIVILEGES" : id == 11 ? "FIRE_SPREADS" : null;
     String description = key == null ? "" : LceActionPrompts.source("IDS_GAMEOPTION_" + key);
-    if (id == 12) description = "Choose the size of the finite Legacy Overworld. Nether and End use Minecraft 1.17.1 generation.";
-    if (id == 14) description = "Choose the scale of the biomes in your world.";
+    if (id == 12) description = "Choose the size of the finite Legacy Overworld and Nether. The End uses Minecraft 1.17.1 generation.";
+    if (id == 14) description = "Choose the scale of the Overworld and Nether biomes. Large uses Minecraft's normal Nether biome size.";
     if (id == 13)
       description =
           "Search for a random seed with a balanced mix of biomes. Explicit seeds are used unchanged.";
     if (id == 5 && create.legacyWorld()) description = "Legacy: a finite console world.";
-    if (description != null) {
-      float y = art.scene.root[1] + 106;
-      for (String line : fontRendererObj.listFormattedStringToWidth(description, 176)) {
-        if (y + 27 > art.scene.root[1] + 486) break;
-        art.label(line,art.scene.root[0]+755,y,528,"FJ_Html_Label",0xffffffff);
-        y += 27;
-      }
-    }
+    description(description);
     for (GuiButton b : buttonList) b.drawButton(mc, mx, my);
     ConsoleTheme.footer(
         width,
@@ -313,6 +311,14 @@ public final class ConsoleWorldSettings extends ConsolePanelScreen implements Co
         "",
         "right_bumper",
         section == 0 ? "Game Options" : "World Options");
+  }
+
+  private void description(String text){
+    if(text==null)return;float y=art.scene.root[1]+106;
+    for(String line:fontRendererObj.listFormattedStringToWidth(text,176)){
+      if(y+27>art.scene.root[1]+486)break;
+      art.label(line,art.scene.root[0]+755,y,528,"FJ_Html_Label",0xffffffff);y+=27;
+    }
   }
 
   private void tabLabel(String text, float x, boolean selected) {

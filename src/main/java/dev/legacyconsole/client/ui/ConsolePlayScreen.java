@@ -199,10 +199,12 @@ public final class ConsolePlayScreen extends ConsolePanelScreen implements Contr
   public void loadWorld(LevelSummary level) {loadWorld(level,()->{});}
 
   public void loadWorld(LevelSummary level,Runnable beforeLaunch) {
+    loadWorldWhen(level,()->{beforeLaunch.run();return true;});
+  }
+  public void loadWorldWhen(LevelSummary level,java.util.function.BooleanSupplier beforeLaunch) {
     Runnable launch=()->{
       if(!level.isDisabled()) {
-        beforeLaunch.run();
-        ConsoleTutorialWorld.load(level.getLevelId());
+        if(beforeLaunch.getAsBoolean())ConsoleTutorialWorld.load(level.getLevelId());
       }
     };
     if(level.askToOpenWorld())mc.setScreen(new ConsoleConfirmScreen(this,"World Version",

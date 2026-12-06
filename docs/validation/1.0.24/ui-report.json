@@ -1,0 +1,24 @@
+{
+  "both_choices_and_back": true,
+  "checkbox_off_by_default": true,
+  "captures": [
+    "Plastic-reset-off.png",
+    "Plastic-reset-on.png",
+    "Plastic-reset-confirm.png",
+    "LittleBigPlanet-reset-off.png",
+    "LittleBigPlanet-reset-on.png",
+    "LittleBigPlanet-reset-confirm.png",
+    "Halloween2015-reset-off.png",
+    "Halloween2015-reset-on.png",
+    "Halloween2015-reset-confirm.png",
+    "Candy-reset-off.png",
+    "Candy-reset-on.png",
+    "Candy-reset-confirm.png",
+    "Festive-reset-off.png",
+    "Festive-reset-on.png",
+    "Festive-reset-confirm.png"
+  ],
+  "packs": 5,
+  "locked_survival_available": true,
+  "status": "passed"
+}

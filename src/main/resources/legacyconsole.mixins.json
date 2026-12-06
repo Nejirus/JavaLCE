@@ -33,7 +33,8 @@
     "HeldMapViewportMixin",
     "MapTextureMixin",
     "PlayerNameTagBorderMixin",
-    "VillagerRendererMixin"
+    "VillagerRendererMixin",
+    "NetherBorderRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -53,6 +54,7 @@
     "LegacyBiomeManagerMixin",
     "Ps4StructureSaveMixin",
     "Ps4VillageReferencesMixin",
-    "HostExhaustionMixin"
+    "HostExhaustionMixin",
+    "LegacyNetherPortalMixin"
   ]
 }

@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.*;
 import net.minecraft.world.level.levelgen.*;
 
-/** Persisted PS4 Overworld generator. Nether/End generators are never replaced. */
+/** Persisted PS4 Overworld generator; Legacy worlds pair it with their finite Nether. */
 public final class LegacyChunkGenerator extends ChunkGenerator {
  public static final Codec<LegacyChunkGenerator> CODEC=RecordCodecBuilder.<LegacyChunkGenerator>create(instance->instance.group(
   RegistryLookupCodec.<Biome>create(Registry.BIOME_REGISTRY).forGetter(generator->generator.source.registry()),

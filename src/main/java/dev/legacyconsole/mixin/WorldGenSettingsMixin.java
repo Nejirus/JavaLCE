@@ -11,6 +11,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Dedicated-server creation; saved worlds continue to use their own persisted codec. */
 @Mixin(WorldGenSettings.class)
 public abstract class WorldGenSettingsMixin {
+ @org.spongepowered.asm.mixin.Shadow @org.spongepowered.asm.mixin.Final @org.spongepowered.asm.mixin.Mutable
+ private net.minecraft.core.MappedRegistry<net.minecraft.world.level.dimension.LevelStem> dimensions;
+ @org.spongepowered.asm.mixin.Shadow @org.spongepowered.asm.mixin.Final private long seed;
+ @Inject(method="stable",at=@At("HEAD"),cancellable=true)
+ private void legacy$knownDimensions(CallbackInfoReturnable<Boolean> cir){if(LegacyWorldgen.stableNetherWorld(dimensions,seed))cir.setReturnValue(true);}
+ @Inject(method="<init>(JZZLnet/minecraft/core/MappedRegistry;Ljava/util/Optional;)V",at=@At("RETURN"))
+ private void legacy$upgradeNether(long seed,boolean structures,boolean bonus,net.minecraft.core.MappedRegistry<net.minecraft.world.level.dimension.LevelStem> dimensions,java.util.Optional<String> options,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
+  this.dimensions=LegacyWorldgen.upgradeNether(dimensions);
+ }
  @Inject(method="create",at=@At("RETURN"),cancellable=true)
  private static void legacy$worldType(RegistryAccess registries,Properties props,CallbackInfoReturnable<WorldGenSettings> cir){
   String type=props.getProperty("level-type","");

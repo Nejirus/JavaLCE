@@ -15,17 +15,21 @@ import org.junit.*;import static org.junit.Assert.*;
 public class LegacyWorldgenTest {
  @BeforeClass public static void boot(){net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();LegacyWorldgen.register();}
  private WorldGenSettings vanilla(RegistryAccess registries){Properties p=new Properties();p.setProperty("level-seed","123456789");return WorldGenSettings.create(registries,p);}
- @Test public void allSizesRoundTripAndOnlyOverworldChanges(){
+ @Test public void allSizesRoundTripAndEndIsPreserved(){
   for(Ps4WorldSize size:Ps4WorldSize.values()){
    RegistryAccess.RegistryHolder registries=RegistryAccess.builtin();WorldGenSettings base=vanilla(registries),legacy=LegacyWorldgen.create(registries,base,size,true,false);
    assertTrue(legacy.overworld() instanceof LegacyChunkGenerator);
-   assertSame(base.dimensions().get(LevelStem.NETHER),legacy.dimensions().get(LevelStem.NETHER));
+   assertTrue(legacy.dimensions().get(LevelStem.NETHER).generator() instanceof LegacyNetherChunkGenerator);
+   assertSame(base.dimensions().get(LevelStem.NETHER).type(),legacy.dimensions().get(LevelStem.NETHER).type());
+   assertEquals(1.0/size.netherScale,LegacyNetherPortal.scale(legacy.dimensions().get(LevelStem.OVERWORLD).type(),legacy.dimensions().get(LevelStem.NETHER).type(),legacy.overworld(),legacy.dimensions().get(LevelStem.NETHER).generator()),0);
    assertSame(base.dimensions().get(LevelStem.END),legacy.dimensions().get(LevelStem.END));
    var write=RegistryWriteOps.create(JsonOps.INSTANCE,registries);
    JsonElement json=ChunkGenerator.CODEC.encodeStart(write,legacy.overworld()).getOrThrow(false,fail->{});
    var read=RegistryReadOps.create(JsonOps.INSTANCE,new SimpleReloadableResourceManager(PackType.SERVER_DATA),registries);
    JsonElement all=WorldGenSettings.CODEC.encodeStart(write,legacy).getOrThrow(false,fail->{});
-   var decoded=WorldGenSettings.CODEC.parse(read,all);assertEquals(com.mojang.serialization.Lifecycle.stable(),decoded.lifecycle());assertTrue(decoded.result().isPresent());
+   var decoded=WorldGenSettings.CODEC.parse(read,all);assertTrue(decoded.result().isPresent());
+   // Unit JVM is untransformed; the runtime stable() hook uses this exact guarded predicate.
+   assertTrue(LegacyWorldgen.stableNetherWorld(decoded.result().orElseThrow().dimensions(),base.seed()));
    LegacyChunkGenerator copy=(LegacyChunkGenerator)ChunkGenerator.CODEC.parse(read,json).getOrThrow(false,fail->{});
    assertEquals(size,copy.size());assertEquals(base.seed(),copy.seed());assertTrue(copy.structures());
    assertEquals("bamboo_jungle",dev.legacyconsole.worldgen.ps4.Ps4BiomeData.getBiome(40).key);
@@ -76,5 +80,11 @@ public class LegacyWorldgenTest {
  @Test public void structuresSwitchSurvivesCodec(){
   RegistryAccess.RegistryHolder registries=RegistryAccess.builtin();LegacyChunkGenerator g=(LegacyChunkGenerator)LegacyWorldgen.create(registries,vanilla(registries),Ps4WorldSize.CLASSIC,false,false).overworld();
   assertFalse(g.structures());assertFalse(g.hasStronghold(new net.minecraft.world.level.ChunkPos(0,0)));
+ }
+ @Test public void oldLegacySavesUpgradeOnlyTheirStandardNetherAndKeepEndIdentity(){
+  var r=RegistryAccess.builtin();var base=vanilla(r);var g=new LegacyChunkGenerator(r.registryOrThrow(Registry.BIOME_REGISTRY),base.seed(),Ps4WorldSize.SMALL,true,Ps4BiomeScale.MEDIUM);
+  var old=WorldGenSettings.withOverworld(r.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY),base.dimensions(),g);var upgraded=LegacyWorldgen.upgradeNether(old);
+  assertSame(base.dimensions(),LegacyWorldgen.upgradeNether(base.dimensions()));assertSame(old.get(LevelStem.END),upgraded.get(LevelStem.END));assertSame(old.get(LevelStem.OVERWORLD),upgraded.get(LevelStem.OVERWORLD));
+  var nether=(LegacyNetherChunkGenerator)upgraded.get(LevelStem.NETHER).generator();assertEquals(Ps4WorldSize.SMALL,nether.size());assertEquals(Ps4BiomeScale.MEDIUM,nether.scale());assertSame(upgraded,LegacyWorldgen.upgradeNether(upgraded));
  }
 }

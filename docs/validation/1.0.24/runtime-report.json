@@ -1,0 +1,443 @@
+{
+  "fortresses": 72,
+  "four_walls_closed": true,
+  "locate_and_saved_starts": true,
+  "status": "passed",
+  "cases": [
+    {
+      "size": "CLASSIC",
+      "scale": "SMALL",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "SMALL",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "SMALL",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "SMALL",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "MEDIUM",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "MEDIUM",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "MEDIUM",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "MEDIUM",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "LARGE",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "LARGE",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "LARGE",
+      "seed": -23456,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "CLASSIC",
+      "scale": "LARGE",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "SMALL",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "SMALL",
+      "seed": 12345,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "SMALL",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "SMALL",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "MEDIUM",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "MEDIUM",
+      "seed": 12345,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "MEDIUM",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "MEDIUM",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "LARGE",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "LARGE",
+      "seed": 12345,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "LARGE",
+      "seed": -23456,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "SMALL",
+      "scale": "LARGE",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "SMALL",
+      "seed": 0,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "SMALL",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "SMALL",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "SMALL",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 3
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "MEDIUM",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "MEDIUM",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "MEDIUM",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "MEDIUM",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 3
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "LARGE",
+      "seed": 0,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "LARGE",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "LARGE",
+      "seed": -23456,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "MEDIUM",
+      "scale": "LARGE",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 3
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "SMALL",
+      "seed": 0,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "SMALL",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "SMALL",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "SMALL",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 3
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "MEDIUM",
+      "seed": 0,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "MEDIUM",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "MEDIUM",
+      "seed": -23456,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "MEDIUM",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 3
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "LARGE",
+      "seed": 0,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 1
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "LARGE",
+      "seed": 12345,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "LARGE",
+      "seed": -23456,
+      "counts": {
+        "bastions": 0,
+        "fortresses": 2
+      }
+    },
+    {
+      "size": "LARGE",
+      "scale": "LARGE",
+      "seed": 82944867,
+      "counts": {
+        "bastions": 1,
+        "fortresses": 3
+      }
+    }
+  ],
+  "bedrock_protected": true,
+  "world_profiles": 48,
+  "bastions": 24
+}

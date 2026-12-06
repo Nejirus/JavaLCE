@@ -62,6 +62,7 @@ import dev.legacyconsole.port.ReflectionHelper;
 
 import dev.legacyconsole.client.input.*;
 import dev.legacyconsole.world.WorldOnlineGame;
+import java.io.IOException;
 
 
 
@@ -71,6 +72,7 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
   private final LevelSummary level;
   private WorldInfo info;
   private boolean changed;
+  private boolean resetNether;
   private boolean onlineGame;
   private boolean onlineLoaded;
   private ConsoleLaunchLayout layout;
@@ -143,22 +145,9 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
 
   @Override
   protected void actionPerformed(GuiButton b) {
-    if (b.id == 0)
-      play.loadWorld(
-          level,
-          () -> {
-            if (origin != null) dev.legacyconsole.world.WorldPolicy.preserve(saveFolder, origin);
-            if (survivalLocked() && info != null) {
-              origin.enforce(info);
-              changed = true;
-            }
-            if (changed && info != null) {
-              info.save();
-            }
-            if (info != null)
-              ConsoleWorldLaunch.prepare(
-                  level.getLevelId(), info.getGameType(), info.getDifficulty(), null, onlineGame);
-          });
+    if(b.id==0){
+      if(resetNether)mc.setScreen(new ConsoleResetNetherScreen(this,this::launch));else launch(false);
+    }
     else if (b.id == 4) mc.setScreen(new ConsoleWorldSettings(this));
     else if (b.id == 5) packs.activate(this);
     else if (b.id == 2) cycleMode();
@@ -168,6 +157,41 @@ public final class ConsoleLoadWorld extends ConsolePanelScreen implements Contro
       b.displayString="Online Game: "+(onlineGame?"On":"Off");
     }
   }
+
+  private void launch(boolean reset) {
+      play.loadWorldWhen(
+          level,
+          () -> {
+           try {
+            if (origin != null) dev.legacyconsole.world.WorldPolicy.preserve(saveFolder, origin);
+            if (survivalLocked() && info != null) {
+              origin.enforce(info);
+              changed = true;
+            }
+            if (changed && info != null) {
+              info.save();
+            }
+            if(reset){
+              if(mc.hasSingleplayerServer())throw new IOException("Close the running world before resetting its Nether.");
+              try(var access=mc.getLevelSource().createAccess(level.getLevelId())){
+                dev.legacyconsole.world.ConsoleNetherReset.reset(saveFolder.toPath());
+              }
+              info=new WorldInfo(saveFolder);changed=false;
+            }
+            resetNether=false;
+            if (info != null)
+              ConsoleWorldLaunch.prepare(
+                  level.getLevelId(), info.getGameType(), info.getDifficulty(), null, onlineGame);
+            return true;
+           }catch(IOException failure){
+             dev.legacyconsole.LegacyConsole.log.error("Cannot reset selected Nether",failure);
+             mc.setScreen(new ConsoleResetNetherScreen.Failure(this,failure.getMessage()));return false;
+           }
+          });
+  }
+
+  boolean resetNether(){return resetNether;}
+  void toggleResetNether(){resetNether=!resetNether;}
 
   @Override
   public void drawScreen(int mx, int my, float partial) {
