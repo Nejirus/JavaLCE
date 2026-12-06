@@ -14,7 +14,7 @@ the older border repair pass cannot replace their original surface RNG result on
 The port preserves the seven octave constructors, 5×17×5 density grid, original 128-block
 interpolation, lava level, float rounding, surface noise order, chunk RNG, soul sand, gravel,
 wart placement, rough bedrock floor/roof/walls, and LargeHellCaveFeature. The native surface
-filler's swapped X/Z write is retained. Wall dimensions remain Classic 288, Small 352,
+filler's swapped X/Z write is retained only in the literal comparison overload; runtime generation corrects this in 1.15.5. Wall dimensions remain Classic 288, Small 352,
 Medium 512 and Large 640 blocks. Small's fortress piece check divides before rounding its
 independent terrain extent, as the binary does.
 
@@ -81,3 +81,21 @@ positional mono or original stereo; centered UI decoding remains unchanged.
 Only disposable QA saves are reset during development. Full seed parity for every simulation
 outcome is not asserted. Existing saves need **Reset Nether** to regenerate their explored Nether
 with the new terrain; their Overworld and End generation are not changed by this update.
+
+## 1.15.5 surface coordinate correction
+
+Both the PS4 1.55 port and the 1.95 port contained transposed surface-noise
+indices and filler writes. The filler could add solid material to base air in
+a different column, forming rectangular shelves at chunk edges. New 1.11.2
+chunks now use consistent X/Z patch sampling and current-column filler writes.
+The ordinary `buildSurfaces` overload remains the literal native comparison
+entry; `LegacyNetherChunkGenerator` explicitly calls the corrected overload.
+This intentionally differs from original surface hashes. The 192 literal
+native fixtures still pass independently.
+
+All 384 mod tests and 28 add-on tests pass. New checks cover 96 chunks over
+three seeds, all four world-size wall faces and three actual Java generated
+chunks. A before/after kernel volume for seed `foo`, Large size, and its slice
+images are recorded under `validation/1.15.5`. Existing saved chunks are
+retained. Use Reset Nether to replace explored terrain; the same seed, finite
+size, base density/caves and structure placement rules are kept.

@@ -68,14 +68,20 @@ public strictfp final class Ps4NetherTerrain {
     return out;
   }
 
+  /** Literal original routine, retained for binary fixture comparison. */
   public void buildSurfaces(int cx, int cz, byte[] out) {
+    buildSurfaces(cx,cz,out,false);
+  }
+
+  /** Runtime surfaces sample and fill the same world X/Z column. */
+  public void buildSurfaces(int cx,int cz,byte[] out,boolean coherentColumns) {
     Ps4Random random = new Ps4Random(cx * 341873128712L + cz * 132897987541L);
     double[] soul = patch.region(cx * 16, cz * 16, 0, 16, 16, 1, .03125, .03125, 1);
     double[] gravel = patch.region(cx * 16, 109, cz * 16, 16, 1, 16, .03125, 1, .03125);
     double[] depth = surface.region(cx * 16, cz * 16, 0, 16, 16, 1, .0625, .0625, .0625);
     int min = -width / 2, max = width / 2 - 1;
     for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
-      int noise = x + z * 16;
+      int noise = coherentColumns ? x * 16 + z : x + z * 16;
       boolean sand = soul[noise] + random.nextDouble() * .2 > 0;
       boolean stone = gravel[noise] + random.nextDouble() * .2 > 0;
       int thickness = (int) (depth[noise] / 3 + 3 + random.nextDouble() * .25);
@@ -106,8 +112,8 @@ public strictfp final class Ps4NetherTerrain {
             out[index] = sand || y >= 63 ? top : fill;
             remaining = thickness;
           } else if (remaining > 0) {
-            // Preserve the binary's swapped X/Z arguments in this filler call.
-            out[(z * 16 + x) * 128 + y] = fill;remaining--;
+            // The literal kernel preserves the binary's transposed filler call.
+            out[coherentColumns ? index : (z * 16 + x) * 128 + y] = fill;remaining--;
           }
         }
       }

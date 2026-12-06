@@ -43,7 +43,7 @@ public final class LegacyNetherChunkGenerator implements IChunkGenerator {
   }
 
   @Override public Chunk provideChunk(int x,int z) {
-    byte[] packed = terrain.baseChunk(x,z);terrain.buildSurfaces(x,z,packed);caves.carve(world.getSeed(),x,z,packed);
+    byte[] packed = terrain.baseChunk(x,z);terrain.buildSurfaces(x,z,packed,true);caves.carve(world.getSeed(),x,z,packed);
     ChunkPrimer primer = new ChunkPrimer();
     for (int xx = 0;xx < 16;xx++) for (int zz = 0;zz < 16;zz++) for (int y = 0;y < 128;y++) {
       int id = packed[(xx * 16 + zz) * 128 + y] & 255;
