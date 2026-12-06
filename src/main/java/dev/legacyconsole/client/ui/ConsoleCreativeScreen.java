@@ -230,7 +230,7 @@ public final class ConsoleCreativeScreen extends ConsoleContainerScreen
     float rx=art.scene.root[0],ry=art.scene.root[1];
     float[] selected=Ps4CreativeTabs.selected(art.scene,tab);
     art.widget("skinHDGraphicsInGame:Tab_Creative8_"+(tab==0?"L":tab==7?"R":"M"),
-        selected[0],selected[1],125,117);
+        selected[0],selected[1]);
     art.widget("skinHDGraphicsInGame:icon_"+Ps4CreativeTabs.ICONS[tab],selected[2],selected[3],72,72);
     art.label(query.isEmpty()?tabs.get(tab).title:"Search: "+query,rx+36,ry+132,850,"FJ_Label_Black",ConsoleTheme.DARK);
     for(Slot slot:picker.slots) {

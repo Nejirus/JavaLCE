@@ -1,0 +1,231 @@
+{
+  "repository": "Nejirus/mcps4",
+  "revision": "37e258085773f11599cf0ffe29119926769554b7",
+  "CreativeMenu1080.fui_sha256": "ab9e7f72d8a7bcf70e78e48107b6bb3aaf925b83bcf201da7f05c4309c6a8234",
+  "selected_tabs": [
+    {
+      "tab": 0,
+      "label": "Structures",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_L",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            477.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_structures",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            502.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 1,
+      "label": "Decoration",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_M",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            597.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_decoration",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            622.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 2,
+      "label": "Redstone_And_Transport",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_M",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            717.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_Redstone_and_Transport",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            742.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 3,
+      "label": "Materials",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_M",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            837.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_Materials",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            862.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 4,
+      "label": "Food",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_M",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            957.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_food",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            982.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 5,
+      "label": "Tools",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_M",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1077.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_tools",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1102.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 6,
+      "label": "Brewing",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_M",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1197.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_brewing",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1222.0,
+            196.0
+          ]
+        }
+      ]
+    },
+    {
+      "tab": 7,
+      "label": "Misc",
+      "nodes": [
+        {
+          "widget": "Tab_Creative8_R",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1316.0,
+            170.0
+          ]
+        },
+        {
+          "widget": "icon_misc",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1342.0,
+            196.0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -149,6 +149,12 @@ public final class Ps4MenuArt implements ResourceManagerReloadListener {
     draw(data.widgets.get(name), px(sourceX), py(sourceY), width*scale, height*scale, scale);
   }
 
+  /** Preserve native pack bitmap dimensions, including Plastic's 126-wide right tab. */
+  void widget(String name,float sourceX,float sourceY) {
+    Widget widget=data.widgets.get(name);
+    widget(name,sourceX,sourceY,widget.size[0],widget.size[1]);
+  }
+
   static void widgetAt(String name, float x, float y, float width, float height) {
     widgetAt(name,x,y,width,height,1f/3);
   }
